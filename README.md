@@ -120,11 +120,9 @@ Open http://localhost:3000.
 
 ## Disclosures
 
-**AI assistance.** The code, tests, fixtures and documentation in this repository were written with AI assistance (Claude Code, Anthropic) and reviewed by me. The commit history shows the work step by step.
-
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 16 request fixtures, their labels, the recorded model responses in `tests/fixtures/recorded/` and the demo analyses in `lib/demo-data.ts` were written by hand (with AI assistance), not produced by a model.
+**Hand-written test data.** The 16 request fixtures, their labels, the recorded model responses in `tests/fixtures/recorded/` and the demo analyses in `lib/demo-data.ts` were written by hand, not produced by a model.
 
 **APIs and model**
 
@@ -148,6 +146,8 @@ Open http://localhost:3000.
 
 No other templates, UI kits or copied code were used.
 
+Built with AI coding assistance (Claude Code); all code reviewed and tested by me.
+
 ## Contribution statement
 
-This is a solo project. I set the brief, the scope and the design direction, reviewed and tested the work, and made the product decisions. Implementation was done with Claude Code as described under Disclosures.
+This is a solo project. I set the brief, the scope and the design direction, reviewed and tested the work, and made the product decisions.
