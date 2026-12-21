@@ -10,11 +10,12 @@ import { LabelBadge } from "./LabelBadge";
 interface Props {
   readiness: Readiness;
   meta: AnalysisResult["meta"];
+  hasReply?: boolean;
   projectType: ProjectType;
   onProjectTypeChange: (t: ProjectType) => void;
 }
 
-export function ReadinessMeter({ readiness: r, meta, projectType, onProjectTypeChange }: Props) {
+export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onProjectTypeChange }: Props) {
   const pct = (n: number) => (r.total === 0 ? 0 : (n / r.total) * 100);
   const verdictColour = r.level === "not_ready" ? "text-missing" : r.level === "ready_to_quote" ? "text-unclear" : "text-confirmed";
 
@@ -65,7 +66,7 @@ export function ReadinessMeter({ readiness: r, meta, projectType, onProjectTypeC
       <p className="mt-2 flex items-center gap-1.5 text-xs text-ink-3">
         <ShieldCheck size={13} aria-hidden className={meta.verifiedQuotes === meta.totalQuotes ? "text-confirmed" : "text-unclear"} />
         <span>
-          {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in your request
+          {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in {hasReply ? "the request and reply" : "your request"}
           {meta.mode === "full" && meta.model ? ` · analysed by ${meta.model}` : ""}
           {meta.redacted ? " · emails and phone numbers masked" : ""}
         </span>

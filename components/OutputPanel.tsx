@@ -31,10 +31,10 @@ interface Props {
   onSelectItem: (id: string) => void;
 }
 
-const TABS: { id: OutputTab; label: string; Icon: typeof FileText }[] = [
-  { id: "brief", label: "Draft brief", Icon: FileText },
-  { id: "checklist", label: "Deliverables checklist", Icon: ListChecks },
-  { id: "questions", label: "Client questions", Icon: MessageSquareText },
+const TABS: { id: OutputTab; label: string; short: string; Icon: typeof FileText }[] = [
+  { id: "brief", label: "Draft brief", short: "Brief", Icon: FileText },
+  { id: "checklist", label: "Deliverables checklist", short: "Checklist", Icon: ListChecks },
+  { id: "questions", label: "Client questions", short: "Questions", Icon: MessageSquareText },
 ];
 
 export function OutputPanel({ brief, checklist, questions, items, tab, setTab, onToast, onSelectItem }: Props) {
@@ -49,7 +49,7 @@ export function OutputPanel({ brief, checklist, questions, items, tab, setTab, o
   return (
     <section aria-label="Outputs" className="rounded-sm border border-rule">
       <div role="tablist" aria-label="Output" className="flex overflow-x-auto border-b border-rule">
-        {TABS.map(({ id, label, Icon }) => (
+        {TABS.map(({ id, label, short, Icon }) => (
           <button
             key={id}
             role="tab"
@@ -63,12 +63,13 @@ export function OutputPanel({ brief, checklist, questions, items, tab, setTab, o
               if (e.key === "ArrowRight") setTab(TABS[(i + 1) % TABS.length].id);
               if (e.key === "ArrowLeft") setTab(TABS[(i + TABS.length - 1) % TABS.length].id);
             }}
-            className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm transition-colors ${
+            className={`flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 sm:px-4 text-sm transition-colors ${
               tab === id ? "border-ink font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink"
             }`}
           >
             <Icon size={15} aria-hidden />
-            {label}
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{short}</span>
             {id === "questions" && <span className="font-mono text-xs text-ink-3">{questions.length}</span>}
           </button>
         ))}

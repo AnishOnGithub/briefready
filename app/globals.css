@@ -13,18 +13,18 @@
   --paper-2: #efeadf; /* panels, input well */
   --paper-3: #e6e0d2; /* pressed / hover */
   --ink: #1a1a1a;
-  --ink-2: #4a4740; /* secondary text, 8.6:1 on paper */
-  --ink-3: #6b665c; /* tertiary text, 5.3:1 on paper */
+  --ink-2: #4a4740; /* secondary text, 8.4:1 on paper */
+  --ink-3: #6b665c; /* tertiary text, 5.2:1 on paper */
   --rule: #d6cfbf; /* hairline rules */
   --rule-strong: #b9b09c;
 
   /* Label colours: text-safe ink and a soft highlighter wash */
-  --confirmed: #1f6b4a; /* 6.0:1 */
+  --confirmed: #1f6b4a; /* 5.8:1 on paper, 5.4:1 on paper-2 */
   --confirmed-wash: rgba(46, 150, 103, 0.22);
-  --unclear: #8a5a12; /* 5.6:1 (the #B7791F amber is used for marks, not text) */
+  --unclear: #8a5a12; /* 5.3:1 on paper, 4.9:1 on paper-2 (the #B7791F amber is used for marks, not text) */
   --unclear-mark: #b7791f;
   --unclear-wash: rgba(232, 176, 60, 0.34);
-  --missing: #b23a0b; /* 5.4:1 */
+  --missing: #b23a0b; /* 5.4:1 on paper, 5.0:1 on paper-2 */
   --missing-wash: rgba(214, 87, 38, 0.18);
 
   --focus: #1a1a1a;

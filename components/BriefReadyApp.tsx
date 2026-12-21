@@ -189,7 +189,7 @@ export function BriefReadyApp() {
               </div>
 
               <div className={`${mobileTab === "review" ? "block" : "hidden"} lg:block`}>
-                <ReadinessMeter readiness={s.readiness} meta={s.result.meta} projectType={s.projectType} onProjectTypeChange={s.setProjectType} />
+                <ReadinessMeter readiness={s.readiness} meta={s.result.meta} hasReply={Boolean(s.analysedReply)} projectType={s.projectType} onProjectTypeChange={s.setProjectType} />
                 <div className="mt-5">
                   <ReviewPane
                     items={s.items}
