@@ -193,6 +193,7 @@ export function BriefReadyApp() {
                 <div className="mt-5">
                   <ReviewPane
                     items={s.items}
+                    projectType={s.projectType}
                     activeId={s.activeId}
                     setActiveId={s.setActiveId}
                     updateItem={s.updateItem}

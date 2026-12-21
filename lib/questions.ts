@@ -14,7 +14,12 @@ export const MAX_WORDS = 20;
 export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 export function priorityOf(item: ReviewItem, type: ProjectType): Priority {
-  return findField(type, item.checklistField)?.priority ?? CATEGORY_PRIORITY[item.category];
+  const field = findField(type, item.checklistField);
+  if (field) return field.priority;
+  // A vague word found by rule ("maybe", "nice to have") is worth asking about, but on its own
+  // it does not block pricing: at most P2.
+  if (item.source === "rules" && item.id.startsWith("r-vague-")) return Math.max(2, CATEGORY_PRIORITY[item.category]) as Priority;
+  return CATEGORY_PRIORITY[item.category];
 }
 
 export const isOpen = (i: ReviewItem) => i.label === "missing" || i.label === "unclear";

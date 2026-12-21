@@ -13,6 +13,9 @@ export interface Readiness {
   /** Open items needed before work starts (P2) */
   beforeStart: number;
   verdict: string;
+  /** Plain-language version for the summary card */
+  headline: string;
+  detail: string;
   level: "empty" | "not_ready" | "ready_to_quote" | "ready";
 }
 
@@ -29,12 +32,14 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
   const percent = total === 0 ? 0 : Math.round((confirmed / total) * 100);
 
   if (total === 0) {
-    return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Nothing to review yet", level: "empty" };
+    return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Nothing to review yet", headline: "Nothing to review yet", detail: "Add a point to get started.", level: "empty" };
   }
   if (blockers > 0) {
     return {
       confirmed, unclear, missing, total, percent, blockers, beforeStart,
       verdict: `Not ready to quote: ${plural(blockers, "decision blocks", "decisions block")} pricing`,
+      headline: "Not ready to quote yet",
+      detail: `${blockers === 1 ? "1 point needs" : `${blockers} points need`} an answer before you can price this. ${blockers === 1 ? "It is" : "They are"} tagged “Blocks quote” below.`,
       level: "not_ready",
     };
   }
@@ -45,8 +50,13 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
         beforeStart > 0
           ? `Ready to quote: settle ${plural(beforeStart, "detail", "details")} before starting`
           : `Ready to start: ${plural(open.length, "minor point", "minor points")} left open`,
+      headline: beforeStart > 0 ? "Ready to quote" : "Ready to start",
+      detail:
+        beforeStart > 0
+          ? `You can price this. Settle ${plural(beforeStart, "detail", "details")} before work starts.`
+          : `Only ${plural(open.length, "minor point is", "minor points are")} left open.`,
       level: "ready_to_quote",
     };
   }
-  return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Ready to start: every point is confirmed", level: "ready" };
+  return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Ready to start: every point is confirmed", headline: "Ready to start", detail: "Every point is confirmed.", level: "ready" };
 }

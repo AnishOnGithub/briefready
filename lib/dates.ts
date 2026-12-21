@@ -26,7 +26,9 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
     .filter((r) => r.start.isCertain("month") || r.start.isCertain("weekday") || /\b(week|month|year|tomorrow|today)\b/i.test(r.text))
     .map((r) => {
       const d = r.start.date();
-      const specific = r.start.isCertain("day") && r.start.isCertain("month");
+      // "end of January" or "early March" names a month, not a day: never a firm date.
+      const fuzzy = /\b(end|start|beginning|middle|mid|early|late|sometime)\b/i.test(text.slice(Math.max(0, r.index - 16), r.index + r.text.length));
+      const specific = r.start.isCertain("day") && r.start.isCertain("month") && !fuzzy;
       const relative = !r.start.isCertain("month") || /\b(next|this|tomorrow|today|in \d+|within)\b/i.test(r.text);
       return {
         text: r.text,

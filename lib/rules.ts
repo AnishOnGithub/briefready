@@ -114,7 +114,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
       ...from,
       category: "budget",
       label: b.approximate ? "unclear" : "confirmed",
-      text: b.approximate ? `Budget given as approximately ${b.text.replace(APPROX_BEFORE, "").trim() || b.text}` : `Budget: ${b.text}`,
+      text: b.approximate ? `Budget given only as “${b.text.trim()}”` : `Budget: ${b.text}`,
       quote: b.text,
       span: b.span,
       reason: b.approximate ? "The figure is approximate or a range: confirm whether it is a firm limit" : undefined,
@@ -142,6 +142,7 @@ const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
  */
 export function rulesOnlyItems(text: string, rules: RuleOutput, type: ProjectType): ReviewItem[] {
   const items: ReviewItem[] = [];
+  const contactSpans = [...text.matchAll(/[^\s@]+@[^\s@]+|https?:\/\/\S+|www\.\S+/gi)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
 
   const dw = DELIVERABLE_WORDS[type];
   const dm = dw ? dw.exec(text) : null;
@@ -169,14 +170,15 @@ export function rulesOnlyItems(text: string, rules: RuleOutput, type: ProjectTyp
     if (!m) continue;
     const span = { start: m.index, end: m.index + m[0].length };
     if (items.some((i) => i.span && overlaps(i.span, span))) continue;
+    if (contactSpans.some((c) => overlaps(c, span))) continue; // ".co.uk" in an email is not a domain request
     items.push({
       id: `r-field-${field.key}`,
       category: field.category,
       label: "unclear",
-      text: `${field.missing}: mentioned`,
+      text: field.missing,
       quote: m[0],
       span,
-      reason: "Mentioned, but the rule-based review can't tell if it is settled",
+      reason: "Mentioned, but not spelled out clearly enough to price",
       source: "rules",
       checklistField: field.key,
     });

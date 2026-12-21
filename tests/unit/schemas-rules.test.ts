@@ -69,3 +69,19 @@ describe("redact", () => {
     expect(r).toMatchObject({ emails: 1, phones: 1 });
   });
 });
+
+describe("rule-based review: things that are not facts", () => {
+  it("'end of January' is Unclear, not a confirmed date", async () => {
+    const { runRules, factItems } = await import("@/lib/rules");
+    const text = "We want it live by the end of January if possible.";
+    const items = factItems(text, runRules(text, new Date("2026-12-21T12:00:00Z")));
+    expect(items.map((i) => i.label)).toEqual(["unclear"]);
+  });
+
+  it("a domain inside an email address is not a hosting/domain mention", async () => {
+    const { runRules, rulesOnlyItems } = await import("@/lib/rules");
+    const text = "We need a website for our yoga studio. Email maya@stillwateryoga.co.uk.";
+    const items = rulesOnlyItems(text, runRules(text, new Date("2026-12-21T12:00:00Z")), "website");
+    expect(items.some((i) => i.checklistField === "hosting_domain")).toBe(false);
+  });
+});

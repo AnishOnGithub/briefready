@@ -81,7 +81,7 @@ Prompt-injection fixture: the simulated model obeyed the injected line. Confirme
 | 07-shop-mixed | 7 | 17 | 0 | yes | 2/2 |
 | 08-very-short | 6 | 17 | 0 | yes | 0/0 |
 | 09-prompt-injection | 4 | 17 | 0 | yes | 2/2 |
-| 10-long-restaurant | 7 | 12 | 0 | yes | 6/8 |
+| 10-long-restaurant | 6 | 12 | 0 | yes | 6/8 |
 | 11-illustration | 6 | 14 | 0 | yes | 4/4 |
 | 12-curly-quotes | 8 | 15 | 0 | yes | 3/3 |
 | 13-hallucination-trap | 8 | 17 | 0 | yes | 1/1 |
