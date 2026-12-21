@@ -4,7 +4,7 @@
 
 BriefReady labels every point in a request as **Confirmed**, **Unclear** or **Missing**, ties each one to the exact words it came from, and turns the result into a draft brief, a deliverables checklist and a short, prioritised list of questions to send the client.
 
-- **Live app:** _add the Vercel URL here after deploying_
+- **Live app:** https://briefready-jet.vercel.app
 - **Eval results:** [docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md)
 - **How it works:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
