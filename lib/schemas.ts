@@ -159,9 +159,13 @@ export const ModelOutputSchema = z.object({
 export const SessionStateSchema = z.object({
   v: z.literal(1),
   text: z.string().max(MAX_REQUEST_CHARS * 2),
+  /** The exact text that was analysed (after optional redaction). Highlights point into it. */
+  analysedText: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
   reply: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
+  analysedReply: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
   result: AnalysisResultSchema.nullable(),
   items: z.array(ReviewItemSchema).max(200),
   projectType: ProjectTypeSchema.optional(),
   redact: z.boolean().optional(),
+  dismissed: z.array(z.string().max(64)).max(100).optional(),
 });
