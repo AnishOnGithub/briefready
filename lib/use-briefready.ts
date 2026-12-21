@@ -189,7 +189,22 @@ export function useBriefReady() {
     if (!out) return;
     // Keep the user's own items; drop the user's deletions from the new checklist too.
     const userItems = prev.filter((i) => i.source === "user");
-    const merged = mergeChecklist([...out.items, ...userItems], out.res.projectType, new Set(dismissed));
+    // Carry over the user's edits to AI/rule points when the same point comes back
+    // (same id and quote).
+    const original = new Map((result?.items ?? []).map((i) => [i.id, i]));
+    const edits = new Map(
+      prev
+        .filter((p) => p.source !== "user" && original.has(p.id))
+        .filter((p) => p.text !== original.get(p.id)!.text || p.label !== original.get(p.id)!.label)
+        .map((p) => [p.id, p]),
+    );
+    const carried = out.items.map((n) => {
+      const e = edits.get(n.id);
+      // If the reply changed this point's label, the new analysis wins.
+      if (!e || e.quote !== n.quote || n.label !== original.get(n.id)!.label) return n;
+      return { ...n, text: e.text, label: e.label };
+    });
+    const merged = mergeChecklist([...carried, ...userItems], out.res.projectType, new Set(dismissed));
     const fromReply = merged.filter((i) => i.origin === "reply" && i.label === "confirmed");
     const resolved = prev
       .filter((p) => isOpen(p) && p.source !== "user")
@@ -206,7 +221,7 @@ export function useBriefReady() {
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, analysedText, redact, items, run, projectType, dismissed, status.kind]);
+  }, [reply, analysedText, redact, items, result, run, projectType, dismissed, status.kind]);
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
