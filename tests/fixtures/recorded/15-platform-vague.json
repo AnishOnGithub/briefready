@@ -1,0 +1,110 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "web_app",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Marketplace platform for parking spaces",
+      "quote": "a platform like Airbnb but for parking spaces",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Drivers find and pay for a space",
+      "quote": "Drivers find and pay for a space",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Owners list their spaces",
+      "quote": "owners list theirs",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "acceptance",
+      "label": "unclear",
+      "text": "Scalable",
+      "quote": "scalable",
+      "reason": "'scalable' has no number of users",
+      "checklistField": "acceptance",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Launch ASAP",
+      "quote": "launch ASAP",
+      "reason": "'ASAP' has no date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "budget",
+      "label": "unclear",
+      "text": "Budget is flexible",
+      "quote": "Budget is flexible",
+      "reason": "No figure",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "features",
+      "label": "missing",
+      "text": "Accounts and login",
+      "quote": null,
+      "reason": "How drivers and owners sign up is not stated",
+      "checklistField": "accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "technical",
+      "label": "missing",
+      "text": "Payments provider",
+      "quote": null,
+      "reason": "How payments and payouts work is not stated",
+      "checklistField": "integrations",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Is this for the web, phones, or both?",
+      "resolves": [
+        "i1"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "When you say ASAP, what launch date are you aiming for?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "What budget range should we plan around?",
+      "resolves": [
+        "i6"
+      ]
+    }
+  ]
+}

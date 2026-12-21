@@ -1,0 +1,73 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "other",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Registration for a charity fun run",
+      "quote": "setting up registration",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "A results page",
+      "quote": "a results page",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Fun run in June",
+      "quote": "fun run in June",
+      "reason": "Event month only; no date for the registration to open",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "constraints",
+      "label": "unclear",
+      "text": "Client is unsure what's possible",
+      "quote": "Not sure what's possible",
+      "reason": "Scope is open",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "No budget is given",
+      "checklistField": "budget",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "When should registration open, and what is the date of the run?",
+      "resolves": [
+        "i3"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget for this?",
+      "resolves": [
+        "i5"
+      ]
+    }
+  ]
+}

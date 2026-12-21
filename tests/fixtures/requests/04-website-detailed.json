@@ -1,0 +1,21 @@
+{
+  "id": "04-website-detailed",
+  "description": "Detailed website request: dental clinic",
+  "text": "Hello,\n\nWe're a dental clinic in Bristol and need a new 4-page website: Home, Treatments, About and Contact. It must be built on WordPress so our receptionist can edit opening hours.\n\nPatients should be able to book appointments through our existing Calendly account. We will supply all text and photos.\n\nWe already own the domain brightsmiles.co.uk and want the site live by 15 April 2027. Our budget is £4,500.\n\nThanks,\nDr Shah",
+  "expectedProjectType": "website",
+  "expectedConfirmed": [
+    "4-page website",
+    "WordPress",
+    "Calendly",
+    "supply all text and photos",
+    "15 April 2027",
+    "£4,500",
+    "brightsmiles.co.uk"
+  ],
+  "expectedMissing": [
+    "acceptance",
+    "seo",
+    "maintenance",
+    "brand_refs"
+  ]
+}

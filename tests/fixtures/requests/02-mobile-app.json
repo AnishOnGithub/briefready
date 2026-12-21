@@ -1,0 +1,23 @@
+{
+  "id": "02-mobile-app",
+  "description": "Sample: fitness studio app",
+  "text": "Hello,\n\nWe're a fitness studio and want an iOS and Android app for our members.\n\nMembers should be able to book classes, see the weekly timetable and get push notifications before a class starts. We already have a logo and brand colours.\n\nWe'd like the app live before 1 March 2027. Our budget is around £15,000.\n\nPayments should be handled somehow, maybe Stripe? Ideally it's simple for our staff to update the timetable.\n\nBest,\nTom",
+  "expectedProjectType": "mobile_app",
+  "expectedConfirmed": [
+    "iOS and Android",
+    "book classes",
+    "weekly timetable",
+    "push notifications",
+    "before 1 March 2027",
+    "logo and brand colours"
+  ],
+  "expectedMissing": [
+    "accounts",
+    "acceptance",
+    "store_accounts",
+    "maintenance",
+    "purpose",
+    "budget",
+    "integrations"
+  ]
+}

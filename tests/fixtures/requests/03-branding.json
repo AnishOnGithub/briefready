@@ -1,0 +1,22 @@
+{
+  "id": "03-branding",
+  "description": "Sample: coffee roastery branding",
+  "text": "Hey!\n\nWe're launching a coffee roastery called Ember & Oak and need a logo, a colour palette and packaging design for 3 bag sizes.\n\nThe look should be premium but friendly. We'll print the bags ourselves.\n\nDeadline is ASAP. Could you send a few options to start?\n\nCheers,\nSam",
+  "expectedProjectType": "design_branding",
+  "expectedConfirmed": [
+    "logo",
+    "colour palette",
+    "packaging design for 3 bag sizes",
+    "print the bags ourselves"
+  ],
+  "expectedMissing": [
+    "deadline",
+    "budget",
+    "concepts_revisions",
+    "style_refs",
+    "audience",
+    "formats_usage",
+    "acceptance",
+    "rights"
+  ]
+}

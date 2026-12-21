@@ -1,0 +1,100 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "design_branding",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Illustrated front cover",
+      "quote": "an illustrated front cover",
+      "reason": null,
+      "checklistField": "assets",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "12 interior illustrations",
+      "quote": "12 interior illustrations",
+      "reason": null,
+      "checklistField": "assets",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "constraints",
+      "label": "confirmed",
+      "text": "Watercolour style",
+      "quote": "in watercolour style",
+      "reason": null,
+      "checklistField": "style_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Print-ready PDFs at 300 dpi",
+      "quote": "Files must be print-ready PDFs at 300 dpi",
+      "reason": null,
+      "checklistField": "formats_usage",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "First sketches within 6 weeks",
+      "quote": "first sketches within 6 weeks",
+      "reason": "Sketch date only; no final delivery date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "No budget is given",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "constraints",
+      "label": "missing",
+      "text": "Rights",
+      "quote": null,
+      "reason": "Who owns the illustrations is not stated",
+      "checklistField": "rights",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "When do you need the final illustrations, not just the sketches?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget range for the illustrations?",
+      "resolves": [
+        "i6"
+      ]
+    },
+    {
+      "priority": 3,
+      "text": "Will you need full rights to the illustrations?",
+      "resolves": [
+        "i7"
+      ]
+    }
+  ]
+}

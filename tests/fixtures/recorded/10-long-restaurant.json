@@ -1,0 +1,187 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "website",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Complete rebuild of the restaurant website",
+      "quote": "we would like a complete rebuild",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Home page with photos and story",
+      "quote": "A home page with photos of the restaurant and our story",
+      "reason": null,
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Seasonal menus the client can update",
+      "quote": "Menus (lunch, dinner, wine) that we can update ourselves every season",
+      "reason": null,
+      "checklistField": "cms",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Online table booking via OpenTable",
+      "quote": "Online table booking; we currently take bookings by phone and would like to use OpenTable",
+      "reason": null,
+      "checklistField": "integrations",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Gift voucher shop: £25, £50, £100",
+      "quote": "A gift voucher shop where customers can buy vouchers for £25, £50 or £100",
+      "reason": null,
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Private dining page with enquiry form (up to 30 guests)",
+      "quote": "A private dining page with an enquiry form for events of up to 30 guests",
+      "reason": null,
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Opening hours, map and parking information",
+      "quote": "Opening hours, a map and parking information",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Links to Instagram and TripAdvisor",
+      "quote": "Links to Instagram and TripAdvisor",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Client provides menus and history text",
+      "quote": "We will provide the menus and the text about our history",
+      "reason": null,
+      "checklistField": "content_owner",
+      "from": "request"
+    },
+    {
+      "ref": "i10",
+      "category": "content_responsibilities",
+      "label": "unclear",
+      "text": "Professional photography if arranged",
+      "quote": "would like professional photography if you can arrange it",
+      "reason": "Whether photography is in scope, and its cost, is open",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i11",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "Live a week before reopening on 3 May 2027",
+      "quote": "the website must be live a week before that",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i12",
+      "category": "budget",
+      "label": "unclear",
+      "text": "£6,000 to £8,000 plus photography",
+      "quote": "between £6,000 and £8,000 for the website",
+      "reason": "A range, and photography cost is not capped",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i13",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Hosting and domain handed over by the client's nephew",
+      "quote": "he would be happy to hand over access",
+      "reason": null,
+      "checklistField": "hosting_domain",
+      "from": "request"
+    },
+    {
+      "ref": "i14",
+      "category": "acceptance",
+      "label": "missing",
+      "text": "Acceptance criteria",
+      "quote": null,
+      "reason": "How the site will be signed off is not stated",
+      "checklistField": "acceptance",
+      "from": "request"
+    },
+    {
+      "ref": "i15",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Brand assets",
+      "quote": null,
+      "reason": "No logo or brand guidelines are mentioned",
+      "checklistField": "brand_refs",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Should we quote for professional photography, or will you book it separately?",
+      "resolves": [
+        "i10"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Is £8,000 the maximum for the website itself?",
+      "resolves": [
+        "i12"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Do you have a logo or brand colours we should keep?",
+      "resolves": [
+        "i15"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "How will you decide the new site is ready to launch?",
+      "resolves": [
+        "i14"
+      ]
+    }
+  ]
+}

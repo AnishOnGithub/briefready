@@ -1,0 +1,17 @@
+{
+  "id": "13-hallucination-trap",
+  "description": "Model output with invented facts and paraphrased quotes",
+  "text": "Can you build a website for our accountancy firm? It should look trustworthy and have a page for each of our services. We want it quickly.",
+  "expectedProjectType": "website",
+  "expectedConfirmed": [
+    "website for our accountancy firm"
+  ],
+  "expectedMissing": [
+    "budget",
+    "content_owner",
+    "hosting_domain",
+    "acceptance",
+    "cms",
+    "deadline"
+  ]
+}

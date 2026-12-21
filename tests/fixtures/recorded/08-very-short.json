@@ -1,0 +1,63 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "mobile_app",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "An app",
+      "quote": "Need an app",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "missing",
+      "text": "Platforms",
+      "quote": null,
+      "reason": "iPhone, Android or web is not stated",
+      "checklistField": "platforms",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "missing",
+      "text": "What the app does",
+      "quote": null,
+      "reason": "No features are given",
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "The client asks for a price but gives no budget",
+      "checklistField": "budget",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "What should the app do for its users?",
+      "resolves": [
+        "i3"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Should it work on iPhone, Android, or both?",
+      "resolves": [
+        "i2"
+      ]
+    }
+  ]
+}

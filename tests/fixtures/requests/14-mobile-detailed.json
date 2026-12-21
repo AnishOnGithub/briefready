@@ -1,0 +1,21 @@
+{
+  "id": "14-mobile-detailed",
+  "description": "Detailed Android app",
+  "text": "We're dog walkers and want an Android app (no iPhone for now) built in Flutter. Walkers log in with Google, owners see a live GPS map of the walk and get a photo when the dog is dropped off. Budget is $20k–$25k and it must be in the Play Store by 30 September 2027. We'll handle the Google Play account.",
+  "expectedProjectType": "mobile_app",
+  "expectedConfirmed": [
+    "Android",
+    "Flutter",
+    "log in with Google",
+    "live GPS map",
+    "photo",
+    "30 September 2027",
+    "Google Play account"
+  ],
+  "expectedMissing": [
+    "acceptance",
+    "maintenance",
+    "admin",
+    "brand_refs"
+  ]
+}

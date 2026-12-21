@@ -1,0 +1,130 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "website",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Four pages: Home, Treatments, About, Contact",
+      "quote": "4-page website: Home, Treatments, About and Contact",
+      "reason": null,
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "WordPress so the receptionist can edit opening hours",
+      "quote": "built on WordPress so our receptionist can edit opening hours",
+      "reason": null,
+      "checklistField": "cms",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Appointment booking via existing Calendly account",
+      "quote": "book appointments through our existing Calendly account",
+      "reason": null,
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Client supplies all text and photos",
+      "quote": "We will supply all text and photos",
+      "reason": null,
+      "checklistField": "content_owner",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Client owns the domain brightsmiles.co.uk",
+      "quote": "We already own the domain brightsmiles.co.uk",
+      "reason": null,
+      "checklistField": "hosting_domain",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "Live by 15 April 2027",
+      "quote": "live by 15 April 2027",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "budget",
+      "label": "confirmed",
+      "text": "Budget £4,500",
+      "quote": "Our budget is £4,500",
+      "reason": null,
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "technical",
+      "label": "missing",
+      "text": "Hosting",
+      "quote": null,
+      "reason": "Who provides hosting is not stated (only the domain is owned)",
+      "checklistField": "hosting_domain",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "acceptance",
+      "label": "missing",
+      "text": "Acceptance criteria",
+      "quote": null,
+      "reason": "How the site will be signed off is not stated",
+      "checklistField": "acceptance",
+      "from": "request"
+    },
+    {
+      "ref": "i10",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Brand assets",
+      "quote": null,
+      "reason": "No logo or brand colours are mentioned",
+      "checklistField": "brand_refs",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 2,
+      "text": "Do you have hosting already, or should we arrange it with the domain?",
+      "resolves": [
+        "i8"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Do you have a logo and brand colours we should use?",
+      "resolves": [
+        "i10"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "How will you decide the site is ready to launch?",
+      "resolves": [
+        "i9"
+      ]
+    }
+  ]
+}

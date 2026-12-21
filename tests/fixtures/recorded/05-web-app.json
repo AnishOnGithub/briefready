@@ -1,0 +1,130 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "web_app",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Web app to track equipment loans",
+      "quote": "web app to track equipment loans in our school",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Staff log in",
+      "quote": "Staff should log in",
+      "reason": null,
+      "checklistField": "accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "See which laptops and cameras are out, and check items back in",
+      "quote": "see which laptops and cameras are out, and check items back in",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Admin dashboard for the office manager",
+      "quote": "The office manager needs an admin dashboard",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Export to CSV",
+      "quote": "an export to CSV",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "acceptance",
+      "label": "unclear",
+      "text": "Simple and secure",
+      "quote": "simple and secure",
+      "reason": "'simple' and 'secure' have no measurable test",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Sometime next term",
+      "quote": "sometime next term",
+      "reason": "'next term' is not a date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "No budget is given",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "technical",
+      "label": "missing",
+      "text": "Hosting",
+      "quote": null,
+      "reason": "Where it runs is not stated",
+      "checklistField": "hosting",
+      "from": "request"
+    },
+    {
+      "ref": "i10",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Existing loan records",
+      "quote": null,
+      "reason": "Whether existing records must be imported is not stated",
+      "checklistField": "data",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Which date next term do you need it working by?",
+      "resolves": [
+        "i7"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget range for this tool?",
+      "resolves": [
+        "i8"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Are there existing loan records, like a spreadsheet, to move in?",
+      "resolves": [
+        "i10"
+      ]
+    }
+  ]
+}

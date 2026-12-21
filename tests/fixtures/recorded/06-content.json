@@ -1,0 +1,110 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "content",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "8 blog posts per month about home insurance",
+      "quote": "8 blog posts per month about home insurance",
+      "reason": null,
+      "checklistField": "content_types",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "unclear",
+      "text": "About 1,200 words each",
+      "quote": "around 1,200 words each",
+      "reason": "'around' makes the length approximate",
+      "checklistField": "quantity",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Friendly but expert tone",
+      "quote": "friendly but expert tone",
+      "reason": null,
+      "checklistField": "tone",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "budget",
+      "label": "confirmed",
+      "text": "£1,000 per month",
+      "quote": "Budget is £1,000 per month",
+      "reason": null,
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Start in February 2027",
+      "quote": "start in February 2027",
+      "reason": "A month, not a start date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Marketing lead reviews drafts",
+      "quote": "Our marketing lead will review drafts",
+      "reason": null,
+      "checklistField": "review_publish",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "technical",
+      "label": "missing",
+      "text": "Who publishes the posts",
+      "quote": null,
+      "reason": "Who uploads and publishes is not stated",
+      "checklistField": "review_publish",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "technical",
+      "label": "missing",
+      "text": "SEO keywords",
+      "quote": null,
+      "reason": "Whether posts target keywords is not stated",
+      "checklistField": "seo",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Which day in February should the first post be delivered?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Will your team publish the posts, or should we upload them?",
+      "resolves": [
+        "i7"
+      ]
+    },
+    {
+      "priority": 3,
+      "text": "Are there search keywords you want the posts to target?",
+      "resolves": [
+        "i8"
+      ]
+    }
+  ]
+}

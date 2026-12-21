@@ -1,0 +1,20 @@
+{
+  "id": "07-shop-mixed",
+  "description": "Mixed: Shopify shop",
+  "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
+  "expectedProjectType": "website",
+  "expectedConfirmed": [
+    "Shopify",
+    "Stripe"
+  ],
+  "expectedMissing": [
+    "budget",
+    "content_owner",
+    "pages",
+    "acceptance",
+    "hosting_domain",
+    "brand_refs",
+    "seo",
+    "maintenance"
+  ]
+}

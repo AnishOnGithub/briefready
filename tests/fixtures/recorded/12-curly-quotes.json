@@ -1,0 +1,84 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "website",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "One-page landing page for an app launch",
+      "quote": "It's a one-pager with a sign-up form",
+      "reason": null,
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Sign-up form sends emails to Mailchimp",
+      "quote": "sign-up form that sends emails to Mailchimp",
+      "reason": null,
+      "checklistField": "integrations",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "constraints",
+      "label": "unclear",
+      "text": "\"Simple\" design",
+      "quote": "we'd like a \"simple\" landing page",
+      "reason": "'simple' is a taste, not a spec",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "Launch 12 March 2027",
+      "quote": "Launch date: 12 March 2027",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "budget",
+      "label": "unclear",
+      "text": "£800 to £1,000",
+      "quote": "Budget's £800-£1,000",
+      "reason": "A range",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Copy and images",
+      "quote": null,
+      "reason": "Who supplies the text and images is not stated",
+      "checklistField": "content_owner",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 2,
+      "text": "Will you provide the page text and images?",
+      "resolves": [
+        "i6"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Is £1,000 the most you want to spend?",
+      "resolves": [
+        "i5"
+      ]
+    }
+  ],
+  "_note": "Quotes use straight quotes and hyphens while the request uses curly quotes and an en dash: they must still verify through normalisation."
+}

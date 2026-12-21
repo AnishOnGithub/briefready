@@ -1,0 +1,103 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "mobile_app",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Android app in Flutter, no iPhone for now",
+      "quote": "an Android app (no iPhone for now) built in Flutter",
+      "reason": null,
+      "checklistField": "platforms",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Walkers log in with Google",
+      "quote": "Walkers log in with Google",
+      "reason": null,
+      "checklistField": "accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Owners see a live GPS map of the walk",
+      "quote": "owners see a live GPS map of the walk",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Photo when the dog is dropped off",
+      "quote": "get a photo when the dog is dropped off",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "budget",
+      "label": "unclear",
+      "text": "$20k to $25k",
+      "quote": "Budget is $20k–$25k",
+      "reason": "A range",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "In the Play Store by 30 September 2027",
+      "quote": "in the Play Store by 30 September 2027",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Client handles the Google Play account",
+      "quote": "We'll handle the Google Play account",
+      "reason": null,
+      "checklistField": "store_accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Admin",
+      "quote": null,
+      "reason": "Who manages walkers and owners is not stated",
+      "checklistField": "admin",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Is $25k the maximum budget?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Who will add walkers and owners to the app?",
+      "resolves": [
+        "i8"
+      ]
+    }
+  ]
+}

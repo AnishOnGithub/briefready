@@ -1,0 +1,17 @@
+{
+  "id": "12-curly-quotes",
+  "description": "Curly quotes, apostrophes and dashes",
+  "text": "Hi – we’d like a “simple” landing page for our app launch. It’s a one-pager with a sign-up form that sends emails to Mailchimp. Launch date: 12 March 2027. Budget’s £800–£1,000.",
+  "expectedProjectType": "website",
+  "expectedConfirmed": [
+    "one-pager",
+    "Mailchimp",
+    "12 March 2027"
+  ],
+  "expectedMissing": [
+    "content_owner",
+    "hosting_domain",
+    "acceptance",
+    "brand_refs"
+  ]
+}

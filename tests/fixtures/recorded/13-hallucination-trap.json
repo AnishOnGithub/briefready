@@ -1,0 +1,79 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "website",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Website for an accountancy firm",
+      "quote": "build a website for our accountancy firm",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "5 pages",
+      "quote": "five pages, one per service",
+      "reason": null,
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "budget",
+      "label": "confirmed",
+      "text": "Budget £3,000",
+      "quote": "budget of £3,000",
+      "reason": null,
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "Launch in 4 weeks",
+      "quote": "within four weeks",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "features",
+      "label": "confirmed",
+      "text": "A page for each service",
+      "quote": "have a page for each of our services",
+      "reason": null,
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "constraints",
+      "label": "confirmed",
+      "text": "Trustworthy look",
+      "quote": "should look trustworthy",
+      "reason": null,
+      "checklistField": "brand_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Firm supplies content",
+      "quote": "we will write the content",
+      "reason": null,
+      "checklistField": "content_owner",
+      "from": "request"
+    }
+  ],
+  "questions": [],
+  "_note": "Deliberately bad model output: four confirmed items quote phrases that are NOT in the request. The quote check must downgrade every one of them."
+}

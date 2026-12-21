@@ -1,0 +1,19 @@
+{
+  "id": "11-illustration",
+  "description": "Non-web: book illustrations",
+  "text": "We're writing a children's picture book and need an illustrated front cover plus 12 interior illustrations in watercolour style. Files must be print-ready PDFs at 300 dpi. We'd like the first sketches within 6 weeks.",
+  "expectedProjectType": "design_branding",
+  "expectedConfirmed": [
+    "front cover",
+    "12 interior illustrations",
+    "watercolour",
+    "300 dpi"
+  ],
+  "expectedMissing": [
+    "budget",
+    "concepts_revisions",
+    "rights",
+    "acceptance",
+    "deadline"
+  ]
+}

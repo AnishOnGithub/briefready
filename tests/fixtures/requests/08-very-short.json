@@ -1,0 +1,16 @@
+{
+  "id": "08-very-short",
+  "description": "Very short request",
+  "text": "Need an app. How much?",
+  "expectedProjectType": "mobile_app",
+  "expectedConfirmed": [],
+  "expectedMissing": [
+    "platforms",
+    "core_features",
+    "accounts",
+    "budget",
+    "deadline",
+    "purpose",
+    "acceptance"
+  ]
+}

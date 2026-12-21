@@ -1,0 +1,22 @@
+{
+  "id": "01-website-vague",
+  "description": "Sample: vague bakery website",
+  "text": "Hi there,\n\nWe run a small bakery and need a modern website built quickly. It should look clean and work well on phones.\n\nCustomers should be able to see our menu and maybe order cakes online. We also want a contact form.\n\nCan you let me know how much this would cost?\n\nThanks, Priya",
+  "expectedProjectType": "website",
+  "expectedConfirmed": [
+    "see our menu",
+    "contact form"
+  ],
+  "expectedMissing": [
+    "pages",
+    "budget",
+    "deadline",
+    "content_owner",
+    "cms",
+    "hosting_domain",
+    "acceptance",
+    "seo",
+    "maintenance",
+    "purpose"
+  ]
+}

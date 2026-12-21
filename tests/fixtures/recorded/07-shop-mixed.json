@@ -1,0 +1,100 @@
+{
+  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "projectType": "website",
+  "summary": "",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Online shop on Shopify for handmade soy candles",
+      "quote": "online shop on Shopify",
+      "reason": null,
+      "checklistField": "cms",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "unclear",
+      "text": "About 30 products",
+      "quote": "roughly 30 products",
+      "reason": "'roughly' gives no exact product count",
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "technical",
+      "label": "confirmed",
+      "text": "Card payments through Stripe",
+      "quote": "Customers pay by card through Stripe",
+      "reason": null,
+      "checklistField": "integrations",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "unclear",
+      "text": "Instagram feed on the home page",
+      "quote": "Maybe an Instagram feed on the home page?",
+      "reason": "'Maybe' leaves it undecided",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Before Christmas",
+      "quote": "before Christmas",
+      "reason": "Which Christmas, and is that the launch date or the handover?",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "No budget is given",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Product photos and descriptions",
+      "quote": null,
+      "reason": "Who supplies product photos and text is not stated",
+      "checklistField": "content_owner",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Is the deadline Christmas 2027, and does the shop need to be live by 1 December?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget range for the shop?",
+      "resolves": [
+        "i6"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Will you provide the product photos and descriptions?",
+      "resolves": [
+        "i7"
+      ]
+    }
+  ]
+}
