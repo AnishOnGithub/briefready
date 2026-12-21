@@ -9,6 +9,7 @@ export const NOTICES = {
   rulesOnly: "AI analysis unavailable, showing rule-based review.",
   demo: "Demo mode: no AI key is configured, so this is a pre-computed analysis of the sample.",
   demoRules: "Demo mode: no AI key is configured. Showing the rule-based review for your own text.",
+  demoReply: "Demo mode: no AI key is configured. The sample uses its pre-computed analysis; the client reply was read by rules only (dates and amounts).",
 } as const;
 
 export interface AnalyzeDeps {
@@ -39,9 +40,9 @@ export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Prom
 
   const aiConfigured = deps.aiConfigured ?? isAiConfigured();
   if (!aiConfigured) {
-    const demo = reply ? null : demoOutputFor(text);
+    const demo = demoOutputFor(text);
     log({ event: "analyze", mode: "demo", sample: Boolean(demo), chars: text.length });
-    return buildResult({ ...common, mode: "demo", modelOutput: demo, model: demo ? "pre-computed" : undefined, notice: demo ? NOTICES.demo : NOTICES.demoRules });
+    return buildResult({ ...common, mode: "demo", modelOutput: demo, model: demo ? "pre-computed" : undefined, notice: demo ? (reply ? NOTICES.demoReply : NOTICES.demo) : NOTICES.demoRules });
   }
 
   try {

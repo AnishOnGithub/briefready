@@ -90,6 +90,26 @@ export function buildResult(input: BuildInput): AnalysisResult {
     totalQuotes = checked.totalQuotes;
   }
 
+  // The client's reply: its stated dates and amounts, by rule, in every mode.
+  // (In full mode the model reads the reply too; this only adds what it missed.)
+  if (sources.reply) {
+    const replyRules = runRules(sources.reply, new Date(input.startedAt));
+    const replyFacts = verifyQuotes(factItems(sources.reply, replyRules, items, "reply"), sources);
+    // A reply that states a date or amount means that topic is no longer Missing,
+    // and a firm one settles the earlier "vague timing/budget" point it answers.
+    const answered = new Set(replyFacts.items.map((i) => i.checklistField));
+    const settled = new Set(replyFacts.items.filter((i) => i.label === "confirmed").map((i) => i.checklistField));
+    items = items.filter((i) => {
+      if (!i.checklistField || (i.origin ?? "request") !== "request") return true;
+      if (i.label === "missing" && answered.has(i.checklistField)) return false;
+      if (i.label === "unclear" && settled.has(i.checklistField)) return false;
+      return true;
+    });
+    items = [...items, ...replyFacts.items];
+    verifiedQuotes += replyFacts.verifiedQuotes;
+    totalQuotes += replyFacts.totalQuotes;
+  }
+
   items = mergeChecklist(items, type);
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;

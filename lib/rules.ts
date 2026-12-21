@@ -83,8 +83,10 @@ export function vagueItems(vague: VagueHit[], existing: ReviewItem[] = []): Revi
 }
 
 /** Stated dates and amounts as items. Skips anything the model already covered. */
-export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[] = []): ReviewItem[] {
-  const covered = (span: Span) => existing.some((e) => e.span && (e.origin ?? "request") === "request" && overlaps(e.span, span));
+export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[] = [], origin: "request" | "reply" = "request"): ReviewItem[] {
+  const covered = (span: Span) => existing.some((e) => e.span && (e.origin ?? "request") === origin && overlaps(e.span, span));
+  const prefix = origin === "reply" ? "r-reply" : "r";
+  const from = origin === "reply" ? { origin } : {};
   const items: ReviewItem[] = [];
 
   for (const d of rules.dates) {
@@ -92,10 +94,11 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
     if (covered(span)) continue;
     const firm = d.specific && !d.relative;
     items.push({
-      id: `r-date-${span.start}`,
+      id: `${prefix}-date-${span.start}`,
+      ...from,
       category: "timeline",
       label: firm ? "confirmed" : "unclear",
-      text: firm ? `Date stated: ${quote}` : `Timing given as "${quote}"`,
+      text: firm ? quote.charAt(0).toUpperCase() + quote.slice(1) : `Timing given as "${quote}"`,
       quote,
       span,
       reason: firm ? undefined : "Relative or partial date: confirm the exact calendar date",
@@ -107,7 +110,8 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
   for (const b of rules.budgets) {
     if (covered(b.span)) continue;
     items.push({
-      id: `r-budget-${b.span.start}`,
+      id: `${prefix}-budget-${b.span.start}`,
+      ...from,
       category: "budget",
       label: b.approximate ? "unclear" : "confirmed",
       text: b.approximate ? `Budget given as approximately ${b.text.replace(APPROX_BEFORE, "").trim() || b.text}` : `Budget: ${b.text}`,
