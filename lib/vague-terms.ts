@@ -153,6 +153,15 @@ const COMPILED = VAGUE_GROUPS.flatMap((g) =>
   })),
 ).sort((a, b) => b.term.length - a.term.length); // longest first so "as soon as possible" wins over "soon"
 
+/** Greeting / sign-off lines ("Best,", "Best wishes, Tom", "Cheers!") are not requirements. */
+const SIGN_OFF_LINE = /^(best|best wishes|best regards|all the best|kind regards|regards|cheers|thanks|many thanks|hi|hello|hey)\b[\s,!.]*([A-Z][\w'-]*\s*){0,2}$/i;
+
+function lineAround(text: string, start: number, end: number): string {
+  const ls = text.lastIndexOf("\n", start - 1) + 1;
+  const le = text.indexOf("\n", end);
+  return text.slice(ls, le === -1 ? text.length : le).trim();
+}
+
 /**
  * Find vague terms in the text. Returns non-overlapping hits in reading order,
  * with exact character offsets into the original string.
@@ -171,6 +180,7 @@ export function detectVagueTerms(text: string): VagueHit[] {
       if (NEEDS_NUMBER_AFTER.has(term) && !/^\s*[£$€]?\s?\d/.test(text.slice(end, end + 6))) continue;
       if (NEEDS_NUMBER_BEFORE.has(term) && !/\d\s*-?\s*$/.test(text.slice(Math.max(0, start - 6), start))) continue;
       if (overlaps(start, end)) continue;
+      if (SIGN_OFF_LINE.test(lineAround(text, start, end))) continue;
       taken.push([start, end]);
       const asWritten = m[0];
       hits.push({

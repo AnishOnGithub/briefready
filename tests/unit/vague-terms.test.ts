@@ -31,6 +31,12 @@ describe("detectVagueTerms", () => {
     expect(detectVagueTerms("ASAP please")[0].term).toBe("ASAP");
   });
 
+  it("ignores sign-off lines like 'Best,'", () => {
+    expect(detectVagueTerms("Thanks!\n\nBest,\nTom")).toHaveLength(0);
+    expect(detectVagueTerms("Best wishes, Tom")).toHaveLength(0);
+    expect(detectVagueTerms("We want the best booking flow")).toHaveLength(1);
+  });
+
   it("matches multi-word terms across line breaks", () => {
     expect(detectVagueTerms("as soon\nas possible")[0].span).toEqual({ start: 0, end: 19 });
   });

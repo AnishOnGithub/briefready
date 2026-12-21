@@ -37,35 +37,61 @@ export function questionForItem(item: ReviewItem, type: ProjectType): string {
   return `Could you tell us more about the ${shorten(item.text.charAt(0).toLowerCase() + item.text.slice(1), 8)}?`;
 }
 
-/** A short noun phrase naming the open item, used when several items share one question. */
+/** Field name for an open item, used in combined questions ("hosting and domain"). */
 function nameForItem(item: ReviewItem, type: ProjectType): string {
   const field = findField(type, item.checklistField);
-  if (item.label === "unclear" && item.quote && !field) return `meaning of “${shorten(item.quote, 3)}”`;
   if (field) return field.name;
   return shorten(item.text.charAt(0).toLowerCase() + item.text.slice(1), 3);
 }
+
+/** Unclear items whose quote no checklist field names: asked about in the client's own words. */
+const askByQuote = (i: ReviewItem, type: ProjectType) => i.label === "unclear" && Boolean(i.quote) && !findField(type, i.checklistField);
 
 function joinNames(names: string[]): string {
   if (names.length === 1) return names[0];
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-function templateQuestions(open: ReviewItem[], type: ProjectType, chunk: number): Omit<ClientQuestion, "id">[] {
+/** One question for several open items: "Could you tell us what “X” means, and your A and B?" */
+function groupText(part: ReviewItem[], type: ProjectType): string {
+  if (part.length === 1) return questionForItem(part[0], type);
+  const quoted = part.filter((i) => askByQuote(i, type));
+  const named = part.filter((i) => !askByQuote(i, type));
+  const build = (words: number) => {
+    const qs = quoted.map((i) => `“${shorten(i.quote!, words)}”`);
+    const ns = named.map((i) => shorten(nameForItem(i, type), words + 1));
+    if (qs.length === 0) return `Could you tell us about your ${joinNames(ns)}?`;
+    const what = `what ${joinNames(qs)} ${qs.length === 1 ? "means" : "mean"}`;
+    return ns.length === 0 ? `Could you tell us ${what}?` : `Could you tell us ${what}, and your ${joinNames(ns)}?`;
+  };
+  const text = build(4);
+  return wordCount(text) <= MAX_WORDS ? text : build(2);
+}
+
+/**
+ * Template questions for open items no model question covers.
+ * "category": one question per category and priority (most specific wording).
+ * "priority": items of the same priority share questions across categories (fewer questions).
+ */
+function templateQuestions(
+  open: ReviewItem[],
+  type: ProjectType,
+  chunk: number,
+  by: "category" | "priority",
+): Omit<ClientQuestion, "id">[] {
   const out: Omit<ClientQuestion, "id">[] = [];
-  for (const cat of CATEGORY_ORDER) {
-    const inCat = open.filter((i) => i.category === cat);
-    // Within a category, keep priorities apart so a P3 detail never rides on a P1 question.
-    for (const p of [1, 2, 3] as Priority[]) {
-      const group = inCat.filter((i) => priorityOf(i, type) === p);
-      for (let k = 0; k < group.length; k += chunk) {
-        const part = group.slice(k, k + chunk);
-        let text =
-          part.length === 1
-            ? questionForItem(part[0], type)
-            : `Could you confirm the ${joinNames(part.map((i) => nameForItem(i, type)))}?`;
-        if (wordCount(text) > MAX_WORDS) text = `Could you confirm the ${joinNames(part.map((i) => nameForItem(i, type)).map((n) => shorten(n, 2)))}?`;
-        out.push({ priority: p, text, resolves: part.map((i) => i.id) });
-      }
+  const ordered = [...open].sort((a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category));
+  const buckets: ReviewItem[][] = [];
+  for (const p of [1, 2, 3] as Priority[]) {
+    const atP = ordered.filter((i) => priorityOf(i, type) === p);
+    if (by === "priority") buckets.push(atP);
+    else for (const cat of CATEGORY_ORDER) buckets.push(atP.filter((i) => i.category === cat));
+  }
+  for (const group of buckets) {
+    // Single specific questions read best: only group when a bucket has several items.
+    for (let k = 0; k < group.length; k += chunk) {
+      const part = group.slice(k, k + chunk);
+      out.push({ priority: priorityOf(part[0], type), text: groupText(part, type), resolves: part.map((i) => i.id) });
     }
   }
   return out;
@@ -85,8 +111,6 @@ export function buildQuestions(
 ): ClientQuestion[] {
   const open = items.filter(isOpen);
   const openIds = new Map(open.map((i) => [i.id, i]));
-  const covered = new Set<string>();
-
   const fromModel: Omit<ClientQuestion, "id">[] = [];
   for (const q of modelQuestions) {
     const resolves = q.resolves.filter((id) => openIds.has(id));
@@ -96,29 +120,38 @@ export function buildQuestions(
     fromModel.push({ priority, text: q.text.trim(), resolves });
   }
 
+  // Try strategies from "most specific" to "most compact" until every P1/P2 item fits in 8 questions.
+  const strategies: Array<{ useModel: boolean; by: "category" | "priority"; chunk: number }> = [
+    { useModel: true, by: "category", chunk: 3 },
+    { useModel: true, by: "priority", chunk: 3 },
+    { useModel: true, by: "priority", chunk: 4 },
+    { useModel: false, by: "category", chunk: 3 },
+    { useModel: false, by: "priority", chunk: 3 },
+    { useModel: false, by: "priority", chunk: 4 },
+    { useModel: false, by: "priority", chunk: 6 },
+  ];
   let best: Omit<ClientQuestion, "id">[] = [];
-  for (const chunk of [3, 4, 5, 6]) {
-    covered.clear();
+  for (const st of strategies) {
+    const covered = new Set<string>();
     const modelPart: Omit<ClientQuestion, "id">[] = [];
     const seenText = new Set<string>();
-    for (const q of fromModel) {
-      if (seenText.has(normQ(q.text))) continue;
-      seenText.add(normQ(q.text));
-      modelPart.push(q);
-      q.resolves.forEach((id) => covered.add(id));
+    if (st.useModel) {
+      for (const q of fromModel) {
+        if (seenText.has(normQ(q.text))) continue;
+        seenText.add(normQ(q.text));
+        modelPart.push(q);
+        q.resolves.forEach((id) => covered.add(id));
+      }
     }
     const uncovered = open.filter((i) => !covered.has(i.id));
-    const all = [...modelPart, ...templateQuestions(uncovered, type, chunk)].filter((q) => {
+    const templates = templateQuestions(uncovered, type, st.chunk, st.by).filter((q) => {
       const k = normQ(q.text);
-      if (seenText.has(k) && !modelPart.includes(q)) return false;
+      if (seenText.has(k)) return false;
       seenText.add(k);
       return true;
     });
-    best = all;
-    const blocking = all.filter((q) => q.priority <= 2).length;
-    if (blocking <= MAX_QUESTIONS) break;
-    // Too many P1/P2 questions to fit: fold model questions into templates and group harder.
-    fromModel.length = 0;
+    best = [...modelPart, ...templates];
+    if (best.filter((q) => q.priority <= 2).length <= MAX_QUESTIONS) break;
   }
 
   const catIndex = (q: Omit<ClientQuestion, "id">) =>
