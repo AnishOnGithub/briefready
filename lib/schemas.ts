@@ -55,6 +55,8 @@ export const ReviewItemSchema = z.object({
   source: SourceSchema,
   /** Which text the quote comes from. Defaults to the original request. */
   origin: OriginSchema.optional(),
+  /** Set in the browser when the user first changes an analysed point: what it was before. */
+  changedFrom: z.object({ label: LabelSchema, text: z.string().max(400) }).optional(),
   /** The project-type checklist field this item covers, if any. */
   checklistField: z.string().max(64).optional(),
 });

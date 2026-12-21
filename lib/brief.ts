@@ -27,6 +27,15 @@ export interface DraftBrief {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const confirmedOnly = (items: ReviewItem[]) => items.filter((i) => i.label === "confirmed");
 
+/** True when the user, not the client's words, made this point Confirmed. */
+export const confirmedByUser = (i: ReviewItem) =>
+  i.label === "confirmed" && (i.source === "user" || (i.changedFrom !== undefined && i.changedFrom.label !== "confirmed"));
+
+export const BY_YOU = "(confirmed by you)";
+
+/** A confirmed point as it appears in outputs: marked when the user, not the client, confirmed it. */
+export const briefText = (i: ReviewItem) => (confirmedByUser(i) ? `${i.text.replace(/[.]+$/, "")} ${BY_YOU}` : i.text);
+
 /**
  * One neutral sentence built only from Confirmed items. Code, not the model, writes it,
  * so it can never contain an assumption.
@@ -38,10 +47,10 @@ export function buildSummary(items: ReviewItem[], type: ProjectType): string {
     c
       .filter((i) => i.category === cat)
       .slice(0, n)
-      .map((i) => i.text.replace(/[.]+$/, ""));
+      .map((i) => briefText(i).replace(/[.]+$/, ""));
   const parts = [...pick("deliverables", 2), ...pick("features", 2), ...pick("timeline", 1), ...pick("budget", 1)];
   const extra = c.length - parts.length;
-  const body = parts.length > 0 ? parts.join("; ") : c.slice(0, 2).map((i) => i.text.replace(/[.]+$/, "")).join("; ");
+  const body = parts.length > 0 ? parts.join("; ") : c.slice(0, 2).map((i) => briefText(i).replace(/[.]+$/, "")).join("; ");
   return `${PROJECT_TYPE_NAMES[type]} request. Confirmed so far: ${body}${extra > 0 ? ` (+${extra} more)` : ""}.`;
 }
 
@@ -59,11 +68,11 @@ export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
     for (const field of fields.filter((f) => f.category === category)) {
       const hits = confirmed.filter((i) => !used.has(i.id) && itemCoversField(i, field));
       hits.forEach((h) => used.add(h.id));
-      rows.push({ label: cap(field.name), values: hits.map((h) => h.text), itemIds: hits.map((h) => h.id) });
+      rows.push({ label: cap(field.name), values: hits.map(briefText), itemIds: hits.map((h) => h.id) });
     }
     const rest = confirmed.filter((i) => i.category === category && !used.has(i.id));
     rest.forEach((h) => used.add(h.id));
-    if (rest.length > 0) rows.push({ label: rows.length > 0 ? "Also confirmed" : "Confirmed", values: rest.map((r) => r.text), itemIds: rest.map((r) => r.id) });
+    if (rest.length > 0) rows.push({ label: rows.length > 0 ? "Also confirmed" : "Confirmed", values: rest.map(briefText), itemIds: rest.map((r) => r.id) });
     if (rows.length === 0) rows.push({ label: "Details", values: [], itemIds: [] });
     return { category, title: CATEGORY_NAMES[category], rows };
   });
@@ -118,7 +127,7 @@ export function checklistToText(groups: ReturnType<typeof buildChecklist>, forma
   for (const g of groups) {
     lines.push(md ? `## ${g.title}` : g.title);
     if (g.entries.length === 0) lines.push(md ? `- [ ] ${TBC}` : `[ ] ${TBC}`);
-    g.entries.forEach((e) => lines.push(md ? `- [ ] ${e.text}` : `[ ] ${e.text}`));
+    g.entries.forEach((e) => lines.push(md ? `- [ ] ${briefText(e)}` : `[ ] ${briefText(e)}`));
     lines.push("");
   }
   return lines.join("\n").trimEnd();

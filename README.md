@@ -19,7 +19,7 @@ BriefReady labels every point in a request as **Confirmed**, **Unclear** or **Mi
 1. Paste a client's message into the box, or click one of the three **samples**.
 2. Press **Analyse request** (or **Ctrl/⌘ + Enter**).
 3. Read the review. Hover a point to see its words in the request; click a highlight to jump to its point.
-4. Fix anything you disagree with: change a label, edit or delete a point, or **Add point**.
+4. Fix anything you disagree with: change a label, edit or delete a point, or **Add point**. Your changes only affect your own copy in this tab. A changed point is marked "Changed by you · was missing" with a **Reset** button, and anything you confirm yourself appears in the brief as "(confirmed by you)", so it is never passed off as the client's words.
 5. Use the tabs at the bottom: **Draft brief**, **Deliverables checklist**, **Client questions**. Copy as plain text or Markdown, download a `.md`, or print to PDF. **Copy as message** turns the questions into an email (Friendly or Formal).
 6. When the client answers, paste the reply under **Client replied?** and merge it. Points it settles move to Confirmed, marked "from client reply".
 

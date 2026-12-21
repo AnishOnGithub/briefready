@@ -19,7 +19,7 @@ interface Props {
 export const LABEL_MEANING: Record<Label, { title: string; short: string; long: string }> = {
   missing: { title: "Missing", short: "not mentioned", long: "The request doesn’t mention these. You’ll need to ask." },
   unclear: { title: "Unclear", short: "too vague to price", long: "Mentioned, but too vague to price. Check what the client means." },
-  confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client. These go into the draft brief." },
+  confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client, or confirmed by you. These go into the draft brief." },
 };
 
 export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onProjectTypeChange }: Props) {

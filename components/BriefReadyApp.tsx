@@ -198,6 +198,7 @@ export function BriefReadyApp() {
                     setActiveId={s.setActiveId}
                     updateItem={s.updateItem}
                     deleteItem={s.deleteItem}
+                    resetItem={s.resetItem}
                     addItem={s.addItem}
                     onToast={show}
                   />

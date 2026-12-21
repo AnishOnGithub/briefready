@@ -13,6 +13,7 @@ import {
   type TextFormat,
   type Tone,
   buildChecklist,
+  briefText,
 } from "@/lib/brief";
 import { PRIORITY_NAMES } from "@/lib/categories";
 import { copyText, downloadText } from "@/lib/clipboard";
@@ -205,7 +206,7 @@ function ChecklistView({ checklist }: { checklist: ReturnType<typeof buildCheckl
                       onChange={(ev) => setDone((d) => ({ ...d, [e.id]: ev.target.checked }))}
                       className="mt-1 h-4 w-4 accent-[var(--confirmed)]"
                     />
-                    <span className={done[e.id] ? "text-ink-3 line-through" : ""}>{e.text}</span>
+                    <span className={done[e.id] ? "text-ink-3 line-through" : ""}>{briefText(e)}</span>
                   </label>
                 </li>
               ))}

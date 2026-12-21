@@ -202,7 +202,7 @@ export function useBriefReady() {
       const e = edits.get(n.id);
       // If the reply changed this point's label, the new analysis wins.
       if (!e || e.quote !== n.quote || n.label !== original.get(n.id)!.label) return n;
-      return { ...n, text: e.text, label: e.label };
+      return { ...n, text: e.text, label: e.label, changedFrom: e.changedFrom };
     });
     const merged = mergeChecklist([...carried, ...userItems], out.res.projectType, new Set(dismissed));
     const fromReply = merged.filter((i) => i.origin === "reply" && i.label === "confirmed");
@@ -234,7 +234,27 @@ export function useBriefReady() {
 
   /* ---------- editing ---------- */
   const updateItem = useCallback((id: string, patch: Partial<Pick<ReviewItem, "text" | "label" | "category" | "reason">>) => {
-    setItems((its) => its.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+    setItems((its) =>
+      its.map((i) => {
+        if (i.id !== id) return i;
+        // Remember what an analysed point said before the user's first change, so it can be shown and reset.
+        const changedFrom = i.changedFrom ?? (i.source === "user" ? undefined : { label: i.label, text: i.text });
+        const next = { ...i, ...patch, changedFrom };
+        // Changed back to exactly the original: no longer "changed by you".
+        if (changedFrom && next.label === changedFrom.label && next.text === changedFrom.text) delete next.changedFrom;
+        return next;
+      }),
+    );
+  }, []);
+
+  const resetItem = useCallback((id: string) => {
+    setItems((its) =>
+      its.map((i) => {
+        if (i.id !== id || !i.changedFrom) return i;
+        const { changedFrom, ...rest } = i;
+        return { ...rest, label: changedFrom.label, text: changedFrom.text };
+      }),
+    );
   }, []);
 
   const deleteItem = useCallback((id: string) => {
@@ -294,7 +314,7 @@ export function useBriefReady() {
     // review
     items, projectType, setProjectType, updateItem, deleteItem, addItem, activeId, setActiveId,
     // outputs
-    questions, brief, checklist, readiness, replyDiff, announcement,
+    questions, brief, checklist, readiness, replyDiff, announcement, resetItem,
   };
 }
 

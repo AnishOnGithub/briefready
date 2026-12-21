@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CornerDownRight, Pencil, Plus, Trash2, TriangleAlert, X } from "lucide-react";
+import { Check, CornerDownRight, Pencil, Plus, RotateCcw, Trash2, TriangleAlert, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_NAMES, CATEGORY_ORDER, LABEL_NAMES } from "@/lib/categories";
 import { priorityOf } from "@/lib/questions";
@@ -16,6 +16,7 @@ interface Props {
   setActiveId: (id: string | null) => void;
   updateItem: (id: string, patch: Partial<Pick<ReviewItem, "text" | "label">>) => void;
   deleteItem: (id: string) => void;
+  resetItem: (id: string) => void;
   addItem: (c: Category, l: Label, text: string) => string | null;
   onToast: (msg: string) => void;
 }
@@ -128,6 +129,7 @@ function ItemRow({
   setActiveId,
   updateItem,
   deleteItem,
+  resetItem,
   onToast,
 }: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; delay: number }) {
   const [editing, setEditing] = useState(false);
@@ -149,6 +151,12 @@ function ItemRow({
   if (view === "status") details.push(CATEGORY_NAMES[item.category]);
   if (fromReply) details.push("from client reply");
   if (item.source === "user") details.push("added by you");
+  const from = item.changedFrom;
+  const changeNote = from
+    ? from.label !== item.label
+      ? `Changed by you · was ${LABEL_NAMES[from.label].toLowerCase()}`
+      : "Edited by you"
+    : null;
 
   return (
     <li
@@ -226,7 +234,8 @@ function ItemRow({
           </p>
         )}
 
-        {item.reason && <p className="mt-0.5 text-sm leading-snug text-ink-2">{item.reason}</p>}
+        {/* The analysis' reason no longer applies once the user has changed the label. */}
+        {item.reason && (!from || from.label === item.label) && <p className="mt-0.5 text-sm leading-snug text-ink-2">{item.reason}</p>}
 
         {showQuote && (
           <p className="mt-1 flex items-start gap-1 text-sm italic text-ink-3">
@@ -240,6 +249,23 @@ function ItemRow({
         {item.quoteVerified === false && (
           <p className="mt-1 inline-flex items-center gap-1 rounded-sm border border-unclear px-1.5 py-px text-[0.72rem] font-medium text-unclear">
             <TriangleAlert size={12} aria-hidden /> Quote not found, please check
+          </p>
+        )}
+
+        {changeNote && (
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
+            <span className="rounded-sm border border-dashed border-rule-strong px-1.5 py-px font-medium text-ink-2">{changeNote}</span>
+            <button
+              type="button"
+              onClick={() => {
+                resetItem(item.id);
+                onToast("Point reset to the analysis");
+              }}
+              className="inline-flex items-center gap-1 rounded px-1 py-px text-ink-2 underline decoration-rule-strong underline-offset-2 hover:text-ink"
+              aria-label={`Reset to the analysis: ${item.text}`}
+            >
+              <RotateCcw size={11} aria-hidden /> Reset
+            </button>
           </p>
         )}
 
