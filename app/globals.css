@@ -1,26 +1,203 @@
 @import "tailwindcss";
 
+/* Dark mode follows a data-theme attribute on <html> (set before paint by an inline script). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens: "the editor's proof"                                 */
+/* Paper, ink, hairline rules and exactly one colour per label.        */
+/* Text colours are tuned for WCAG AA (>= 4.5:1) on their background. */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f3ec;
+  --paper-2: #efeadf; /* panels, input well */
+  --paper-3: #e6e0d2; /* pressed / hover */
+  --ink: #1a1a1a;
+  --ink-2: #4a4740; /* secondary text, 8.6:1 on paper */
+  --ink-3: #6b665c; /* tertiary text, 5.3:1 on paper */
+  --rule: #d6cfbf; /* hairline rules */
+  --rule-strong: #b9b09c;
+
+  /* Label colours: text-safe ink and a soft highlighter wash */
+  --confirmed: #1f6b4a; /* 6.0:1 */
+  --confirmed-wash: rgba(46, 150, 103, 0.22);
+  --unclear: #8a5a12; /* 5.6:1 (the #B7791F amber is used for marks, not text) */
+  --unclear-mark: #b7791f;
+  --unclear-wash: rgba(232, 176, 60, 0.34);
+  --missing: #b23a0b; /* 5.4:1 */
+  --missing-wash: rgba(214, 87, 38, 0.18);
+
+  --focus: #1a1a1a;
+  --shadow: 0 1px 0 rgba(26, 26, 26, 0.04);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #161513; /* ink background */
+  --paper-2: #1f1e1b;
+  --paper-3: #2a2925;
+  --ink: #f1ece1; /* paper text */
+  --ink-2: #c9c2b3;
+  --ink-3: #a39c8d;
+  --rule: #38362f;
+  --rule-strong: #514d44;
+
+  --confirmed: #74d1a3;
+  --confirmed-wash: rgba(80, 190, 140, 0.22);
+  --unclear: #e9b552;
+  --unclear-mark: #e9b552;
+  --unclear-wash: rgba(233, 181, 82, 0.24);
+  --missing: #f2895a;
+  --missing-wash: rgba(242, 137, 90, 0.2);
+
+  --focus: #f1ece1;
+  --shadow: none;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-confirmed: var(--confirmed);
+  --color-unclear: var(--unclear);
+  --color-missing: var(--missing);
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--unclear-wash);
+}
+
+/* Visible, consistent focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Highlighter marks: soft, slightly irregular underlay, not boxes.    */
+/* ------------------------------------------------------------------ */
+.mark {
+  --wash: transparent;
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.15em,
+    var(--wash) 0.3em,
+    var(--wash) calc(100% - 0.35em),
+    transparent calc(100% - 0.1em)
+  );
+  background-size: 100% 72%;
+  background-position: 0 70%;
+  background-repeat: no-repeat;
+  border-radius: 0.3em 0.15em 0.35em 0.2em;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-size 160ms ease, filter 160ms ease;
+}
+.mark-confirmed { --wash: var(--confirmed-wash); }
+.mark-unclear { --wash: var(--unclear-wash); }
+.mark-missing { --wash: var(--missing-wash); }
+.mark[data-active="true"] {
+  background-size: 100% 100%;
+  background-position: 0 50%;
+  filter: saturate(1.6);
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* Proofreader's wavy underline for vague terms */
+.vague {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--unclear-mark);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* Placeholder text in the brief ("To be confirmed") */
+.tbc {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  padding: 0.05em 0.45em;
+  white-space: nowrap;
+}
+
+/* Hairline paper texture: very subtle ruled-paper feel on the input */
+.ruled {
+  background-image: linear-gradient(to bottom, transparent calc(1.75rem - 1px), var(--rule) 1px);
+  background-size: 100% 1.75rem;
+  background-position: 0 0.7rem; /* matches the textarea's top padding so text sits on the rules */
+  background-attachment: local;
+  line-height: 1.75rem;
+}
+
+/* Restrained entrance motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: a clean one-page draft brief                                 */
+/* ------------------------------------------------------------------ */
+@media print {
+  :root, [data-theme="dark"] {
+    --paper: #fff;
+    --paper-2: #fff;
+    --ink: #000;
+    --ink-2: #222;
+    --ink-3: #444;
+    --rule: #bbb;
+    color-scheme: light;
+  }
+  body * { visibility: hidden; }
+  #print-brief, #print-brief * { visibility: visible; }
+  #print-brief {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+  .no-print { display: none !important; }
+  @page { margin: 16mm; }
 }
