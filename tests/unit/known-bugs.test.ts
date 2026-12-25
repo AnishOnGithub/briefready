@@ -147,6 +147,6 @@ describe("found while checking the fixes", () => {
 
   it("a count next to another point is still seen", async () => {
     const r = await review("We'd like 8 blog posts per month, around 1,200 words each.");
-    expect(field(r, "quantity").map((i) => [i.label, i.quote])).toEqual([["unclear", "1,200 words"]]);
+    expect(field(r, "quantity").map((i) => [i.label, i.quote])).toEqual([["confirmed", "8 blog posts per month, around 1,200 words each"]]);
   });
 });

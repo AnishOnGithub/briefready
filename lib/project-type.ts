@@ -9,6 +9,7 @@ const SIGNALS: Record<Exclude<ProjectType, "other">, Array<[RegExp, number]>> = 
     [/\bhome ?page\b/gi, 1],
     [/\b(wordpress|squarespace|wix|webflow|shopify)\b/gi, 2],
     [/\bonline (shop|store)\b/gi, 1],
+    [/\b(e-?commerce|portfolio|company|business|school|wedding|new|web) (?:web ?)?site\b/gi, 3],
   ],
   mobile_app: [
     [/\bmobile apps?\b/gi, 3],

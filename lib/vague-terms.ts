@@ -115,7 +115,7 @@ export const VAGUE_GROUPS: VagueGroup[] = [
   {
     id: "money",
     category: "budget",
-    terms: ["affordable", "cheap", "reasonable", "low cost", "low-cost", "not too expensive", "flexible budget", "competitive"],
+    terms: ["affordable", "cheap", "reasonable", "low cost", "low-cost", "not too expensive", "flexible budget", "budget is flexible", "budget flexible", "money is no object", "competitive"],
     why: "'{t}' gives no figure",
     ask: "Do you have a budget range in mind, rather than “{t}”?",
   },

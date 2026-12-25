@@ -20,28 +20,34 @@ export interface FeatureHit {
   hedged: boolean;
 }
 
+/** Words that cannot start the name of a product part. */
+const NOT_A_PART = "(?:the|a|an|our|my|your|their|and|or|with|for|of|to|in|on|also|need|want|add|have|has|like|this|that|each|every|is|are|be|it|we|you|show|see|please|some|any|online shop)";
+const PART_WORD = String.raw`(?!${NOT_A_PART}\b)[a-z][a-z-]+`;
+
 /** Named product parts. Order matters: the first match on a phrase wins. */
 const LEXICON: Array<[FeatureKey, RegExp]> = [
-  ["contact_form", /\b(?:contact|enquiry|inquiry|quote|lead|feedback|sign-?up|registration) forms?\b/gi],
+  ["contact_form", /\b(?:online )?(?:contact|enquiry|inquiry|quote|lead|feedback|sign-?up|registration|admission|application|order|booking) forms?\b/gi],
   ["booking", /\b(?:(?:online|table|class|appointment|room|event|ticket) (?:booking|reservation|scheduling)s?|booking (?:system|form|page|calendar|engine|feature)|appointment scheduling|online appointments?)\b/gi],
   ["payments", /\b(?:(?:online|card|upi|in-app|secure) payments?|payment gateway|pay(?:ment)? by card|checkout|razorpay|stripe|paypal|paytm|upi|payments?)\b/gi],
-  ["ordering", /\b(?:online (?:orders?|ordering|shop|store)|shopping cart|gift voucher shop|cart|e-?commerce(?: store| site)?)\b/gi],
-  ["accounts", /\b(?:user accounts?|member accounts?|customer accounts?|(?:user |member |staff |customer |google |social )?log-?ins?|sign-?ups?|user registration|otp)\b/gi],
+  ["ordering", /\b(?:online (?:orders?|ordering|shop|store)|shopping cart|gift voucher shop|cart)\b/gi],
+  ["newsletter", /\b(?:newsletter(?: sign-?up)?|mailing list|email sign-?up)\b/gi],
+  ["accounts", /\b(?:user accounts?|member accounts?|customer accounts?|(?:user |member |staff |customer |google |social )?log-?ins?|sign-?ups?|(?:user |online )?registration|otp)\b/gi],
   ["notifications", /\b(?:push notifications?|(?:sms|email|whatsapp|text) (?:notifications?|reminders?|alerts?|updates?)|notifications?|reminders?)\b/gi],
   ["chat", /\b(?:live chat|chatbot|in-app (?:chat|messaging)|whatsapp (?:chat|button|integration)|chat (?:feature|support|function))\b/gi],
   ["admin", /\b(?:admin (?:panel|dashboard|area|login|section)|(?:admin |staff |sales |reporting |analytics )?dashboards?|back ?office|cms)\b/gi],
   ["maps", /\b(?:(?:live )?(?:gps )?maps?(?= of|\b)|store locator|live location|gps tracking|google maps?|directions)\b/gi],
-  ["search", /\b(?:search (?:bar|function|feature|box|filters?)|product search|filters?)\b/gi],
+  ["search", /\b(?:search (?:bar|function|feature|box|filters?)|(?:product |search )?filters?|product search)\b/gi],
   ["reviews", /\b(?:(?:customer|client|user|product) (?:reviews?|ratings?|testimonials?)|testimonials?|reviews and ratings|star ratings?)\b/gi],
   ["blog", /\b(?:blog(?: section| page)?|news section)\b(?! posts?)/gi],
-  ["newsletter", /\b(?:newsletter(?: sign-?up)?|mailing list|email sign-?up)\b/gi],
-  ["multilingual", /\b(?:multi-?lingual|multi-?language|bilingual|(?:two|three|\d) languages|(?:hindi|english|marathi|tamil|french|arabic) and (?:hindi|english|marathi|tamil|french|arabic)(?: versions?)?)\b/gi],
+  ["multilingual", /\b(?:multi-?lingual|multi-?language|bilingual|(?:two|three|\d) languages|(?:hindi|english|marathi|tamil|telugu|kannada|bengali|gujarati|urdu|french|german|dutch|spanish|portuguese|italian|arabic|welsh) and (?:hindi|english|marathi|tamil|telugu|kannada|bengali|gujarati|urdu|french|german|dutch|spanish|portuguese|italian|arabic|welsh)(?: versions?)?)\b/gi],
   ["analytics", /\b(?:google analytics|analytics|(?:sales|monthly|weekly|usage) reports?|reporting)\b/gi],
   ["tracking", /\b(?:(?:order|progress|workout|delivery|attendance|habit|inventory|stock) (?:tracking|tracker|management))\b/gi],
   ["upload", /\b(?:(?:file|photo|image|document|video) uploads?)\b/gi],
   ["export", /\b(?:(?:csv|excel|pdf) exports?|export to (?:csv|excel|pdf))\b/gi],
   ["gallery", /\b(?:(?:photo|image|video|project) gallery|gallery|instagram feed)\b/gi],
-  ["calendar", /\b(?:(?:class|weekly|event) (?:timetable|calendar|schedule))\b/gi],
+  ["calendar", /\b(?:(?:class|weekly|events?) (?:timetable|calendar|schedule))\b/gi],
+  // Any two or three word name that ends in a product part: "countdown timer", "online donations page".
+  ["other", new RegExp(String.raw`\b(?!${NOT_A_PART}\b)(?:${PART_WORD} ){1,2}(?:button|timer|calculator|widget|section|chart|wish ?list|directory|forum|quiz|library|generator|results page|donations? page|profiles?|feed|leaderboard|scores|alerts|price list|size guide|faq|cash on delivery)\b|\b(?:cash on delivery|size guide|gift cards?|loyalty (?:scheme|program(?:me)?|points)|results page|donations? page|price list|wishlist)\b`, "gi")],
 ];
 
 /** What a verb is about, so "track their workouts" and "progress tracking" share a key. */
@@ -49,7 +55,7 @@ const VERBS: Array<[FeatureKey, RegExp]> = [
   ["booking", /^(?:re)?(?:book|reserve|schedule)\b/i],
   ["payments", /^(?:pay (?:by|with|via|through) (?:card|upi|cash|stripe|paypal|razorpay|paytm|invoice)|pay|checkout|check out|donate|subscribe)\b/i],
   ["ordering", /^(?:order|buy|purchase|sell|shop)\b/i],
-  ["accounts", /^(?:log ?in|sign ?in|sign ?up|register|create (?:an? |their )?(?:account|profile))\b/i],
+  ["accounts", /^(?:log ?in|sign ?in|sign ?up|register(?! (?!for|with|as|online)[a-z])|create (?:an? |their )?(?:account|profile))\b/i],
   ["tracking", /^(?:track|monitor|record|log)\b/i],
   ["chat", /^(?:chat|message|talk to)\b/i],
   ["notifications", /^(?:(?:get|receive|send) (?:push |sms |email |whatsapp |automatic )?(?:notifications?|reminders?|alerts?)|notify|remind)\b/i],
@@ -58,8 +64,15 @@ const VERBS: Array<[FeatureKey, RegExp]> = [
   ["reviews", /^(?:rate|review|leave (?:a )?(?:reviews?|ratings?|feedback))\b/i],
   ["admin", /^(?:manage|update|edit|approve|assign|add|delete|publish)\b/i],
   ["export", /^(?:export|download|print)\b/i],
-  ["other", /^(?:see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
+  ["other", /^(?:register|pick|vote|reply|swap|invite|see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
 ];
+
+/** Kinds of people: a list, plus the endings most job and role names share ("technicians", "tutors"). */
+const PERSON =
+  String.raw`users?|customers?|members?|clients?|patients?|students?|parents?|kids|children|visitors?|guests?|people|staff|admins?|team|reps?|coaches|they|sides|everyone|(?:receptionist|manager|rider|driver|teacher|owner|editor)|(?!orders|filters|numbers|letters|headers|flyers|posters|stickers|papers|folders|covers|offers|errors|colors|sensors|vouchers|computers|servers|vectors)[a-z]{3,}(?:ers|ors|ists|ians|yees)`;
+
+/** The same verbs after "the team" or "the rider": approves, books. */
+const VERB_FORMS = VERBS.map(([key, re]) => ({ key, re: new RegExp(re.source.replace(/\\b$/, "(?:e?s)?\\b"), "i") }));
 
 /**
  * Words that introduce what the product must let people do. "you" and "we" are left out after
@@ -69,18 +82,25 @@ const ABILITY = new RegExp(
   [
     String.raw`\b(?:be |been )?able to\s+`,
     String.raw`\b(?:lets?|allow(?:s|ing)?|enable(?:s)?|help(?:s)?)\s+(?:the |our |my )?[a-z]+(?:\s[a-z]+)?\s(?:to\s)?`,
-    String.raw`\b(?:users|customers|members|clients|patients|students|parents|teachers|drivers|owners|visitors|guests|people|staff|admins?|managers?|walkers|buyers|sellers|vendors|they|team|manager|receptionist|coaches|trainers)\s(?:(?:can|could|should|must|will|may|need to|want to|to)\s(?:also\s)?)?`,
+    String.raw`\b(?:${PERSON})\s(?:(?:can|could|should|must|will|may|needs? to|wants? to|have to|has to|to)\s(?:also\s)?(?:be able to\s)?)?`,
+    String.raw`\b(?:app|tool|system|platform|portal|software)\s(?:to|where)\s`,
     String.raw`\bfeatures?(?: like| such as|:)\s+`,
   ].join("|"),
   "gi",
 );
-const HEDGE = /\b(maybe|perhaps|possibly|probably|might|ideally|if possible|if you can|nice to have|would be nice|could also|somehow|eventually|later on|optional(?:ly)?|not sure|or something|down the line|phase (?:2|two)|if (?:the )?budget allows)\b/i;
+const BULLET = /^[ \t]*(?:[-*•–]|\d+[.)])[ \t]+(?:(?:users?|customers?|members?) (?:can |should )?)?/gim;
+/** One to three words before "dekh sake", "kar paye", "ho jaye", "karna hai" and the like. */
+const HINGLISH =
+  /(?:^|[\s,.])(?!(?:apni|apna|apne|aur|bhi|ke|ki|ka|ko|se|to|jo|ye|yeh|sab|website|app|live|launch|ready|kaam|start|complete|finish|contact|call)\b)((?:(?!(?:apni|apna|apne|aur|bhi|ko|sab)\b)[a-z]+\s){1,4}(?:dekh|kar|le|bhej|daal|bana|chun|ho)\s(?:sak(?:e|ein|en|te|ta|ti)|pa(?:ye|aye|yen)|ja(?:ye|aye|yega)|jaye))\b/gi;
+const HINGLISH_KEYS: Array<[RegExp, FeatureKey]> = [[/\border/i, "ordering"], [/\bbook/i, "booking"], [/\b(?:pay|payment|fees|upi)/i, "payments"], [/\bchat/i, "chat"], [/\btrack/i, "tracking"], [/\blog ?in/i, "accounts"], [/\bupload/i, "upload"]];
+
+const HEDGE = /\b(maybe|perhaps|possibly|probably|might|ideally|if possible|if you can|nice to have|would be nice|could also|somehow|eventually|later on|optional(?:ly)?|not sure|or something|down the line|phase (?:2|two)|if (?:the )?budget allows|is fine if|would also be nice)\b/i;
 const NEGATED = /\b(?:no|not|don'?t|doesn'?t|do not|does not|without|never|instead of|rather than|already have|currently|can no longer|unable to)\b[^,.;!?\n]*$/i;
 
 const DETERMINER = String.raw`(?:the|a|an|their|our|your|his|her|my|all|any|some|new|which|for|with|back)`;
 /** Verb plus its object: up to three words, stopping before the next clause. */
 const STOP = String.raw`(?:and|or|then|so|before|after|when|while|if|but|because|through|via|using|from|on|in|at|by|to|with|for|without|every|is|are|was|online)`;
-const OBJECT = new RegExp(String.raw`^(?:\s+${DETERMINER}\b)*(?:\s+(?!${STOP}\b)[\p{L}\p{N}'’&-]+){1,3}(?:\s+online\b)?`, "iu");
+const OBJECT = new RegExp(String.raw`^\s+online\b|^\s+(?:which|who|how|what|when)(?:\s+[\p{L}\p{N}'’-]+){1,7}|^(?:\s+${DETERMINER}\b)*(?:\s+(?!${STOP}\b)[\p{L}\p{N}'’&-]+){1,3}(?:\s+online\b)?`, "iu");
 
 const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
 
@@ -109,6 +129,11 @@ export function isHedged(text: string, span: Span): boolean {
   return HEDGE.test(before.slice(cut)) || HEDGE.test(next === -1 ? rest : rest.slice(0, next));
 }
 
+/** What follows "with", "need" or "it should have", up to the end of the clause. */
+const LIST = /\b(?:with|needs?|want|include|includes|including|(?:should|must|will|would) (?:also )?have|add)\s+([^.;:!?\n]{8,160})/gi;
+/** One entry of such a list that could name a feature: one to three plain words. */
+const LIST_ENTRY = /^\s*(?:(?:a|an|the|some|our|also)\s+)*((?!(?:logos?|photos?|images?|pages?|text|content|home|about|contact|website|site|app|colou?rs?|domain|hosting|budget|we|you|it|they|that|which|so|to|from|for|not|iphone|android|ios|help)\b)[a-z][a-z-]+(?:\s(?!(?:and|or|to|for|from|with|without|that|which|so|is|are|in|on|by|of|at)\b)[a-z][a-z-]+){1,2})\s*$/i;
+
 /** Sign-offs, greetings and contact details are never features. */
 const NOISE_LINE = /^\s*(?:thanks|thank you|regards|kind regards|best|cheers|hi|hello|hey|dear)\b[^.\n]{0,40}$/i;
 
@@ -129,7 +154,7 @@ export function extractFeatures(text: string): FeatureHit[] {
     for (let guard = 0; guard < 12; guard++) {
       const lead = text.slice(at).match(/^\s*(?:(?:also|easily|quickly|just|then|maybe|perhaps|possibly|ideally|to|can|should|and)\s+)*/i)![0].length;
       const rest = text.slice(at + lead, at + lead + 120);
-      const verb = VERBS.map(([key, re]) => ({ key, m: rest.match(re) })).find((v) => v.m);
+      const verb = VERB_FORMS.map(({ key, re }) => ({ key, m: rest.match(re) })).find((v) => v.m);
       if (!verb?.m) break;
       const object = rest.slice(verb.m[0].length).match(OBJECT)?.[0] ?? "";
       const end = at + lead + verb.m[0].length + object.length;
@@ -142,15 +167,41 @@ export function extractFeatures(text: string): FeatureHit[] {
     }
   }
 
+  // "- save recipes": a bullet that starts with a verb is something the product does.
+  for (const m of text.matchAll(BULLET)) {
+    const at = m.index + m[0].length;
+    const line = text.slice(at, at + 120).split("\n")[0];
+    const verb = VERBS.map(([key, re]) => ({ key, m: line.match(re) })).find((v) => v.m);
+    const object = verb?.m && line.slice(verb.m[0].length).match(OBJECT)?.[0];
+    if (verb?.m && object) add(verb.key, at, at + verb.m[0].length + object.length);
+  }
+  // Hinglish: "attendance dekh sake", "online order ho jaye", "UPI payment bhi add kar do".
+  for (const m of text.matchAll(HINGLISH)) add(HINGLISH_KEYS.find(([re]) => re.test(m[0]))?.[1] ?? "other", m.index + m[0].length - m[1].length, m.index + m[0].length);
+
   // 2. Named parts of the product, wherever they stand.
   for (const [key, re] of LEXICON) for (const m of text.matchAll(re)) add(key, m.index, m.index + m[0].length);
+
+  // 3. The rest of a list that holds a known part: "with live scores, match alerts and a fantasy league".
+  for (const m of text.matchAll(LIST)) {
+    let at = m.index + m[0].length - m[1].length;
+    const entries = m[1].split(/(,\s*(?:and\s+|or\s+)?|\s+(?:and|plus)\s+)/i).flatMap((part, i) => {
+      const start = at;
+      at += part.length;
+      return i % 2 ? [] : [{ start, end: start + part.length }];
+    });
+    if (entries.length < 2 || !entries.some((e) => hits.some((h) => overlaps(h.span, e)))) continue;
+    for (const e of entries) {
+      const name = text.slice(e.start, e.end).match(LIST_ENTRY);
+      if (name) add("other", e.start + name[0].length - name[1].length, e.start + name[0].length);
+    }
+  }
 
   // One point per named feature: "payments" twice is still one feature. Distinct actions all stay.
   const seen = new Set<string>();
   return hits
     .sort((a, b) => a.span.start - b.span.start)
     .filter((h) => {
-      const id = h.key === "other" || h.key === "admin" || h.key === "search" ? `${h.key}:${h.quote.toLowerCase()}` : h.key;
+      const id = ["other", "admin", "search", "contact_form", "upload"].includes(h.key) ? `${h.key}:${h.quote.toLowerCase()}` : h.key;
       if (seen.has(id)) return false;
       seen.add(id);
       return true;
@@ -186,7 +237,7 @@ export function extractPlatforms(text: string): PhraseHit | null {
 
 const COUNT = "\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|twelve";
 const PAGES = new RegExp(
-  String.raw`\b(?:${COUNT})[ -]pages?\b(?:\s+(?:web ?)?site)?(?:\s*[:(]\s*[^.;\n)]+\)?)?|\bpages?\s*:\s*[^.;\n]+|\b(?:one|single)[- ]pager?\b`,
+  String.raw`\b(?:${COUNT})[ -](?:(?:landing|main|separate|static|simple|single) )?pages?\b(?:\s+(?:web ?)?site)?(?:\s*[:(]\s*[^.;\n)]+\)?)?|\bpages?\s*:\s*[^.;\n]+|\b(?:one|single)[- ]pager?\b`,
   "gi",
 );
 

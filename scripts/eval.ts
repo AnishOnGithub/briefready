@@ -67,7 +67,7 @@ async function main() {
     "",
     "## Rule-based review",
     "",
-    "The free review, with no AI. The rules were improved while looking at the first group. The second group was held back and only its totals were looked at, so it is the fairer number.",
+    "The free review, with no AI. The rules were improved while looking at the first group. The second group was held back and only its totals were looked at, so it is the fairer number. It is not a blind test: the same person wrote those requests too.",
     "",
     ...metricsTable([
       ["Tuning set", scores(rules, (f) => !f.holdout)],

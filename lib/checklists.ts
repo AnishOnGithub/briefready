@@ -73,7 +73,7 @@ const maintenance = F({
   reason: "Who looks after it after launch is not stated",
   question: "Will you need ongoing support or updates after launch?",
   priority: 3,
-  match: /\b(maintain|maintenance|support|after launch|ongoing|updates? (it|the)|retainer|look after)\b/i,
+  match: /\b(maintain|maintenance|support|after launch|ongoing|updates? (after|and support)|retainer|look after)\b/i,
 });
 const contentOwner = F({
   key: "content_owner",

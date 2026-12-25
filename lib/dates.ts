@@ -16,6 +16,8 @@ export interface DateHit {
   noYear?: boolean;
   /** The date has already gone by: worth asking about, never a firm deadline. */
   past?: boolean;
+  /** The deadline is counted from this date ("a week before that"), so this date is not the deadline. */
+  anchor?: boolean;
   /** Festival name, for deadlines like "before Diwali". */
   holiday?: string;
 }
@@ -55,6 +57,9 @@ function monthFirst(text: string, reference: Date): DateHit[] {
   return out;
 }
 
+/** Seasons and terms: a stretch of months, never a day. */
+const SEASON = /\b(?:(?:in|by|before|for|sometime|early|late|end of|this|next|the|coming)\s+)+(?:spring|summer|autumn|winter|monsoon|semester|(?:school |winter |summer )?term|(?:financial |fiscal |academic )year|quarter)\b/gi;
+
 const FUZZY = /\b(end|start|beginning|middle|mid|early|late|sometime|around|about|roughly|approximately|ideally|hopefully|maybe|probably)\b/i;
 
 /**
@@ -70,8 +75,14 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
     if (free(span)) hits.push({ text: h.text, span, iso: h.iso, specific: false, relative: false, holiday: h.name });
   }
 
+  for (const m of text.matchAll(SEASON)) {
+    const span = { start: m.index, end: m.index + m[0].length };
+    if (free(span)) hits.push({ text: m[0], span, specific: false, relative: true });
+  }
+
   for (const r of chrono.en.GB.parse(text, reference, { forwardDate: true })) {
     if (r.text.trim().length <= 2) continue; // drop noise like "1" or "on"
+    if (/^(?:a|an|per|each|every)\s+(?:day|week|month|year)s?$/i.test(r.text)) continue; // "3 lakh users a month"
     if (/\b(now|today|last|ago|previous|past)\b/i.test(r.text)) continue; // "for now", "last year": not deadlines
     if (!(r.start.isCertain("month") || r.start.isCertain("weekday") || /\b(week|month|year|tomorrow|today)\b/i.test(r.text))) continue;
     const span = { start: r.index, end: r.index + r.text.length };
@@ -91,6 +102,12 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
       noYear: (dayAndMonth && !yearStated && !relative) || undefined,
     });
   }
+  // "We reopen on 3 May 2027 and must be live a week before that": 3 May is not the deadline.
+  for (const h of hits) {
+    if (!/^(?:a |an |one |two |three |\d+ )?(?:days?|weeks?|months?) (?:before|after)\b/i.test(h.text)) continue;
+    const from = hits.filter((x) => x !== h && x.span.end <= h.span.start && h.span.start - x.span.end < 100).sort((a, b) => b.span.end - a.span.end)[0];
+    if (from) from.anchor = true;
+  }
   const today = isoOf(reference);
   return hits
     .flatMap((h) => {
@@ -104,6 +121,7 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
 /** Why a date is not firm, in one line. Undefined for an exact date. */
 export function dateReason(d: DateHit): string | undefined {
   if (d.past) return "This date has already passed: confirm the new date";
+  if (d.anchor) return "The deadline is counted from this date: confirm the exact launch date";
   if (d.specific && !d.relative) return undefined;
   if (d.holiday) return d.iso ? `A festival, not a date: ${d.holiday} is next around ${longDate(d.iso)}. Confirm the exact date` : "A festival, not a date: confirm the exact date";
   if (d.noYear) return "No year given: confirm the year, and whether this is launch or handover";

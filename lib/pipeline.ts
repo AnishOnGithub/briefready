@@ -81,7 +81,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     modelQuestions = converted.questions;
     const checked = verifyQuotes(converted.items, sources);
     // Safety net: stated dates/amounts and vague words the model did not cover.
-    const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(sources.request, rules.vague, checked.items)];
+    const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(sources.request, rules.vague, type, checked.items)];
     const extrasChecked = verifyQuotes(extras, sources);
     items = [...checked.items, ...extrasChecked.items];
     verifiedQuotes = checked.verifiedQuotes + extrasChecked.verifiedQuotes;

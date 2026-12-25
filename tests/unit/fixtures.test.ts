@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getChecklist } from "@/lib/checklists";
+import { extractMoney } from "@/lib/money";
 import { findQuoteSpans } from "@/lib/quote-check";
 import { redact } from "@/lib/redact";
 import { loadFixtures, loadThreads } from "@/scripts/fixtures";
@@ -43,6 +44,15 @@ describe("test data", () => {
       const text = redact(fixtures.find((f) => f.id === id)!.text).text;
       const bad = recordedOutput(id).items.filter((i) => i.quote && findQuoteSpans(text, i.quote).length === 0);
       if (id !== "13-hallucination-trap") expect(bad.map((i) => i.quote), id).toEqual([]);
+    }
+  });
+
+  it("labelled budgets agree with what the parser makes of the labelled quote", () => {
+    // Guards against typing mistakes in the labels, not against the parser.
+    for (const f of fixtures) {
+      const b = f.expected.find((e) => e.budget);
+      if (!b || !extractMoney(b.quote!)[0]) continue;
+      expect(extractMoney(b.quote!)[0].max, f.id).toBe(b.budget!.max);
     }
   });
 });

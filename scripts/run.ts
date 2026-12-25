@@ -37,7 +37,7 @@ export async function runFixture(fixture: Fixture, output: ModelOutput | null): 
   return { fixture, result, score: scoreFixture(fixture, result, text), ungrounded, questionFaults };
 }
 
-export const pct = ([a, b]: [number, number]) => (b === 0 ? "n/a" : `${Math.round((a / b) * 100)}% (${a}/${b})`);
+export const pct = ([a, b]: [number, number]) => (b === 0 ? "n/a" : `${a === b ? 100 : Math.min(99, Math.round((a / b) * 100))}% (${a}/${b})`);
 
 const ROWS: Array<[string, (t: Totals) => string]> = [
   ["Project type", (t) => pct([t.typeOk, t.n])],

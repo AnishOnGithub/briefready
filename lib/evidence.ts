@@ -1,0 +1,118 @@
+import { isHedged, sentenceAround } from "./features";
+import type { Span } from "./types";
+
+/**
+ * What counts as an answer to a checklist topic, as opposed to a word that merely touches it.
+ *
+ * "photos" touches the topic of who supplies content. "We will supply all text and photos" answers it.
+ * Budget, dates, features, platforms and pages have parsers of their own.
+ */
+export interface Evidence {
+  quote: string;
+  span: Span;
+  hedged: boolean;
+}
+
+/** The rest of the clause, at most n characters. */
+const rest = (n: number) => String.raw`[^.;!?\n]{0,${n}}`;
+const WE = String.raw`(?:we|i|he|she|they|(?:our|my|the|a) (?:[\w'’]+ ){1,3})`;
+const NUMBER = String.raw`(?:\d+|one|two|three|four|five|six|ten|twelve)`;
+const MATERIAL = String.raw`(?:texts?|copy|content|photos?|photographs?|photography|images?|pictures?|menus?|artwork|wording)`;
+const re = (s: string) => new RegExp(s, "gi");
+
+const TOOLS =
+  "stripe|paypal|razorpay|paytm|calendly|opentable|mailchimp|hubspot|salesforce|zoho|xero|quickbooks|tally|zapier|slack|trello|asana|airtable|notion|klaviyo|brevo|shiprocket|eventbrite|acuity|zoom|whatsapp business|google (?:calendar|sheets|workspace|analytics|drive|classroom)|outlook(?: calendars?)?|gmail|microsoft teams|woocommerce|existing shopify";
+const DESIGN_ITEM =
+  String.raw`(?:(?:a|an|the|new|full|illustrated|interior|social media|instagram|facebook|room|front|back|email|product|${NUMBER}) )*(?:logos?|colou?r palettes?|palettes?|packaging(?: design)?(?: for [\w ]{1,20}?(?:sizes|products|items))?|labels?|hang ?tags?|business cards?|letterheads?|stationery|signage|menus?|flyers?|brochures?|posters?|banners?|templates?|key cards?|icons?|illustrations?|(?:book |front )?covers?|brand (?:guide|book|guidelines)|style guide|typography|uniforms?|stickers?|t-?shirts?)`;
+const CONTENT_PIECE = String.raw`(?:blog posts?|posts?|articles?|reels?|newsletters?|captions?|(?:video )?scripts?|case stud(?:y|ies)|product descriptions?|web pages?|emails?|e-?books?|white ?papers?|press releases?)`;
+
+const ANSWERS: Record<string, RegExp[]> = {
+  purpose: [re(String.raw`\b(?:so that|in order to)\s${rest(110)}`), re(String.raw`\b(?:the|our|my) (?:main )?(?:goal|aim|purpose|objective)s? (?:is|are|of)\b${rest(110)}`)],
+  content_owner: [
+    re(String.raw`\b${WE}\s?(?:['’]ll|will|can|would)?\s?(?:also )?(?:provide|supply|send|write|give|share|bring)s?\b${rest(40)}?\b${MATERIAL}\b(?:\s(?:and|&)\s(?:the |our |all )?(?:[\w-]+ )?${MATERIAL}\b)?`),
+    re(String.raw`\b(?:all |the )?${MATERIAL}(?:,? (?:and|&) (?:the |our )?${MATERIAL})? (?:will come from us|(?:is|are) (?:all )?ready|will be (?:provided|supplied) by us)`),
+    re(String.raw`\b(?:you|your team) (?:will |should |must )?(?:write|provide|supply|create|source) (?:all |the |our )*${MATERIAL}\b(?: (?:and|&) (?:the )?${MATERIAL})?`),
+  ],
+  cms: [
+    re(String.raw`\b(?:wordpress|webflow|squarespace|wix|shopify|drupal|joomla|ghost|contentful|sanity)\b`),
+    re(String.raw`\b(?:able to|so ${WE}\s?can|(?:we|staff|team) (?:can|must|need to|want to)) (?:easily )?(?:edit|update|change|add|manage)\b${rest(60)}?\b(?:ourselves|themselves|without help|in-?house|every season|on our own|himself|herself)\b`),
+    re(String.raw`\bthat (?:we|they) can (?:edit|update|change) ourselves\b${rest(20)}`),
+  ],
+  hosting_domain: [
+    re(String.raw`\b(?:already )?(?:have|own|bought) (?:both )?(?:the |a |our )?(?:domain(?: name)? and (?:the )?hosting|hosting and (?:the |a )?domain)\b(?: (?:with|at|from) \w+)?`),
+    re(String.raw`\b(?:hosting|the hosting) and (?:the )?domain\b`),
+    re(String.raw`\b(?:hosting (?:must|should|has to|needs to) be|(?:hosted?|hosting) (?:on|at|with|in))\s(?:the )?(?<name>[a-z][\w.]+)`),
+  ],
+  hosting: [re(String.raw`\b(?:hosted?|hosting|run|runs|deployed?) (?:must be |should be |it )?(?:on|at|with|in)\s(?:the |our )?(?:own servers?|aws|azure|google cloud|gcp|vercel|heroku|digital ?ocean)\b`)],
+  integrations: [
+    re(String.raw`\b(?:${TOOLS})\b`),
+    re(String.raw`\b(?:connect|sync|integrat\w+|works?|link) (?:it )?(?:with|to) (?:our |the |my )?(?:existing )?(?<name>[a-z]\w+)`),
+  ],
+  seo: [re(String.raw`\b(?:target|rank for|optimi[sz]ed? for)\b${rest(30)}?\bkeywords?\b(?: ${WE}\s?(?:send|provide|give))?`), re(String.raw`\b(?:rank|show up|appear|be found)\b${rest(20)}?\b(?:on|in) google\b${rest(30)}`)],
+  brand_refs: [
+    re(String.raw`\b(?:already )?(?:have|has|got) (?:our |a |the |an? existing )?(?:own )?(?:logo|brand(?:ing)?(?: guide\w*)?|figma files?|style guide|brand book|designs?)\b(?:(?:,| and) (?:the |our )?(?:brand )?(?:colou?rs?|fonts?|logo|guidelines?))*(?: ready)?`),
+    re(String.raw`\b(?:logo|figma files?|designs?|brand(?:ing)?|colou?rs?)(?: and (?:the |our )?(?:brand )?(?:logo|colou?rs?|fonts?))? (?:is|are) (?:all |already )?(?:ready|done)\b`),
+  ],
+  acceptance: [re(String.raw`\b(?:${WE}\s?(?:['’]ll |will )?(?:check|test|approve|review)s?\b${rest(70)}?\b)?(?:signs?|will sign|to sign|sign) ?-?off\b${rest(40)}`), re(String.raw`\b(?:done|finished|complete|accepted) (?:when|once|if)\b${rest(80)}`)],
+  maintenance: [re(String.raw`\b(?:look after|maintain|support) (?:it|the (?:site|app|website|system))\b${rest(20)}?\b(?:after|until|every|for)\b${rest(40)}`), re(String.raw`\b(?:monthly|yearly|ongoing) (?:support|maintenance)(?: (?:plan|contract|retainer))?\b`)],
+  accounts: [re(String.raw`\bno (?:log-?in|sign-?up|accounts?|registration)s?\b(?: (?:is |are )?(?:needed|required|necessary))?`), re(String.raw`\b(?:log-?in|sign-?in) (?:is |should be |must be )?(?:with|by|via|through|using)\s${rest(40)}`)],
+  admin: [re(String.raw`\b(?:our|the|my) (?:[\w'’]+ ){1,3}(?:will|can|must|needs? to) (?:be able to )?(?:update|manage|add|edit)\b${rest(50)}`)],
+  store_accounts: [re(String.raw`\b(?:have|handle|own|manage|set up)\b${rest(20)}?\b(?:google play|app store|play store|apple|developer) (?:developer )?accounts?\b`)],
+  data: [
+    re(String.raw`\b\d[\d,.]*\+? ?(?:[a-z]+ ){1,4}(?:has|have|must|need|needs|will|should|to)\b${rest(20)}?\b(?:import|migrat|moved?|transfer)\w*\b(?: (?:from|in)\b${rest(30)})?`),
+    re(String.raw`\b(?:import|migrate|transfer)\b${rest(40)}?\bfrom\b (?:our |the )?(?:old |existing |current )?${rest(30)}`),
+  ],
+  assets: [re(String.raw`\b${DESIGN_ITEM}(?:(?:,? (?:and|plus|&) |, )${DESIGN_ITEM})*\b`)],
+  concepts_revisions: [re(String.raw`\b${NUMBER} (?:initial |first |design |different )?(?:options?|concepts?|directions?|ideas|drafts?|(?:revision |feedback )?rounds?(?: of (?:changes|revisions?|feedback|edits))?|revisions?)\b(?:${rest(24)}?\b${NUMBER} (?:rounds?|revisions?)(?: of (?:changes|revisions?|feedback|edits))?)?`)],
+  audience: [re(String.raw`\b(?:our |the |my )?(?:ideal |target |typical |main )?(?:buyers?|customers?|guests?|clients?|audience|readers?|shoppers?|market) (?:is|are)\s${rest(80)}`), re(String.raw`\b(?:aimed at|targeting|appeals? to)\s${rest(60)}`)],
+  style_refs: [re(String.raw`\b(?:love|like|similar to|inspired by|in the style of)(?: the)?(?: (?:look|style|feel|branding|design)s?)?(?: of)? (?<name>[a-z][\w&]+)(?: and [\w&]+(?: [\w&]+)?)?`)],
+  formats_usage: [re(String.raw`\b(?:print-ready |vector |editable |layered |high-res )?(?:pdfs?|svgs?|eps|pngs?|ai files?|psds?|indesign files?)\b(?:(?:,| and| or) (?:pdfs?|svgs?|eps|pngs?|ai files?))*(?: at \d+ ?dpi)?`)],
+  rights: [re(String.raw`\b(?:full |complete )?(?:ownership|copyright|rights|usage rights)\b(?: (?:of|to|transferred|must)\b${rest(30)})?`), re(String.raw`\bown (?:the |all )?(?:final )?(?:files|designs?|rights|artwork)\b`)],
+  content_types: [re(String.raw`\b${CONTENT_PIECE}(?:(?:,? and |, )(?:\d+ )?${CONTENT_PIECE})*\b`)],
+  quantity: [re(String.raw`\b\d[\d,]* (?:[a-z-]+ )?${CONTENT_PIECE}(?:(?:,? and |, )(?:\d+ )?${CONTENT_PIECE})*(?: (?:per|a|each|every) (?:day|week|month|quarter|year))?(?:,? (?:(?:of|at|around|about) )*[\d,]+ words(?: each)?)?`)],
+  tone: [re(String.raw`\b(?:in |with )?an? (?:[\w-]+,? (?:and |but |yet )?){1,4}(?:tone|voice|style)\b`), re(String.raw`\b(?:the |our )?(?:tone|voice)(?: of voice)? (?:should be|is|must be|:)\s${rest(50)}`), re(String.raw`\b(?:simple|plain|clear|formal|casual) english\b${rest(50)}`)],
+  review_publish: [re(String.raw`\b${WE}\s?(?:['’]ll |will )?(?:also )?(?:reviews?|approves?|checks?|publish(?:es)?|uploads?)\b${rest(70)}`)],
+  deliverables: [re(String.raw`\b(?:an?|${NUMBER})[ -](?:[\w-]+ ){0,3}(?:films?|videos?|animations?|posters?|brochures?|presentations?|reports?|plans?|drawings?|models?|podcasts?|episodes?|photoshoots?|photo shoots?|workshops?|templates?|spreadsheets?|manuals?)\b`)],
+  responsibilities: [re(String.raw`\b(?:we|i)(?:['’]ll| will) (?:supply|provide|send|bring|handle|arrange)\b${rest(80)}`), re(String.raw`\byou (?:will |should )?(?:handle|provide|bring|arrange|supply)\b${rest(60)}`)],
+};
+
+/** "We don't have a logo yet" answers nothing. */
+const NEGATED = /\b(?:no|not|don['’]?t|doesn['’]?t|haven['’]?t|do not|does not|without|never|instead of|unable to)\b(?:(?!\b(?:and|but)\b)[^,.;!?\n])*$/i;
+const isNegated = (text: string, span: Span) => NEGATED.test(text.slice(sentenceAround(text, span.start).start, span.start));
+/** "No login needed" is itself the answer. */
+const NEGATION_IS_ANSWER = new Set(["accounts"]);
+
+/** Every passage that answers the topic, in reading order. */
+export function findEvidence(text: string, fieldKey: string): Evidence[] {
+  const out: Evidence[] = [];
+  for (const pattern of ANSWERS[fieldKey] ?? []) {
+    for (const m of text.matchAll(pattern)) {
+      // Where a name is expected ("the look of Fabindia"), it must be written like one.
+      if (m.groups?.name && !/^\p{Lu}/u.test(m.groups.name)) continue;
+      const quote = m[0].replace(/[\s,:–-]+$/, "").replace(/^[\s,]+/, "");
+      const start = m.index + m[0].indexOf(quote);
+      const span = { start, end: start + quote.length };
+      if (!quote || (!NEGATION_IS_ANSWER.has(fieldKey) && isNegated(text, span))) continue;
+      out.push({ quote, span, hedged: isHedged(text, span) });
+    }
+  }
+  return out.sort((a, b) => a.span.start - b.span.start);
+}
+
+/** The passage that answers it best: a plain one before a hedged one, then the first. */
+export function bestEvidence(text: string, fieldKey: string): Evidence | undefined {
+  const all = findEvidence(text, fieldKey);
+  return all.find((e) => !e.hedged) ?? all[0];
+}
+
+/** Two different kinds of people doing things with the product answers "who uses it". */
+const ROLE = /\b(users|customers|members|clients|patients|students|parents|teachers|drivers|riders|owners|visitors|guests|staff|admins?|(?:office |store |project )?managers?|receptionists?|technicians|doctors|nurses|coaches|trainers|tutors|buyers|sellers|vendors|reps|agents|editors|volunteers|employees)\b(?= (?:can|could|should|must|will|need|needs|want|wants|get|see|view|book|list|pay|find|upload|register|log|add|approve|manage|pick|track|check|leave|order|reserve|submit|request)\b)/gi;
+export function rolesEvidence(text: string): Evidence | undefined {
+  const hits = [...text.matchAll(ROLE)];
+  const first = hits[0];
+  const second = hits.find((h) => h[0].toLowerCase() !== first?.[0].toLowerCase());
+  if (!first) return undefined;
+  const near = second && second.index - first.index < 200 && !/[\n]/.test(text.slice(first.index, second.index));
+  const end = near ? second.index + second[0].length : first.index + first[0].length;
+  return { quote: text.slice(first.index, end), span: { start: first.index, end }, hedged: !second };
+}

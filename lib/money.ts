@@ -22,7 +22,7 @@ export interface MoneyHit {
   span: Span;
 }
 
-const NUM = String.raw`\d[\d,]*(?:\.\d+)?`;
+const NUM = String.raw`(?:\d{1,3}(?:\.\d{3})+(?![\d.])|\d[\d,]*(?:\.\d+)?)`;
 const PRE = String.raw`(?:₹|rs\.?|inr|us\$|usd|a\$|aud|c\$|cad|\$|£|gbp|€|eur)`;
 const UNIT = String.raw`(?:lakhs?|lacs?|crores?|cr|thousand|million|mn|k|l|m)`;
 const POST = String.raw`(?:rupees|rs\.?|inr|pounds|dollars|euros?|usd|gbp|eur|aud|cad)`;
@@ -60,7 +60,7 @@ const strongUnit = (u: string | undefined) => /^(lakhs?|lacs?|crores?|cr)$/i.tes
 /** "5 m" and "2 l" are usually metres and litres, so the short units must be written like money: 5M, 1L. */
 const unitWrittenRight = (u: string | undefined) => !u || !/^[lm]$/.test(u) || u === "m";
 
-const MAX_WORDS = "under|below|up ?to|upto|max(?:imum)?(?: of)?|(?:not|no) more than|less than|within|at most|cap(?:ped)? (?:at|of)";
+const MAX_WORDS = "under|below|up ?to|upto|max(?:imum|\\.)?(?: of)?|(?:not|no) more than|less than|within|at most|cap(?:ped)? (?:at|of)";
 const MIN_WORDS = "at least|min(?:imum)?(?: of)?|over|above|more than|upwards of|starting (?:at|from)";
 const HEDGE_WORDS =
   "around|approx(?:\\.|imately)?|roughly|about|circa|~|maybe|perhaps|probably|possibly|somewhere (?:around|between|near)|in the region of|give or take|say|ballpark(?: of)?|hopefully|ideally";
@@ -71,11 +71,16 @@ const AFTER_BOUND = /^\s?(max(?:imum)?|tops|tak|min(?:imum)?)\b/i; // "50k tak":
 const MONEY_CONTEXT = /\b(budget\w*|spend\w*|afford|pay you|quote|cost\w*|price\w*|invest\w*|set aside|funds?|fees?)\b/i;
 /** Things people count that are not money: "3 lakh users", "1,200 words", "10k run". */
 const COUNTED =
-  /^\s*(?:\+\s*)?(?:[a-z]+\s)?(users?|customers?|people|members?|followers?|subscribers?|downloads?|visitors?|views?|words?|pages?|products?|items?|sku'?s|photos?|images?|posts?|articles?|orders?|students?|guests?|seats?|covers|employees|staff|run\b|race|km|miles?|metres?|meters?|litres?|liters?|bottles?|kg|px|dpi|mb|gb|days?|weeks?|months?|years?|hours?|minutes?|options?|rounds?|concepts?|screens?|locations?|branches|am\b|pm\b|st\b|nd\b|rd\b|th\b|%)/i;
+  /^\s*(?:\+\s*)?(?:(?!(?:a|per|each|every)\s)[a-z]+\s)?(users?|customers?|people|members?|followers?|subscribers?|downloads?|visitors?|views?|words?|pages?|products?|items?|sku'?s|photos?|images?|posts?|articles?|orders?|students?|guests?|seats?|covers|employees|staff|run\b|race|km|miles?|metres?|meters?|litres?|liters?|bottles?|kg|px|dpi|mb|gb|days?|weeks?|months?|years?|hours?|minutes?|options?|rounds?|concepts?|screens?|locations?|branches|am\b|pm\b|st\b|nd\b|rd\b|th\b|%)/i;
 /** Amounts that describe the client's business, not what they will pay for the project. */
 const NOT_BUDGET = /\b(sell(?:s|ing)?|sold|revenue|turnover|sales of|raised|tickets?|vouchers?|products? (?:from|at|cost)|priced (?:at|from)|donations?|salary|earn\w*)\b[^.!?\n]{0,40}$/i;
 
-const toNumber = (s: string) => Number(s.replace(/,/g, ""));
+const PERIOD = /^\s?(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)\b|^\s?monthly\b/i;
+/** "website for cafe, 50k, asap": an amount that is a whole entry of its own. */
+const standsAlone = (before: string, after: string) => /(?:^|[,;\n(])\s*$/.test(before) && /^\s*(?:[,;.)\n]|$)/.test(after);
+
+/** "1,200", "2,00,000" and, as written in much of Europe, "1.200". */
+const toNumber = (s: string) => Number(/^\d{1,3}(?:\.\d{3})+$/.test(s) ? s.replace(/\./g, "") : s.replace(/,/g, ""));
 
 export function extractMoney(text: string): MoneyHit[] {
   const out: MoneyHit[] = [];
@@ -111,7 +116,7 @@ export function extractMoney(text: string): MoneyHit[] {
         // A bare number needs "budget" (or similar) in the sentence and must look like an amount.
         const digits = g.numA.replace(/\D/g, "").length;
         if (!context || digits < 3 || /^(19|20)\d\d$/.test(g.numA)) continue;
-      } else if (!strongUnit(unit) && !context && !word) continue;
+      } else if (!strongUnit(unit) && !context && !word && !AFTER_BOUND.test(after) && !PERIOD.test(after) && !standsAlone(before, after)) continue;
       if (/^m$/.test(unit ?? "") && !context) continue;
     }
     if (NOT_BUDGET.test(before) && !/\bbudget\b/i.test(before)) continue;
@@ -132,7 +137,7 @@ export function extractMoney(text: string): MoneyHit[] {
     const isMax = !hasB && (new RegExp(MAX_WORDS, "i").test(word) || /^\s?(max|tops|tak)/i.test(boundAfter?.[0] ?? ""));
     const isMin = !hasB && !isMax && (new RegExp(`${MIN_WORDS}|\\bfrom\\b`, "i").test(word) || /^\s?min/i.test(boundAfter?.[0] ?? ""));
 
-    const period = text.slice(end).match(/^\s?(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)\b|^\s?monthly\b/i);
+    const period = text.slice(end).match(PERIOD);
     if (period) end += period[0].length;
 
     const raw = text.slice(start, end).trimEnd();

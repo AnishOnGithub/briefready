@@ -1,5 +1,6 @@
 import { findField, getChecklist } from "./checklists";
 import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
+import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
 import { extractMoney, isFirmAmount, type MoneyHit } from "./money";
 import { detectProjectType, type ProjectTypeGuess } from "./project-type";
@@ -59,11 +60,15 @@ const VAGUE_TEXT: Record<string, (t: string) => string> = {
   approx: (t) => `Figure given as "${t}…"`,
 };
 
+const isQuotedLine = (text: string, at: number) => /^\s*>/.test(text.slice(text.lastIndexOf("\n", at - 1) + 1, at + 1));
+
 type Origin = "request" | "reply";
 const fromOrigin = (origin: Origin) => (origin === "reply" ? { origin } : {});
 
+const VAGUE_FIELD: Record<string, string[]> = { speed: ["deadline"], money: ["budget"], style: ["style_refs", "brand_refs"] };
+
 /** Vague-term hits as Unclear items. Skips words an existing Unclear item already explains. */
-export function vagueItems(text: string, vague: VagueHit[], existing: ReviewItem[] = [], origin: Origin = "request"): ReviewItem[] {
+export function vagueItems(text: string, vague: VagueHit[], type: ProjectType, existing: ReviewItem[] = [], origin: Origin = "request"): ReviewItem[] {
   const unclear = existing.filter((e) => e.label === "unclear" && e.span && (e.origin ?? "request") === origin);
   return vague
     .filter((v) => v.groupId !== "approx") // approximate figures are handled with the budget
@@ -82,7 +87,7 @@ export function vagueItems(text: string, vague: VagueHit[], existing: ReviewItem
       span: v.span,
       reason: cap(v.why),
       source: "rules" as const,
-      checklistField: v.groupId === "speed" ? "deadline" : v.groupId === "money" ? "budget" : undefined,
+      checklistField: VAGUE_FIELD[v.groupId]?.find((k) => findField(type, k)),
       vague: true,
     }));
 }
@@ -112,7 +117,9 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
 
   for (const b of rules.budgets) {
     if (covered(b.span)) continue;
-    const firm = isFirmAmount(b);
+    // "> We only have £3,000": an amount in quoted history may be out of date.
+    const old = isQuotedLine(text, b.span.start) && rules.budgets.some((x) => !isQuotedLine(text, x.span.start));
+    const firm = isFirmAmount(b) && !old;
     items.push({
       id: `r-budget-${origin}-${b.span.start}`,
       ...fromOrigin(origin),
@@ -121,7 +128,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
       text: firm ? `Budget: ${b.raw}` : `Budget given only as “${b.raw}”`,
       quote: b.raw,
       span: b.span,
-      reason: firm ? undefined : b.approx ? "Approximate figure: confirm the ceiling" : "Only a minimum is given: confirm the ceiling",
+      reason: firm ? undefined : old ? "From an older, quoted message: confirm which amount holds" : b.approx ? "Approximate figure: confirm the ceiling" : "Only a minimum is given: confirm the ceiling",
       source: "rules",
       checklistField: "budget",
     });
@@ -173,11 +180,16 @@ const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
 /** Topics with their own parser: a mere keyword is not evidence for them. */
 const PARSED_FIELDS = new Set(["deadline", "budget", "purpose", "features", "core_features", "accounts"]);
 
+/** The passage that answers a checklist topic, if the text has one. Undefined for the parsed topics. */
+export function topicEvidence(text: string, key: string): Evidence | undefined {
+  return key === "users_roles" ? rolesEvidence(text) : bestEvidence(text, key);
+}
+
 /**
  * rules_only mode: build the whole review without the model.
  * Confirmed only where the text states it (a date, an amount, a feature, the platforms, the pages).
- * Other checklist topics the text mentions become Unclear ("mentioned, not analysed") rather than
- * Missing, so the rule-based review never claims something is absent when it is not.
+ * A checklist topic is Confirmed when a passage answers it (lib/evidence.ts). One the text only
+ * touches becomes Unclear rather than Missing, so the review never claims something is absent when it is not.
  */
 export function rulesOnlyItems(original: string, rules: RuleOutput, type: ProjectType, origin: Origin = "request"): ReviewItem[] {
   const text = maskAiOrders(original);
@@ -200,7 +212,31 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
 
   items.push(...factItems(text, rules, [], origin));
   items.push(...scopeItems(rules, type, origin));
-  items.push(...vagueItems(text, rules.vague, items, origin));
+
+  const answered = new Set(items.filter((i) => i.label === "confirmed").map((i) => i.checklistField));
+  for (const field of getChecklist(type)) {
+    if (answered.has(field.key)) continue;
+    const e = topicEvidence(text, field.key);
+    if (!e) continue;
+    items.push({
+      id: `r-topic-${origin}-${field.key}`,
+      ...fromOrigin(origin),
+      category: field.category,
+      label: e.hedged ? "unclear" : "confirmed",
+      text: `${cap(field.name)}: ${e.quote}`,
+      quote: e.quote,
+      span: e.span,
+      reason: e.hedged ? "Not settled in the text: confirm it" : undefined,
+      source: "rules",
+      checklistField: field.key,
+    });
+  }
+
+  // "Project: logo" says nothing next to "List of design items: a logo and packaging".
+  const deliverable = items.find((i) => i.id === "r-deliverable");
+  if (deliverable && items.some((i) => i !== deliverable && i.category === "deliverables" && i.span && overlaps(i.span, deliverable.span!))) items.splice(items.indexOf(deliverable), 1);
+
+  items.push(...vagueItems(text, rules.vague, type, items, origin));
 
   for (const field of getChecklist(type)) {
     if (PARSED_FIELDS.has(field.key)) continue;
