@@ -1,0 +1,164 @@
+{
+  "_provenance": "hand-written (not produced by a model)",
+  "projectType": "mobile_app",
+  "summary": "An iOS and Android app for a fitness studio's members, live before 1 March 2027.",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "An app for fitness studio members",
+      "quote": "want an iOS and Android app for our members",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Platforms: iOS and Android",
+      "quote": "iOS and Android app",
+      "reason": null,
+      "checklistField": "platforms",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Members can book classes",
+      "quote": "Members should be able to book classes",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Weekly timetable view",
+      "quote": "see the weekly timetable",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Push notifications before a class starts",
+      "quote": "get push notifications before a class starts",
+      "reason": null,
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Client already has a logo and brand colours",
+      "quote": "We already have a logo and brand colours",
+      "reason": null,
+      "checklistField": "brand_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "timeline",
+      "label": "confirmed",
+      "text": "Live before 1 March 2027",
+      "quote": "We'd like the app live before 1 March 2027",
+      "reason": null,
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "budget",
+      "label": "unclear",
+      "text": "Budget around £15,000",
+      "quote": "Our budget is around £15,000",
+      "reason": "'around' makes it unclear whether £15,000 is a firm limit",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "technical",
+      "label": "unclear",
+      "text": "Payments, possibly through Stripe",
+      "quote": "Payments should be handled somehow, maybe Stripe?",
+      "reason": "What is paid for, and the provider, is undecided ('somehow', 'maybe')",
+      "checklistField": "integrations",
+      "from": "request"
+    },
+    {
+      "ref": "i10",
+      "category": "content_responsibilities",
+      "label": "unclear",
+      "text": "Staff update the timetable themselves",
+      "quote": "Ideally it's simple for our staff to update the timetable",
+      "reason": "'Ideally' and 'simple' leave the admin tool's scope open",
+      "checklistField": "admin",
+      "from": "request"
+    },
+    {
+      "ref": "i11",
+      "category": "features",
+      "label": "missing",
+      "text": "User accounts and login",
+      "quote": null,
+      "reason": "Whether members sign in, and how, is not stated",
+      "checklistField": "accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i12",
+      "category": "technical",
+      "label": "missing",
+      "text": "Existing booking or membership system",
+      "quote": null,
+      "reason": "Whether bookings must sync with a current system is not stated",
+      "checklistField": null,
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "What should members pay for in the app: classes, memberships, or both?",
+      "resolves": [
+        "i9"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Is £15,000 a firm maximum, or a rough guide?",
+      "resolves": [
+        "i8"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Will members log in with their own account?",
+      "resolves": [
+        "i11"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Do you already use a booking or membership system the app should connect to?",
+      "resolves": [
+        "i12"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Besides the timetable, what should staff be able to update themselves?",
+      "resolves": [
+        "i10"
+      ]
+    }
+  ]
+}

@@ -25,16 +25,15 @@ export function ErrorPanel({ error, onRetry, onDismiss }: { error: UiError; onRe
   );
 }
 
-/** Calm banner for rules-only and demo modes. */
+/** Calm banner above a review made without AI. Retry is offered only when trying again can help. */
 export function ModeBanner({ meta, onRetry }: { meta: AnalysisResult["meta"]; onRetry: () => void }) {
   if (meta.mode === "full") return null;
-  const isDemo = meta.mode === "demo";
+  const canRetry = meta.fallback === "busy" || meta.fallback === "unavailable";
   return (
     <div role="status" className="no-print flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-unclear-mark bg-paper-2 px-4 py-2.5 text-sm">
       <Info size={16} className="shrink-0 text-unclear" aria-hidden />
-      <span className="font-mono text-xs font-medium uppercase tracking-wider text-unclear">{isDemo ? "Demo" : "Rule-based"}</span>
-      <span className="flex-1 text-ink-2">{meta.notice ?? (isDemo ? "Demo mode." : "AI analysis unavailable, showing rule-based review.")}</span>
-      {!isDemo && (
+      <span className="flex-1 text-ink-2">{meta.notice ?? "This is the rule-based review."}</span>
+      {canRetry && (
         <button type="button" onClick={onRetry} className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4">
           <RotateCcw size={14} aria-hidden /> Retry
         </button>

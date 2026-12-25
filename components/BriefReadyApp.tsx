@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { briefToText } from "@/lib/brief";
 import { copyText } from "@/lib/clipboard";
 import { useBriefReady } from "@/lib/use-briefready";
+import { useHealth } from "@/lib/use-health";
 import { AnalysisProgress } from "./AnalysisProgress";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -26,6 +27,7 @@ const isTyping = (el: EventTarget | null) =>
 
 export function BriefReadyApp() {
   const s = useBriefReady();
+  const health = useHealth();
   const { toast, show } = useToast();
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [outTab, setOutTab] = useState<OutputTab>("brief");
@@ -101,7 +103,7 @@ export function BriefReadyApp() {
             <h2 className="mb-5 font-serif text-3xl leading-tight md:text-[2.4rem]">
               Paste the client&rsquo;s request. <span className="italic text-ink-2">We&rsquo;ll mark it up.</span>
             </h2>
-            <RequestInput value={s.text} onChange={s.setText} onAnalyse={() => void s.analyse()} busy={loading} redact={s.redact} onRedactChange={s.setRedact} />
+            <RequestInput value={s.text} onChange={s.setText} onAnalyse={() => void s.analyse()} busy={loading} redact={s.redact} onRedactChange={s.setRedact} health={health} />
             {s.liveVague.length > 0 && (
               <p className="mt-3 text-sm text-ink-2">
                 <span className="vague">Vague wording</span> spotted already:{" "}
@@ -140,7 +142,7 @@ export function BriefReadyApp() {
                 <Eraser size={14} aria-hidden /> Clear everything
               </button>
               <div className="w-full md:ml-auto md:w-auto md:min-w-[22rem]">
-                <ModeBanner meta={s.result.meta} onRetry={() => void s.analyse()} />
+                <ModeBanner meta={s.result.meta} onRetry={s.retry} />
               </div>
             </div>
 
@@ -227,7 +229,7 @@ export function BriefReadyApp() {
           </div>
         )}
       </main>
-      <Footer />
+      <Footer health={health} />
       <Toast toast={toast} />
       <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </>

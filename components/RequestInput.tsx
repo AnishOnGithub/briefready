@@ -1,7 +1,9 @@
 "use client";
 
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PLACEHOLDER } from "@/lib/samples";
+import type { HealthState } from "@/lib/use-health";
+import { PrivacyNote } from "./PrivacyNote";
 
 export const MAX_CHARS = 8000;
 
@@ -13,22 +15,17 @@ interface Props {
   redact: boolean;
   onRedactChange: (v: boolean) => void;
   compact?: boolean;
+  health: HealthState;
 }
 
-export function RequestInput({ value, onChange, onAnalyse, busy, redact, onRedactChange, compact }: Props) {
+export function RequestInput({ value, onChange, onAnalyse, busy, redact, onRedactChange, compact, health }: Props) {
   const len = value.length;
   const over = len > MAX_CHARS;
   const empty = value.trim().length === 0;
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-3" id="privacy-note">
-        <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden />
-        <span>
-          Your text is sent once to our server and to Anthropic&rsquo;s Claude API for analysis. Nothing is stored on any
-          server; this tab keeps a copy only until you close it.
-        </span>
-      </p>
+      <PrivacyNote id="privacy-note" health={health} />
       <label htmlFor="request" className="sr-only">
         Client project request
       </label>

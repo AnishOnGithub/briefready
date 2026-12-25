@@ -5,10 +5,9 @@ import { SAMPLES } from "@/lib/samples";
 const NOW = () => Date.parse("2026-12-21T12:00:00Z");
 const reply = "Launch by 14 February 2027. Our budget is £2,500.";
 
-describe("client reply without the model (demo / rules)", () => {
-  it("keeps the sample's analysis and adds the reply's stated facts, quoted from the reply", async () => {
-    const r = await analyze({ text: SAMPLES[0].text, reply }, { aiConfigured: false, now: NOW });
-    expect(r.meta.model).toBe("pre-computed");
+describe("client reply without the model", () => {
+  it("keeps the request's points and adds the reply's stated facts, quoted from the reply", async () => {
+    const r = await analyze({ text: SAMPLES[0].text, reply }, { provider: null, now: NOW });
     const fromReply = r.items.filter((i) => i.origin === "reply");
     expect(fromReply.map((i) => [i.label, i.checklistField])).toEqual([
       ["confirmed", "deadline"],
@@ -18,8 +17,8 @@ describe("client reply without the model (demo / rules)", () => {
   });
 
   it("drops the points the reply answers: Budget is no longer Missing, 'quickly' no longer Unclear", async () => {
-    const before = await analyze({ text: SAMPLES[0].text }, { aiConfigured: false, now: NOW });
-    const after = await analyze({ text: SAMPLES[0].text, reply }, { aiConfigured: false, now: NOW });
+    const before = await analyze({ text: SAMPLES[0].text }, { provider: null, now: NOW });
+    const after = await analyze({ text: SAMPLES[0].text, reply }, { provider: null, now: NOW });
     const open = (r: typeof before, field: string) => r.items.filter((i) => i.checklistField === field && i.label !== "confirmed" && i.origin !== "reply");
     expect(open(before, "budget").length).toBeGreaterThan(0);
     expect(open(before, "deadline").length).toBeGreaterThan(0);
@@ -29,13 +28,13 @@ describe("client reply without the model (demo / rules)", () => {
   });
 
   it("an approximate amount in the reply is Unclear, and only removes the Missing point", async () => {
-    const r = await analyze({ text: SAMPLES[0].text, reply: "Roughly £3k I think." }, { aiConfigured: false, now: NOW });
+    const r = await analyze({ text: SAMPLES[0].text, reply: "Roughly £3k I think." }, { provider: null, now: NOW });
     const budget = r.items.filter((i) => i.checklistField === "budget");
     expect(budget.map((i) => [i.label, i.origin])).toEqual([["unclear", "reply"]]);
   });
 
   it("rules-only text gets reply facts too", async () => {
-    const r = await analyze({ text: "We need a website for our dental practice.", reply }, { aiConfigured: false, now: NOW });
+    const r = await analyze({ text: "We need a website for our dental practice.", reply }, { provider: null, now: NOW });
     expect(r.items.some((i) => i.origin === "reply" && i.label === "confirmed" && i.category === "timeline")).toBe(true);
   });
 });

@@ -4,7 +4,7 @@ export interface SampleRequest {
   text: string;
 }
 
-/** The three one-click sample requests. Demo mode has pre-computed results for exactly these texts. */
+/** The three one-click sample requests. */
 export const SAMPLES: SampleRequest[] = [
   {
     id: "website",

@@ -8,7 +8,7 @@ import type { AnalysisResult, ModelOutput } from "@/lib/types";
  * They were committed as expected failures before the fixes.
  */
 const NOW = Date.parse("2026-12-25T12:00:00Z");
-const review = (text: string, reply?: string) => analyze({ text, reply }, { aiConfigured: false, now: () => NOW });
+const review = (text: string, reply?: string) => analyze({ text, reply }, { provider: null, now: () => NOW });
 const field = (r: AnalysisResult, key: string) => r.items.filter((i) => i.checklistField === key);
 const labels = (r: AnalysisResult, key: string) => field(r, key).map((i) => i.label);
 

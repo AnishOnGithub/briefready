@@ -1,29 +1,42 @@
-import { callModel, ModelUnavailableError, type ParseFn } from "./anthropic";
-import { getModelName, isAiConfigured } from "./config";
-import { demoOutputFor } from "./demo-data";
+import { AnswerCache } from "./ai/cache";
+import { callModel, ModelUnavailableError } from "./ai/call";
+import { aiAccess, type AiAccess } from "./ai/provider";
+import type { Provider } from "./ai/types";
+import { isGeminiPaidTier } from "./config";
 import { buildResult, runRules } from "./pipeline";
 import { redact } from "./redact";
-import type { AnalysisResult, AnalyzeRequest } from "./types";
+import type { AnalysisResult, AnalyzeRequest, Fallback } from "./types";
 
-export const NOTICES = {
-  rulesOnly: "AI analysis unavailable, showing rule-based review.",
-  demo: "Demo mode: no AI key is configured, so this is a pre-computed analysis of the sample.",
-  demoRules: "Demo mode: no AI key is configured. Showing the rule-based review for your own text.",
-  demoReply: "Demo mode: no AI key is configured. The sample uses its pre-computed analysis; the client reply was read by rules only.",
-} as const;
+const NOTICES: Record<Fallback, string> = {
+  not_configured: "AI is not set up on this server, so this is the rule-based review.",
+  region: "The AI review isn’t offered in your country yet, so this is the rule-based review. Your text was not sent to an AI.",
+  busy: "AI is busy right now, showing the rule-based review.",
+  unavailable: "The AI review didn’t come through, showing the rule-based review.",
+};
+export const FREE_TIER_BUSY = "AI is busy right now (free tier limit), showing the rule-based review.";
+
+const noticeFor = (reason: Fallback, provider?: Provider) => (reason === "busy" && provider?.name === "gemini" && !isGeminiPaidTier() ? FREE_TIER_BUSY : NOTICES[reason]);
+
+/** The browser masks before sending, so look for the marks rather than counting here. */
+const MASKED = /\[(?:email|phone) hidden\]/;
+
+const sharedCache = new AnswerCache();
 
 export interface AnalyzeDeps {
-  parse?: ParseFn;
+  /** The provider to use; null forces the rule-based review. Defaults to the configured one. */
+  provider?: Provider | null;
+  /** The visitor's country code, when the host tells us. */
+  country?: string | null;
   now?: () => number;
-  aiConfigured?: boolean;
   sleepFn?: (ms: number) => Promise<void>;
+  cache?: AnswerCache;
   /** Called with log-safe facts only (no request text). */
   log?: (event: Record<string, unknown>) => void;
 }
 
 /**
- * Orchestrates one analysis. Never throws for model problems: it falls back to
- * demo or rules_only so the user always gets a review.
+ * Orchestrates one analysis. Never throws for model problems: it falls back to the
+ * rule-based review, so the user always gets one.
  */
 export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Promise<AnalysisResult> {
   const now = deps.now ?? Date.now;
@@ -36,26 +49,31 @@ export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Prom
   const reply = (replyRed?.text ?? req.reply)?.trim() ? (replyRed?.text ?? req.reply) : undefined;
   const sources = { request: text, reply };
   const rules = runRules(text, new Date(startedAt));
-  const common = { sources, rules, override: req.projectType, startedAt, now, redacted: Boolean(red) };
+  const common = { sources, rules, override: req.projectType, startedAt, now, redacted: Boolean(req.redact) && MASKED.test(`${text}\n${reply ?? ""}`) };
 
-  const aiConfigured = deps.aiConfigured ?? isAiConfigured();
-  if (!aiConfigured) {
-    const demo = demoOutputFor(text);
-    log({ event: "analyze", mode: "demo", sample: Boolean(demo), chars: text.length });
-    return buildResult({ ...common, mode: "demo", modelOutput: demo, model: demo ? "pre-computed" : undefined, notice: demo ? (reply ? NOTICES.demoReply : NOTICES.demo) : NOTICES.demoRules });
+  const access: AiAccess = deps.provider === undefined ? aiAccess(deps.country) : { provider: deps.provider, reason: "not_configured" };
+  const { provider } = access;
+  const ruleBased = (reason: Fallback) => buildResult({ ...common, mode: "rules_only", modelOutput: null, fallback: reason, notice: noticeFor(reason, provider ?? undefined) });
+
+  if (!provider) {
+    const reason = access.reason ?? "not_configured";
+    log({ event: "analyze", mode: "rules_only", reason, chars: text.length });
+    return ruleBased(reason);
   }
 
+  const ai = { provider: provider.name, model: provider.model };
   try {
     const res = await callModel(
+      provider,
       { text, reply, rulesType: rules.projectType, override: req.projectType, vague: rules.vague },
-      { parse: deps.parse, now, sleepFn: deps.sleepFn },
+      { now, sleepFn: deps.sleepFn, cache: deps.cache ?? sharedCache },
     );
     const result = buildResult({ ...common, mode: "full", modelOutput: res.output, model: res.model });
-    log({ event: "analyze", mode: "full", attempts: res.attempts, chars: text.length, items: result.items.length, quotes: `${result.meta.verifiedQuotes}/${result.meta.totalQuotes}`, ms: result.meta.ms });
+    log({ event: "analyze", mode: "full", ...ai, attempts: res.attempts, ...res.usage, chars: text.length, items: result.items.length, quotes: `${result.meta.verifiedQuotes}/${result.meta.totalQuotes}`, ms: result.meta.ms });
     return result;
   } catch (err) {
-    const code = err instanceof ModelUnavailableError ? err.code : "internal_error";
-    log({ event: "analyze", mode: "rules_only", reason: code, chars: text.length, ms: now() - startedAt });
-    return buildResult({ ...common, mode: "rules_only", modelOutput: null, model: getModelName(), notice: NOTICES.rulesOnly });
+    const failed = err instanceof ModelUnavailableError ? { reason: err.code, attempts: err.attempts, ...err.info } : { reason: "internal_error" };
+    log({ event: "analyze", mode: "rules_only", ...ai, ...failed, chars: text.length, ms: now() - startedAt });
+    return ruleBased(failed.reason === "rate_limited" ? "busy" : "unavailable");
   }
 }

@@ -1,23 +1,24 @@
 /**
- * npm run eval            -> recorded responses (no network), or live if ANTHROPIC_API_KEY is set
- * npm run eval -- --record -> live API, and save each model response to tests/fixtures/recorded/
- * npm run eval -- --offline -> force recorded responses even if a key is set
+ * npm run eval             -> hand-written recordings, no network
+ * npm run eval -- --record -> ask the configured AI provider for every fixture and save its answers in
+ *                             tests/fixtures/recorded-live/, slowly enough for a free tier. Run it again
+ *                             to resume: answers already saved for the same model and text are skipped.
  *
  * Measures the three improvements on every fixture and writes docs/EVAL_RESULTS.md.
  */
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { AnswerCache } from "../lib/ai/cache";
 import { analyze } from "../lib/analyze";
-import { callModel, type ParseFn } from "../lib/anthropic";
-import { getModelName, isAiConfigured } from "../lib/config";
-import { demoOutputFor } from "../lib/demo-data";
+import { getProvider } from "../lib/ai/provider";
+import type { Provider } from "../lib/ai/types";
 import { findField } from "../lib/checklists";
 import { MAX_QUESTIONS, MAX_WORDS, priorityOf, wordCount } from "../lib/questions";
 import { findQuoteSpans } from "../lib/quote-check";
 import { redact } from "../lib/redact";
-import { runRules } from "../lib/rules";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { AnalysisResult, ModelOutput, ProjectType } from "../lib/types";
+import { recordAll } from "./record";
 
 interface Fixture {
   id: string;
@@ -32,25 +33,16 @@ interface Fixture {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const REQ_DIR = path.join(ROOT, "tests/fixtures/requests");
 const REC_DIR = path.join(ROOT, "tests/fixtures/recorded");
+const LIVE_DIR = path.join(ROOT, "tests/fixtures/recorded-live");
 const args = new Set(process.argv.slice(2));
-const live = isAiConfigured() && !args.has("--offline");
-const record = args.has("--record");
-if (record && !isAiConfigured()) {
-  console.error("--record needs ANTHROPIC_API_KEY.");
-  process.exit(1);
-}
 const REF_TIME = Date.parse("2026-12-21T12:00:00Z"); // fixed "today" so date rules are reproducible
 
-function loadRecorded(f: Fixture): { output: ModelOutput; source: string } | null {
+function loadRecorded(f: Fixture): ModelOutput | null {
   const file = path.join(REC_DIR, `${f.id}.json`);
-  if (existsSync(file)) {
-    const raw = JSON.parse(readFileSync(file, "utf8"));
-    const parsed = ModelOutputSchema.safeParse(raw);
-    if (!parsed.success) throw new Error(`${f.id}: recorded output does not match the schema`);
-    return { output: parsed.data, source: String(raw._provenance ?? "recorded").startsWith("hand") ? "hand-written" : "recorded" };
-  }
-  const demo = demoOutputFor(f.text);
-  return demo ? { output: demo, source: "hand-written (demo data)" } : null;
+  if (!existsSync(file)) return null;
+  const parsed = ModelOutputSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  if (!parsed.success) throw new Error(`${f.id}: recorded output does not match the schema`);
+  return parsed.data;
 }
 
 interface Row {
@@ -83,41 +75,12 @@ interface Row {
 
 async function runFixture(f: Fixture): Promise<Row> {
   const text = f.redact ? redact(f.text).text : f.text;
-  let output: ModelOutput | null = null;
-  let source = "none (rules only)";
+  const output = loadRecorded(f);
+  const source = output ? "hand-written" : "none (rules only)";
 
-  if (live) {
-    const rules = runRules(text, new Date(REF_TIME));
-    try {
-      const res = await callModel({ text, rulesType: rules.projectType, vague: rules.vague });
-      output = res.output;
-      source = `live: ${res.model}`;
-      if (record) {
-        writeFileSync(
-          path.join(REC_DIR, `${f.id}.json`),
-          JSON.stringify({ _provenance: `recorded from ${res.model} on ${new Date().toISOString().slice(0, 10)}`, ...output }, null, 2) + "\n",
-        );
-      }
-    } catch (e) {
-      source = `live failed (${(e as Error).message}) -> rules only`;
-    }
-  } else {
-    const rec = loadRecorded(f);
-    if (rec) {
-      output = rec.output;
-      source = rec.source;
-    }
-  }
-
-  // Run the real pipeline (same code as the API route) with the chosen model output.
-  const parse: ParseFn = async () => {
-    if (!output) throw new Error("no output");
-    return { parsed_output: output, stop_reason: "end_turn" };
-  };
-  const result: AnalysisResult = await analyze(
-    { text: f.text, redact: f.redact },
-    { parse, aiConfigured: Boolean(output), now: () => REF_TIME, sleepFn: async () => {} },
-  );
+  // Run the real pipeline (same code as the API route) with the recorded answer.
+  const recorded: Provider | null = output && { name: "gemini", model: "hand-written", generate: async () => ({ json: output }) };
+  const result: AnalysisResult = await analyze({ text: f.text, redact: f.redact }, { provider: recorded, now: () => REF_TIME, cache: new AnswerCache() });
   const src = { request: text };
 
   /* ---- Improvement 1: quote grounding ---- */
@@ -187,6 +150,19 @@ const pct = (a: number, b: number) => (b === 0 ? "n/a" : `${Math.round((a / b) *
 async function main() {
   const files = readdirSync(REQ_DIR).filter((f) => f.endsWith(".json")).sort();
   const fixtures: Fixture[] = files.map((f) => JSON.parse(readFileSync(path.join(REQ_DIR, f), "utf8")));
+  if (process.argv.includes("--record")) {
+    const provider = getProvider();
+    if (!provider) {
+      console.error("--record needs an AI provider: set GEMINI_API_KEY (or AI_PROVIDER=anthropic and ANTHROPIC_API_KEY).");
+      process.exitCode = 1;
+      return;
+    }
+    const done = await recordAll({ provider, fixtures, dir: LIVE_DIR, rpm: Number(process.env.EVAL_RPM) || undefined, log: console.log });
+    console.log(`Saved ${done.saved}, already there ${done.skipped}, failed ${done.failed.length}, still to do ${done.remaining}.`);
+    if (done.stopped) console.log(`Stopped: ${done.stopped} Run the same command later to resume.`);
+    if (done.stopped || done.failed.length) process.exitCode = 1;
+    return;
+  }
   const rows: Row[] = [];
   for (const f of fixtures) rows.push(await runFixture(f));
 
@@ -199,9 +175,7 @@ async function main() {
   md.push("# Evaluation results", "");
   md.push(`Generated by \`npm run eval\` on ${date}. Fixtures: ${rows.length} (\`tests/fixtures/requests\`).`, "");
   md.push(
-    live
-      ? `**Model responses: live API (${getModelName()}).**`
-      : "**Model responses: recorded.** No API key was available when this was generated, so each fixture uses a response from `tests/fixtures/recorded/` (or the demo data for the three samples). These were **hand-written** in the exact JSON shape the model returns, not produced by a model. Two of them are deliberately bad (fixture 09 obeys a prompt injection, fixture 13 invents facts with fake quotes) to prove the guards work. Run `npm run eval -- --record` with `ANTHROPIC_API_KEY` set to replace them with real responses.",
+    "**Model responses: hand-written.** Each fixture uses an answer from `tests/fixtures/recorded/`, written by hand in the exact JSON shape a model must return. No model produced them. Two are deliberately bad (fixture 09 obeys a prompt injection, fixture 13 invents facts with fake quotes) to prove the guards work. Real answers from `npm run eval -- --record` are kept apart in `tests/fixtures/recorded-live/` and are never mixed into these numbers.",
     "",
   );
   md.push("Every fixture runs through the real pipeline (`lib/analyze.ts`: rules → model output → Zod → quote check → checklist merge → questions), the same code the API route uses.", "");
@@ -219,7 +193,7 @@ async function main() {
 
   md.push("### How to read these numbers", "");
   md.push("- **Improvement 1** is a hard guarantee of the code, not a model property: whatever the model returns, nothing reaches Confirmed unless its quote is found in the text. Fixture 13 feeds in four invented quotes; all four are downgraded.");
-  md.push("- **Improvement 2 recall is optimistic.** The expected gaps were labelled by the same person who wrote the checklists, using the checklist's field keys, so the merge is being graded on its own vocabulary. The useful signal is the gap between *model alone* and *with checklist*. With recorded (hand-written) responses the *model alone* column reflects those hand-written outputs, not a real model; re-run with a key to get a real baseline.");
+  md.push("- **Improvement 2 recall is optimistic.** The expected gaps were labelled by the same person who wrote the checklists, using the checklist's field keys, so the merge is being graded on its own vocabulary. The useful signal is the gap between *model alone* and *with checklist*. The *model alone* column reflects the hand-written answers, not a real model.");
   md.push("- **Improvement 3** checks the rules the brief sets (count, length, coverage, order). Whether a question reads naturally still needs a human eye: see `docs/USER_TESTING.md`.");
   md.push("");
 
@@ -244,7 +218,7 @@ async function main() {
 
   writeFileSync(path.join(ROOT, "docs/EVAL_RESULTS.md"), md.join("\n") + "\n");
 
-  console.log(`\nBriefReady eval: ${rows.length} fixtures, responses: ${live ? "live" : "recorded"}\n`);
+  console.log(`\nBriefReady eval: ${rows.length} fixtures, hand-written responses\n`);
   console.table(
     rows.map((r) => ({
       fixture: r.id,

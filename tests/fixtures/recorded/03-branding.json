@@ -1,0 +1,134 @@
+{
+  "_provenance": "hand-written (not produced by a model)",
+  "projectType": "design_branding",
+  "summary": "A logo, colour palette and packaging design for 3 bag sizes for the Ember & Oak coffee roastery.",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Logo for Ember & Oak coffee roastery",
+      "quote": "a coffee roastery called Ember & Oak and need a logo",
+      "reason": null,
+      "checklistField": "assets",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Colour palette",
+      "quote": "a colour palette",
+      "reason": null,
+      "checklistField": "assets",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Packaging design for 3 bag sizes",
+      "quote": "packaging design for 3 bag sizes",
+      "reason": null,
+      "checklistField": "assets",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Client prints the bags",
+      "quote": "We'll print the bags ourselves",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "constraints",
+      "label": "unclear",
+      "text": "Look: premium but friendly",
+      "quote": "premium but friendly",
+      "reason": "'premium' and 'friendly' are tastes: no references given",
+      "checklistField": "style_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Deadline ASAP",
+      "quote": "Deadline is ASAP",
+      "reason": "'ASAP' has no date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "deliverables",
+      "label": "unclear",
+      "text": "A few first options",
+      "quote": "a few options",
+      "reason": "'a few' gives no number, and revision rounds are not mentioned",
+      "checklistField": "concepts_revisions",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "technical",
+      "label": "missing",
+      "text": "Print specifications for the bags",
+      "quote": null,
+      "reason": "Bag dimensions, printer and file requirements are not given",
+      "checklistField": "formats_usage",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "No budget or range is given",
+      "checklistField": "budget",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Is there a date you need the designs by, for example a launch or print date?",
+      "resolves": [
+        "i6"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget range in mind for this work?",
+      "resolves": [
+        "i9"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "How many first options, and how many rounds of changes, would you like?",
+      "resolves": [
+        "i7"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Could you share two or three brands whose look feels “premium but friendly” to you?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "What are the bag sizes, and does your printer need specific file types?",
+      "resolves": [
+        "i8"
+      ]
+    }
+  ]
+}

@@ -46,7 +46,8 @@ let userCounter = 0;
 
 export function useBriefReady() {
   const [text, setText] = useState("");
-  const [redact, setRedact] = useState(false);
+  /** Masking is on unless the user turns it off. */
+  const [redact, setRedact] = useState(true);
   const [reply, setReply] = useState("");
   const [analysedText, setAnalysedText] = useState("");
   const [analysedReply, setAnalysedReply] = useState<string | undefined>(undefined);
@@ -66,7 +67,7 @@ export function useBriefReady() {
   const hydrate = useCallback((saved: SessionState | null) => {
     if (saved) {
       setText(saved.text);
-      setRedact(Boolean(saved.redact));
+      setRedact(saved.redact ?? true);
       setReply(saved.reply ?? "");
       setAnalysedText(saved.analysedText ?? "");
       setAnalysedReply(saved.analysedReply);
@@ -125,7 +126,7 @@ export function useBriefReady() {
       runRules(body.text);
       await tick();
 
-      // Step 2: the server extracts requirements (model, or rules/demo fallback).
+      // Step 2: the server extracts requirements (AI, or the rules when AI is not available).
       setStatus({ kind: "loading", step: 1, purpose });
       const outcome = await postAnalyze({ text: body.text, reply: body.reply, projectType: body.projectType, redact }, { signal: ctrl.signal });
       if (ctrl.signal.aborted && !outcome.ok && outcome.error.kind === "cancelled") {
@@ -143,6 +144,7 @@ export function useBriefReady() {
           sources: { request: body.text, reply: body.reply },
           rules: runRules(body.text),
           mode: "rules_only",
+          fallback: "unavailable",
           override: body.projectType,
           startedAt: started,
           notice: "The server's reply could not be read, so this is the rule-based review.",
@@ -214,9 +216,11 @@ export function useBriefReady() {
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
   const retry = useCallback(() => {
-    if (status.kind === "error" && status.purpose === "merge") void mergeReply();
+    // Repeat what did not work: from the banner, that is the reply merge if there is one.
+    const merging = status.kind === "error" ? status.purpose === "merge" : Boolean(analysedReply);
+    if (merging) void mergeReply();
     else void analyse();
-  }, [status, analyse, mergeReply]);
+  }, [status, analysedReply, analyse, mergeReply]);
 
   const dismissError = useCallback(() => setStatus(result ? { kind: "done" } : { kind: "idle" }), [result]);
 

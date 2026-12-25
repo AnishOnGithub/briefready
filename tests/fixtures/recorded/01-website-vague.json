@@ -1,0 +1,162 @@
+{
+  "_provenance": "hand-written (not produced by a model)",
+  "projectType": "website",
+  "summary": "A website for a small bakery with a menu and a contact form.",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "A website for a small bakery",
+      "quote": "We run a small bakery and need a modern website",
+      "reason": null,
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Customers can see the menu",
+      "quote": "Customers should be able to see our menu",
+      "reason": null,
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "features",
+      "label": "confirmed",
+      "text": "Contact form",
+      "quote": "We also want a contact form",
+      "reason": null,
+      "checklistField": "features",
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "features",
+      "label": "unclear",
+      "text": "Online cake ordering",
+      "quote": "maybe order cakes online",
+      "reason": "'maybe' leaves it undecided whether online ordering is in scope",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Wanted quickly",
+      "quote": "built quickly",
+      "reason": "'quickly' has no date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "constraints",
+      "label": "unclear",
+      "text": "Look and feel: modern and clean",
+      "quote": "look clean",
+      "reason": "'modern' and 'clean' are tastes, not a spec: no examples given",
+      "checklistField": "brand_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "acceptance",
+      "label": "unclear",
+      "text": "Must work well on phones",
+      "quote": "work well on phones",
+      "reason": "'work well' has no measurable test",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "budget",
+      "label": "missing",
+      "text": "Budget",
+      "quote": null,
+      "reason": "The client asks for a price but gives no budget or range",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "deliverables",
+      "label": "missing",
+      "text": "Page list and page count",
+      "quote": null,
+      "reason": "Which pages are needed, and how many, is not stated",
+      "checklistField": "pages",
+      "from": "request"
+    },
+    {
+      "ref": "i10",
+      "category": "content_responsibilities",
+      "label": "missing",
+      "text": "Who supplies the menu text and photos",
+      "quote": null,
+      "reason": "Who writes the text and provides cake photos is not stated",
+      "checklistField": "content_owner",
+      "from": "request"
+    },
+    {
+      "ref": "i11",
+      "category": "technical",
+      "label": "missing",
+      "text": "How online orders are paid for",
+      "quote": null,
+      "reason": "If cakes can be ordered online, payment handling is not stated",
+      "checklistField": "integrations",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Which pages do you need, for example home, menu, about and contact?",
+      "resolves": [
+        "i9"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "When you say “quickly”, what date do you need the site live by?",
+      "resolves": [
+        "i5"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Do you have a budget range in mind for the website?",
+      "resolves": [
+        "i8"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Should customers definitely be able to order and pay for cakes online?",
+      "resolves": [
+        "i4",
+        "i11"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Will you provide the menu text and cake photos, or should we source them?",
+      "resolves": [
+        "i10"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "Could you share two or three websites whose look you like?",
+      "resolves": [
+        "i6"
+      ]
+    }
+  ]
+}

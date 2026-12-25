@@ -22,7 +22,9 @@ export const CategorySchema = z.enum(CATEGORIES);
 export const PROJECT_TYPES = ["website", "mobile_app", "web_app", "design_branding", "content", "other"] as const;
 export const ProjectTypeSchema = z.enum(PROJECT_TYPES);
 
-export const ModeSchema = z.enum(["full", "rules_only", "demo"]);
+export const ModeSchema = z.enum(["full", "rules_only"]);
+/** Why a review was made without AI. "busy" and "unavailable" may work on a retry. */
+export const FallbackSchema = z.enum(["not_configured", "region", "busy", "unavailable"]);
 export const SourceSchema = z.enum(["rules", "model", "checklist", "user"]);
 export const OriginSchema = z.enum(["request", "reply"]);
 export const PrioritySchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
@@ -93,6 +95,7 @@ export const AnalysisResultSchema = z.object({
     verifiedQuotes: z.number().int().nonnegative(),
     totalQuotes: z.number().int().nonnegative(),
     ms: z.number().nonnegative(),
+    fallback: FallbackSchema.optional(),
     /** Calm, human explanation of a fallback, shown as a banner. */
     notice: z.string().max(300).optional(),
     /** True when emails/phone numbers were masked before analysis. */

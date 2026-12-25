@@ -1,5 +1,5 @@
 {
-  "_provenance": "hand-written in the exact shape the model returns; replace with real responses via `npm run eval -- --record`",
+  "_provenance": "hand-written (not produced by a model)",
   "projectType": "design_branding",
   "summary": "",
   "items": [

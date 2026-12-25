@@ -31,7 +31,7 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}/api/health`,
     timeout: 240_000,
     reuseExistingServer: !process.env.CI,
-    // Force demo mode on the real server; the analyse call is mocked anyway.
-    env: { ANTHROPIC_API_KEY: "" },
+    // No AI on the real server, whatever .env.local says; tests that need AI mock the call.
+    env: { AI_PROVIDER: "gemini", GEMINI_API_KEY: "", ANTHROPIC_API_KEY: "" },
   },
 });

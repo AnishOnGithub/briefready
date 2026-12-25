@@ -1,3 +1,4 @@
+import { COUNTRY_HEADER } from "@/lib/ai/region";
 import { analyze } from "@/lib/analyze";
 import { clientIp, RateLimiter } from "@/lib/rate-limit";
 import { AnalyzeRequestSchema } from "@/lib/schemas";
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await analyze(parsed.data, { log });
+    const result = await analyze(parsed.data, { log, country: request.headers.get(COUNTRY_HEADER) });
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     log({ event: "analyze_failed", error: e instanceof Error ? e.name : "unknown" });

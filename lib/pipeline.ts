@@ -8,7 +8,7 @@ import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
 import { factItems, rulesOnlyItems, runRules, vagueItems, type RuleOutput } from "./rules";
 import { AnalysisResultSchema } from "./schemas";
-import type { AnalysisResult, ClientQuestion, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
+import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
 
 /**
  * The analysis pipeline, shared by the API route and the eval script:
@@ -62,6 +62,7 @@ export interface BuildInput {
   model?: string;
   startedAt: number;
   now?: () => number;
+  fallback?: Fallback;
   notice?: string;
   redacted?: boolean;
 }
@@ -96,7 +97,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
   // Without the model, every parser reads the reply: amounts, dates, features, platforms and pages.
   if (sources.reply) {
     const replyRules = runRules(sources.reply, new Date(input.startedAt));
-    const readByModel = Boolean(modelOutput) && input.mode === "full";
+    const readByModel = Boolean(modelOutput);
     const missingNow = new Set(items.filter((i) => i.label === "missing").map((i) => i.checklistField));
     const covered = new Set(items.filter((i) => i.label !== "missing").map((i) => i.checklistField));
     const found = readByModel
@@ -139,6 +140,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
       verifiedQuotes,
       totalQuotes,
       ms: Math.max(0, now() - input.startedAt),
+      fallback: input.fallback,
       notice: input.notice,
       redacted: input.redacted || undefined,
     },

@@ -5,6 +5,7 @@ import type {
   CategorySchema,
   ClientQuestionSchema,
   DeletedPointSchema,
+  FallbackSchema,
   LabelSchema,
   ModeSchema,
   ModelItemSchema,
@@ -20,6 +21,7 @@ import type {
 export type Label = z.infer<typeof LabelSchema>;
 export type Category = z.infer<typeof CategorySchema>;
 export type ProjectType = z.infer<typeof ProjectTypeSchema>;
+export type Fallback = z.infer<typeof FallbackSchema>;
 export type Mode = z.infer<typeof ModeSchema>;
 export type Priority = 1 | 2 | 3;
 export type Span = z.infer<typeof SpanSchema>;

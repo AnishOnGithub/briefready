@@ -1,4 +1,4 @@
-/** Optional redaction: mask emails and phone numbers before anything is sent for analysis. */
+/** Mask emails and phone numbers before anything is sent for analysis. On by default in the app. */
 
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 // Phone-like: optional +country, then 9–15 digits with spaces, dots, dashes or brackets between.
@@ -20,7 +20,7 @@ export function redact(input: string): RedactResult {
   text = text.replace(PHONE, (m) => {
     const digits = m.replace(/\D/g, "").length;
     if (digits < 9 || digits > 15) return m; // years, amounts, dates stay
-    if (/^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(m.trim())) return m; // a date like 01/03/2027
+    if (/\b(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})\b/.test(m)) return m; // dates, alone or in a range or with a time
     phones++;
     return "[phone hidden]";
   });

@@ -62,6 +62,13 @@ describe("redact", () => {
     expect(r.text).toBe("Mail [email hidden] or call [phone hidden]. Budget £15,000 by 01/03/2027, year 2027.");
     expect(r).toMatchObject({ emails: 1, phones: 1 });
   });
+
+  it.each(["2027-03-15 10:15", "15.3.2027 - 20.4.2027", "₹50,000 to ₹80,000", "Rs. 1,50,000", "12/01/27, 10:15"])("leaves %s alone", (t) => {
+    expect(redact(t).text).toBe(t);
+  });
+  it.each(["98765 43210", "+91 98765-43210", "07700 900123"])("masks %s", (t) => {
+    expect(redact(`Call ${t}.`).text).toBe("Call [phone hidden].");
+  });
 });
 
 describe("rule-based review: things that are not facts", () => {

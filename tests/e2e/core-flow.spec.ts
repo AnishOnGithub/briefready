@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { analyze } from "@/lib/analyze";
 import { SAMPLES } from "@/lib/samples";
 import type { AnalysisResult } from "@/lib/types";
+import { fakeProvider, recordedOutput } from "../helpers/ai";
 
 /**
  * Core workflow: paste → analyse (mocked API) → edit an item → change a label
@@ -10,12 +11,9 @@ import type { AnalysisResult } from "@/lib/types";
 test("paste, analyse, edit, relabel and copy the brief", async ({ page }) => {
   const request = SAMPLES[0].text;
 
-  // The mocked response is produced by the real pipeline (with the recorded
-  // demo output for this sample), so it has the exact shape the app expects.
-  const result: AnalysisResult = await analyze({ text: request }, { aiConfigured: false });
-  result.meta.mode = "full";
-  result.meta.notice = undefined;
-  result.meta.model = "mocked-model";
+  // The mocked response is produced by the real pipeline (with the hand-written
+  // answer for this sample), so it has the exact shape the app expects.
+  const result: AnalysisResult = await analyze({ text: request }, { provider: fakeProvider(recordedOutput("01-website-vague")) });
 
   let calls = 0;
   await page.route("**/api/analyze", async (route) => {
