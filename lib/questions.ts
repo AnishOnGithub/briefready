@@ -1,168 +1,202 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
+import { extractDates } from "./dates";
+import { extractMoney } from "./money";
 import { detectVagueTerms } from "./vague-terms";
 import type { ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
 /**
  * Improvement 3: prioritised, ready-to-send client questions.
  * P1 Needed to quote · P2 Needed to start · P3 Nice to know. At most 8, P1 first,
- * each at most 20 words, each linked to the item(s) it resolves.
+ * each at most 20 words, each linked to the point(s) it resolves.
+ *
+ * Every topic has one hand-written question. Two topics share a question only when a hand-written
+ * pair exists for them; field names are never joined into a list.
  */
 export const MAX_QUESTIONS = 8;
 export const MAX_WORDS = 20;
 
 export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
+/** What is wrong with a question, or an empty list. Used by the builder, the tests and the eval. */
+export function questionProblems(q: string): string[] {
+  const problems: string[] = [];
+  if (!q.trim().endsWith("?")) problems.push("does not end with a question mark");
+  if (wordCount(q) > MAX_WORDS) problems.push(`longer than ${MAX_WORDS} words`);
+  const words = q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").split(/\s+/).filter(Boolean);
+  const seen = new Set<string>();
+  for (let i = 0; i + 2 < words.length; i++) {
+    const t = words.slice(i, i + 3).join(" ");
+    if (seen.has(t)) problems.push(`repeats "${t}"`);
+    seen.add(t);
+  }
+  if (/\b(your who|tell us about your)\b/i.test(q)) problems.push("joins field labels");
+  return problems;
+}
+
 export function priorityOf(item: ReviewItem, type: ProjectType): Priority {
   const field = findField(type, item.checklistField);
   if (field) return field.priority;
   // A vague word found by rule ("maybe", "nice to have") is worth asking about, but on its own
   // it does not block pricing: at most P2.
-  if (item.source === "rules" && item.id.startsWith("r-vague-")) return Math.max(2, CATEGORY_PRIORITY[item.category]) as Priority;
+  if (item.vague) return Math.max(2, CATEGORY_PRIORITY[item.category]) as Priority;
   return CATEGORY_PRIORITY[item.category];
 }
 
 export const isOpen = (i: ReviewItem) => i.label === "missing" || i.label === "unclear";
 
-const shorten = (s: string, words: number) => {
-  const w = s.trim().replace(/[.?!]+$/, "").split(/\s+/);
-  return w.length <= words ? w.join(" ") : `${w.slice(0, words).join(" ")}…`;
-};
+/**
+ * Topics that may share one question, with the hand-written question for both. Tried in this
+ * order when there are more open topics than questions, least important first.
+ */
+const PAIRS: Array<[string, string, string]> = [
+  // Nice to know
+  ["seo", "maintenance", "Does showing up in Google search matter to you, and will you want support after launch?"],
+  ["audience", "rights", "Who are your ideal customers, and do you need full ownership of the final files?"],
+  // Needed to start
+  ["content_owner", "brand_refs", "Will you supply the text and photos, and do you already have a logo and brand colours?"],
+  ["cms", "hosting_domain", "Will your team update the site themselves, and do you already have a domain and hosting?"],
+  ["purpose", "acceptance", "What should this project achieve for you, and how will you judge that it is finished?"],
+  ["integrations", "store_accounts", "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?"],
+  ["admin", "brand_refs", "Who will update the app's content, and do you already have a logo and brand colours?"],
+  ["data", "hosting", "Is there existing data to move across, and do you have a preferred place to host it?"],
+  ["integrations", "data", "Which existing tools should it connect to, and is there any data to move across?"],
+  ["style_refs", "formats_usage", "Which designs do you like the look of, and where will yours be used, print or web?"],
+  ["tone", "audience_topics", "Who are the readers, and how should the writing sound to them?"],
+  ["review_publish", "acceptance", "Who will review and publish the drafts, and when do you count a piece as finished?"],
+  ["responsibilities", "acceptance", "What will you provide yourselves, and how will you decide the work is finished?"],
+  // Needed to quote: only when nothing else makes room
+  ["core_features", "accounts", "What must people be able to do in it, and will they need to log in?"],
+  ["core_features", "users_roles", "Who will use the system, and what must each of them be able to do?"],
+  ["content_types", "quantity", "What kind of content do you need, and roughly how many pieces?"],
+  ["assets", "concepts_revisions", "Which design items do you need, and how many rounds of changes would you expect?"],
+  ["deadline", "budget", "When do you need this finished, and what budget range do you have in mind?"],
+];
 
-/** One specific question for one open item. */
+/** The client's words, short enough to quote inside a question. No ellipsis: cut at a word. */
+const quoteShort = (s: string, words = 8) => {
+  const w = s.trim().replace(/[.?!,;:]+$/, "").replace(/[“”"]/g, "").split(/\s+/);
+  return `“${w.slice(0, words).join(" ")}”`;
+};
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+/** The question for one Unclear point: about the client's own words, not the topic in general. */
+function unclearQuestion(item: ReviewItem, type: ProjectType): string {
+  const quote = item.quote!;
+  const field = findField(type, item.checklistField);
+  if (item.checklistField === "budget") {
+    const money = extractMoney(quote)[0] ?? extractMoney(`Budget ${quote}`)[0];
+    if (money) return `Is ${quoteShort(quote)} your ceiling, or is there room to move?`;
+  }
+  if (item.checklistField === "deadline") {
+    const date = extractDates(quote)[0];
+    if (date?.noYear) return `Which year is ${quoteShort(quote)}, and is that the launch or the handover date?`;
+    if (date) return `What exact calendar date do you mean by ${quoteShort(quote)}?`;
+  }
+  const vague = detectVagueTerms(quote)[0];
+  if (item.feature || (item.category === "features" && vague?.groupId === "hedge")) {
+    const plain = quote.replace(/^(maybe|perhaps|possibly|probably|ideally)\s+/i, "");
+    return `Should ${quoteShort(plain)} definitely be part of this project?`;
+  }
+  if (vague) return vague.ask;
+  if (field) return field.question;
+  return `Could you say more about what you mean by ${quoteShort(quote)}?`;
+}
+
+/** One specific question for one open point. Always passes questionProblems. */
 export function questionForItem(item: ReviewItem, type: ProjectType): string {
   const field = findField(type, item.checklistField);
-  if (item.label === "unclear" && item.quote) {
-    const vague = detectVagueTerms(item.quote)[0];
-    if (vague) return vague.ask;
-    if (field) return field.question;
-    return `Could you say more about what you mean by “${shorten(item.quote, 6)}”?`;
+  const specific =
+    item.label === "unclear" && item.quote
+      ? unclearQuestion(item, type)
+      : (field?.question ?? `Could you share the details on this point: ${lowerFirst(item.text).split(/\s+/).slice(0, 11).join(" ").replace(/[.?!,;:]+$/, "")}?`);
+  if (questionProblems(specific).length === 0) return specific;
+  return field?.question ?? `Could you say a little more about ${quoteShort(item.quote ?? item.text, 6)}?`;
+}
+
+type Draft = Omit<ClientQuestion, "id">;
+interface Group extends Draft {
+  /** Checklist topic when the whole group is about one. Only these can be paired. */
+  field?: string;
+}
+
+/** Open points about the same thing share one question: the most specific one. */
+function groupOpen(open: ReviewItem[], type: ProjectType): Group[] {
+  const groups = new Map<string, ReviewItem[]>();
+  for (const i of open) {
+    const field = findField(type, i.checklistField);
+    const vague = !field && i.quote ? detectVagueTerms(i.quote)[0]?.groupId : undefined;
+    // Hedged features are separate decisions; two taste words ("modern", "clean") are one.
+    const key = i.feature && i.label === "unclear" ? i.id : field ? field.key : vague && vague !== "hedge" && vague !== "quantity" ? `vague:${vague}` : i.id;
+    groups.set(key, [...(groups.get(key) ?? []), i]);
   }
-  if (field) return field.question;
-  return `Could you tell us more about the ${shorten(item.text.charAt(0).toLowerCase() + item.text.slice(1), 8)}?`;
+  return [...groups.entries()].map(([key, items]) => {
+    const lead = items.find((i) => i.label === "unclear") ?? items[0];
+    return {
+      priority: Math.min(...items.map((i) => priorityOf(i, type))) as Priority,
+      text: questionForItem(lead, type),
+      resolves: items.map((i) => i.id),
+      field: findField(type, key)?.key,
+    };
+  });
 }
 
-/** Field name for an open item, used in combined questions ("hosting and domain"). */
-function nameForItem(item: ReviewItem, type: ProjectType): string {
-  const field = findField(type, item.checklistField);
-  if (field) return field.name;
-  return shorten(item.text.charAt(0).toLowerCase() + item.text.slice(1), 3);
-}
-
-/** Unclear items whose quote no checklist field names: asked about in the client's own words. */
-const askByQuote = (i: ReviewItem, type: ProjectType) => i.label === "unclear" && Boolean(i.quote) && !findField(type, i.checklistField);
-
-function joinNames(names: string[]): string {
-  if (names.length === 1) return names[0];
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-/** One question for several open items: "Could you tell us what “X” means, and your A and B?" */
-function groupText(part: ReviewItem[], type: ProjectType): string {
-  if (part.length === 1) return questionForItem(part[0], type);
-  const quoted = part.filter((i) => askByQuote(i, type));
-  const named = part.filter((i) => !askByQuote(i, type));
-  const build = (words: number) => {
-    const qs = quoted.map((i) => `“${shorten(i.quote!, words)}”`);
-    const ns = named.map((i) => shorten(nameForItem(i, type), words + 1));
-    if (qs.length === 0) return `Could you tell us about your ${joinNames(ns)}?`;
-    const what = `what ${joinNames(qs)} ${qs.length === 1 ? "means" : "mean"}`;
-    return ns.length === 0 ? `Could you tell us ${what}?` : `Could you tell us ${what}, and your ${joinNames(ns)}?`;
-  };
-  const text = build(4);
-  return wordCount(text) <= MAX_WORDS ? text : build(2);
-}
-
-/**
- * Template questions for open items no model question covers.
- * "category": one question per category and priority (most specific wording).
- * "priority": items of the same priority share questions across categories (fewer questions).
- */
-function templateQuestions(
-  open: ReviewItem[],
-  type: ProjectType,
-  chunk: number,
-  by: "category" | "priority",
-): Omit<ClientQuestion, "id">[] {
-  const out: Omit<ClientQuestion, "id">[] = [];
-  const ordered = [...open].sort((a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category));
-  const buckets: ReviewItem[][] = [];
-  for (const p of [1, 2, 3] as Priority[]) {
-    const atP = ordered.filter((i) => priorityOf(i, type) === p);
-    if (by === "priority") buckets.push(atP);
-    else for (const cat of CATEGORY_ORDER) buckets.push(atP.filter((i) => i.category === cat));
-  }
-  for (const group of buckets) {
-    // Single specific questions read best: only group when a bucket has several items.
-    for (let k = 0; k < group.length; k += chunk) {
-      const part = group.slice(k, k + chunk);
-      out.push({ priority: priorityOf(part[0], type), text: groupText(part, type), resolves: part.map((i) => i.id) });
-    }
+/** Join two topics with a hand-written pair, one pair at a time, until the questions fit. */
+function pairUp(groups: Group[], room: number): Group[] {
+  let out = groups;
+  for (const [a, b, text] of PAIRS) {
+    if (out.length <= room) break;
+    const ga = out.find((g) => g.field === a);
+    const gb = out.find((g) => g.field === b);
+    if (!ga || !gb || ga.priority !== gb.priority) continue;
+    const joined: Group = { priority: ga.priority, text, resolves: [...ga.resolves, ...gb.resolves] };
+    out = [...out.filter((g) => g !== ga && g !== gb), joined];
   }
   return out;
 }
 
-const normQ = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normQ = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /**
- * Build the final question list from the (possibly edited) items.
- * Model-written questions are kept when they are short enough and still point at open items;
- * every open item not covered gets a template question. Re-run on every edit.
+ * Build the final question list from the (possibly edited) points.
+ * Model-written questions are kept when they read well and still point at open points; every open
+ * point they do not cover gets its own question. Re-run on every edit.
  */
-export function buildQuestions(
-  items: ReviewItem[],
-  type: ProjectType,
-  modelQuestions: ClientQuestion[] = [],
-): ClientQuestion[] {
+export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQuestions: ClientQuestion[] = []): ClientQuestion[] {
   const open = items.filter(isOpen);
-  const openIds = new Map(open.map((i) => [i.id, i]));
-  const fromModel: Omit<ClientQuestion, "id">[] = [];
+  const byId = new Map(open.map((i) => [i.id, i]));
+  const seen = new Set<string>();
+  const fromModel: Draft[] = [];
   for (const q of modelQuestions) {
-    const resolves = q.resolves.filter((id) => openIds.has(id));
-    if (resolves.length === 0) continue; // everything it asked about is now settled or deleted
-    if (wordCount(q.text) > MAX_WORDS) continue; // too long to send as-is; a template takes over
-    const priority = Math.min(...resolves.map((id) => priorityOf(openIds.get(id)!, type))) as Priority;
-    fromModel.push({ priority, text: q.text.trim(), resolves });
+    const resolves = q.resolves.filter((id) => byId.has(id));
+    const text = q.text.trim();
+    // Everything it asked about is settled, or it does not read well enough to send: skip it.
+    if (resolves.length === 0 || questionProblems(text).length > 0 || seen.has(normQ(text))) continue;
+    seen.add(normQ(text));
+    fromModel.push({ priority: Math.min(...resolves.map((id) => priorityOf(byId.get(id)!, type))) as Priority, text, resolves });
   }
 
-  // Try strategies from "most specific" to "most compact" until every P1/P2 item fits in 8 questions.
-  const strategies: Array<{ useModel: boolean; by: "category" | "priority"; chunk: number }> = [
-    { useModel: true, by: "category", chunk: 3 },
-    { useModel: true, by: "priority", chunk: 3 },
-    { useModel: true, by: "priority", chunk: 4 },
-    { useModel: false, by: "category", chunk: 3 },
-    { useModel: false, by: "priority", chunk: 3 },
-    { useModel: false, by: "priority", chunk: 4 },
-    { useModel: false, by: "priority", chunk: 6 },
-  ];
-  let best: Omit<ClientQuestion, "id">[] = [];
-  for (const st of strategies) {
-    const covered = new Set<string>();
-    const modelPart: Omit<ClientQuestion, "id">[] = [];
-    const seenText = new Set<string>();
-    if (st.useModel) {
-      for (const q of fromModel) {
-        if (seenText.has(normQ(q.text))) continue;
-        seenText.add(normQ(q.text));
-        modelPart.push(q);
-        q.resolves.forEach((id) => covered.add(id));
-      }
-    }
-    const uncovered = open.filter((i) => !covered.has(i.id));
-    const templates = templateQuestions(uncovered, type, st.chunk, st.by).filter((q) => {
-      const k = normQ(q.text);
-      if (seenText.has(k)) return false;
-      seenText.add(k);
-      return true;
-    });
-    best = [...modelPart, ...templates];
-    if (best.filter((q) => q.priority <= 2).length <= MAX_QUESTIONS) break;
+  const build = (model: Draft[]): Draft[] => {
+    const covered = new Set(model.flatMap((q) => q.resolves));
+    const texts = new Set(model.map((q) => normQ(q.text)));
+    const groups = groupOpen(open.filter((i) => !covered.has(i.id)), type).filter((g) => !texts.has(normQ(g.text)));
+    // P3 questions are only used to fill the list, so they never force a pair among P1 and P2.
+    const needed = groups.filter((g) => g.priority <= 2);
+    const nice = groups.filter((g) => g.priority === 3);
+    const paired = pairUp(needed, MAX_QUESTIONS - model.length);
+    return [...model, ...paired, ...pairUp(nice, Math.max(1, MAX_QUESTIONS - model.length - paired.length))];
+  };
+  const blockingCount = (qs: Draft[]) => qs.filter((q) => q.priority <= 2).length;
+  let best = build(fromModel);
+  // Too many separate questions with the model's own: our pairs may cover the same points in fewer.
+  if (fromModel.length > 0 && blockingCount(best) > MAX_QUESTIONS) {
+    const own = build([]);
+    if (blockingCount(own) < blockingCount(best)) best = own;
   }
 
-  const catIndex = (q: Omit<ClientQuestion, "id">) =>
-    Math.min(...q.resolves.map((id) => CATEGORY_ORDER.indexOf(openIds.get(id)!.category)));
+  const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => CATEGORY_ORDER.indexOf(byId.get(id)!.category)));
   return best
     .sort((a, b) => a.priority - b.priority || catIndex(a) - catIndex(b))
     .slice(0, MAX_QUESTIONS)
-    .map((q, i) => ({ ...q, id: `q${i + 1}` }));
+    .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text, resolves }));
 }

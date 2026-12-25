@@ -1,4 +1,5 @@
 import { getChecklist, type ChecklistField } from "./checklists";
+import { missingId } from "./ids";
 import type { ProjectType, ReviewItem } from "./types";
 
 const norm = (s: string) =>
@@ -14,10 +15,6 @@ export function itemCoversField(item: ReviewItem, field: ChecklistField): boolea
   // Keyword fallback only within the same category, so "managed by staff" can't cover the deadline.
   if (item.category !== field.category) return false;
   return field.match.test(`${item.text} ${item.quote ?? ""}`);
-}
-
-export function checklistMissingId(key: string): string {
-  return `c-${key}`;
 }
 
 /** Remove exact duplicates (same label, category and wording, or same quote span). Keeps the first. */
@@ -70,7 +67,7 @@ export function mergeChecklist(
     );
     if (alreadyMissing) continue;
     additions.push({
-      id: checklistMissingId(field.key),
+      id: missingId(field.key),
       category: field.category,
       label: "missing",
       text: field.missing,

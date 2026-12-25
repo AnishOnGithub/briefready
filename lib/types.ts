@@ -4,6 +4,7 @@ import type {
   AnalyzeRequestSchema,
   CategorySchema,
   ClientQuestionSchema,
+  DeletedPointSchema,
   LabelSchema,
   ModeSchema,
   ModelItemSchema,
@@ -23,6 +24,7 @@ export type Mode = z.infer<typeof ModeSchema>;
 export type Priority = 1 | 2 | 3;
 export type Span = z.infer<typeof SpanSchema>;
 export type ReviewItem = z.infer<typeof ReviewItemSchema>;
+export type DeletedPoint = z.infer<typeof DeletedPointSchema>;
 export type ClientQuestion = z.infer<typeof ClientQuestionSchema>;
 export type VagueTerm = z.infer<typeof VagueTermSchema>;
 export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;

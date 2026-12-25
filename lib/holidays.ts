@@ -1,0 +1,54 @@
+/**
+ * Festivals clients use as deadlines. They are never firm dates: the review shows the next
+ * occurrence only as a suggestion and asks for the exact date.
+ *
+ * Dates that follow the lunar calendar are listed only for years checked against published
+ * calendars; for any other year no date is suggested.
+ */
+interface Holiday {
+  name: string;
+  re: RegExp;
+  /** ISO dates in order, or a rule for holidays with a fixed or computable date. */
+  dates: string[] | ((year: number) => string);
+}
+
+/** The day after the fourth Thursday of November. */
+function blackFriday(year: number): string {
+  const first = new Date(Date.UTC(year, 10, 1)).getUTCDay();
+  const day = 1 + ((4 - first + 7) % 7) + 21 + 1;
+  return `${year}-11-${String(day).padStart(2, "0")}`;
+}
+
+const HOLIDAYS: Holiday[] = [
+  { name: "Diwali", re: /\b(diwali|deepavali)\b/gi, dates: ["2027-10-29", "2028-10-17"] },
+  { name: "Christmas", re: /\b(christmas|xmas)\b/gi, dates: (y) => `${y}-12-25` },
+  { name: "New Year", re: /\bnew year('?s( day| eve)?)?\b/gi, dates: (y) => `${y}-01-01` },
+  { name: "Eid", re: /\beid(?:[ -]?(?:al|ul)[ -]?\w+)?\b/gi, dates: ["2027-03-10", "2028-02-26"] },
+  { name: "Holi", re: /\bholi\b/gi, dates: ["2027-03-22"] },
+  { name: "Black Friday", re: /\bblack friday\b/gi, dates: blackFriday },
+];
+
+export interface HolidayHit {
+  name: string;
+  text: string;
+  start: number;
+  /** The next occurrence, when known. A suggestion only. */
+  iso?: string;
+}
+
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+
+export function extractHolidays(text: string, reference: Date): HolidayHit[] {
+  const today = isoDay(reference);
+  const hits: HolidayHit[] = [];
+  for (const h of HOLIDAYS) {
+    for (const m of text.matchAll(h.re)) {
+      // "Happy Diwali!" and "Merry Christmas" are greetings, not deadlines.
+      if (/\b(happy|merry|eid mubarak|season'?s)\s*$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
+      const year = reference.getUTCFullYear();
+      const next = Array.isArray(h.dates) ? h.dates.find((d) => d >= today) : [h.dates(year), h.dates(year + 1)].find((d) => d >= today);
+      hits.push({ name: h.name, text: m[0], start: m.index, iso: next });
+    }
+  }
+  return hits.sort((a, b) => a.start - b.start);
+}

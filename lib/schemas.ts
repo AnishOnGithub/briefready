@@ -59,7 +59,14 @@ export const ReviewItemSchema = z.object({
   changedFrom: z.object({ label: LabelSchema, text: z.string().max(400) }).optional(),
   /** The project-type checklist field this item covers, if any. */
   checklistField: z.string().max(64).optional(),
+  /** Feature found by rule ("booking", "payments"): part of the point's stable id. */
+  feature: z.string().max(40).optional(),
+  /** Set by code: the point only reports a vague word. Worth asking about, but it does not block pricing alone. */
+  vague: z.boolean().optional(),
 });
+
+/** What is remembered about a point the user deleted, so a new analysis does not bring it back. */
+export const DeletedPointSchema = ReviewItemSchema.pick({ id: true, category: true, checklistField: true, quote: true, origin: true });
 
 export const ClientQuestionSchema = z.object({
   id: z.string().min(1).max(64),
@@ -169,5 +176,5 @@ export const SessionStateSchema = z.object({
   items: z.array(ReviewItemSchema).max(200),
   projectType: ProjectTypeSchema.optional(),
   redact: z.boolean().optional(),
-  dismissed: z.array(z.string().max(64)).max(100).optional(),
+  deleted: z.array(DeletedPointSchema).max(200).optional(),
 });

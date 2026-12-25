@@ -48,7 +48,7 @@ test("paste, analyse, edit, relabel and copy the brief", async ({ page }) => {
   await expect(page.getByLabel("Label for: Contact form")).toHaveValue("unclear");
   // The change is visible and can be undone.
   const contactRow = page.locator("li", { has: page.getByLabel("Label for: Contact form") });
-  await expect(contactRow.getByText("Changed by you · was confirmed")).toBeVisible();
+  await expect(contactRow.getByText("Edited by you · was confirmed")).toBeVisible();
 
   // A Missing point the user confirms is marked as theirs in the brief, not the client's.
   await page.getByLabel("Label for: Budget", { exact: true }).selectOption("confirmed");
@@ -67,5 +67,5 @@ test("paste, analyse, edit, relabel and copy the brief", async ({ page }) => {
   // Reset puts the point back as the analysis had it.
   await contactRow.getByRole("button", { name: /Reset to the analysis/ }).click();
   await expect(page.getByLabel("Label for: Contact form")).toHaveValue("confirmed");
-  await expect(contactRow.getByText(/Changed by you/)).toHaveCount(0);
+  await expect(contactRow.getByText(/Edited by you/)).toHaveCount(0);
 });

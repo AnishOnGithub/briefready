@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { postAnalyze, type UiError } from "./api-client";
 import { buildBrief, buildChecklist } from "./brief";
+import { carryOver, dismissedFields, isSameRequest, toDeleted } from "./carry-over";
 import { mergeChecklist } from "./merge";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
@@ -11,7 +12,7 @@ import { computeReadiness } from "./readiness";
 import { redact as redactText } from "./redact";
 import { SessionStateSchema } from "./schemas";
 import { detectVagueTerms } from "./vague-terms";
-import type { AnalysisResult, Category, Label, ProjectType, ReviewItem, SessionState } from "./types";
+import type { AnalysisResult, Category, DeletedPoint, Label, ProjectType, ReviewItem, SessionState } from "./types";
 
 export const STEPS = ["Checking vague wording", "Extracting requirements", "Verifying quotes", "Building brief"] as const;
 
@@ -52,7 +53,8 @@ export function useBriefReady() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [items, setItems] = useState<ReviewItem[]>([]);
   const [projectType, setProjectTypeState] = useState<ProjectType>("other");
-  const [dismissed, setDismissed] = useState<string[]>([]);
+  /** Points the user deleted: a new analysis must not bring them back. */
+  const [deleted, setDeleted] = useState<DeletedPoint[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [activeId, setActiveId] = useState<string | null>(null);
   const [replyDiff, setReplyDiff] = useState<ReplyDiff | null>(null);
@@ -70,7 +72,7 @@ export function useBriefReady() {
       setAnalysedReply(saved.analysedReply);
       setResult(saved.result);
       setItems(saved.items);
-      setDismissed(saved.dismissed ?? []);
+      setDeleted(saved.deleted ?? []);
       if (saved.projectType) setProjectTypeState(saved.projectType);
       if (saved.result) setStatus({ kind: "done" });
     }
@@ -89,12 +91,12 @@ export function useBriefReady() {
     try {
       sessionStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ v: 1, text, redact, reply, analysedText, analysedReply, result, items, projectType, dismissed }),
+        JSON.stringify({ v: 1, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted }),
       );
     } catch {
       /* quota or private mode: state just won't survive a reload */
     }
-  }, [restored, text, redact, reply, analysedText, analysedReply, result, items, projectType, dismissed]);
+  }, [restored, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted]);
 
   /* ---------- derived, live from the edited items ---------- */
   const questions = useMemo(() => buildQuestions(items, projectType, result?.questions ?? []), [items, projectType, result]);
@@ -167,19 +169,22 @@ export function useBriefReady() {
     const raw = text;
     if (!raw.trim() || status.kind === "loading") return;
     const sent = redact ? redactText(raw).text : raw;
+    // The user's changes follow the same request through an edit; another client's message starts fresh.
+    const same = isSameRequest(analysedText, sent);
     const out = await run("analyse", { text: sent });
     if (!out) return;
+    const next = same ? carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: sent }) : out.items;
+    if (!same) setDeleted([]);
     setAnalysedText(sent);
     setAnalysedReply(undefined);
     setReply("");
     setReplyDiff(null);
-    setDismissed([]);
     setResult(out.res);
-    setItems(out.items);
+    setItems(next);
     setProjectTypeState(out.res.projectType);
     setStatus({ kind: "done" });
-    announce(out.items);
-  }, [text, redact, run, status.kind]);
+    announce(next);
+  }, [text, redact, run, status.kind, analysedText, items, deleted]);
 
   const mergeReply = useCallback(async () => {
     if (!reply.trim() || !analysedText || status.kind === "loading") return;
@@ -187,24 +192,7 @@ export function useBriefReady() {
     const prev = items;
     const out = await run("merge", { text: analysedText, reply: sentReply, projectType });
     if (!out) return;
-    // Keep the user's own items; drop the user's deletions from the new checklist too.
-    const userItems = prev.filter((i) => i.source === "user");
-    // Carry over the user's edits to AI/rule points when the same point comes back
-    // (same id and quote).
-    const original = new Map((result?.items ?? []).map((i) => [i.id, i]));
-    const edits = new Map(
-      prev
-        .filter((p) => p.source !== "user" && original.has(p.id))
-        .filter((p) => p.text !== original.get(p.id)!.text || p.label !== original.get(p.id)!.label)
-        .map((p) => [p.id, p]),
-    );
-    const carried = out.items.map((n) => {
-      const e = edits.get(n.id);
-      // If the reply changed this point's label, the new analysis wins.
-      if (!e || e.quote !== n.quote || n.label !== original.get(n.id)!.label) return n;
-      return { ...n, text: e.text, label: e.label, changedFrom: e.changedFrom };
-    });
-    const merged = mergeChecklist([...carried, ...userItems], out.res.projectType, new Set(dismissed));
+    const merged = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: analysedText, reply: sentReply });
     const fromReply = merged.filter((i) => i.origin === "reply" && i.label === "confirmed");
     const resolved = prev
       .filter((p) => isOpen(p) && p.source !== "user")
@@ -221,7 +209,7 @@ export function useBriefReady() {
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, analysedText, redact, items, result, run, projectType, dismissed, status.kind]);
+  }, [reply, analysedText, redact, items, run, projectType, deleted, status.kind]);
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
@@ -260,7 +248,7 @@ export function useBriefReady() {
   const deleteItem = useCallback((id: string) => {
     setItems((its) => {
       const it = its.find((i) => i.id === id);
-      if (it?.source === "checklist" && it.checklistField) setDismissed((d) => Array.from(new Set([...d, it.checklistField!])));
+      if (it && it.source !== "user") setDeleted((d) => (d.some((x) => x.id === it.id) ? d : [...d, toDeleted(it)].slice(-200)));
       return its.filter((i) => i.id !== id);
     });
     setActiveId((a) => (a === id ? null : a));
@@ -277,9 +265,9 @@ export function useBriefReady() {
   const setProjectType = useCallback(
     (t: ProjectType) => {
       setProjectTypeState(t);
-      setItems((its) => mergeChecklist(its, t, new Set(dismissed)));
+      setItems((its) => mergeChecklist(its, t, dismissedFields(deleted)));
     },
-    [dismissed],
+    [deleted],
   );
 
   const editRequest = useCallback(() => {
@@ -294,7 +282,7 @@ export function useBriefReady() {
     setAnalysedReply(undefined);
     setResult(null);
     setItems([]);
-    setDismissed([]);
+    setDeleted([]);
     setReplyDiff(null);
     setProjectTypeState("other");
     setStatus({ kind: "idle" });

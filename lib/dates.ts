@@ -1,49 +1,121 @@
 import * as chrono from "chrono-node";
+import { extractHolidays } from "./holidays";
 import type { Span } from "./types";
 
 export interface DateHit {
   /** The date expression exactly as written in the text. */
   text: string;
   span: Span;
-  /** ISO date (yyyy-mm-dd) of the parsed date. */
-  iso: string;
-  /** True when day, month and year are all stated or unambiguous (e.g. "1 March 2027"). */
+  /** ISO date (yyyy-mm-dd). For anything but an exact date this is only a suggestion. Missing when unknown. */
+  iso?: string;
+  /** True when day, month and year are all stated (e.g. "1 March 2027"). */
   specific: boolean;
   /** True when the date is relative to today (e.g. "next week"), which drifts over time. */
   relative: boolean;
+  /** Day and month are stated but not the year ("before March 15"). */
+  noYear?: boolean;
+  /** The date has already gone by: worth asking about, never a firm deadline. */
+  past?: boolean;
+  /** Festival name, for deadlines like "before Diwali". */
+  holiday?: string;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const isoOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+/**
+ * "March 15", "March 15th, 2027": month first. chrono's UK parser reads "March 15" as March 2015,
+ * so these are parsed here and win over chrono's result.
+ */
+const MONTH_FIRST =
+  /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d|[:.]\d)(?:,?\s+(\d{4})\b)?/gi;
+
+function monthFirst(text: string, reference: Date): DateHit[] {
+  const out: DateHit[] = [];
+  for (const m of text.matchAll(MONTH_FIRST)) {
+    const month = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());
+    const day = Number(m[2]);
+    if (m[1] === "may") continue; // "we may 5 times change": the month is written May
+    if (day < 1 || day > 31) continue;
+    let year = m[3] ? Number(m[3]) : reference.getFullYear();
+    const today = new Date(reference.getFullYear(), reference.getMonth(), reference.getDate());
+    if (!m[3] && new Date(year, month, day) < today) year++;
+    const date = new Date(year, month, day);
+    if (date.getMonth() !== month) continue; // 31 February
+    out.push({
+      text: m[0],
+      span: { start: m.index, end: m.index + m[0].length },
+      iso: isoOf(date),
+      specific: Boolean(m[3]),
+      relative: false,
+      noYear: !m[3] || undefined,
+    });
+  }
+  return out;
+}
+
+const FUZZY = /\b(end|start|beginning|middle|mid|early|late|sometime|around|about|roughly|approximately|ideally|hopefully|maybe|probably)\b/i;
 
 /**
- * Extract date expressions with chrono-node. Dates are facts only when the text states them;
- * we never invent one. "next Friday" is extracted but flagged as relative.
+ * Extract date expressions. Dates are facts only when the text states them; we never invent one.
+ * Exact dates are specific; "next Friday" is relative, "15 March" has no year, "before Diwali" is a festival.
  */
 export function extractDates(text: string, reference: Date = new Date()): DateHit[] {
-  const results = chrono.en.GB.parse(text, reference, { forwardDate: true });
-  return results
-    .filter((r) => r.text.trim().length > 2) // drop noise like "1" or "on"
-    .filter((r) => r.start.isCertain("month") || r.start.isCertain("weekday") || /\b(week|month|year|tomorrow|today)\b/i.test(r.text))
-    .map((r) => {
-      const d = r.start.date();
-      // "end of January" or "early March" names a month, not a day: never a firm date.
-      const fuzzy = /\b(end|start|beginning|middle|mid|early|late|sometime)\b/i.test(text.slice(Math.max(0, r.index - 16), r.index + r.text.length));
-      const specific = r.start.isCertain("day") && r.start.isCertain("month") && !fuzzy;
-      const relative = !r.start.isCertain("month") || /\b(next|this|tomorrow|today|in \d+|within)\b/i.test(r.text);
-      return {
-        text: r.text,
-        span: { start: r.index, end: r.index + r.text.length },
-        iso: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
-        specific,
-        relative,
-      };
+  const hits: DateHit[] = monthFirst(text, reference).map((h) => (FUZZY.test(text.slice(Math.max(0, h.span.start - 16), h.span.start)) ? { ...h, specific: false } : h));
+  const free = (s: Span) => !hits.some((h) => h.span.start < s.end && s.start < h.span.end);
+
+  for (const h of extractHolidays(text, reference)) {
+    const span = { start: h.start, end: h.start + h.text.length };
+    if (free(span)) hits.push({ text: h.text, span, iso: h.iso, specific: false, relative: false, holiday: h.name });
+  }
+
+  for (const r of chrono.en.GB.parse(text, reference, { forwardDate: true })) {
+    if (r.text.trim().length <= 2) continue; // drop noise like "1" or "on"
+    if (/\b(now|today|last|ago|previous|past)\b/i.test(r.text)) continue; // "for now", "last year": not deadlines
+    if (!(r.start.isCertain("month") || r.start.isCertain("weekday") || /\b(week|month|year|tomorrow|today)\b/i.test(r.text))) continue;
+    const span = { start: r.index, end: r.index + r.text.length };
+    if (!free(span)) continue;
+    // "end of January" or "early March" names a month, not a day: never a firm date.
+    const fuzzy = FUZZY.test(text.slice(Math.max(0, r.index - 16), span.end));
+    const dayAndMonth = r.start.isCertain("day") && r.start.isCertain("month");
+    const relative = !r.start.isCertain("month") || /\b(next|this|tomorrow|today|in \d+|within|before|after|later)\b/i.test(r.text);
+    const yearStated = r.start.isCertain("year");
+    hits.push({
+      text: r.text,
+      span,
+      // "a week before that" counts from another date, so no calendar date is suggested.
+      iso: /\b(before|after|later)\b/i.test(r.text) ? undefined : isoOf(r.start.date()),
+      specific: dayAndMonth && yearStated && !fuzzy && !relative,
+      relative,
+      noYear: (dayAndMonth && !yearStated && !relative) || undefined,
     });
+  }
+  const today = isoOf(reference);
+  return hits
+    .flatMap((h) => {
+      if (!h.specific || !h.iso || h.iso >= today) return [h];
+      // "We opened on 3 May 2010" is history; "live by 3 May 2026" is a deadline that has passed.
+      return /\b(by|before|until|deadline|no later than)\b[^.\n]{0,16}$/i.test(text.slice(Math.max(0, h.span.start - 32), h.span.start)) ? [{ ...h, past: true }] : [];
+    })
+    .sort((a, b) => a.span.start - b.span.start);
 }
+
+/** Why a date is not firm, in one line. Undefined for an exact date. */
+export function dateReason(d: DateHit): string | undefined {
+  if (d.past) return "This date has already passed: confirm the new date";
+  if (d.specific && !d.relative) return undefined;
+  if (d.holiday) return d.iso ? `A festival, not a date: ${d.holiday} is next around ${longDate(d.iso)}. Confirm the exact date` : "A festival, not a date: confirm the exact date";
+  if (d.noYear) return "No year given: confirm the year, and whether this is launch or handover";
+  return "Relative or partial date: confirm the exact calendar date";
+}
+
+export const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Grab the deadline phrasing around a date, e.g. "before 1 March 2027" or "by Friday". */
 export function deadlinePhrase(text: string, hit: DateHit): { quote: string; span: Span } {
-  const before = text.slice(Math.max(0, hit.span.start - 12), hit.span.start);
-  const m = before.match(/\b(before|by|until|no later than|on|for)\s+$/i);
+  const before = text.slice(Math.max(0, hit.span.start - 20), hit.span.start);
+  const m = before.match(/\b(?:(?:before|by|until|no later than|on|for|in time for)\s+)(?:the\s+)?$/i);
   if (m) {
     const start = hit.span.start - m[0].length;
     return { quote: text.slice(start, hit.span.end), span: { start, end: hit.span.end } };

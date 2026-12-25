@@ -60,7 +60,7 @@ export const VAGUE_GROUPS: VagueGroup[] = [
       "luxury",
     ],
     why: "'{t}' is a taste, not a spec: no reference given",
-    ask: "Could you share two or three examples of “{t}” designs you like?",
+    ask: "Could you share two or three examples that feel “{t}” to you?",
   },
   {
     id: "quality",
@@ -83,7 +83,7 @@ export const VAGUE_GROUPS: VagueGroup[] = [
       "smooth",
     ],
     why: "'{t}' has no measurable test",
-    ask: "How will we know it is “{t}”? What would you check before signing off?",
+    ask: "When you say “{t}”, what would you check before signing off?",
   },
   {
     id: "quantity",
@@ -180,6 +180,7 @@ export function detectVagueTerms(text: string): VagueHit[] {
       if (NEEDS_NUMBER_AFTER.has(term) && !/^\s*[£$€]?\s?\d/.test(text.slice(end, end + 6))) continue;
       if (NEEDS_NUMBER_BEFORE.has(term) && !/\d\s*-?\s*$/.test(text.slice(Math.max(0, start - 6), start))) continue;
       if (overlaps(start, end)) continue;
+      if (group.id === "speed" && /\b(no|not|isn'?t|without)\s+(an?\s+|in a\s+)?$/i.test(text.slice(Math.max(0, start - 14), start))) continue; // "No rush"
       if (SIGN_OFF_LINE.test(lineAround(text, start, end))) continue;
       taken.push([start, end]);
       const asWritten = m[0];

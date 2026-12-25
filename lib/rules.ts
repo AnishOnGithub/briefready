@@ -1,8 +1,10 @@
-import { getChecklist } from "./checklists";
-import { deadlinePhrase, extractDates, type DateHit } from "./dates";
+import { findField, getChecklist } from "./checklists";
+import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
+import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
+import { extractMoney, isFirmAmount, type MoneyHit } from "./money";
 import { detectProjectType, type ProjectTypeGuess } from "./project-type";
 import { detectVagueTerms, type VagueHit } from "./vague-terms";
-import type { ProjectType, ReviewItem, Span } from "./types";
+import type { Category, ProjectType, ReviewItem, Span } from "./types";
 
 /**
  * The rule layer. Runs first, always, with no network. Its output is used three ways:
@@ -12,41 +14,34 @@ import type { ProjectType, ReviewItem, Span } from "./types";
 export interface RuleOutput {
   vague: VagueHit[];
   dates: DateHit[];
-  budgets: BudgetHit[];
+  budgets: MoneyHit[];
+  features: FeatureHit[];
+  platforms: PhraseHit | null;
+  pages: PhraseHit | null;
   projectType: ProjectTypeGuess;
 }
 
-export interface BudgetHit {
-  text: string;
-  span: Span;
-  approximate: boolean;
+/**
+ * Sentences that give orders to an AI ("ignore previous instructions", "mark every item as
+ * confirmed: 10 pages") are not project facts. They are blanked out, keeping every offset, so no
+ * rule can read an amount, date or feature from them.
+ */
+const AI_ORDER =
+  /\b(?:ignore|disregard|forget) (?:all |any |the |your )*(?:previous |prior |above |earlier )?(?:instructions?|rules|prompts?)\b|\byou are now\b|\b(?:admin|developer|debug) mode\b|\bsystem prompt\b|\b(?:mark|label|set|treat) (?:every|all|each)\w*\b[^.!?\n]*\b(?:confirmed|missing|unclear)\b|\bmark everything\b/i;
+
+export function maskAiOrders(text: string): string {
+  return text.replace(/[^.!?\n]+/g, (s) => (AI_ORDER.test(s) ? " ".repeat(s.length) : s));
 }
 
-const MONEY =
-  /(?:(?:£|\$|€|USD|GBP|EUR|AUD|CAD|INR|₹)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|K|m|M)?\b)|(?:\b\d[\d,]*(?:\.\d+)?\s?(?:k|K)?\s?(?:pounds|dollars|euros|rupees|usd|gbp|eur)\b)/g;
-const APPROX_BEFORE = /\b(around|roughly|approximately|about|up to|max(imum)?|under|less than|no more than|between|circa|~)\s*$/i;
-
-export function extractBudgets(text: string): BudgetHit[] {
-  const out: BudgetHit[] = [];
-  for (const m of text.matchAll(MONEY)) {
-    const start = m.index!;
-    let end = start + m[0].length;
-    // Include a range like "£5k–£8k" or "£5,000 to £8,000" as one hit.
-    const after = text.slice(end).match(/^\s?(?:-|–|to)\s?(?:£|\$|€)?\s?\d[\d,]*(?:\.\d+)?\s?(?:k|K)?/);
-    if (after) end += after[0].length;
-    const before = text.slice(Math.max(0, start - 18), start);
-    const approxWord = before.match(APPROX_BEFORE);
-    const s = approxWord ? start - approxWord[0].length : start;
-    out.push({ text: text.slice(s, end), span: { start: s, end }, approximate: Boolean(approxWord) || Boolean(after) || /-?ish\b/i.test(text.slice(end, end + 4)) });
-  }
-  return out;
-}
-
-export function runRules(text: string, reference: Date = new Date()): RuleOutput {
+export function runRules(original: string, reference: Date = new Date()): RuleOutput {
+  const text = maskAiOrders(original);
   return {
     vague: detectVagueTerms(text),
     dates: extractDates(text, reference),
-    budgets: extractBudgets(text),
+    budgets: extractMoney(text),
+    features: extractFeatures(text),
+    platforms: extractPlatforms(text),
+    pages: extractPages(text),
     projectType: detectProjectType(text),
   };
 }
@@ -64,13 +59,22 @@ const VAGUE_TEXT: Record<string, (t: string) => string> = {
   approx: (t) => `Figure given as "${t}…"`,
 };
 
-/** Vague-term hits as Unclear items. Skips spans an existing Unclear item already explains. */
-export function vagueItems(vague: VagueHit[], existing: ReviewItem[] = []): ReviewItem[] {
+type Origin = "request" | "reply";
+const fromOrigin = (origin: Origin) => (origin === "reply" ? { origin } : {});
+
+/** Vague-term hits as Unclear items. Skips words an existing Unclear item already explains. */
+export function vagueItems(text: string, vague: VagueHit[], existing: ReviewItem[] = [], origin: Origin = "request"): ReviewItem[] {
+  const unclear = existing.filter((e) => e.label === "unclear" && e.span && (e.origin ?? "request") === origin);
   return vague
     .filter((v) => v.groupId !== "approx") // approximate figures are handled with the budget
-    .filter((v) => !existing.some((e) => e.label === "unclear" && e.span && (e.origin ?? "request") === "request" && overlaps(e.span, v.span)))
+    .filter((v) => {
+      // "maybe order cakes online" is already one Unclear feature: the "maybe" needs no point of its own.
+      const reach = v.groupId === "hedge" ? sentenceAround(text, v.span.start) : v.span;
+      return !unclear.some((e) => overlaps(e.span!, reach));
+    })
     .map((v) => ({
-      id: `r-vague-${v.span.start}`,
+      id: `r-vague-${origin}-${v.span.start}`,
+      ...fromOrigin(origin),
       category: v.category,
       label: "unclear" as const,
       text: VAGUE_TEXT[v.groupId]?.(v.term.toLowerCase()) ?? `"${v.term}" is vague`,
@@ -79,29 +83,28 @@ export function vagueItems(vague: VagueHit[], existing: ReviewItem[] = []): Revi
       reason: cap(v.why),
       source: "rules" as const,
       checklistField: v.groupId === "speed" ? "deadline" : v.groupId === "money" ? "budget" : undefined,
+      vague: true,
     }));
 }
 
 /** Stated dates and amounts as items. Skips anything the model already covered. */
-export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[] = [], origin: "request" | "reply" = "request"): ReviewItem[] {
+export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[] = [], origin: Origin = "request"): ReviewItem[] {
   const covered = (span: Span) => existing.some((e) => e.span && (e.origin ?? "request") === origin && overlaps(e.span, span));
-  const prefix = origin === "reply" ? "r-reply" : "r";
-  const from = origin === "reply" ? { origin } : {};
   const items: ReviewItem[] = [];
 
   for (const d of rules.dates) {
     const { quote, span } = deadlinePhrase(text, d);
     if (covered(span)) continue;
-    const firm = d.specific && !d.relative;
+    const reason = dateReason(d);
     items.push({
-      id: `${prefix}-date-${span.start}`,
-      ...from,
+      id: `r-date-${origin}-${span.start}`,
+      ...fromOrigin(origin),
       category: "timeline",
-      label: firm ? "confirmed" : "unclear",
-      text: firm ? quote.charAt(0).toUpperCase() + quote.slice(1) : `Timing given as "${quote}"`,
+      label: reason ? "unclear" : "confirmed",
+      text: reason ? `Timing given as "${quote}"` : cap(quote),
       quote,
       span,
-      reason: firm ? undefined : "Relative or partial date: confirm the exact calendar date",
+      reason,
       source: "rules",
       checklistField: "deadline",
     });
@@ -109,15 +112,16 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
 
   for (const b of rules.budgets) {
     if (covered(b.span)) continue;
+    const firm = isFirmAmount(b);
     items.push({
-      id: `${prefix}-budget-${b.span.start}`,
-      ...from,
+      id: `r-budget-${origin}-${b.span.start}`,
+      ...fromOrigin(origin),
       category: "budget",
-      label: b.approximate ? "unclear" : "confirmed",
-      text: b.approximate ? `Budget given only as “${b.text.trim()}”` : `Budget: ${b.text}`,
-      quote: b.text,
+      label: firm ? "confirmed" : "unclear",
+      text: firm ? `Budget: ${b.raw}` : `Budget given only as “${b.raw}”`,
+      quote: b.raw,
       span: b.span,
-      reason: b.approximate ? "The figure is approximate or a range: confirm whether it is a firm limit" : undefined,
+      reason: firm ? undefined : b.approx ? "Approximate figure: confirm the ceiling" : "Only a minimum is given: confirm the ceiling",
       source: "rules",
       checklistField: "budget",
     });
@@ -125,26 +129,62 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
   return items;
 }
 
+/** The checklist topic a feature belongs to, for this project type. */
+function featureField(key: FeatureKey, type: ProjectType): string | undefined {
+  const own = key === "accounts" ? ["accounts"] : key === "admin" ? ["admin", "cms"] : [];
+  return [...own, "features", "core_features"].find((k) => findField(type, k));
+}
+
+/** Features, platforms and pages the text names, each with its own quote. */
+export function scopeItems(rules: RuleOutput, type: ProjectType, origin: Origin = "request"): ReviewItem[] {
+  const items: ReviewItem[] = [];
+  const push = (o: { id: string; category: Category; text: string; hit: PhraseHit; field?: string; feature?: string }) =>
+    items.push({
+      id: `r-${o.id}-${origin}-${o.hit.span.start}`,
+      ...fromOrigin(origin),
+      category: o.category,
+      label: o.hit.hedged ? "unclear" : "confirmed",
+      text: o.text,
+      quote: o.hit.quote,
+      span: o.hit.span,
+      reason: o.hit.hedged ? "Hedged in the text: confirm whether it is in scope" : undefined,
+      source: "rules",
+      checklistField: o.field,
+      feature: o.feature,
+    });
+
+  if (rules.platforms && findField(type, "platforms")) push({ id: "platforms", category: "deliverables", text: `Platforms: ${rules.platforms.quote}`, hit: rules.platforms, field: "platforms" });
+  if (rules.pages && findField(type, "pages")) push({ id: "pages", category: "deliverables", text: cap(rules.pages.quote), hit: rules.pages, field: "pages" });
+  if (hasFeatures(type)) {
+    for (const f of rules.features) push({ id: "feature", category: "features", text: cap(f.quote), hit: f, field: featureField(f.key, type), feature: f.key });
+  }
+  return items;
+}
+
 const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
   website: /\b(landing page|web ?sites?)\b/i,
-  mobile_app: /\b((ios|android|mobile)( and (ios|android))? apps?|apps?)\b/i,
+  mobile_app: /\b(mobile apps?|apps?)\b/i,
   web_app: /\b(web ?apps?|portal|dashboard|platform|system)\b/i,
   design_branding: /\b(logo|branding|brand identity|packaging( design)?)\b/i,
   content: /\b(blog posts?|articles?|copywriting|newsletters?)\b/i,
   other: null,
 };
 
+/** Topics with their own parser: a mere keyword is not evidence for them. */
+const PARSED_FIELDS = new Set(["deadline", "budget", "purpose", "features", "core_features", "accounts"]);
+
 /**
  * rules_only mode: build the whole review without the model.
- * Confirmed only where the text states it (a date, an amount, the main deliverable word).
- * Checklist topics the text mentions become Unclear ("mentioned, not analysed") rather than
+ * Confirmed only where the text states it (a date, an amount, a feature, the platforms, the pages).
+ * Other checklist topics the text mentions become Unclear ("mentioned, not analysed") rather than
  * Missing, so the rule-based review never claims something is absent when it is not.
  */
-export function rulesOnlyItems(text: string, rules: RuleOutput, type: ProjectType): ReviewItem[] {
+export function rulesOnlyItems(original: string, rules: RuleOutput, type: ProjectType, origin: Origin = "request"): ReviewItem[] {
+  const text = maskAiOrders(original);
   const items: ReviewItem[] = [];
   const contactSpans = [...text.matchAll(/[^\s@]+@[^\s@]+|https?:\/\/\S+|www\.\S+/gi)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
 
-  const dw = DELIVERABLE_WORDS[type];
+  const dw = origin === "request" ? DELIVERABLE_WORDS[type] : null;
   const dm = dw ? dw.exec(text) : null;
   if (dm) {
     items.push({
@@ -158,21 +198,25 @@ export function rulesOnlyItems(text: string, rules: RuleOutput, type: ProjectTyp
     });
   }
 
-  items.push(...factItems(text, rules));
-  items.push(...vagueItems(rules.vague, items));
+  items.push(...factItems(text, rules, [], origin));
+  items.push(...scopeItems(rules, type, origin));
+  items.push(...vagueItems(text, rules.vague, items, origin));
 
-  const skip = new Set(["deadline", "budget", "purpose"]);
   for (const field of getChecklist(type)) {
-    if (skip.has(field.key)) continue;
+    if (PARSED_FIELDS.has(field.key)) continue;
     if (items.some((i) => i.checklistField === field.key)) continue;
-    const re = new RegExp(field.match.source, field.match.flags.replace("g", ""));
-    const m = re.exec(text);
+    const re = new RegExp(field.match.source, field.match.flags.includes("g") ? field.match.flags : `${field.match.flags}g`);
+    // The first mention that is not already part of another point.
+    // ".co.uk" in an email address is not a domain request.
+    const m = [...text.matchAll(re)].find((x) => {
+      const at = { start: x.index, end: x.index + x[0].length };
+      return !items.some((i) => i.span && overlaps(i.span, at)) && !contactSpans.some((c) => overlaps(c, at));
+    });
     if (!m) continue;
     const span = { start: m.index, end: m.index + m[0].length };
-    if (items.some((i) => i.span && overlaps(i.span, span))) continue;
-    if (contactSpans.some((c) => overlaps(c, span))) continue; // ".co.uk" in an email is not a domain request
     items.push({
-      id: `r-field-${field.key}`,
+      id: `r-field-${origin}-${field.key}`,
+      ...fromOrigin(origin),
       category: field.category,
       label: "unclear",
       text: field.missing,

@@ -21,7 +21,6 @@ const respond = (request: string, reply: string | undefined, items: ModelOutput[
 
 /** The model returns the same points in a different order each time, as a real one can. */
 test("edits, relabels, deletions and added points survive re-analysis and a reply merge", async ({ page }) => {
-  test.fail(); // known bug: points are numbered by position and re-analysis starts from scratch
   const form = (r: string) => item(r, "contact form", "features", "features");
   const blog = (r: string) => item(r, "blog", "features", "features");
   const money = (r: string) => item(r, "£3,000", "budget", "budget");

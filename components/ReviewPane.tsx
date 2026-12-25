@@ -154,7 +154,7 @@ function ItemRow({
   const from = item.changedFrom;
   const changeNote = from
     ? from.label !== item.label
-      ? `Changed by you · was ${LABEL_NAMES[from.label].toLowerCase()}`
+      ? `Edited by you · was ${LABEL_NAMES[from.label].toLowerCase()}`
       : "Edited by you"
     : null;
 

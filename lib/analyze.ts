@@ -9,7 +9,7 @@ export const NOTICES = {
   rulesOnly: "AI analysis unavailable, showing rule-based review.",
   demo: "Demo mode: no AI key is configured, so this is a pre-computed analysis of the sample.",
   demoRules: "Demo mode: no AI key is configured. Showing the rule-based review for your own text.",
-  demoReply: "Demo mode: no AI key is configured. The sample uses its pre-computed analysis; the client reply was read by rules only (dates and amounts).",
+  demoReply: "Demo mode: no AI key is configured. The sample uses its pre-computed analysis; the client reply was read by rules only.",
 } as const;
 
 export interface AnalyzeDeps {

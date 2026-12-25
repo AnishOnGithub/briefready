@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AnalysisResultSchema, AnalyzeRequestSchema, ModelOutputSchema, ReviewItemSchema } from "@/lib/schemas";
-import { extractBudgets, rulesOnlyItems, runRules } from "@/lib/rules";
+import { rulesOnlyItems, runRules } from "@/lib/rules";
 import { redact } from "@/lib/redact";
 import { SAMPLES } from "@/lib/samples";
 
@@ -35,12 +35,6 @@ describe("schemas", () => {
 });
 
 describe("rule layer", () => {
-  it("extracts exact and approximate budgets", () => {
-    expect(extractBudgets("Our budget is £15,000.")[0]).toMatchObject({ text: "£15,000", approximate: false });
-    expect(extractBudgets("around £15,000")[0]).toMatchObject({ text: "around £15,000", approximate: true });
-    expect(extractBudgets("between $5k-$8k")[0].approximate).toBe(true);
-  });
-
   it("builds a rules-only review whose quotes all exist in the text", () => {
     for (const s of SAMPLES) {
       const rules = runRules(s.text, new Date("2026-12-21"));

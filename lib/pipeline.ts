@@ -1,5 +1,7 @@
 import { buildSummary } from "./brief";
+import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
+import { assignStableIds } from "./ids";
 import { mergeChecklist } from "./merge";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
@@ -78,7 +80,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     modelQuestions = converted.questions;
     const checked = verifyQuotes(converted.items, sources);
     // Safety net: stated dates/amounts and vague words the model did not cover.
-    const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(rules.vague, checked.items)];
+    const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(sources.request, rules.vague, checked.items)];
     const extrasChecked = verifyQuotes(extras, sources);
     items = [...checked.items, ...extrasChecked.items];
     verifiedQuotes = checked.verifiedQuotes + extrasChecked.verifiedQuotes;
@@ -90,27 +92,38 @@ export function buildResult(input: BuildInput): AnalysisResult {
     totalQuotes = checked.totalQuotes;
   }
 
-  // The client's reply: its stated dates and amounts, by rule, in every mode.
-  // (In full mode the model reads the reply too; this only adds what it missed.)
+  // The client's reply. When the model read it, the rules only add stated dates and amounts it missed.
+  // Without the model, every parser reads the reply: amounts, dates, features, platforms and pages.
   if (sources.reply) {
     const replyRules = runRules(sources.reply, new Date(input.startedAt));
-    const replyFacts = verifyQuotes(factItems(sources.reply, replyRules, items, "reply"), sources);
-    // A reply that states a date or amount means that topic is no longer Missing,
-    // and a firm one settles the earlier "vague timing/budget" point it answers.
-    const answered = new Set(replyFacts.items.map((i) => i.checklistField));
-    const settled = new Set(replyFacts.items.filter((i) => i.label === "confirmed").map((i) => i.checklistField));
+    const readByModel = Boolean(modelOutput) && input.mode === "full";
+    const missingNow = new Set(items.filter((i) => i.label === "missing").map((i) => i.checklistField));
+    const covered = new Set(items.filter((i) => i.label !== "missing").map((i) => i.checklistField));
+    const found = readByModel
+      ? factItems(sources.reply, replyRules, items, "reply")
+      : rulesOnlyItems(sources.reply, replyRules, type, "reply").filter(
+          // A topic the reply only mentions in passing is news only if nothing else covers it.
+          (i) => i.label === "confirmed" || i.feature || isSingleAnswer(i.checklistField) || missingNow.has(i.checklistField) || !covered.has(i.checklistField),
+        );
+    const reply = verifyQuotes(found, sources);
+    // A reply about a topic means it is no longer Missing, and a firm answer settles the
+    // earlier Unclear point it answers.
+    const answered = new Set(reply.items.map((i) => i.checklistField));
+    const firm = reply.items.filter((i) => i.label === "confirmed");
+    const settles = (i: ReviewItem) => firm.some((f) => f.checklistField === i.checklistField && (isSingleAnswer(i.checklistField) || (i.feature !== undefined && f.feature === i.feature)));
     items = items.filter((i) => {
       if (!i.checklistField || (i.origin ?? "request") !== "request") return true;
       if (i.label === "missing" && answered.has(i.checklistField)) return false;
-      if (i.label === "unclear" && settled.has(i.checklistField)) return false;
-      return true;
+      return !(i.label === "unclear" && settles(i));
     });
-    items = [...items, ...replyFacts.items];
-    verifiedQuotes += replyFacts.verifiedQuotes;
-    totalQuotes += replyFacts.totalQuotes;
+    items = [...items, ...reply.items];
+    verifiedQuotes += reply.verifiedQuotes;
+    totalQuotes += reply.totalQuotes;
   }
 
-  items = mergeChecklist(items, type);
+  const stable = assignStableIds(items);
+  modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
+  items = mergeChecklist(stable.items, type);
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;
 
