@@ -6,47 +6,53 @@ BriefReady is one Next.js App Router app with two API routes. There is no databa
 
 ```mermaid
 flowchart TD
-  U[User pastes request] --> C[Browser: RequestInput]
-  C -->|optional| R0[Mask emails and phones]
-  R0 --> P[POST /api/analyze<br/>45 s timeout, Cancel]
-  C --> P
+  U[User pastes a message or a conversation] --> TP[Thread parser<br/>WhatsApp, email, Client/Me lines<br/>user corrects the split]
+  TP --> MASK[Mask emails and phones]
+  MASK --> PLAN{Which review?}
+  PLAN -->|Quick check, or daily limit used| LOCAL[Rule engine<br/>in the browser]
+  PLAN -->|Full AI review| P[POST /api/analyze]
 
   subgraph Server ["Server (Node.js runtime)"]
-    P --> RL{Rate limit<br/>10 / min}
-    RL -->|over| E429[429 rate_limited]
-    RL --> V{Zod: body valid?}
-    V -->|no| E400[400 invalid_request]
-    V --> RULES[Rules first:<br/>vague-word lexicon, chrono-node dates,<br/>amounts, project-type signals]
+    P --> V{Rate limit, then<br/>Zod: body valid?}
+    V -->|no| E4[429 or 400]
+    V -->|yes| RULES[Rule engine<br/>vague words, dates, money, features,<br/>evidence per checklist topic]
     RULES --> KEY{Key set, and allowed<br/>in this country?}
-    KEY -->|no| RO[rules_only]
-    KEY -->|yes| CACHE{Same input in<br/>the last 10 min?}
-    CACHE -->|yes| QC
-    CACHE -->|no| M[Provider: Gemini or Claude<br/>structured output, request wrapped as data<br/>rule hints + 2 examples]
-    M -->|invalid output, 429, 5xx| RETRY[One retry: sends the validation error back,<br/>or waits as long as the provider asks]
-    RETRY --> M
-    M -->|still failing, or no time left| RO
-    M --> ZOD[Zod: model output]
-    ZOD --> QC[Quote check:<br/>exact, then normalised match,<br/>not found → Unclear, no quote → dropped]
-    RO --> QC
-    QC --> NET[Safety net: stated dates, amounts<br/>and vague words the model missed,<br/>reply facts by rule]
-    NET --> CL[Checklist merge for the project type:<br/>uncovered fields → Missing]
-    CL --> Q[Questions: P1–P3, ≤ 8, ≤ 20 words,<br/>each linked to the points it resolves]
-    Q --> S[Summary from Confirmed points only]
-    S --> OUT[Zod: AnalysisResult]
+    KEY -->|no| QC
+    KEY -->|yes| M[Provider layer: Gemini or Claude<br/>answer cache, one retry, Zod]
+    M -->|failed| QC
+    M --> QC[Quote check<br/>exact, then normalised, inside one client message]
+    QC --> NET[Safety net and timeline<br/>facts the AI missed, latest answer wins]
+    NET --> CL[Checklist merge<br/>nothing said → Missing]
+    CL --> CONF[Confidence layer<br/>AI and rules disagree → Check this]
+    CONF --> Q[Questions and summary, by code]
   end
 
-  OUT --> B[Browser: Zod-validate the response<br/>invalid → rules-only review built locally]
-  B --> UI[Review: highlights ↔ points,<br/>edit / relabel / delete / add]
-  UI --> D[Re-derived live from the edited points:<br/>brief, checklist, questions, readiness]
-  D --> X[Copy plain / Markdown, .md, print,<br/>Copy as message]
+  LOCAL --> UI
+  Q --> UI[Review in the browser<br/>quotes checked again, edits, relabels]
+  UI --> OUT[Brief, checklist, questions,<br/>readiness: derived on every change]
+  OUT --> AG[Mark as agreed: version 1, 2, …]
+  NEW[New client message] --> SC[Scope engine: rules only]
+  AG --> SC
+  SC --> AL[Alerts: added, changed, removed<br/>and a change-request note]
+  AL -->|accept| UI
   UI --> SS[(sessionStorage<br/>this tab only)]
 ```
+
+The quick check runs the same pipeline as the server, from the rule engine to the questions, without the provider and confidence steps.
 
 ## Why it is built this way
 
 **Rules first, model second, code last.** Deterministic rules find what can be found without a model: vague words ("quickly", "modern", "maybe"), dates, money and project-type signals. They are passed to the model as hints and also used afterwards as a safety net. The model does the reading that rules cannot. Code then has the final say: it checks every quote against the text, merges the checklist, writes the questions' structure and builds the summary. The model never writes the summary, so the brief can only contain Confirmed points.
 
 **Grounding is enforced, not requested.** The prompt asks for exact quotes, but the guarantee comes from `lib/quote-check.ts`: a point can only stay Confirmed if its quote is found in the request or reply. Offsets are stored, which is what makes the two-way highlight links possible.
+
+**A conversation is one text with ranges.** The client's messages are joined, and each keeps its start and end. Everything written for a single message works unchanged, and two extra rules apply: a quote must lie inside one client message, and the freelancer's messages are sent to the AI as context but can never be quoted. For topics with one answer (deadline, budget, pages, platforms) the latest clear answer wins and the earlier ones stay on the point as its history.
+
+**Scope alerts use no AI.** Each new message is read by the same parsers as the review, and values are compared with values: "1 March 2027" against "by 1st March" is no change. That makes the check instant, free, private and repeatable, and every alert carries the client's words. The price is wording the rules do not know, which they miss.
+
+**Flags come from disagreement, not from the model's own opinion of itself.** A point gets "Check this" when the AI and the rules read it differently, when a Confirmed point is hedged, when the quote only matched loosely, or when a fact the AI missed was added by a rule (`lib/confidence.ts`). The label itself is never changed.
+
+**The plan limit is not a lock.** It is a demo in `localStorage` that the server knows nothing about. Real limits would need accounts.
 
 **Every boundary is validated with Zod:** the request body, the model's output (structured output plus a second Zod parse), the API response in the browser, and the sessionStorage contents when restoring a tab.
 
@@ -78,13 +84,18 @@ flowchart TD
 | `lib/analyze.ts` | Chooses full or rules_only and never throws for model problems |
 | `lib/ai/`, `lib/config.ts` | AI providers, the shared model call, answer cache, regional rule, settings |
 | `lib/pipeline.ts` | Model output → quote check → safety net → checklist → questions → summary |
-| `lib/rules.ts`, `lib/vague-terms.ts`, `lib/dates.ts`, `lib/project-type.ts` | Rule layer |
+| `lib/rules.ts`, `lib/evidence.ts`, `lib/features.ts`, `lib/money.ts`, `lib/dates.ts`, `lib/holidays.ts`, `lib/vague-terms.ts`, `lib/project-type.ts` | Rule engine |
+| `lib/confidence.ts` | "Check this" flags |
+| `lib/thread.ts`, `lib/timeline.ts` | Reading a conversation, and what changed inside it |
+| `lib/scope.ts`, `lib/versions.ts` | Changes after an agreement, the change-request note, agreed versions and their differences |
+| `lib/plans.ts`, `lib/use-plan.ts` | The plan demo and its local count |
+| `lib/carry-over.ts` | Keeping the user's edits through a new analysis |
 | `lib/quote-check.ts` | Exact and normalised quote matching with offsets |
 | `lib/checklists.ts`, `lib/merge.ts` | Per-type checklists and the Missing merge |
 | `lib/questions.ts` | Question selection, grouping, priority and limits |
 | `lib/brief.ts`, `lib/readiness.ts` | Brief, checklist, message text and readiness verdict |
 | `lib/schemas.ts` | All Zod schemas |
 | `lib/api-client.ts`, `lib/use-briefready.ts` | Browser fetch with timeout and error kinds; app state |
-| `components/` | UI |
+| `components/Workspace.tsx` | The three-column review; the other components are its parts. `components/ui/` holds the design system |
 | `tests/unit`, `tests/route`, `tests/e2e` | Vitest unit and route tests, Playwright test |
-| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/record.ts` | Labelled requests and conversations, 16 hand-written answers, the eval with its scoring rules, and the recorder for live answers |
+| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/score-threads.ts`, `scripts/record.ts` | Labelled requests and conversations, 16 hand-written answers, the eval with its scoring rules, and the recorder for live answers |

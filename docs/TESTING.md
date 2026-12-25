@@ -1,0 +1,59 @@
+# Testing
+
+## Last full run
+
+Run on **25 December 2026** on commit **`3411fe7`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+
+| Check | Command | Result |
+|---|---|---|
+| Types | `npm run typecheck` | Passed |
+| Lint | `npm run lint` | Passed |
+| Unit and route tests | `npm test` | **448 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **32 passed**, 0 failed |
+| Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote. [Scores](EVAL_RESULTS.md) |
+
+**The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is: that has not been measured yet.
+
+## Lighthouse
+
+Lighthouse 13.9.1 on a local production build, same day.
+
+| Screen | Accessibility | Best practices | Performance |
+|---|---|---|---|
+| Start, phone (simulated slow phone) | 100 | 100 | 87 |
+| Start, desktop | 100 | 100 | 100 |
+| Review, light and dark, at 1440 and 390 px | 100 | 100 | Not scored: Lighthouse cannot time a screen reached by clicking |
+
+Layout shift was 0 on the start screen. The phone score is held back by about 0.5 s of script work while the page starts.
+
+## What the browser tests cover
+
+**Main flows** (`core-flow`, `conversation`, `plans`): paste, review, edit, relabel and copy; import a conversation, correct the split, agree, get an alert and copy the change note; settle a "Check this" point; keep edits through a new analysis and a merged reply; the plan choice, the daily count, the preview switch and the plans window.
+
+**Failures** (`reliability`, `ai-fallback`):
+
+| Situation | Expected |
+|---|---|
+| Empty or blank input | Cannot be sent, not even with the shortcut |
+| Text over 8,000 characters, or 41 messages | Says by how much; works once shortened |
+| Server error | Message, Retry recovers, or finish with the quick check |
+| AI timeout | Rule-based review; Retry brings the AI review |
+| Free-tier limit (429) | Rule-based review with a banner; Retry brings the AI review |
+| Connection lost mid-request | Text kept; Retry recovers |
+| Analyse pressed twice | One request |
+| Refresh | Text and review come back, also in the middle of an analysis |
+| Clear everything | Nothing left |
+| HTML, emoji, Hindi, one word | Shown as text, no crash |
+
+**Accessibility and layout** (`shell`): axe finds no serious problem in either theme; nothing runs off the side at 320, 390, 1024 and 1440 px; the page does not jump while loading.
+
+## What the unit tests cover
+
+Rules, dates, money, features, quote matching, checklists, questions, confidence flags, conversations, scope alerts, versions, plans, the AI providers and their errors, contrast of the colour tokens, and the known bugs from the first version. A review of 8,000 characters by the rules must take under 300 ms.
+
+## Not tested
+
+- Firefox, Safari and real phones.
+- A screen reader used by a person. The checks above are automatic.
+- Real client messages, and real users: [USER_TESTING.md](USER_TESTING.md) is a script that has not been used yet.
+- Live Gemini answers.

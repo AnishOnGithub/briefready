@@ -2,64 +2,90 @@
 
 **Paste a client's project request. See what it confirms, what it leaves vague and what it leaves out, before you quote.**
 
-BriefReady labels every point in a request as **Confirmed**, **Unclear** or **Missing**, ties each one to the exact words it came from, and turns the result into a draft brief, a deliverables checklist and a short, prioritised list of questions to send the client.
+BriefReady is for freelancers and small studios. It labels every point in a request as **Confirmed**, **Unclear** or **Missing**, ties each one to the client's exact words, and turns the result into a draft brief, a checklist and a short list of questions to send back. Once the brief is agreed, it checks every new message for changes in scope.
 
-- **Live app:** https://briefready-jet.vercel.app
-- **Eval results:** [docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md)
-- **How it works:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+**Live app:** https://briefready-jet.vercel.app
 
-![Review screen: the request with highlights on the left, labelled points on the right](docs/screenshots/review.png)
+![The review: the conversation with highlights, the points it contains, and the draft brief](docs/screenshots/review.png)
 
-| Client questions with priorities and "Copy as message" | Phone, dark mode |
+| Scope alerts after an agreement | Phone |
 |---|---|
-| ![Questions tab](docs/screenshots/questions.png) | <img src="docs/screenshots/mobile-dark.png" alt="Mobile review in dark mode" width="260"> |
+| ![Alerts for an added shop, a possible gallery, a removed form and an earlier deadline](docs/screenshots/alerts-dark.png) | <img src="docs/screenshots/phone-review.png" alt="The review on a phone" width="240"> |
 
-## Use it in 30 seconds
+## Try it in 60 seconds
 
-1. Paste a client's message into the box, or click one of the three **samples**.
-2. Press **Analyse request** (or **Ctrl/⌘ + Enter**).
-3. Read the review. Hover a point to see its words in the request; click a highlight to jump to its point.
-4. Fix anything you disagree with: change a label, edit or delete a point, or **Add point**. Your changes only affect your own copy in this tab. A changed point is marked "Edited by you · was missing" with a **Reset** button, and anything you confirm yourself appears in the brief as "(confirmed by you)", so it is never passed off as the client's words.
-5. Use the tabs at the bottom: **Draft brief**, **Deliverables checklist**, **Client questions**. Copy as plain text or Markdown, download a `.md`, or print to PDF. **Copy as message** turns the questions into an email (Friendly or Formal).
-6. When the client answers, paste the reply under **Client replied?** and merge it. Points it settles move to Confirmed, marked "from client reply".
+1. Open the app and click the sample **WhatsApp conversation**. The messages are split for you: check who wrote what.
+2. Press **Analyse conversation**. Hover a point to see its words on the left. The deadline shows how it changed: "ASAP" → "1 March 2027" → "15 March 2027".
+3. Open **Questions** and press **Copy as message**.
+4. Press **Mark brief as agreed**.
+5. Paste this under **New client message?** and press **Check for scope changes**:
 
-Press **?** for keyboard shortcuts.
+   > Looks great! Can you also add an online shop? And we now need it by 1 March 2027.
 
-## The three improvements
+6. **Alerts** shows an added feature and an earlier deadline. Press **Copy change-request note**.
 
-Each one is visible in the UI and measured by `npm run eval` ([results](docs/EVAL_RESULTS.md)).
+Everything the app can do is in [docs/FEATURES.md](docs/FEATURES.md).
 
-| | What it does | Where you see it | How it is measured |
+## Free and Pro
+
+The plans are a demo. **Everything is open during the preview, no payment is taken and there is no card form.**
+
+| | Free | Pro | Team |
 |---|---|---|---|
-| **1. Quote grounding** | Every point must quote the request. Quotes are checked in code (exact match, then a normalised match that ignores case, curly quotes, dashes and spacing) and stored as character offsets. A point whose quote is not found becomes **Unclear** with a "Quote not found, please check" badge; a point with no quote is dropped. | Highlights in the request, "N of N quotes verified" under the readiness meter, the badge on downgraded points. | Confirmed points without a matching quote: **0** in every review the eval runs, including a hand-written answer that invents 4 quotes. The eval fails above 0. |
-| **2. Project-type checklists** | The request is classified as website, mobile app, web app, design/branding, content or other (rules first, model as tie-breaker). Each type has a checklist of what a quote needs; anything not covered becomes **Missing**. | The **Project type** dropdown (changing it re-runs the checklist), points tagged "Checklist". | Each checklist topic is compared with a hand label, on 46 written requests. A third of the newer ones are held back from tuning and reported apart. |
-| **3. Client questions** | 5 to 8 questions, P1 (needed to quote) to P3 (nice to know), at most 20 words each, each linked to the points it resolves. | The **Client questions** tab, "resolves …" links, Friendly/Formal **Copy as message**. | Count ≤ 8, every question ≤ 20 words, every open P1/P2 point covered, sorted by priority: the eval fails on any fault. |
+| Quick check by rules, brief, checklist, questions, copy, export | ✓ | ✓ | ✓ |
+| AI review and "Check this" flags | 3 per day | Unlimited | Unlimited |
+| Conversation analysis, scope alerts, change notes | – | ✓ | ✓ |
+| Shared checklists, team briefs, seats | – | – | Roadmap |
 
-The model answers used by the eval are **hand-written** in the exact JSON shape a model must return; no model produced them. Real answers recorded with `npm run eval -- --record` are kept apart, in `tests/fixtures/recorded-live/`.
+The daily count lives in the browser, and the **Preview access** switch lifts it. Prices and reasoning: [docs/BUSINESS_MODEL.md](docs/BUSINESS_MODEL.md).
 
-## Setup
+## Run it yourself
 
-Requires Node.js 20 or later.
-
-```bash
-npm install
-```
+You need **Node.js 22.12 or later** (22 or 24).
 
 ```bash
-cp .env.example .env.local
+git clone https://github.com/AnishOnGithub/briefready.git
 ```
 
-Get a free Gemini key at https://aistudio.google.com/apikey and put it in `.env.local`:
-
+```bash
+cd briefready
 ```
-GEMINI_API_KEY=your-key
+
+```bash
+npm ci
 ```
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-based only** when no key is set. Without a key everything still works; every review is then the rule-based one.
+Open http://localhost:3000. Without a key the quick check works in full and the AI review is switched off.
+
+To turn on the AI review, get a free Gemini key at https://aistudio.google.com/apikey, then:
+
+```bash
+cp .env.example .env.local
+```
+
+Put the key in `.env.local` as `GEMINI_API_KEY=your-key` and restart `npm run dev`. The footer then says **AI ready (Gemini)**.
+
+### Check it
+
+```bash
+npm run check
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm run e2e
+```
+
+```bash
+npm run eval
+```
 
 ### Settings
 
@@ -78,7 +104,7 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 ### Deploy to Vercel
 
 1. Push the repository to GitHub and import it in Vercel (framework: Next.js, no settings to change).
-2. In **Project → Settings → Environment Variables**, add `AI_PROVIDER` and `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`).
+2. In **Project → Settings → Environment Variables**, add `AI_PROVIDER` = `gemini` and `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`).
 3. Deploy, then open `/api/health` on the deployed URL: it should say `"aiConfigured":true,"provider":"gemini"`.
 
 ## Scripts
@@ -89,11 +115,22 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 | `npm run build` / `npm start` | Production build and server |
 | `npm run typecheck` | Next.js route types, then `tsc --noEmit` (strict) |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest: unit tests and API route tests (the model is mocked) |
-| `npm run check` | typecheck + lint + test (run before every commit) |
-| `npm run e2e` | Playwright: the core flow, edits surviving re-analysis, and the fallbacks when AI is not available |
-| `npm run eval` | Scores the rules on every labelled request, tests the guards with 16 hand-written answers, scores any saved live answers, and writes `docs/EVAL_RESULTS.md`. No network |
-| `npm run eval -- --record` | Asks the configured AI for every fixture and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
+| `npm test` | Vitest: unit and API route tests. The AI is mocked |
+| `npm run check` | typecheck + lint + test |
+| `npm run e2e` | Playwright: every main flow, every failure, and accessibility in both themes. Builds the app first. The AI is mocked |
+| `npm run eval` | Scores the rules and scope alerts on the labelled data and writes `docs/EVAL_RESULTS.md`. No network |
+| `npm run eval -- --record` | Asks the configured AI for every labelled request and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
+
+## How good is it?
+
+From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
+
+- **Confirmed points without a matching quote: 0.** The eval fails if there is one.
+- **Rules:** the right label for 97% of topics overall, 93% on requests held back from tuning.
+- **Scope alerts:** on six conversations written after the rules, the first run got 5 of 8 changes right, with one false alarm. Those misses have been fixed since.
+- **AI review: not measured yet.** That needs live answers from a Gemini key.
+
+All test data was written for this project, so real messages will score lower.
 
 ## How it behaves when things go wrong
 
@@ -101,41 +138,47 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 |---|---|
 | The free-tier limit is reached (429) | One wait if Google says how long and it fits the time budget, then the rule-based review with "AI is busy right now (free tier limit), showing the rule-based review." and **Retry** |
 | The AI times out, errors, refuses or returns invalid output twice | The rule-based review with a banner and **Retry** |
-| No API key on the server | The rule-based review; the footer says "Rule-based only" |
+| No API key on the server | "Full AI review" is off with the reason; the quick check is selected. The footer says "Rule-based only" |
 | The visitor is in the EEA, the UK or Switzerland and Gemini runs on the free tier | The rule-based review; nothing is sent to Google |
-| Request empty or over 8,000 characters | Inline message; nothing is sent |
+| Empty input, a message over 8,000 characters, or a conversation over 40 messages or 20,000 characters | The button is off and a line says why; nothing is sent |
 | Rate limit (10 requests a minute) | "Too many analyses in a row", with **Retry** |
 | No response in 45 s, or you press **Cancel** | Timeout or cancelled message with **Retry** |
-| Offline | Offline message with **Retry** |
+| Server error, or offline | A message with **Retry** and **Use the quick check**, which needs no connection |
 | The server's response fails validation in the browser | The rule-based review, built in the browser |
 
 ## Privacy
 
-- **AI review:** the text is sent to Google's Gemini API. On the free tier, Google uses submitted text and answers to improve its products, and human reviewers may read them; [Google's terms](https://ai.google.dev/gemini-api/terms) say not to submit sensitive, confidential or personal information. On the paid tier Google does not use them to improve its products and logs them for a limited time to detect misuse. The app shows this above the input.
+- **Quick check:** runs in the browser. The text is not sent anywhere.
+- **AI review:** the text is sent to Google's Gemini API. On the free tier, Google uses submitted text and answers to improve its products, and human reviewers may read them; [Google's terms](https://ai.google.dev/gemini-api/terms) say not to submit sensitive, confidential or personal information. On the paid tier Google does not use them to improve its products and logs them for a limited time to detect misuse. The app shows this under the input.
 - **Regions:** the same terms allow only the paid tier for visitors in the EEA, the UK and Switzerland. On the free tier those visitors get the rule-based review, decided from the country Vercel reports for the request. The terms also limit the API to business use by people aged 18 or over.
 - **Masking is on by default:** emails and phone numbers become `[email hidden]` / `[phone hidden]` in the browser, before the text leaves it. Names and other details are not masked.
 - **On our server:** no database, accounts or analytics. Request text is never logged, only lengths, timings, modes and error codes. An AI answer stays in the server's memory for about ten minutes, keyed by a hash of the input, so repeating an analysis does not spend quota; that answer contains quotes from the text.
+- The daily count of AI reviews, the Preview access switch and the chosen kind of review are kept in this browser's `localStorage`. They hold no text.
+- Scope alerts, versions and change-request notes are made in the browser. Nothing about them is sent.
 - Your work is kept in this browser tab's `sessionStorage` so a reload does not lose it. **Clear everything** removes it.
 - All request and model text is rendered as text, never as HTML.
 - The API key is read only on the server and is never sent to the browser.
 
-## Known limitations
+## More
 
-- **English only.** The vague-word list, date parsing and checklists are written for English (UK date order).
-- **One request at a time**, no saved projects or history beyond the current tab.
-- **AI quality depends on the provider.** The quote check guarantees nothing is Confirmed without a matching quote; it cannot guarantee the model notices everything, or labels every quoted point correctly.
-- **Quote grounding cannot catch an injected fact that is really in the text.** If a pasted request contains "budget £50,000", that is a real quote. Instructions inside the request are treated as data and ignored, but you should still read the request yourself.
-- **The AI review has not been measured yet** unless `docs/EVAL_RESULTS.md` has a live section. The rule-based scores use requests and labels written by the author of the app, so they are optimistic.
-- **The rate limit is per server instance.** On Vercel each instance keeps its own in-memory count, so it is a guard against accidents, not abuse protection.
-- **A model call that takes the full 35 seconds leaves no time to retry** within the request budget; the app falls back to the rule-based review.
-- **The rule-based review is cautious.** It marks topics it can see mentioned as Unclear rather than claiming they are confirmed.
-- **The answer cache is per server instance**, like the rate limit.
+| | |
+|---|---|
+| [Features](docs/FEATURES.md) | What each part does and where to click |
+| [Architecture](docs/ARCHITECTURE.md) | How it works and why it is built this way |
+| [Eval results](docs/EVAL_RESULTS.md) | Accuracy, measured |
+| [Testing](docs/TESTING.md) | What is tested, and the last full run |
+| [Design](docs/DESIGN.md) | The design system, before and after |
+| [Changes](docs/CHANGES.md) | What changed since the first version |
+| [Responsible design](docs/RESPONSIBLE_DESIGN.md) | Privacy, honesty and misuse |
+| [Limitations](docs/LIMITATIONS.md) | What it cannot do |
+| [Business model](docs/BUSINESS_MODEL.md) · [Roadmap](docs/ROADMAP.md) | Where it could go |
+| [User testing script](docs/USER_TESTING.md) | For testing it with real people |
 
 ## Disclosures
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 16 request fixtures, their labels and the model answers in `tests/fixtures/recorded/` were written by hand, not produced by a model.
+**Hand-written test data.** The 46 requests and 21 conversations in `tests/fixtures/`, their labels, and the 16 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 
@@ -153,7 +196,7 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 | Zod 4 | Validation at every boundary (request body, model output, API response, session storage) |
 | chrono-node | Date extraction |
 | lucide-react | Icons |
-| radix-ui | Accessible behaviour for dialogs, menus, tabs, tooltips and segmented controls |
+| radix-ui | Accessible behaviour for dialogs, menus, tabs, tooltips, switches and choices |
 | Vitest, Playwright, @axe-core/playwright, tsx | Tests, end-to-end tests, accessibility checks, eval script |
 | ESLint with eslint-config-next | Lint |
 

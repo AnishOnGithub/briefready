@@ -1,0 +1,31 @@
+# Limitations
+
+## Quality
+
+- **The AI review has not been measured yet,** unless [EVAL_RESULTS.md](EVAL_RESULTS.md) has a live section. "Check this" flags have only been tested with hand-written answers.
+- **All test data was written for this project,** and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
+- **The quick check misses unusual wording.** It says Missing or Unclear when it is not sure.
+- **Scope alerts come from rules alone.** They cover added and removed features and changes to the deadline, budget, page count and platforms. A change of tone, content or responsibility raises no alert. Read the message as well.
+- **An invented fact that is in the text passes the quote check.** The app cannot know that a client did not mean what they wrote.
+
+## Language
+
+- English, with day-first dates (`03/04/27` is 3 April). A few common Hinglish phrases are understood. Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
+
+## Conversations
+
+- Up to 40 messages and 20,000 characters.
+- Who wrote what is a guess for WhatsApp and email. Check it before analysing.
+- Images, voice notes and attachments are not read.
+- An email chain with interleaved replies, or an unusual quoting style, may need splitting by hand.
+
+## Limits of the app
+
+- **One project at a time, in one tab.** Closing the tab loses the review, the versions and the alerts. Copy or export what you want to keep.
+- "Agreed" is your own note. The client does not sign anything.
+- **Names are not masked,** only emails and phone numbers.
+- The plan limit is a count in the browser and is easy to reset. It is a demo.
+- The limit of 10 requests a minute and the answer cache live in each server instance, so they protect against accidents, not abuse.
+- The free Gemini tier has its own limits. When they are reached, reviews are rule-based until they reset.
+- An AI call that takes the full 35 seconds leaves no time for a second try.
+- Print was checked in Chromium only, and the automated browser tests run in Chromium only.
