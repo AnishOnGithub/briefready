@@ -35,7 +35,7 @@ Each one is visible in the UI and measured by `npm run eval` ([results](docs/EVA
 | **2. Project-type checklists** | The request is classified as website, mobile app, web app, design/branding, content or other (rules first, model as tie-breaker). Each type has a checklist of what a quote needs; anything not covered becomes **Missing**. | The **Project type** dropdown (changing it re-runs the checklist), points tagged "Checklist". | Recall of hand-labelled gaps per request and overall: **97%** with the checklist vs 39% from the model output alone. |
 | **3. Client questions** | 5 to 8 questions, P1 (needed to quote) to P3 (nice to know), at most 20 words each, each linked to the points it resolves. | The **Client questions** tab, "resolves …" links, Friendly/Formal **Copy as message**. | Count ≤ 8, every question ≤ 20 words, every open P1/P2 point covered, sorted by priority: **16/16** fixtures pass. |
 
-The model responses used by the eval are **hand-written** in the model's exact JSON format, because no API key was available while building; see the note at the top of [EVAL_RESULTS.md](docs/EVAL_RESULTS.md). Run `npm run eval -- --record` with a key to replace them with real responses.
+The model answers used by the eval are **hand-written** in the exact JSON shape a model must return; no model produced them. Real answers recorded with `npm run eval -- --record` are kept apart, in `tests/fixtures/recorded-live/`.
 
 ## Setup
 
@@ -49,26 +49,37 @@ npm install
 cp .env.example .env.local
 ```
 
-Put your Anthropic API key in `.env.local`:
+Get a free Gemini key at https://aistudio.google.com/apikey and put it in `.env.local`:
 
 ```
-ANTHROPIC_API_KEY=sk-ant-...
-ANTHROPIC_MODEL=claude-sonnet-5-5   # optional, this is the default
+GEMINI_API_KEY=your-key
 ```
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-based only** when no key is set. Without a key everything still works; every review is then the rule-based one.
 
-**Without a key** the app runs in demo mode: the three samples show a pre-computed analysis, and any other text gets the rule-based review. The footer shows which mode you are in (`GET /api/health`).
+### Settings
+
+| Variable | Default | What it does |
+|---|---|---|
+| `AI_PROVIDER` | `gemini` | `gemini` or `anthropic`. Any other value means rule-based only |
+| `GEMINI_API_KEY` | none | Your Gemini key |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Any Gemini model that returns text |
+| `GEMINI_PAID_TIER` | `false` | Set to `true` only if the key's Google Cloud project has billing on (see [Privacy](#privacy)) |
+| `ANTHROPIC_API_KEY` | none | Needed only with `AI_PROVIDER=anthropic` |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | |
+| `EVAL_RPM` | `5` | Requests per minute for `npm run eval -- --record` |
+
+**To switch provider**, set `AI_PROVIDER` and that provider's key, then restart (or redeploy). Nothing else changes.
 
 ### Deploy to Vercel
 
 1. Push the repository to GitHub and import it in Vercel (framework: Next.js, no settings to change).
-2. In **Project → Settings → Environment Variables**, add `ANTHROPIC_API_KEY` (and optionally `ANTHROPIC_MODEL`).
-3. Deploy, then open `/api/health` on the deployed URL: it should say `"aiConfigured": true`.
+2. In **Project → Settings → Environment Variables**, add `AI_PROVIDER` and `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`).
+3. Deploy, then open `/api/health` on the deployed URL: it should say `"aiConfigured":true,"provider":"gemini"`.
 
 ## Scripts
 
@@ -76,19 +87,22 @@ Open http://localhost:3000.
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build and server |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
+| `npm run typecheck` | Next.js route types, then `tsc --noEmit` (strict) |
 | `npm run lint` | ESLint |
 | `npm test` | Vitest: unit tests and API route tests (the model is mocked) |
 | `npm run check` | typecheck + lint + test (run before every commit) |
-| `npm run e2e` | Playwright: paste → analyse (mocked API) → edit → change label → copy brief, asserting the clipboard holds "To be confirmed" |
-| `npm run eval` | Runs the 16 fixtures through the real pipeline and writes `docs/EVAL_RESULTS.md`. `--record` saves live model responses (needs a key); `--offline` forces recorded responses |
+| `npm run e2e` | Playwright: the core flow, edits surviving re-analysis, and the fallbacks when AI is not available |
+| `npm run eval` | Runs the 16 fixtures through the real pipeline with the hand-written answers and writes `docs/EVAL_RESULTS.md`. No network |
+| `npm run eval -- --record` | Asks the configured AI for every fixture and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
 
 ## How it behaves when things go wrong
 
 | Situation | What you see |
 |---|---|
-| The model times out, errors, refuses or returns invalid output twice | The rule-based review, with the banner "AI analysis unavailable, showing rule-based review." and **Retry** |
-| No API key on the server | Demo mode (pre-computed samples, rule-based review for other text) |
+| The free-tier limit is reached (429) | One wait if Google says how long and it fits the time budget, then the rule-based review with "AI is busy right now (free tier limit), showing the rule-based review." and **Retry** |
+| The AI times out, errors, refuses or returns invalid output twice | The rule-based review with a banner and **Retry** |
+| No API key on the server | The rule-based review; the footer says "Rule-based only" |
+| The visitor is in the EEA, the UK or Switzerland and Gemini runs on the free tier | The rule-based review; nothing is sent to Google |
 | Request empty or over 8,000 characters | Inline message; nothing is sent |
 | Rate limit (10 requests a minute) | "Too many analyses in a row", with **Retry** |
 | No response in 45 s, or you press **Cancel** | Timeout or cancelled message with **Retry** |
@@ -97,10 +111,10 @@ Open http://localhost:3000.
 
 ## Privacy
 
-- Nothing is stored on the server. There is no database, no accounts and no analytics.
-- Request text is never logged; the server logs only lengths, timings, modes and error codes.
-- With an API key, the request is sent to Anthropic's API for analysis.
-- **Mask emails & phone numbers before sending** replaces them with `[email hidden]` / `[phone hidden]` in the browser before the request leaves it.
+- **AI review:** the text is sent to Google's Gemini API. On the free tier, Google uses submitted text and answers to improve its products, and human reviewers may read them; [Google's terms](https://ai.google.dev/gemini-api/terms) say not to submit sensitive, confidential or personal information. On the paid tier Google does not use them to improve its products and logs them for a limited time to detect misuse. The app shows this above the input.
+- **Regions:** the same terms allow only the paid tier for visitors in the EEA, the UK and Switzerland. On the free tier those visitors get the rule-based review, decided from the country Vercel reports for the request. The terms also limit the API to business use by people aged 18 or over.
+- **Masking is on by default:** emails and phone numbers become `[email hidden]` / `[phone hidden]` in the browser, before the text leaves it. Names and other details are not masked.
+- **On our server:** no database, accounts or analytics. Request text is never logged, only lengths, timings, modes and error codes. An AI answer stays in the server's memory for about ten minutes, keyed by a hash of the input, so repeating an analysis does not spend quota; that answer contains quotes from the text.
 - Your work is kept in this browser tab's `sessionStorage` so a reload does not lose it. **Clear everything** removes it.
 - All request and model text is rendered as text, never as HTML.
 - The API key is read only on the server and is never sent to the browser.
@@ -110,23 +124,23 @@ Open http://localhost:3000.
 - **English only.** The vague-word list, date parsing and checklists are written for English (UK date order).
 - **One request at a time**, no saved projects or history beyond the current tab.
 - **AI quality depends on the provider.** The quote check guarantees nothing is Confirmed without a matching quote; it cannot guarantee the model notices everything, or labels every quoted point correctly.
-- **Quote grounding cannot catch an injected fact that is really in the text.** If a pasted request contains "budget £50,000", that is a real quote. Instructions inside the request are treated as data and ignored, but a judge reading the review should still read the request.
+- **Quote grounding cannot catch an injected fact that is really in the text.** If a pasted request contains "budget £50,000", that is a real quote. Instructions inside the request are treated as data and ignored, but you should still read the request yourself.
 - **The eval's model responses are hand-written**, so the "model alone" baseline reflects those, not a real model. Gap recall is measured against labels written by the same person who wrote the checklists, so it is optimistic.
 - **The rate limit is per server instance.** On Vercel each instance keeps its own in-memory count, so it is a guard against accidents, not abuse protection.
 - **A model call that takes the full 35 seconds leaves no time to retry** within the request budget; the app falls back to the rule-based review.
-- **Demo mode covers only the three samples.** Other text gets the rule-based review, which is cautious: it marks topics it can see mentioned as Unclear rather than claiming they are confirmed.
-- **Reply merging without the model reads only dates and amounts** from the reply. With the model, the whole reply is analysed.
-- Re-analysing a reply keeps your edits to points that come back unchanged; points the model re-numbers are treated as new.
+- **The rule-based review is cautious.** It marks topics it can see mentioned as Unclear rather than claiming they are confirmed.
+- **The answer cache is per server instance**, like the rate limit.
 
 ## Disclosures
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 16 request fixtures, their labels, the recorded model responses in `tests/fixtures/recorded/` and the demo analyses in `lib/demo-data.ts` were written by hand, not produced by a model.
+**Hand-written test data.** The 16 request fixtures, their labels and the model answers in `tests/fixtures/recorded/` were written by hand, not produced by a model.
 
 **APIs and model**
 
-- Anthropic Messages API, via `@anthropic-ai/sdk`. Model from `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`. Uses structured output (Zod schema), low effort, and server-side refusal fallback.
+- **Google Gemini API** (default), over REST with plain `fetch` and no SDK. Model from `GEMINI_MODEL`, default `gemini-3.5-flash-lite`. Uses structured output with a JSON schema and the lowest thinking level the model accepts.
+- **Anthropic Messages API** (optional, `AI_PROVIDER=anthropic`), via `@anthropic-ai/sdk`. Model from `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`. Uses structured output (Zod schema), low effort, and server-side refusal fallback.
 
 **Libraries**
 
@@ -135,7 +149,7 @@ Open http://localhost:3000.
 | Next.js 16 (App Router), React 19 | App and API routes |
 | TypeScript (strict) | Language |
 | Tailwind CSS 4 | Styling |
-| @anthropic-ai/sdk | Model calls |
+| @anthropic-ai/sdk | Model calls when `AI_PROVIDER=anthropic` |
 | Zod 4 | Validation at every boundary (request body, model output, API response, session storage) |
 | chrono-node | Date extraction |
 | lucide-react | Icons |

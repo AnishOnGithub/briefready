@@ -1,6 +1,6 @@
 # Architecture
 
-BriefReady is one Next.js App Router app with two API routes. There is no database and nothing is kept on the server between requests.
+BriefReady is one Next.js App Router app with two API routes. There is no database. The server keeps recent AI answers in memory for about ten minutes and nothing else.
 
 ## Flow
 
@@ -17,15 +17,16 @@ flowchart TD
     RL --> V{Zod: body valid?}
     V -->|no| E400[400 invalid_request]
     V --> RULES[Rules first:<br/>vague-word lexicon, chrono-node dates,<br/>amounts, project-type signals]
-    RULES --> KEY{API key set?}
-    KEY -->|no| DEMO[Demo: pre-computed sample<br/>or rules only]
-    KEY -->|yes| M[Claude: structured output<br/>request wrapped as data in tags<br/>rule hints + 2 examples]
-    M -->|invalid output| RETRY[One retry with backoff,<br/>sending the validation error back]
+    RULES --> KEY{Key set, and allowed<br/>in this country?}
+    KEY -->|no| RO[rules_only]
+    KEY -->|yes| CACHE{Same input in<br/>the last 10 min?}
+    CACHE -->|yes| QC
+    CACHE -->|no| M[Provider: Gemini or Claude<br/>structured output, request wrapped as data<br/>rule hints + 2 examples]
+    M -->|invalid output, 429, 5xx| RETRY[One retry: sends the validation error back,<br/>or waits as long as the provider asks]
     RETRY --> M
-    M -->|timeout / error / refusal ×2| RO[rules_only]
+    M -->|still failing, or no time left| RO
     M --> ZOD[Zod: model output]
     ZOD --> QC[Quote check:<br/>exact, then normalised match,<br/>not found → Unclear, no quote → dropped]
-    DEMO --> QC
     RO --> QC
     QC --> NET[Safety net: stated dates, amounts<br/>and vague words the model missed,<br/>reply facts by rule]
     NET --> CL[Checklist merge for the project type:<br/>uncovered fields → Missing]
@@ -51,14 +52,16 @@ flowchart TD
 
 **The user's edits are the source of truth.** After analysis the browser holds the list of points. The brief, checklist, questions and readiness score are derived from that list on every change, so an edit or relabel is reflected everywhere at once.
 
-**Failure always ends in a review.** Model problems (timeout, rate limit, server error, invalid output twice, refusal) fall back to the rule-based review with a banner. With no key the app runs in demo mode. If the response fails validation in the browser, the browser builds the rule-based review itself.
+**Failure always ends in a review.** Model problems (timeout, rate limit, server error, invalid output twice, refusal) fall back to the rule-based review with a banner. With no key every review is rule-based. If the response fails validation in the browser, the browser builds the rule-based review itself.
 
-## Model call (`lib/anthropic.ts`)
+## Providers (`lib/ai/`)
 
-- `client.beta.messages.parse` with `output_config.format` set from the Zod schema and `effort: "low"`. Forced tool choice and `temperature` are not used because the default model rejects them.
-- Server-side refusal fallback is enabled (`fallbacks: "default"`), and a `refusal` stop reason is handled explicitly.
-- 35 s per attempt, 40 s total budget, at most 2 attempts. A retry is only made if enough budget is left; 429 waits longer. Authentication and permission errors are not retried.
-- The SDK's own retries are off, so the app controls the timing.
+- `provider.ts` picks the provider from `AI_PROVIDER` and decides whether this visitor may use it. An unknown value means rule-based only, so text never goes to a provider nobody chose.
+- `gemini.ts` calls `generateContent` over REST with plain `fetch`. The request follows Google's published API definition: `generationConfig.responseFormat.text` carries the JSON schema, built from the same Zod schema as everything else (`gemini-schema.ts`). Temperature is not sent because current models ignore it.
+- `anthropic.ts` uses the SDK, loaded only when it is chosen.
+- Adapters only translate requests, answers and errors. `call.ts` is shared: 35 s per attempt, 40 s in total, at most 2 attempts, Zod validation, one repair. A 429 waits as long as the provider asks if that fits the budget; a used-up daily quota, a bad key and a refusal are not retried.
+- `cache.ts` keeps up to 50 answers for about ten minutes, keyed by a hash of provider, model and prompt.
+- `region.ts` lists the countries where Google's terms require the paid tier.
 
 ## Prompt-injection handling (`lib/prompt.ts`)
 
@@ -71,8 +74,9 @@ flowchart TD
 | Path | Role |
 |---|---|
 | `app/api/analyze/route.ts` | Rate limit, body validation, error shape `{ error: { code, message } }`, log-safe logging |
-| `app/api/health/route.ts` | `{ ok, aiConfigured, model }` |
-| `lib/analyze.ts` | Chooses full / demo / rules_only and never throws for model problems |
+| `app/api/health/route.ts` | `{ ok, aiConfigured, provider, model }`, plus `tier: "paid"` or `unavailable: "region"` when they apply |
+| `lib/analyze.ts` | Chooses full or rules_only and never throws for model problems |
+| `lib/ai/`, `lib/config.ts` | AI providers, the shared model call, answer cache, regional rule, settings |
 | `lib/pipeline.ts` | Model output → quote check → safety net → checklist → questions → summary |
 | `lib/rules.ts`, `lib/vague-terms.ts`, `lib/dates.ts`, `lib/project-type.ts` | Rule layer |
 | `lib/quote-check.ts` | Exact and normalised quote matching with offsets |
@@ -83,4 +87,4 @@ flowchart TD
 | `lib/api-client.ts`, `lib/use-briefready.ts` | Browser fetch with timeout and error kinds; app state |
 | `components/` | UI |
 | `tests/unit`, `tests/route`, `tests/e2e` | Vitest unit and route tests, Playwright test |
-| `tests/fixtures`, `scripts/eval.ts` | 16 labelled requests, recorded responses and the eval |
+| `tests/fixtures`, `scripts/eval.ts`, `scripts/record.ts` | 16 labelled requests, hand-written answers, the eval, and the recorder for live answers |
