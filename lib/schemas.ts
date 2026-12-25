@@ -39,6 +39,12 @@ export const SpanSchema = z
   .object({ start: z.number().int().nonnegative(), end: z.number().int().nonnegative() })
   .refine((s) => s.end > s.start, { message: "span.end must be after span.start" });
 
+/** Why a person should look at a point first. Set by code, see lib/confidence.ts. */
+export const CheckSchema = z.object({
+  kind: z.enum(["hedged", "missed", "disagree", "loose_quote", "contradiction"]),
+  why: z.string().max(300),
+});
+
 export const ReviewItemSchema = z.object({
   id: z.string().min(1).max(64),
   category: CategorySchema,
@@ -65,6 +71,9 @@ export const ReviewItemSchema = z.object({
   feature: z.string().max(40).optional(),
   /** Set by code: the point only reports a vague word. Worth asking about, but it does not block pricing alone. */
   vague: z.boolean().optional(),
+  check: CheckSchema.optional(),
+  /** Set in the browser when the user says a flagged point is right. */
+  checkDone: z.boolean().optional(),
 });
 
 /** What is remembered about a point the user deleted, so a new analysis does not bring it back. */

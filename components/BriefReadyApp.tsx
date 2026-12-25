@@ -4,6 +4,7 @@ import { Eraser, PencilLine } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { briefToText } from "@/lib/brief";
 import { copyText } from "@/lib/clipboard";
+import { needsCheck } from "@/lib/confidence";
 import { useBriefReady } from "@/lib/use-briefready";
 import { useHealth } from "@/lib/use-health";
 import { AnalysisProgress } from "./AnalysisProgress";
@@ -34,6 +35,7 @@ export function BriefReadyApp() {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [howOpen, setHowOpen] = useState(false);
   const [outTab, setOutTab] = useState<OutputTab>("brief");
+  const [checkFirst, setCheckFirst] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab>("review");
 
   const loading = s.status.kind === "loading";
@@ -68,6 +70,12 @@ export function BriefReadyApp() {
     },
     [s],
   );
+
+  const showChecks = () => {
+    setCheckFirst(true);
+    const first = s.items.find(needsCheck);
+    if (first) selectItem(first.id);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -188,7 +196,7 @@ export function BriefReadyApp() {
               </div>
 
               <div className={`${mobileTab === "review" ? "block" : "hidden"} lg:block`}>
-                <ReadinessMeter readiness={s.readiness} meta={s.result.meta} hasReply={Boolean(s.analysedReply)} projectType={s.projectType} onProjectTypeChange={s.setProjectType} />
+                <ReadinessMeter readiness={s.readiness} meta={s.result.meta} hasReply={Boolean(s.analysedReply)} projectType={s.projectType} onProjectTypeChange={s.setProjectType} onShowChecks={showChecks} />
                 <div className="mt-5">
                   <ReviewPane
                     items={s.items}
@@ -198,6 +206,9 @@ export function BriefReadyApp() {
                     updateItem={s.updateItem}
                     deleteItem={s.deleteItem}
                     resetItem={s.resetItem}
+                    confirmCheck={s.confirmCheck}
+                    checkFirst={checkFirst}
+                    setCheckFirst={setCheckFirst}
                     addItem={s.addItem}
                     onToast={show}
                   />

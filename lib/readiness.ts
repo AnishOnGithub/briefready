@@ -1,3 +1,4 @@
+import { needsCheck } from "./confidence";
 import { priorityOf } from "./questions";
 import type { ProjectType, ReviewItem } from "./types";
 
@@ -12,6 +13,8 @@ export interface Readiness {
   blockers: number;
   /** Open items needed before work starts (P2) */
   beforeStart: number;
+  /** Points flagged "Check this" that the user has not looked at. */
+  toCheck: number;
   verdict: string;
   /** Plain-language version for the summary card */
   headline: string;
@@ -29,14 +32,15 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
   const open = items.filter((i) => i.label !== "confirmed");
   const blockers = open.filter((i) => priorityOf(i, type) === 1).length;
   const beforeStart = open.filter((i) => priorityOf(i, type) === 2).length;
+  const toCheck = items.filter(needsCheck).length;
   const percent = total === 0 ? 0 : Math.round((confirmed / total) * 100);
 
   if (total === 0) {
-    return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Nothing to review yet", headline: "Nothing to review yet", detail: "Add a point to get started.", level: "empty" };
+    return { confirmed, unclear, missing, total, percent, blockers, beforeStart, toCheck, verdict: "Nothing to review yet", headline: "Nothing to review yet", detail: "Add a point to get started.", level: "empty" };
   }
   if (blockers > 0) {
     return {
-      confirmed, unclear, missing, total, percent, blockers, beforeStart,
+      confirmed, unclear, missing, total, percent, blockers, beforeStart, toCheck,
       verdict: `Not ready to quote: ${plural(blockers, "decision blocks", "decisions block")} pricing`,
       headline: "Not ready to quote yet",
       detail: `${blockers === 1 ? "1 point needs" : `${blockers} points need`} an answer before you can price this. ${blockers === 1 ? "It is" : "They are"} tagged “Blocks quote” below.`,
@@ -45,7 +49,7 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
   }
   if (open.length > 0) {
     return {
-      confirmed, unclear, missing, total, percent, blockers, beforeStart,
+      confirmed, unclear, missing, total, percent, blockers, beforeStart, toCheck,
       verdict:
         beforeStart > 0
           ? `Ready to quote: settle ${plural(beforeStart, "detail", "details")} before starting`
@@ -58,5 +62,5 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
       level: "ready_to_quote",
     };
   }
-  return { confirmed, unclear, missing, total, percent, blockers, beforeStart, verdict: "Ready to start: every point is confirmed", headline: "Ready to start", detail: "Every point is confirmed.", level: "ready" };
+  return { confirmed, unclear, missing, total, percent, blockers, beforeStart, toCheck, verdict: "Ready to start: every point is confirmed", headline: "Ready to start", detail: "Every point is confirmed.", level: "ready" };
 }

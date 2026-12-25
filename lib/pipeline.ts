@@ -1,6 +1,7 @@
 import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
+import { flagItems } from "./confidence";
 import { assignStableIds } from "./ids";
 import { mergeChecklist } from "./merge";
 import { resolveProjectType } from "./project-type";
@@ -75,11 +76,13 @@ export function buildResult(input: BuildInput): AnalysisResult {
   let modelQuestions: ClientQuestion[] = [];
   let verifiedQuotes = 0;
   let totalQuotes = 0;
+  const modelQuotes = new Map<string, string>();
 
   if (modelOutput) {
     const converted = fromModelOutput(modelOutput, type, Boolean(sources.reply));
     modelQuestions = converted.questions;
     const checked = verifyQuotes(converted.items, sources);
+    for (const i of converted.items) if (i.quote) modelQuotes.set(i.id, i.quote);
     // Safety net: stated dates/amounts and vague words the model did not cover.
     const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(sources.request, rules.vague, type, checked.items)];
     const extrasChecked = verifyQuotes(extras, sources);
@@ -125,6 +128,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
   const stable = assignStableIds(items);
   modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
   items = mergeChecklist(stable.items, type);
+  if (modelOutput) items = flagItems({ items, sources, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;
 

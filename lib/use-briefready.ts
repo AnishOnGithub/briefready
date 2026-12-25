@@ -249,6 +249,8 @@ export function useBriefReady() {
     );
   }, []);
 
+  const confirmCheck = useCallback((id: string) => setItems((its) => its.map((i) => (i.id === id ? { ...i, checkDone: true } : i))), []);
+
   const deleteItem = useCallback((id: string) => {
     setItems((its) => {
       const it = its.find((i) => i.id === id);
@@ -306,7 +308,7 @@ export function useBriefReady() {
     // review
     items, projectType, setProjectType, updateItem, deleteItem, addItem, activeId, setActiveId,
     // outputs
-    questions, brief, checklist, readiness, replyDiff, announcement, resetItem,
+    questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
   };
 }
 

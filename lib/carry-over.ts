@@ -43,10 +43,13 @@ export interface CarryInput {
 
 export function carryOver({ previous, next, deleted, type, request, reply }: CarryInput): ReviewItem[] {
   const edited = previous.filter((p) => p.source !== "user" && p.changedFrom);
+  // "Looks right" holds for as long as the reason for the flag is the same.
+  const settledChecks = new Set(previous.filter((p) => p.checkDone).map((p) => `${p.id}|${p.check?.why}`));
   const claimed = new Set<string>();
 
   const items = next
     .filter((n) => !deleted.some((d) => samePoint(d, n)))
+    .map((n) => (n.check && settledChecks.has(`${n.id}|${n.check.why}`) ? { ...n, checkDone: true } : n))
     .map((n) => {
       const e = edited.find((p) => !claimed.has(p.id) && samePoint(p, n));
       if (!e) return n;

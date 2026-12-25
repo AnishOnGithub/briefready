@@ -1,0 +1,80 @@
+import { isSingleAnswer } from "./carry-over";
+import { isHedged } from "./features";
+import { isFirmAmount } from "./money";
+import { cleanQuote } from "./quote-check";
+import { rulesOnlyItems, type RuleOutput } from "./rules";
+import { detectVagueTerms } from "./vague-terms";
+import type { Check, ProjectType, ReviewItem, Sources } from "./types";
+
+/**
+ * "Check this": points of an AI review a person should look at first.
+ *
+ * The AI and the rules read the same text separately. Where they disagree, or where the AI's label
+ * does not fit the words it quotes, one of them is wrong, and only a person can say which.
+ * A flag never changes a label.
+ */
+
+/** What the rules make of a topic, leaving out passing mentions and single vague words. */
+function ruleReading(sources: Sources, rules: RuleOutput, type: ProjectType): ReviewItem[] {
+  return rulesOnlyItems(sources.request, rules, type).filter((i) => i.checklistField && !i.vague && !/^r-(field|deliverable)/.test(i.id));
+}
+
+const overlaps = (a: ReviewItem, b: ReviewItem) => Boolean(a.span && b.span && a.span.start < b.span.end && b.span.start < a.span.end);
+const short = (s: string) => (s.length > 60 ? `${s.slice(0, 57).trimEnd()}…` : s);
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+export interface FlagInput {
+  items: ReviewItem[];
+  sources: Sources;
+  rules: RuleOutput;
+  type: ProjectType;
+  /** The quotes exactly as the model wrote them, by item id, to see which needed forgiving to match. */
+  modelQuotes?: Map<string, string>;
+}
+
+export function flagItems({ items, sources, rules, type, modelQuotes }: FlagInput): ReviewItem[] {
+  const reading = ruleReading(sources, rules, type);
+
+  const check = (item: ReviewItem): Check | undefined => {
+    if (item.source === "user") return undefined;
+    const field = item.checklistField;
+
+    if (item.label === "missing") {
+      const found = field && reading.find((r) => r.checklistField === field);
+      return found ? { kind: "missed", why: `Marked Missing, but the rules found “${short(found.quote!)}” in the text.` } : undefined;
+    }
+
+    if (item.origin === "reply" && item.label === "confirmed" && isSingleAnswer(field)) {
+      const earlier = items.find((o) => o !== item && o.checklistField === field && o.label === "confirmed" && (o.origin ?? "request") === "request");
+      if (earlier && earlier.quote?.toLowerCase() !== item.quote?.toLowerCase()) return { kind: "contradiction", why: `The reply says “${short(item.quote ?? item.text)}”, the request said “${short(earlier.quote ?? earlier.text)}”.` };
+    }
+
+    if (item.source !== "model") return undefined;
+    const text = item.origin === "reply" ? (sources.reply ?? "") : sources.request;
+
+    if (item.label === "confirmed" && item.quote) {
+      const vague = detectVagueTerms(item.quote)[0];
+      if (vague) return { kind: "hedged", why: `Marked Confirmed, but the client’s words include “${vague.term}”.` };
+      if (item.span && isHedged(text, item.span)) return { kind: "hedged", why: "Marked Confirmed, but the client hedges in the same sentence." };
+    }
+
+    const twin = item.origin !== "reply" && reading.find((r) => r.checklistField === field && (overlaps(r, item) || isSingleAnswer(field)));
+    if (twin && twin.label !== item.label) {
+      if (item.label === "confirmed") return { kind: "disagree", why: `The rules read “${short(twin.quote!)}” as Unclear${twin.reason ? `: ${lower(twin.reason)}` : ""}.` };
+      const firm = field !== "budget" || rules.budgets.some((b) => b.raw === twin.quote && isFirmAmount(b));
+      if (firm) return { kind: "disagree", why: `The rules read “${short(twin.quote!)}” as a clear answer.` };
+    }
+
+    const asWritten = modelQuotes?.get(item.id);
+    if (item.quoteVerified && asWritten && cleanQuote(asWritten) !== item.quote) return { kind: "loose_quote", why: "The AI’s quote matched only after ignoring capitals, spacing or punctuation." };
+    return undefined;
+  };
+
+  return items.map((i) => {
+    const c = check(i);
+    return c ? { ...i, check: c } : i;
+  });
+}
+
+/** Flags the user has not dealt with yet: changing the point, or saying it is right, settles one. */
+export const needsCheck = (i: ReviewItem) => Boolean(i.check && !i.checkDone && !i.changedFrom);

@@ -16,6 +16,8 @@ export interface Pair {
   what: string;
   expected: Label;
   got: Label;
+  /** One of the points behind it says "Check this". */
+  flagged?: boolean;
 }
 export interface Score {
   id: string;
@@ -54,11 +56,14 @@ export function dateOf(item: ReviewItem): string | undefined {
 
 export function scoreFixture(f: Fixture, r: AnalysisResult, text = f.text): Score {
   const byField = (k: string) => r.items.filter((i) => i.checklistField === k);
-  const pairs = f.expected.map((e) => ({ what: e.fieldKey, expected: e.label, got: strongest(byField(e.fieldKey)) }));
+  const pairs = f.expected.map((e) => ({ what: e.fieldKey, expected: e.label, got: strongest(byField(e.fieldKey)), flagged: byField(e.fieldKey).some((i) => i.check) }));
 
   const isFeature = (i: ReviewItem) => i.label !== "missing" && i.quote && (FEATURE_FIELDS.has(i.checklistField ?? "") || (i.category === "features" && !i.checklistField && !i.vague));
   const points = r.items.filter(isFeature);
-  const features = f.features.map((e) => ({ what: e.quote, expected: e.label as Label, got: strongest(r.items.filter((i) => i.label !== "missing" && covers(text, e.quote, i.span))) }));
+  const features = f.features.map((e) => {
+    const hits = r.items.filter((i) => i.label !== "missing" && covers(text, e.quote, i.span));
+    return { what: e.quote, expected: e.label as Label, got: strongest(hits), flagged: hits.some((i) => i.check) };
+  });
   const extraFeatures = points.filter((p) => !f.features.some((e) => covers(text, e.quote, p.span))).map((p) => p.quote!);
 
   const score: Score = { id: f.id, typeOk: r.projectType === f.projectType, pairs, features, extraFeatures };
@@ -85,17 +90,21 @@ export interface Totals {
   budget: [number, number];
   date: [number, number];
   matrix: Record<Label, Record<Label, number>>;
+  /** Wrong labels that carry "Check this" / right labels that carry it. */
+  flaggedWrong: [number, number];
+  flaggedRight: [number, number];
 }
 
 export function total(scores: Score[]): Totals {
   const matrix = Object.fromEntries(LABELS.map((a) => [a, Object.fromEntries(LABELS.map((b) => [b, 0]))])) as Totals["matrix"];
-  const t: Totals = { n: scores.length, typeOk: 0, gaps: [0, 0], labels: [0, 0], features: [0, 0], featurePrecision: [0, 0], budget: [0, 0], date: [0, 0], matrix };
+  const t: Totals = { n: scores.length, typeOk: 0, gaps: [0, 0], labels: [0, 0], features: [0, 0], featurePrecision: [0, 0], budget: [0, 0], date: [0, 0], matrix, flaggedWrong: [0, 0], flaggedRight: [0, 0] };
   const add = (x: [number, number], ok: boolean) => {
     x[0] += Number(ok);
     x[1]++;
   };
   for (const s of scores) {
     t.typeOk += Number(s.typeOk);
+    for (const p of [...s.pairs, ...s.features]) add(p.expected === p.got ? t.flaggedRight : t.flaggedWrong, Boolean(p.flagged));
     for (const p of s.pairs) {
       matrix[p.expected][p.got]++;
       add(t.labels, p.expected === p.got);

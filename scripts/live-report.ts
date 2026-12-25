@@ -4,7 +4,7 @@ import { PRICES } from "../lib/ai/prices";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { Fixture } from "./fixtures";
 import type { Recording } from "./record";
-import { metricsTable, runFixture, type Run } from "./run";
+import { metricsTable, pct, runFixture, type Run } from "./run";
 import { LABELS, prf, total } from "./score";
 
 export interface LiveSet {
@@ -74,6 +74,7 @@ export function liveReport(sets: LiveSet[], rules: Run[]): string[] {
       ...LABELS.map((e) => `| **${e}** | ${LABELS.map((g) => t.matrix[e][g]).join(" | ")} |`),
       "",
       `- **Confirmed points without a matching quote:** ${s.runs.reduce((n, r) => n + r.run.ungrounded, 0)} (must be 0). The check moved ${s.runs.reduce((n, r) => n + r.run.result.items.filter((i) => i.downgraded).length, 0)} of the AI's Confirmed points down to Unclear.`,
+      `- **“Check this” flags:** on ${pct(t.flaggedWrong)} of the labels that are wrong (higher is better) and on ${pct(t.flaggedRight)} of the labels that are right (lower is better).`,
       `- **Time per request:** median ${(quantile(ms, 0.5) / 1000).toFixed(1)} s, 95th percentile ${(quantile(ms, 0.95) / 1000).toFixed(1)} s.`,
       costs.length ? `- **Cost per request at the paid rate:** $${(costs.reduce((a, b) => a + b, 0) / costs.length).toFixed(5)} on average (${PRICES[s.model].note}).` : "- **Cost per request:** no price or token counts for this model.",
       ...(s.stale ? [`- ${s.stale} saved answers were skipped: the request changed or the answer does not fit the schema.`] : []),

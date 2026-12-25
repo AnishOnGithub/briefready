@@ -3,7 +3,7 @@ import path from "node:path";
 import { z } from "zod";
 import { LabelSchema, ProjectTypeSchema } from "../lib/schemas";
 
-export const FIXTURES_DIR = path.resolve(import.meta.dirname, "../tests/fixtures");
+export const FIXTURES_DIR = path.resolve("tests/fixtures");
 /** All fixtures are read as if today were this day, so relative dates never change the results. */
 export const REF_TIME = Date.parse("2026-12-21T12:00:00Z");
 

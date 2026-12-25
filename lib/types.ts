@@ -3,6 +3,7 @@ import type {
   AnalysisResultSchema,
   AnalyzeRequestSchema,
   CategorySchema,
+  CheckSchema,
   ClientQuestionSchema,
   DeletedPointSchema,
   FallbackSchema,
@@ -25,6 +26,7 @@ export type Fallback = z.infer<typeof FallbackSchema>;
 export type Mode = z.infer<typeof ModeSchema>;
 export type Priority = 1 | 2 | 3;
 export type Span = z.infer<typeof SpanSchema>;
+export type Check = z.infer<typeof CheckSchema>;
 export type ReviewItem = z.infer<typeof ReviewItemSchema>;
 export type DeletedPoint = z.infer<typeof DeletedPointSchema>;
 export type ClientQuestion = z.infer<typeof ClientQuestionSchema>;

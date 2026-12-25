@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
+import { ScanSearch, ShieldCheck } from "lucide-react";
 import { PROJECT_TYPE_NAMES } from "@/lib/categories";
 import { PROJECT_TYPES } from "@/lib/schemas";
 import type { Readiness } from "@/lib/readiness";
@@ -14,6 +14,8 @@ interface Props {
   hasReply?: boolean;
   projectType: ProjectType;
   onProjectTypeChange: (t: ProjectType) => void;
+  /** Bring the flagged points to the top. */
+  onShowChecks: () => void;
 }
 
 /** What each label means, in the reader's terms. Shared with the review sections. */
@@ -23,7 +25,7 @@ export const LABEL_MEANING: Record<Label, { title: string; short: string; long: 
   confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client, or confirmed by you. These go into the draft brief." },
 };
 
-export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onProjectTypeChange }: Props) {
+export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onProjectTypeChange, onShowChecks }: Props) {
   const pct = (n: number) => (r.total === 0 ? 0 : (n / r.total) * 100);
   const tone = r.level === "not_ready" ? "text-missing" : r.level === "ready_to_quote" ? "text-unclear" : "text-confirmed";
   const counts: Record<Label, number> = { missing: r.missing, unclear: r.unclear, confirmed: r.confirmed };
@@ -69,6 +71,12 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
           );
         })}
       </ul>
+
+      {r.toCheck > 0 && (
+        <button type="button" onClick={onShowChecks} className="mt-3 flex items-center gap-1.5 rounded-control text-14 font-medium text-accent hover:underline">
+          <ScanSearch size={15} aria-hidden /> {r.toCheck === 1 ? "1 point to check" : `${r.toCheck} points to check`}
+        </button>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-13 text-muted">
         <p className="flex items-center gap-1.5">

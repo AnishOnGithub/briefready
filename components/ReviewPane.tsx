@@ -6,10 +6,12 @@ import { CATEGORY_NAMES, CATEGORY_ORDER, LABEL_NAMES } from "@/lib/categories";
 import { priorityOf } from "@/lib/questions";
 import { CATEGORIES, LABELS } from "@/lib/schemas";
 import type { Category, Label, ProjectType, ReviewItem } from "@/lib/types";
+import { needsCheck } from "@/lib/confidence";
+import { CheckBadge } from "./CheckBadge";
 import { LABEL_META } from "./LabelBadge";
 import { Badge } from "./ui/bits";
 import { Button, IconButton } from "./ui/button";
-import { Input, Select, Textarea } from "./ui/field";
+import { Checkbox, Input, Select, Textarea } from "./ui/field";
 import { Segmented } from "./ui/segmented";
 import { LABEL_MEANING } from "./ReadinessMeter";
 
@@ -21,6 +23,10 @@ interface Props {
   updateItem: (id: string, patch: Partial<Pick<ReviewItem, "text" | "label">>) => void;
   deleteItem: (id: string) => void;
   resetItem: (id: string) => void;
+  confirmCheck: (id: string) => void;
+  /** Flagged points at the top of each group. */
+  checkFirst: boolean;
+  setCheckFirst: (v: boolean) => void;
   addItem: (c: Category, l: Label, text: string) => string | null;
   onToast: (msg: string) => void;
 }
@@ -38,7 +44,7 @@ const SOURCE_TITLE: Record<ReviewItem["source"], string> = {
 };
 
 export function ReviewPane(props: Props) {
-  const { items, projectType } = props;
+  const { items, projectType, checkFirst, setCheckFirst } = props;
   const [groupBy, setGroupBy] = useState<GroupBy>("status");
   // Stagger the entrance only on the first render of a review, not for later edits.
   const [initial, setInitial] = useState(true);
@@ -50,6 +56,8 @@ export function ReviewPane(props: Props) {
   const nextDelay = () => (initial ? Math.min(index++ * 30, 600) : 0);
 
   const catRank = (c: Category) => CATEGORY_ORDER.indexOf(c);
+  const toCheck = items.filter(needsCheck).length;
+  const flaggedFirst = (a: ReviewItem, b: ReviewItem) => (checkFirst ? Number(needsCheck(b)) - Number(needsCheck(a)) : 0);
   const blocks = (i: ReviewItem) => i.label !== "confirmed" && priorityOf(i, projectType) === 1;
 
   return (
@@ -65,13 +73,19 @@ export function ReviewPane(props: Props) {
             { value: "topic", label: "By topic" },
           ]}
         />
+        {toCheck > 0 && (
+          <label className="flex w-full cursor-pointer items-center gap-2 text-13">
+            <Checkbox checked={checkFirst} onChange={(e) => setCheckFirst(e.target.checked)} />
+            Show points to check first
+          </label>
+        )}
       </div>
 
       {groupBy === "status"
         ? STATUS_ORDER.map((label) => {
             const inGroup = items
               .filter((i) => i.label === label)
-              .sort((a, b) => Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
+              .sort((a, b) => flaggedFirst(a, b) || Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
             const { Icon, text } = LABEL_META[label];
             return (
               <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-28 lg:scroll-mt-20">
@@ -97,7 +111,7 @@ export function ReviewPane(props: Props) {
             );
           })
         : CATEGORY_ORDER.map((cat) => {
-            const inCat = items.filter((i) => i.category === cat);
+            const inCat = items.filter((i) => i.category === cat).sort(flaggedFirst);
             return (
               <div key={cat} role="group" aria-labelledby={`cat-${cat}`}>
                 <div className="mb-3 flex items-baseline gap-2">
@@ -129,6 +143,7 @@ function ItemRow({
   updateItem,
   deleteItem,
   resetItem,
+  confirmCheck,
   onToast,
 }: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; delay: number }) {
   const [editing, setEditing] = useState(false);
@@ -227,6 +242,7 @@ function ItemRow({
             {blocksQuote && (
               <Badge tone="missing">Blocks quote</Badge>
             )}
+            {needsCheck(item) && <CheckBadge item={item} onConfirm={() => confirmCheck(item.id)} />}
           </p>
         )}
 
