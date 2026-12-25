@@ -85,7 +85,7 @@ export function BriefReadyApp() {
 
         {s.status.kind === "error" && (
           <div className={`mx-auto mb-6 max-w-4xl ${showReview ? "pt-6" : ""}`}>
-            <ErrorPanel error={s.status.error} onRetry={s.retry} onDismiss={s.dismissError} />
+            <ErrorPanel error={s.status.error} onRetry={() => s.retry()} onQuick={() => s.retry(true)} onDismiss={s.dismissError} />
           </div>
         )}
 

@@ -9,7 +9,7 @@ import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
 import { factItems, rulesOnlyItems, runRules, vagueItems, type RuleOutput } from "./rules";
-import { AnalysisResultSchema } from "./schemas";
+import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
 
 /**
@@ -53,6 +53,13 @@ export function fromModelOutput(
     resolves: q.resolves.map((r) => refToId.get(r)).filter((x): x is string => Boolean(x)),
   }));
   return { items, questions };
+}
+
+/** Keep the review readable and within its limit: what is missing always stays, the last extras go. */
+function capItems(items: ReviewItem[]): ReviewItem[] {
+  let extra = items.length - MAX_ITEMS;
+  if (extra <= 0) return items;
+  return items.reduceRight<ReviewItem[]>((kept, i) => (i.label !== "missing" && extra-- > 0 ? kept : [i, ...kept]), []);
 }
 
 export interface BuildInput {
@@ -130,7 +137,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
 
   const stable = assignStableIds(items);
   modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
-  items = mergeChecklist(stable.items, type);
+  items = capItems(mergeChecklist(stable.items, type));
   if (modelOutput) items = flagItems({ items, sources, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;
@@ -140,7 +147,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     summary: buildSummary(items, type),
     items,
     questions,
-    vagueTerms: rules.vague.map((v) => ({ term: v.term, span: v.span, why: v.why })),
+    vagueTerms: rules.vague.slice(0, MAX_VAGUE_TERMS).map((v) => ({ term: v.term, span: v.span, why: v.why })),
     meta: {
       mode: input.mode,
       model: input.model,

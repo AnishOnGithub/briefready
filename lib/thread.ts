@@ -146,7 +146,7 @@ export function parseThread(raw: string, meName?: string): ParsedThread {
     names,
     me,
     sure,
-    messages: written.map((r, i) => ({ id: `m${i + 1}`, author: me !== undefined && r.name === me ? "me" : "client", ...(r.timestamp ? { timestamp: r.timestamp } : {}), text: r.text, ...(r.name ? { name: r.name } : {}) })),
+    messages: written.map((r, i) => ({ id: `m${i + 1}`, author: me !== undefined && r.name === me ? "me" : "client", ...(r.timestamp ? { timestamp: r.timestamp.slice(0, 60) } : {}), text: r.text, ...(r.name ? { name: r.name.slice(0, 80) } : {}) })),
   };
 }
 

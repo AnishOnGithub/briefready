@@ -5,9 +5,7 @@ import { MAX_REQUEST_CHARS as MAX_CHARS } from "@/lib/schemas";
 import { PLACEHOLDER, THREAD_PLACEHOLDER } from "@/lib/samples";
 import { MAX_THREAD_CHARS, threadProblem, type ParsedMessage } from "@/lib/thread";
 import type { InputMode } from "@/lib/use-briefready";
-import type { HealthState } from "@/lib/use-health";
 import type { VagueTerm } from "@/lib/types";
-import { PrivacyNote } from "./PrivacyNote";
 import { ThreadInput } from "./ThreadInput";
 import { Kbd, ProChip } from "./ui/bits";
 import { Button } from "./ui/button";
@@ -28,8 +26,6 @@ interface Props {
   onAnalyse: () => void;
   redact: boolean;
   onRedactChange: (v: boolean) => void;
-  health: HealthState;
-  quick: boolean;
   vague: VagueTerm[];
 }
 
@@ -106,20 +102,21 @@ export function RequestInput(p: Props) {
         </p>
       )}
       {thread && p.messages.length > 0 && <ThreadInput messages={p.messages} setMessages={p.setMessages} />}
-      <div className="flex items-start justify-between gap-x-8">
-        <PrivacyNote id="privacy-note" health={p.health} quick={p.quick} />
-        <p className="hidden shrink-0 items-center gap-1 text-13 text-muted md:flex">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-13 text-muted">
+        <p className="md:min-h-5">
+          {!thread && words.length > 0 && (
+            <>
+              Vague so far: {words.slice(0, 6).join(", ")}
+              {words.length > 6 ? ` and ${words.length - 6} more` : ""}
+            </>
+          )}
+        </p>
+        <p className="hidden items-center gap-1 md:flex">
           <Kbd>Ctrl / ⌘</Kbd>
           <Kbd>Enter</Kbd>
           <span className="ml-1">to analyse</span>
         </p>
       </div>
-      {!thread && words.length > 0 && (
-        <p className="text-13 text-muted">
-          Vague so far: {words.slice(0, 6).join(", ")}
-          {words.length > 6 ? ` and ${words.length - 6} more` : ""}
-        </p>
-      )}
     </div>
   );
 }

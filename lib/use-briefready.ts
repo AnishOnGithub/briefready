@@ -93,6 +93,8 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
   const [announcement, setAnnouncement] = useState("");
   const [restored, setRestored] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  /** Set at once, unlike state: a second press in the same instant finds it. */
+  const busyRef = useRef(false);
 
   /* ---------- session safety: this tab only ---------- */
   const hydrate = useCallback((saved: SessionState | null) => {
@@ -158,7 +160,7 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
   };
 
   /** Runs the 4 real steps. Returns the new items, or null on failure. */
-  const run = useCallback(
+  const steps = useCallback(
     async (purpose: Purpose, job: Job, quick: boolean) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
@@ -206,6 +208,17 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     },
     [redact, result],
   );
+  const run = useCallback(
+    async (purpose: Purpose, job: Job, quick: boolean) => {
+      busyRef.current = true;
+      try {
+        return await steps(purpose, job, quick);
+      } finally {
+        busyRef.current = false;
+      }
+    },
+    [steps],
+  );
 
   const mask = useCallback((t: string) => (redact ? redactText(t).text : t), [redact]);
 
@@ -215,20 +228,20 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setAlerts([]);
   };
 
-  const analyse = useCallback(async () => {
-    if (status.kind === "loading") return;
+  const analyse = useCallback(async (forceQuick = false) => {
+    if (busyRef.current) return;
     let job: Job;
     if (inputMode === "conversation") {
       if (messages.length === 0 || threadProblem(messages)) return;
       const sent: Message[] = messages.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: mask(t) }));
       job = { text: threadSource(sent).text, messages: sent };
     } else {
-      if (!text.trim()) return;
+      if (!text.trim() || text.length > MAX_REQUEST_CHARS) return;
       job = { text: mask(text) };
     }
     // The user's changes follow the same request through an edit; another client's message starts fresh.
     const same = isSameRequest(analysedText, job.text);
-    const out = await run("analyse", job, plan === "quick" || (limitReached && !same));
+    const out = await run("analyse", job, forceQuick || plan === "quick" || (limitReached && !same));
     if (!out) return;
     if (!same && out.res.meta.mode === "full") onAiReview();
     const next = same ? carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: job.text }) : out.items;
@@ -246,12 +259,12 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setProjectTypeState(out.res.projectType);
     setStatus({ kind: "done" });
     announce(next);
-  }, [text, inputMode, messages, mask, run, status.kind, analysedText, items, deleted, plan, limitReached, onAiReview]);
+  }, [text, inputMode, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview]);
 
   /** The same texts once more, keeping the user's changes and any merged reply. */
-  const reanalyse = useCallback(async () => {
-    if (!analysedText || status.kind === "loading") return;
-    const out = await run("again", { text: analysedText, messages: analysedMessages, reply: analysedReply, projectType }, plan === "quick");
+  const reanalyse = useCallback(async (forceQuick = false) => {
+    if (!analysedText || busyRef.current) return;
+    const out = await run("again", { text: analysedText, messages: analysedMessages, reply: analysedReply, projectType }, forceQuick || plan === "quick");
     if (!out) return;
     const next = carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: analysedText, reply: analysedReply });
     setResult(out.res);
@@ -259,7 +272,7 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setProjectTypeState(out.res.projectType);
     setStatus({ kind: "done" });
     announce(next);
-  }, [analysedText, analysedMessages, analysedReply, projectType, run, items, deleted, status.kind, plan]);
+  }, [analysedText, analysedMessages, analysedReply, projectType, run, items, deleted, plan]);
 
   /** Read a pasted message, or several, as the continuation of what is already there. */
   const readMore = useCallback(
@@ -271,8 +284,8 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     [messages, mask],
   );
 
-  const mergeReply = useCallback(async () => {
-    if (!reply.trim() || !analysedText || status.kind === "loading") return;
+  const mergeReply = useCallback(async (forceQuick = false) => {
+    if (!reply.trim() || reply.length > MAX_REQUEST_CHARS || !analysedText || busyRef.current) return;
     const prev = items;
     const added = analysedMessages && readMore(reply, analysedMessages);
     const all = added && [...analysedMessages, ...added.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: t }))];
@@ -285,7 +298,7 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     }
     const sentReply = all ? undefined : mask(reply);
     const sentText = all ? threadSource(all).text : analysedText;
-    const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, plan === "quick");
+    const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, forceQuick || plan === "quick");
     if (!out) return;
     const merged = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
     const newIds = new Set(added?.map((m) => m.id));
@@ -310,7 +323,7 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, status.kind, plan]);
+  }, [reply, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, plan]);
 
   /* ---------- conversation input ---------- */
   const setThreadRaw = useCallback((raw: string, me?: string) => {
@@ -360,12 +373,13 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
-  const retry = useCallback(() => {
+  /** `quick`: finish the same step with the rules in this browser instead. */
+  const retry = useCallback((quick = false) => {
     // Repeat what did not work: from the banner, that is the review on screen.
     const purpose = status.kind === "error" ? status.purpose : "again";
-    if (purpose === "merge") void mergeReply();
-    else if (purpose === "again") void reanalyse();
-    else void analyse();
+    if (purpose === "merge") void mergeReply(quick);
+    else if (purpose === "again") void reanalyse(quick);
+    else void analyse(quick);
   }, [status, analyse, reanalyse, mergeReply]);
 
   const dismissError = useCallback(() => setStatus(result ? { kind: "done" } : { kind: "idle" }), [result]);

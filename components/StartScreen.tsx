@@ -1,19 +1,23 @@
 import { ArrowLeft } from "lucide-react";
 import type { ComponentProps } from "react";
+import type { HealthState } from "@/lib/use-health";
 import { SAMPLE_THREAD } from "@/lib/samples";
 import { HowItWorks } from "./HowItWorks";
 import { PlanChooser } from "./PlanChooser";
+import { PrivacyNote } from "./PrivacyNote";
 import { RequestInput } from "./RequestInput";
 import { SampleChips } from "./SampleChips";
 import { Button } from "./ui/button";
 
 interface Props extends ComponentProps<typeof RequestInput> {
+  health: HealthState;
+  quick: boolean;
   chooser: Omit<ComponentProps<typeof PlanChooser>, "health">;
   /** Set when there is an earlier review to go back to. */
   onBack?: () => void;
 }
 
-export function StartScreen({ onBack, chooser, ...input }: Props) {
+export function StartScreen({ onBack, chooser, health, quick, ...input }: Props) {
   return (
     <div className="mx-auto max-w-4xl">
       {onBack && (
@@ -25,7 +29,7 @@ export function StartScreen({ onBack, chooser, ...input }: Props) {
       <p className="mb-6 mt-2 max-w-2xl text-16 text-muted md:mt-3">
         Paste a client’s request. See what it confirms, what is unclear and what is missing, with the questions to send back.
       </p>
-      <PlanChooser {...chooser} health={input.health} />
+      <PlanChooser {...chooser} health={health} />
       <div className="mt-4">
         <RequestInput {...input} />
       </div>
@@ -40,6 +44,10 @@ export function StartScreen({ onBack, chooser, ...input }: Props) {
             input.setThreadRaw(SAMPLE_THREAD);
           }}
         />
+      </div>
+      {/* After the samples: its length depends on the kind of review, and nothing on screen should move for that. */}
+      <div className="mt-4">
+        <PrivacyNote id="privacy-note" health={health} quick={quick} />
       </div>
       <section id="how-it-works" aria-labelledby="how-title" className="mt-16 pb-8 md:mt-24">
         <h2 id="how-title" tabIndex={-1} className="mb-4 text-20 font-semibold focus:outline-none">

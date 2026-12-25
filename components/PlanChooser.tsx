@@ -36,7 +36,7 @@ export function PlanChooser({ value, onChange, health, plan, onShowPlans }: Prop
           {off ?? "Handles any wording, flags points to check, reads conversations and spots scope changes."}
         </Option>
       </RadioGroup.Root>
-      {value === "full" && <UsageMeter plan={plan} onShowPlans={onShowPlans} />}
+      <UsageMeter plan={plan} onShowPlans={onShowPlans} />
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function applyTimeline(items: ReviewItem[], ranges: MessageRange[], text:
     const earlier = said.filter((i) => at(i) < at(winner));
     if (earlier.length === 0) continue;
     earlier.forEach((i) => drop.add(i.id));
-    history.set(winner.id, earlier.map((i) => ({ quote: i.quote ?? i.text, messageId: i.messageId })));
+    history.set(winner.id, earlier.slice(-20).map((i) => ({ quote: i.quote ?? i.text, messageId: i.messageId })));
   }
 
   // "We don't need the blog any more", said in a later message.

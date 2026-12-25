@@ -209,7 +209,7 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
         </div>
 
         <div id="area-review" className={`${phone && area !== "review" ? "hidden" : ""} min-w-0 space-y-5`}>
-          <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={s.retry} />
+          <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={() => s.retry()} />
           <ReadinessMeter
             readiness={s.readiness}
             meta={s.result.meta}

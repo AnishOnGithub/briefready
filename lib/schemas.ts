@@ -135,12 +135,16 @@ export const ScopeAlertSchema = z.object({
 export const VersionItemSchema = ReviewItemSchema.pick({ id: true, category: true, text: true, quote: true, checklistField: true });
 export const BriefVersionSchema = z.object({ v: z.number().int().positive(), at: z.number(), items: z.array(VersionItemSchema).max(200) });
 
+/** Far more than a reader could use; a very wordy text stops here instead of failing. */
+export const MAX_VAGUE_TERMS = 200;
+export const MAX_ITEMS = 120;
+
 export const AnalysisResultSchema = z.object({
   projectType: ProjectTypeSchema,
   summary: z.string().max(600),
-  items: z.array(ReviewItemSchema).max(120),
+  items: z.array(ReviewItemSchema).max(MAX_ITEMS),
   questions: z.array(ClientQuestionSchema).max(8),
-  vagueTerms: z.array(VagueTermSchema).max(200),
+  vagueTerms: z.array(VagueTermSchema).max(MAX_VAGUE_TERMS),
   meta: z.object({
     mode: ModeSchema,
     model: z.string().optional(),

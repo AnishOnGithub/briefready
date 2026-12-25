@@ -5,7 +5,7 @@ import type { UiError } from "@/lib/api-client";
 import type { AnalysisResult } from "@/lib/types";
 import { Button, IconButton } from "./ui/button";
 
-export function ErrorPanel({ error, onRetry, onDismiss }: { error: UiError; onRetry: () => void; onDismiss: () => void }) {
+export function ErrorPanel({ error, onRetry, onQuick, onDismiss }: { error: UiError; onRetry: () => void; onQuick: () => void; onDismiss: () => void }) {
   const Icon = error.kind === "offline" ? WifiOff : TriangleAlert;
   return (
     <div role="alert" className="rise flex items-start gap-3 rounded-card bg-missing-tint px-4 py-3">
@@ -14,9 +14,14 @@ export function ErrorPanel({ error, onRetry, onDismiss }: { error: UiError; onRe
         <p className="font-medium">{error.title}</p>
         <p className="text-13">{error.message}</p>
         {error.retryable && (
-          <Button size="sm" onClick={onRetry} className="mt-2.5">
-            <RotateCcw size={14} aria-hidden /> Retry
-          </Button>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <Button size="sm" onClick={onRetry}>
+              <RotateCcw size={14} aria-hidden /> Retry
+            </Button>
+            <Button size="sm" onClick={onQuick}>
+              <Zap size={14} aria-hidden /> Use the quick check
+            </Button>
+          </div>
         )}
       </div>
       <IconButton label="Dismiss message" small onClick={onDismiss} className="-mr-1.5 -mt-0.5">
