@@ -1,0 +1,83 @@
+{
+  "id": "26-landing-eur",
+  "source": "written",
+  "description": "Landing page in euros, Black Friday",
+  "projectType": "website",
+  "text": "Hallo! We sell reusable coffee cups and need one landing page for our Black Friday campaign. It should have a countdown timer, a newsletter signup and a buy button that goes to our existing Shopify store. We send the texts and the product photos. Budget is max. €1.200. Can you also look after it until the campaign is over?",
+  "expected": [
+    {
+      "fieldKey": "pages",
+      "label": "confirmed",
+      "quote": "one landing page"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "confirmed",
+      "quote": "We send the texts and the product photos"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "Shopify"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "Black Friday",
+      "date": "2027-11-26"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "max. €1.200",
+      "budget": {
+        "currency": "EUR",
+        "max": 1200,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "confirmed",
+      "quote": "look after it until the campaign is over"
+    }
+  ],
+  "features": [
+    {
+      "quote": "countdown timer",
+      "label": "confirmed"
+    },
+    {
+      "quote": "newsletter signup",
+      "label": "confirmed"
+    },
+    {
+      "quote": "buy button",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "purpose",
+    "cms"
+  ]
+}

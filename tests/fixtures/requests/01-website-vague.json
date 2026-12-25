@@ -1,22 +1,77 @@
 {
   "id": "01-website-vague",
+  "source": "written",
   "description": "Sample: vague bakery website",
+  "projectType": "website",
   "text": "Hi there,\n\nWe run a small bakery and need a modern website built quickly. It should look clean and work well on phones.\n\nCustomers should be able to see our menu and maybe order cakes online. We also want a contact form.\n\nCan you let me know how much this would cost?\n\nThanks, Priya",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "see our menu",
-    "contact form"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "unclear",
+      "quote": "look clean"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "quickly"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "pages",
-    "budget",
-    "deadline",
-    "content_owner",
-    "cms",
-    "hosting_domain",
-    "acceptance",
-    "seo",
-    "maintenance",
-    "purpose"
+  "features": [
+    {
+      "quote": "see our menu",
+      "label": "confirmed"
+    },
+    {
+      "quote": "contact form",
+      "label": "confirmed"
+    },
+    {
+      "quote": "order cakes online",
+      "label": "unclear"
+    }
   ]
 }

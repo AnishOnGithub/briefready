@@ -1,0 +1,73 @@
+{
+  "id": "37-quoted-hearsay",
+  "source": "written",
+  "description": "Quotes inside the request that settle nothing",
+  "projectType": "web_app",
+  "text": "My boss said \"money is no object\" and then \"keep it cheap\", so I honestly don't know the budget. We need a booking portal for our four meeting rooms. Staff pick a room, book a slot and invite colleagues. He also said \"yesterday would be ideal\" for the deadline, which is not helpful. It has to work with Outlook calendars.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "users_roles",
+      "label": "confirmed",
+      "quote": "Staff"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "data",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "Outlook calendars"
+    },
+    {
+      "fieldKey": "hosting",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "keep it cheap"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "pick a room",
+      "label": "confirmed"
+    },
+    {
+      "quote": "book a slot",
+      "label": "confirmed"
+    },
+    {
+      "quote": "invite colleagues",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "deadline"
+  ]
+}

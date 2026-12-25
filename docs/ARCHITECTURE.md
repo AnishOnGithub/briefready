@@ -87,4 +87,4 @@ flowchart TD
 | `lib/api-client.ts`, `lib/use-briefready.ts` | Browser fetch with timeout and error kinds; app state |
 | `components/` | UI |
 | `tests/unit`, `tests/route`, `tests/e2e` | Vitest unit and route tests, Playwright test |
-| `tests/fixtures`, `scripts/eval.ts`, `scripts/record.ts` | 16 labelled requests, hand-written answers, the eval, and the recorder for live answers |
+| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/record.ts` | Labelled requests and conversations, 16 hand-written answers, the eval with its scoring rules, and the recorder for live answers |

@@ -1,0 +1,87 @@
+{
+  "id": "43-several-dates",
+  "source": "written",
+  "description": "History, content date and launch date",
+  "holdout": true,
+  "projectType": "website",
+  "text": "Our museum opened on 2 February 2019 and still has no proper website. You will get all texts and images from us by 1 March 2027. Launch is 1 June 2027, on our summer opening. We need online tickets, opening hours and an events calendar, in Dutch and English. Hosting must be in the EU. Budget EUR 18,000 - 22,000, excluding yearly maintenance, which we would like a separate price for.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "confirmed",
+      "quote": "all texts and images from us"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "confirmed",
+      "quote": "Hosting must be in the EU"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "1 June 2027",
+      "date": "2027-06-01"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "EUR 18,000 - 22,000",
+      "budget": {
+        "currency": "EUR",
+        "min": 18000,
+        "max": 22000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "unclear",
+      "quote": "yearly maintenance"
+    }
+  ],
+  "features": [
+    {
+      "quote": "online tickets",
+      "label": "confirmed"
+    },
+    {
+      "quote": "events calendar",
+      "label": "confirmed"
+    },
+    {
+      "quote": "in Dutch and English",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "pages"
+  ]
+}

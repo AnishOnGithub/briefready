@@ -1,0 +1,57 @@
+{
+  "id": "33-social-content",
+  "source": "written",
+  "description": "Social media package",
+  "projectType": "content",
+  "text": "We need someone to handle Instagram for our skincare brand. 12 posts and 8 reels every month, captions included. Voice should be warm and a bit cheeky. I'll approve everything on Fridays and you schedule it. We can do 35k a month, starting January 2027.",
+  "expected": [
+    {
+      "fieldKey": "content_types",
+      "label": "confirmed",
+      "quote": "posts and 8 reels"
+    },
+    {
+      "fieldKey": "quantity",
+      "label": "confirmed",
+      "quote": "12 posts and 8 reels every month"
+    },
+    {
+      "fieldKey": "tone",
+      "label": "confirmed",
+      "quote": "warm and a bit cheeky"
+    },
+    {
+      "fieldKey": "review_publish",
+      "label": "confirmed",
+      "quote": "I'll approve everything on Fridays and you schedule it"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "January 2027"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "35k a month",
+      "budget": {
+        "currency": null,
+        "min": 35000,
+        "max": 35000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": [],
+  "notScored": [
+    "audience_topics"
+  ]
+}

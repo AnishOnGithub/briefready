@@ -1,0 +1,24 @@
+{
+  "id": "t05-maybe-addon",
+  "source": "written",
+  "description": "A “maybe” add-on after agreement",
+  "projectType": "website",
+  "text": "Client: We'd like a website for our guest house with room photos and a contact form. Budget £1,800, live by 1 June 2027.\nMe: Great, sending the brief over now.\nClient: Looks good. Maybe we could also add a newsletter signup later on?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "newsletter signup",
+        "hedged": true
+      }
+    ]
+  }
+}

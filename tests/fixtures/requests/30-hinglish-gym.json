@@ -1,0 +1,81 @@
+{
+  "id": "30-hinglish-gym",
+  "source": "written",
+  "description": "Hinglish: gym app",
+  "holdout": true,
+  "projectType": "mobile_app",
+  "text": "Hi sir, gym ke liye app banwana hai, Android aur iPhone dono. Members apni attendance dekh sake, trainer ke saath chat kar sake aur fees online pay kar sake. Budget 3 lakh tak hai, usse zyada nahi. April end tak chahiye. Logo ready hai.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "Android aur iPhone dono"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "unclear",
+      "quote": "Logo ready hai"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "April end tak"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "3 lakh tak",
+      "budget": {
+        "currency": null,
+        "max": 300000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "attendance dekh sake",
+      "label": "confirmed"
+    },
+    {
+      "quote": "chat kar sake",
+      "label": "confirmed"
+    },
+    {
+      "quote": "fees online pay kar sake",
+      "label": "confirmed"
+    }
+  ]
+}

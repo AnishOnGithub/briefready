@@ -1,18 +1,41 @@
 {
   "id": "16-other-unsure",
+  "source": "written",
   "description": "Unsure client, contact details (redaction)",
+  "redact": true,
+  "projectType": "other",
   "text": "Hi, I'm organising a charity fun run in June and need help setting up registration and a results page. Not sure what's possible. My email is sam@example.org or call 07700 900123.",
-  "expectedProjectType": "other",
-  "expectedConfirmed": [
-    "registration",
-    "results page"
+  "expected": [
+    {
+      "fieldKey": "responsibilities",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "in June"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
+  "features": [
+    {
+      "quote": "registration",
+      "label": "confirmed"
+    },
+    {
+      "quote": "results page",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
     "deliverables",
-    "budget",
-    "deadline",
-    "acceptance",
-    "responsibilities"
-  ],
-  "redact": true
+    "purpose"
+  ]
 }

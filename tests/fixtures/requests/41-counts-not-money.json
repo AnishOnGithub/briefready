@@ -1,0 +1,68 @@
+{
+  "id": "41-counts-not-money",
+  "source": "written",
+  "description": "Big numbers that are not a budget",
+  "projectType": "mobile_app",
+  "text": "Our cricket scores site gets 3 lakh users a month and we have 10k followers on Instagram. We now want an app for iPhone and Android with live scores, match alerts and a fantasy league. There are 5,000 matches in our database. Tell us what it would cost.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "iPhone and Android"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "live scores",
+      "label": "confirmed"
+    },
+    {
+      "quote": "match alerts",
+      "label": "confirmed"
+    },
+    {
+      "quote": "fantasy league",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "integrations",
+    "admin"
+  ]
+}

@@ -1,21 +1,79 @@
 {
   "id": "04-website-detailed",
+  "source": "written",
   "description": "Detailed website request: dental clinic",
+  "projectType": "website",
   "text": "Hello,\n\nWe're a dental clinic in Bristol and need a new 4-page website: Home, Treatments, About and Contact. It must be built on WordPress so our receptionist can edit opening hours.\n\nPatients should be able to book appointments through our existing Calendly account. We will supply all text and photos.\n\nWe already own the domain brightsmiles.co.uk and want the site live by 15 April 2027. Our budget is £4,500.\n\nThanks,\nDr Shah",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "4-page website",
-    "WordPress",
-    "Calendly",
-    "supply all text and photos",
-    "15 April 2027",
-    "£4,500",
-    "brightsmiles.co.uk"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "confirmed",
+      "quote": "4-page website"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "confirmed",
+      "quote": "supply all text and photos"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "confirmed",
+      "quote": "WordPress"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "Calendly"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "15 April 2027",
+      "date": "2027-04-15"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "£4,500",
+      "budget": {
+        "currency": "GBP",
+        "min": 4500,
+        "max": 4500,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "acceptance",
-    "seo",
-    "maintenance",
-    "brand_refs"
+  "features": [
+    {
+      "quote": "book appointments",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "hosting_domain"
   ]
 }

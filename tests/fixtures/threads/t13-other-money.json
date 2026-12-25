@@ -1,0 +1,17 @@
+{
+  "id": "t13-other-money",
+  "source": "written",
+  "description": "Amounts and dates that are not about this project",
+  "projectType": "website",
+  "text": "Client: We'd like a website for our pottery studio with class booking. Budget is £1,500. Launch by 12 May 2027.\nMe: All clear, thank you.\nClient: My cousin paid £400 for hers and it looks terrible, haha.\nClient: By the way I'm away until 3 April 2027, so email is best.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": []
+  }
+}

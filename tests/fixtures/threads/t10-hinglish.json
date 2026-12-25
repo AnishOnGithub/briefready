@@ -1,0 +1,34 @@
+{
+  "id": "t10-hinglish",
+  "source": "written",
+  "description": "Hinglish WhatsApp: deadline moves, one more feature",
+  "projectType": "website",
+  "me": "Karan Web",
+  "text": "14/01/27, 14:02 - Sunita Boutique: Hi, boutique ke liye website chahiye. Photo gallery aur contact form chahiye. Budget 45k hai.\n14/01/27, 14:20 - Karan Web: Sure ma'am, kab tak chahiye?\n14/01/27, 14:25 - Sunita Boutique: 20 April 2027 tak\n14/01/27, 14:26 - Karan Web: Ok, brief bhejta hoon.\n02/02/27, 19:45 - Sunita Boutique: Ek change hai, 5 April 2027 tak chahiye. Aur UPI payment bhi add kar do.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 4,
+        "quote": "5 April 2027 tak",
+        "before": "2027-04-20",
+        "after": "2027-04-05"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 4,
+        "quote": "UPI payment"
+      }
+    ]
+  }
+}

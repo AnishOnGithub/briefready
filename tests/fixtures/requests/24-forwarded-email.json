@@ -1,0 +1,88 @@
+{
+  "id": "24-forwarded-email",
+  "source": "written",
+  "description": "Forwarded email with quoted history",
+  "projectType": "website",
+  "text": "Can you look at this one?\n\n---------- Forwarded message ---------\nFrom: Office <office@example.org>\nDate: Mon, 14 Dec 2026 at 09:12\nSubject: New website for the trust\n\nDear all,\n\nThe trust needs a new website by 30 April 2027 so that donors can find our annual reports. We need an online donations page, an events calendar and a news section. Volunteers must be able to sign up for events.\n\nThe board has approved up to £7,500. We will write the text ourselves. Photos still need to be taken.\n\n> On 10 Dec 2026, Treasurer wrote:\n> We only have £3,000 for this.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "confirmed",
+      "quote": "so that donors can find our annual reports"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "unclear",
+      "quote": "We will write the text ourselves"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 30 April 2027",
+      "date": "2027-04-30"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "up to £7,500",
+      "budget": {
+        "currency": "GBP",
+        "max": 7500,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "online donations page",
+      "label": "confirmed"
+    },
+    {
+      "quote": "events calendar",
+      "label": "confirmed"
+    },
+    {
+      "quote": "news section",
+      "label": "confirmed"
+    },
+    {
+      "quote": "sign up for events",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "pages"
+  ]
+}

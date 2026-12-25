@@ -1,0 +1,59 @@
+{
+  "id": "36-rebrand-eur",
+  "source": "written",
+  "description": "Rebrand with a hard ceiling",
+  "holdout": true,
+  "projectType": "design_branding",
+  "text": "After 15 years our family hotel in Porto needs a rebrand: new logo, colour palette, room key cards and signage. Guests are mostly couples and small families from Germany and the UK. Please show us two directions and allow two rounds of changes. Signage is made by a local printer who needs vector PDFs. No more than €3,000 in total, final files by 28 May 2027.",
+  "expected": [
+    {
+      "fieldKey": "assets",
+      "label": "confirmed",
+      "quote": "new logo, colour palette, room key cards and signage"
+    },
+    {
+      "fieldKey": "concepts_revisions",
+      "label": "confirmed",
+      "quote": "two directions and allow two rounds of changes"
+    },
+    {
+      "fieldKey": "audience",
+      "label": "confirmed",
+      "quote": "couples and small families from Germany and the UK"
+    },
+    {
+      "fieldKey": "style_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "formats_usage",
+      "label": "confirmed",
+      "quote": "vector PDFs"
+    },
+    {
+      "fieldKey": "rights",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 28 May 2027",
+      "date": "2027-05-28"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "No more than €3,000",
+      "budget": {
+        "currency": "EUR",
+        "max": 3000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": []
+}

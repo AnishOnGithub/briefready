@@ -1,21 +1,82 @@
 {
   "id": "05-web-app",
+  "source": "written",
   "description": "Internal web app, no budget",
+  "projectType": "web_app",
   "text": "We need a web app to track equipment loans in our school. Staff should log in, see which laptops and cameras are out, and check items back in. The office manager needs an admin dashboard and an export to CSV. It should be simple and secure. No rush, sometime next term.",
-  "expectedProjectType": "web_app",
-  "expectedConfirmed": [
-    "track equipment loans",
-    "log in",
-    "admin dashboard",
-    "export to CSV"
+  "expected": [
+    {
+      "fieldKey": "users_roles",
+      "label": "confirmed",
+      "quote": "office manager"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "log in"
+    },
+    {
+      "fieldKey": "data",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "next term"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "budget",
-    "deadline",
-    "hosting",
-    "data",
-    "acceptance",
-    "maintenance",
-    "integrations"
+  "features": [
+    {
+      "quote": "track equipment loans",
+      "label": "confirmed"
+    },
+    {
+      "quote": "log in",
+      "label": "confirmed"
+    },
+    {
+      "quote": "see which laptops and cameras are out",
+      "label": "confirmed"
+    },
+    {
+      "quote": "check items back in",
+      "label": "confirmed"
+    },
+    {
+      "quote": "admin dashboard",
+      "label": "confirmed"
+    },
+    {
+      "quote": "export to CSV",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "purpose",
+    "brand_refs"
   ]
 }

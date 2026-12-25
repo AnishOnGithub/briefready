@@ -1,0 +1,18 @@
+{
+  "id": "t04-restated",
+  "source": "written",
+  "description": "Client repeats agreed points: no change",
+  "projectType": "website",
+  "text": "Client: We need a 4 page website for our yoga studio with a class timetable. Budget is $2,000 and launch is 10 April 2027.\nMe: Do you have a logo?\nClient: Yes, logo and colours are ready.\nMe: Lovely. I'll write it up.\nClient: Just to confirm, 4 pages, launch on 10 April 2027 and $2,000. And the class timetable of course.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "22-logo-under-1l",
+  "source": "written",
+  "description": "Logo for a clothing label, ceiling in L",
+  "projectType": "design_branding",
+  "text": "Hi! Starting a small clothing label called Neel and need a logo, hang tags and Instagram templates. Our buyers are women aged 25 to 40 in big cities. I love the look of Fabindia and Good Earth. Budget under 1L. Need it in 3 weeks. We need the source files too, full ownership please.",
+  "expected": [
+    {
+      "fieldKey": "assets",
+      "label": "confirmed",
+      "quote": "a logo, hang tags and Instagram templates"
+    },
+    {
+      "fieldKey": "concepts_revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "audience",
+      "label": "confirmed",
+      "quote": "women aged 25 to 40 in big cities"
+    },
+    {
+      "fieldKey": "style_refs",
+      "label": "confirmed",
+      "quote": "Fabindia and Good Earth"
+    },
+    {
+      "fieldKey": "rights",
+      "label": "confirmed",
+      "quote": "full ownership"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "in 3 weeks"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "under 1L",
+      "budget": {
+        "currency": null,
+        "max": 100000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": [],
+  "notScored": [
+    "formats_usage"
+  ]
+}

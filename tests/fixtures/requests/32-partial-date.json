@@ -1,0 +1,76 @@
+{
+  "id": "32-partial-date",
+  "source": "written",
+  "description": "Date without a year, ceiling with max",
+  "projectType": "website",
+  "text": "We're a two-person architecture practice and want a portfolio site with a project gallery and a short contact form. Launch before March 15. We can go to 80k max. Squarespace is fine if that keeps it simple to edit.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "unclear",
+      "quote": "Squarespace is fine"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "before March 15",
+      "date": "2027-03-15"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "80k max",
+      "budget": {
+        "currency": null,
+        "max": 80000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "project gallery",
+      "label": "confirmed"
+    },
+    {
+      "quote": "contact form",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "hosting_domain",
+    "brand_refs"
+  ]
+}

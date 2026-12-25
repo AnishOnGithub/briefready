@@ -1,0 +1,25 @@
+{
+  "id": "t14-yes-to-proposal",
+  "source": "written",
+  "description": "Client accepts something the freelancer proposed",
+  "projectType": "website",
+  "text": "Client: We need a website for our cooking school. Students should be able to book classes. Budget is €2,500.\nMe: Any date in mind?\nClient: 15 September 2027 please.\nMe: Would you like customer reviews on the home page as well?\nClient: Yes please, add customer reviews. And the budget stays the same.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 4,
+        "quote": "customer reviews"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "34-event-video",
+  "source": "written",
+  "description": "Other: event film",
+  "holdout": true,
+  "projectType": "other",
+  "text": "We're holding our 25th anniversary dinner on 6 February 2027 and want a three-minute film to open the evening. We'll supply old photographs and a list of people to interview. You handle filming, editing and music. We have £2,000 set aside. My director signs off the final cut.",
+  "expected": [
+    {
+      "fieldKey": "deliverables",
+      "label": "confirmed",
+      "quote": "a three-minute film"
+    },
+    {
+      "fieldKey": "responsibilities",
+      "label": "confirmed",
+      "quote": "We'll supply old photographs and a list of people to interview"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "6 February 2027",
+      "date": "2027-02-06"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "£2,000",
+      "budget": {
+        "currency": "GBP",
+        "min": 2000,
+        "max": 2000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "confirmed",
+      "quote": "My director signs off the final cut"
+    }
+  ],
+  "features": [],
+  "notScored": [
+    "purpose"
+  ]
+}

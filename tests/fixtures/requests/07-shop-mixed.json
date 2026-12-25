@@ -1,20 +1,73 @@
 {
   "id": "07-shop-mixed",
+  "source": "written",
   "description": "Mixed: Shopify shop",
+  "projectType": "website",
   "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "Shopify",
-    "Stripe"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "Stripe"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "before Christmas"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "budget",
-    "content_owner",
-    "pages",
-    "acceptance",
-    "hosting_domain",
-    "brand_refs",
-    "seo",
-    "maintenance"
+  "features": [
+    {
+      "quote": "online shop",
+      "label": "confirmed"
+    },
+    {
+      "quote": "pay by card",
+      "label": "confirmed"
+    },
+    {
+      "quote": "Instagram feed",
+      "label": "unclear"
+    }
+  ],
+  "notScored": [
+    "cms",
+    "hosting_domain"
   ]
 }

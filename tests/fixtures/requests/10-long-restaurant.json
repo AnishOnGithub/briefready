@@ -1,21 +1,87 @@
 {
   "id": "10-long-restaurant",
+  "source": "written",
   "description": "Long, detailed restaurant website",
+  "projectType": "website",
   "text": "Dear team,\n\nI own Trattoria Lucia, a family Italian restaurant in York with 60 covers. Our current website is ten years old, does not work on mobiles and we can no longer update it ourselves, so we would like a complete rebuild.\n\nWhat we need:\n- A home page with photos of the restaurant and our story\n- Menus (lunch, dinner, wine) that we can update ourselves every season\n- Online table booking; we currently take bookings by phone and would like to use OpenTable\n- A gift voucher shop where customers can buy vouchers for £25, £50 or £100\n- A private dining page with an enquiry form for events of up to 30 guests\n- Opening hours, a map and parking information\n- Links to Instagram and TripAdvisor\n\nWe will provide the menus and the text about our history. We have some old photos but would like professional photography if you can arrange it.\n\nTiming: we are reopening after a refurbishment on 3 May 2027 and the website must be live a week before that.\n\nBudget: we have set aside between £6,000 and £8,000 for the website, plus whatever the photography costs.\n\nOur nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access.\n\nPlease let me know if you need anything else.\n\nKind regards,\nLucia Romano",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "menus",
-    "OpenTable",
-    "gift voucher shop",
-    "private dining page",
-    "3 May 2027",
-    "£6,000 and £8,000",
-    "trattorialucia.co.uk",
-    "provide the menus"
+  "expected": [
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "confirmed",
+      "quote": "provide the menus and the text about our history"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "confirmed",
+      "quote": "update ourselves every season"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "confirmed",
+      "quote": "hosting and the domain"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "OpenTable"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "a week before that"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "between £6,000 and £8,000",
+      "budget": {
+        "currency": "GBP",
+        "min": 6000,
+        "max": 8000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "acceptance",
-    "seo",
-    "maintenance"
+  "features": [
+    {
+      "quote": "Online table booking",
+      "label": "confirmed"
+    },
+    {
+      "quote": "gift voucher shop",
+      "label": "confirmed"
+    },
+    {
+      "quote": "enquiry form",
+      "label": "confirmed"
+    },
+    {
+      "quote": "map",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "pages",
+    "purpose"
   ]
 }

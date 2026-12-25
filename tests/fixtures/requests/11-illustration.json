@@ -1,19 +1,49 @@
 {
   "id": "11-illustration",
+  "source": "written",
   "description": "Non-web: book illustrations",
+  "projectType": "design_branding",
   "text": "We're writing a children's picture book and need an illustrated front cover plus 12 interior illustrations in watercolour style. Files must be print-ready PDFs at 300 dpi. We'd like the first sketches within 6 weeks.",
-  "expectedProjectType": "design_branding",
-  "expectedConfirmed": [
-    "front cover",
-    "12 interior illustrations",
-    "watercolour",
-    "300 dpi"
+  "expected": [
+    {
+      "fieldKey": "assets",
+      "label": "confirmed",
+      "quote": "illustrated front cover plus 12 interior illustrations"
+    },
+    {
+      "fieldKey": "concepts_revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "style_refs",
+      "label": "unclear",
+      "quote": "watercolour style"
+    },
+    {
+      "fieldKey": "formats_usage",
+      "label": "confirmed",
+      "quote": "print-ready PDFs at 300 dpi"
+    },
+    {
+      "fieldKey": "rights",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "within 6 weeks"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "budget",
-    "concepts_revisions",
-    "rights",
-    "acceptance",
-    "deadline"
+  "features": [],
+  "notScored": [
+    "audience"
   ]
 }

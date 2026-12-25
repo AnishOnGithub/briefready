@@ -1,0 +1,77 @@
+{
+  "id": "44-changes-mind",
+  "source": "written",
+  "description": "Corrects the page count in the same message",
+  "projectType": "website",
+  "text": "We need a 5 page website for our plumbing business. Actually make that 7 pages, one for each area we cover plus home and contact. Customers must be able to request a callback. Budget 1,200 pounds. By Easter ideally.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "confirmed",
+      "quote": "7 pages, one for each area we cover plus home and contact"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "By Easter ideally",
+      "date": "2027-03-28"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "1,200 pounds",
+      "budget": {
+        "currency": "GBP",
+        "min": 1200,
+        "max": 1200,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "request a callback",
+      "label": "confirmed"
+    }
+  ]
+}

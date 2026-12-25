@@ -1,0 +1,24 @@
+{
+  "id": "t03-email-outlook",
+  "source": "written",
+  "description": "Outlook-style email chain, newest first",
+  "projectType": "website",
+  "me": "studio@example.com",
+  "text": "From: Helen Ward <helen@example.org>\nSent: 18 January 2027 09:40\nTo: studio@example.com\nSubject: RE: Website for Ward Physio\n\nHello again,\nOne more thing: we would like patients to be able to download exercise sheets.\nHelen\n\nFrom: studio@example.com\nSent: 14 January 2027 16:02\nTo: Helen Ward <helen@example.org>\nSubject: RE: Website for Ward Physio\n\nHi Helen, thank you. That all fits a £3,500 budget.\n\nFrom: Helen Ward <helen@example.org>\nSent: 14 January 2027 11:20\nTo: studio@example.com\nSubject: Website for Ward Physio\n\nHello,\nWe need a new website for our physiotherapy practice. Patients should be able to book appointments online. Our budget is £3,500 and we would like to launch on 1 May 2027.\nHelen",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "download exercise sheets"
+      }
+    ]
+  }
+}

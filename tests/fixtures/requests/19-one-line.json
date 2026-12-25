@@ -1,0 +1,70 @@
+{
+  "id": "19-one-line",
+  "source": "written",
+  "description": "One line with everything abbreviated",
+  "projectType": "website",
+  "text": "website for cafe, 50k, asap",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "asap"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "50k",
+      "budget": {
+        "currency": null,
+        "min": 50000,
+        "max": 50000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": []
+}

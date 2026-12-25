@@ -1,0 +1,86 @@
+{
+  "id": "21-clinic-crore",
+  "source": "written",
+  "description": "Clinic chain system, budget in crore",
+  "projectType": "web_app",
+  "text": "We operate 14 diagnostic centres and want one web based system to replace our current software. Receptionists register patients, lab technicians upload reports, and doctors view reports from anywhere. Patients should get an SMS alert when a report is ready.\n\nAbout 6 years of patient records must be migrated from the old database. We want it hosted on AWS in the Mumbai region.\n\nApproved budget: Rs. 1.2 crore. Go-live is planned for 1 September 2027.",
+  "expected": [
+    {
+      "fieldKey": "users_roles",
+      "label": "confirmed",
+      "quote": "Receptionists register patients, lab technicians upload reports, and doctors view reports"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "data",
+      "label": "confirmed",
+      "quote": "6 years of patient records must be migrated"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting",
+      "label": "confirmed",
+      "quote": "hosted on AWS"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "1 September 2027",
+      "date": "2027-09-01"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "Rs. 1.2 crore",
+      "budget": {
+        "currency": "INR",
+        "min": 12000000,
+        "max": 12000000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "register patients",
+      "label": "confirmed"
+    },
+    {
+      "quote": "upload reports",
+      "label": "confirmed"
+    },
+    {
+      "quote": "view reports",
+      "label": "confirmed"
+    },
+    {
+      "quote": "SMS alert",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "purpose"
+  ]
+}

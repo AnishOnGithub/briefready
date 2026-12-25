@@ -1,17 +1,74 @@
 {
   "id": "12-curly-quotes",
+  "source": "written",
   "description": "Curly quotes, apostrophes and dashes",
+  "projectType": "website",
   "text": "Hi – we’d like a “simple” landing page for our app launch. It’s a one-pager with a sign-up form that sends emails to Mailchimp. Launch date: 12 March 2027. Budget’s £800–£1,000.",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "one-pager",
-    "Mailchimp",
-    "12 March 2027"
+  "expected": [
+    {
+      "fieldKey": "pages",
+      "label": "confirmed",
+      "quote": "one-pager"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "Mailchimp"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "12 March 2027",
+      "date": "2027-03-12"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "£800–£1,000",
+      "budget": {
+        "currency": "GBP",
+        "min": 800,
+        "max": 1000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "content_owner",
-    "hosting_domain",
-    "acceptance",
-    "brand_refs"
+  "features": [
+    {
+      "quote": "sign-up form",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "brand_refs",
+    "purpose"
   ]
 }

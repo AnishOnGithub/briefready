@@ -1,0 +1,79 @@
+{
+  "id": "39-hindi",
+  "source": "written",
+  "description": "Hindi in Devanagari with English terms",
+  "projectType": "website",
+  "text": "नमस्ते, हमें अपने कोचिंग सेंटर के लिए एक वेबसाइट चाहिए। Website में courses की जानकारी, contact form और online admission form होना चाहिए। Budget ₹75,000 है और हमें यह 5 April 2027 तक चाहिए। धन्यवाद",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "5 April 2027",
+      "date": "2027-04-05"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "₹75,000",
+      "budget": {
+        "currency": "INR",
+        "min": 75000,
+        "max": 75000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "contact form",
+      "label": "confirmed"
+    },
+    {
+      "quote": "online admission form",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "pages"
+  ]
+}

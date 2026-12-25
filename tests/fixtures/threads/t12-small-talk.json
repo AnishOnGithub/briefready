@@ -1,0 +1,20 @@
+{
+  "id": "t12-small-talk",
+  "source": "written",
+  "description": "WhatsApp with system lines, media and small talk",
+  "projectType": "website",
+  "me": "Lena",
+  "text": "[03/03/2027, 08:58:12] Messages and calls are end-to-end encrypted. No one outside of this chat can read them.\n[03/03/2027, 08:58:12] Tom Garden: Hi Lena, we need a website for our garden design business.\nIt should have a project gallery and an enquiry form.\nBudget is £2,000, and it needs to be live by 1 June 2027.\n[03/03/2027, 09:10:44] Lena: Hi Tom! Do you have photos?\n[03/03/2027, 09:12:02] Tom Garden: <Media omitted>\n[03/03/2027, 09:15:30] Lena: Beautiful. I'll send the brief.\n[08/03/2027, 17:20:09] Tom Garden: Thanks for the brief, it all looks right.\n[08/03/2027, 17:21:40] Tom Garden: The weather is finally nice, 5 days of sun!",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": []
+  }
+}

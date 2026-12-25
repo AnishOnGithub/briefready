@@ -1,23 +1,86 @@
 {
   "id": "02-mobile-app",
+  "source": "written",
   "description": "Sample: fitness studio app",
+  "projectType": "mobile_app",
   "text": "Hello,\n\nWe're a fitness studio and want an iOS and Android app for our members.\n\nMembers should be able to book classes, see the weekly timetable and get push notifications before a class starts. We already have a logo and brand colours.\n\nWe'd like the app live before 1 March 2027. Our budget is around £15,000.\n\nPayments should be handled somehow, maybe Stripe? Ideally it's simple for our staff to update the timetable.\n\nBest,\nTom",
-  "expectedProjectType": "mobile_app",
-  "expectedConfirmed": [
-    "iOS and Android",
-    "book classes",
-    "weekly timetable",
-    "push notifications",
-    "before 1 March 2027",
-    "logo and brand colours"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "iOS and Android"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "confirmed",
+      "quote": "logo and brand colours"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "unclear",
+      "quote": "maybe Stripe"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "before 1 March 2027",
+      "date": "2027-03-01"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "around £15,000",
+      "budget": {
+        "currency": "GBP",
+        "min": 15000,
+        "max": 15000,
+        "approx": true
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "accounts",
-    "acceptance",
-    "store_accounts",
-    "maintenance",
-    "purpose",
-    "budget",
-    "integrations"
+  "features": [
+    {
+      "quote": "book classes",
+      "label": "confirmed"
+    },
+    {
+      "quote": "see the weekly timetable",
+      "label": "confirmed"
+    },
+    {
+      "quote": "push notifications",
+      "label": "confirmed"
+    },
+    {
+      "quote": "Payments",
+      "label": "unclear"
+    }
+  ],
+  "notScored": [
+    "admin"
   ]
 }

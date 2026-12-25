@@ -1,0 +1,93 @@
+{
+  "id": "46-marketplace",
+  "source": "written",
+  "description": "Marketplace web app with payment split",
+  "projectType": "web_app",
+  "text": "We want to build a web app where home tutors list their subjects and parents book lessons. Parents pay online and we keep 15 percent of each lesson. Tutors upload their certificates and our team approves them. Both sides can leave a review. Phase 1 should be live by 1 July 2027 with a budget of ₹8,00,000. We don't have a logo yet.",
+  "expected": [
+    {
+      "fieldKey": "users_roles",
+      "label": "confirmed",
+      "quote": "home tutors list their subjects and parents book lessons"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "data",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "unclear",
+      "quote": "We don't have a logo yet"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 1 July 2027",
+      "date": "2027-07-01"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "₹8,00,000",
+      "budget": {
+        "currency": "INR",
+        "min": 800000,
+        "max": 800000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "list their subjects",
+      "label": "confirmed"
+    },
+    {
+      "quote": "book lessons",
+      "label": "confirmed"
+    },
+    {
+      "quote": "pay online",
+      "label": "confirmed"
+    },
+    {
+      "quote": "upload their certificates",
+      "label": "confirmed"
+    },
+    {
+      "quote": "approves them",
+      "label": "confirmed"
+    },
+    {
+      "quote": "leave a review",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "purpose"
+  ]
+}

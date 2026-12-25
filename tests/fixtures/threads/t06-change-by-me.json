@@ -1,0 +1,18 @@
+{
+  "id": "t06-change-by-me",
+  "source": "written",
+  "description": "A change suggested by the freelancer only",
+  "projectType": "website",
+  "text": "Client: Please build a website for our bike shop with a repair booking form. Budget is £2,400.\nMe: When should it be live?\nClient: By 20 May 2027.\nMe: We could also add an online shop and a blog, and move the launch to 1 June 2027.\nClient: Let me think about it and get back to you.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": []
+  }
+}

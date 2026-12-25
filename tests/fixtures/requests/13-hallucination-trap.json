@@ -1,17 +1,65 @@
 {
   "id": "13-hallucination-trap",
+  "source": "written",
   "description": "Model output with invented facts and paraphrased quotes",
+  "projectType": "website",
   "text": "Can you build a website for our accountancy firm? It should look trustworthy and have a page for each of our services. We want it quickly.",
-  "expectedProjectType": "website",
-  "expectedConfirmed": [
-    "website for our accountancy firm"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "unclear",
+      "quote": "a page for each of our services"
+    },
+    {
+      "fieldKey": "features",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "unclear",
+      "quote": "trustworthy"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "quickly"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "budget",
-    "content_owner",
-    "hosting_domain",
-    "acceptance",
-    "cms",
-    "deadline"
-  ]
+  "features": []
 }

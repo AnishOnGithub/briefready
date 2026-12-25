@@ -1,21 +1,62 @@
 {
   "id": "15-platform-vague",
+  "source": "written",
   "description": "Vague marketplace web app",
+  "projectType": "web_app",
   "text": "We want a platform like Airbnb but for parking spaces. Drivers find and pay for a space, owners list theirs. It needs to be scalable and launch ASAP. Budget is flexible.",
-  "expectedProjectType": "web_app",
-  "expectedConfirmed": [
-    "find and pay for a space",
-    "owners list theirs"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "data",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "ASAP"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "flexible"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "deadline",
-    "budget",
+  "features": [
+    {
+      "quote": "find and pay for a space",
+      "label": "confirmed"
+    },
+    {
+      "quote": "list theirs",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
     "users_roles",
-    "accounts",
-    "hosting",
-    "acceptance",
-    "maintenance",
-    "integrations",
-    "data"
+    "brand_refs",
+    "hosting"
   ]
 }

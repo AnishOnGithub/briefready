@@ -1,0 +1,25 @@
+{
+  "id": "t09-second-platform",
+  "source": "written",
+  "description": "iPhone added to an Android app",
+  "projectType": "mobile_app",
+  "text": "Client: We need an Android app for our walking club. Members should be able to track their walks and share photos. Budget is £8,000.\nMe: Thanks, that's clear.\nClient: Half the club has iPhones, so it has to work on iPhone and Android.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "platforms",
+        "message": 2,
+        "quote": "iPhone and Android",
+        "before": "android",
+        "after": "android, ios"
+      }
+    ]
+  }
+}

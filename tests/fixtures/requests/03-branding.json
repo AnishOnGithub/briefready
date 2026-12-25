@@ -1,22 +1,51 @@
 {
   "id": "03-branding",
+  "source": "written",
   "description": "Sample: coffee roastery branding",
+  "projectType": "design_branding",
   "text": "Hey!\n\nWe're launching a coffee roastery called Ember & Oak and need a logo, a colour palette and packaging design for 3 bag sizes.\n\nThe look should be premium but friendly. We'll print the bags ourselves.\n\nDeadline is ASAP. Could you send a few options to start?\n\nCheers,\nSam",
-  "expectedProjectType": "design_branding",
-  "expectedConfirmed": [
-    "logo",
-    "colour palette",
-    "packaging design for 3 bag sizes",
-    "print the bags ourselves"
+  "expected": [
+    {
+      "fieldKey": "assets",
+      "label": "confirmed",
+      "quote": "a logo, a colour palette and packaging design for 3 bag sizes"
+    },
+    {
+      "fieldKey": "concepts_revisions",
+      "label": "unclear",
+      "quote": "a few options"
+    },
+    {
+      "fieldKey": "audience",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "style_refs",
+      "label": "unclear",
+      "quote": "premium but friendly"
+    },
+    {
+      "fieldKey": "formats_usage",
+      "label": "unclear",
+      "quote": "print the bags ourselves"
+    },
+    {
+      "fieldKey": "rights",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "ASAP"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "deadline",
-    "budget",
-    "concepts_revisions",
-    "style_refs",
-    "audience",
-    "formats_usage",
-    "acceptance",
-    "rights"
-  ]
+  "features": []
 }

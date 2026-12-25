@@ -31,9 +31,9 @@ Each one is visible in the UI and measured by `npm run eval` ([results](docs/EVA
 
 | | What it does | Where you see it | How it is measured |
 |---|---|---|---|
-| **1. Quote grounding** | Every point must quote the request. Quotes are checked in code (exact match, then a normalised match that ignores case, curly quotes, dashes and spacing) and stored as character offsets. A point whose quote is not found becomes **Unclear** with a "Quote not found, please check" badge; a point with no quote is dropped. | Highlights in the request, "N of N quotes verified" under the readiness meter, the badge on downgraded points. | Confirmed points without a matching quote after the check: **0** across 16 fixtures, including one where the model output invents 4 quotes. |
-| **2. Project-type checklists** | The request is classified as website, mobile app, web app, design/branding, content or other (rules first, model as tie-breaker). Each type has a checklist of what a quote needs; anything not covered becomes **Missing**. | The **Project type** dropdown (changing it re-runs the checklist), points tagged "Checklist". | Recall of hand-labelled gaps per request and overall: **97%** with the checklist vs 39% from the model output alone. |
-| **3. Client questions** | 5 to 8 questions, P1 (needed to quote) to P3 (nice to know), at most 20 words each, each linked to the points it resolves. | The **Client questions** tab, "resolves …" links, Friendly/Formal **Copy as message**. | Count ≤ 8, every question ≤ 20 words, every open P1/P2 point covered, sorted by priority: **16/16** fixtures pass. |
+| **1. Quote grounding** | Every point must quote the request. Quotes are checked in code (exact match, then a normalised match that ignores case, curly quotes, dashes and spacing) and stored as character offsets. A point whose quote is not found becomes **Unclear** with a "Quote not found, please check" badge; a point with no quote is dropped. | Highlights in the request, "N of N quotes verified" under the readiness meter, the badge on downgraded points. | Confirmed points without a matching quote: **0** in every review the eval runs, including a hand-written answer that invents 4 quotes. The eval fails above 0. |
+| **2. Project-type checklists** | The request is classified as website, mobile app, web app, design/branding, content or other (rules first, model as tie-breaker). Each type has a checklist of what a quote needs; anything not covered becomes **Missing**. | The **Project type** dropdown (changing it re-runs the checklist), points tagged "Checklist". | Each checklist topic is compared with a hand label, on 46 written requests. A third of the newer ones are held back from tuning and reported apart. |
+| **3. Client questions** | 5 to 8 questions, P1 (needed to quote) to P3 (nice to know), at most 20 words each, each linked to the points it resolves. | The **Client questions** tab, "resolves …" links, Friendly/Formal **Copy as message**. | Count ≤ 8, every question ≤ 20 words, every open P1/P2 point covered, sorted by priority: the eval fails on any fault. |
 
 The model answers used by the eval are **hand-written** in the exact JSON shape a model must return; no model produced them. Real answers recorded with `npm run eval -- --record` are kept apart, in `tests/fixtures/recorded-live/`.
 
@@ -92,7 +92,7 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 | `npm test` | Vitest: unit tests and API route tests (the model is mocked) |
 | `npm run check` | typecheck + lint + test (run before every commit) |
 | `npm run e2e` | Playwright: the core flow, edits surviving re-analysis, and the fallbacks when AI is not available |
-| `npm run eval` | Runs the 16 fixtures through the real pipeline with the hand-written answers and writes `docs/EVAL_RESULTS.md`. No network |
+| `npm run eval` | Scores the rules on every labelled request, tests the guards with 16 hand-written answers, scores any saved live answers, and writes `docs/EVAL_RESULTS.md`. No network |
 | `npm run eval -- --record` | Asks the configured AI for every fixture and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
 
 ## How it behaves when things go wrong
@@ -125,7 +125,7 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 - **One request at a time**, no saved projects or history beyond the current tab.
 - **AI quality depends on the provider.** The quote check guarantees nothing is Confirmed without a matching quote; it cannot guarantee the model notices everything, or labels every quoted point correctly.
 - **Quote grounding cannot catch an injected fact that is really in the text.** If a pasted request contains "budget £50,000", that is a real quote. Instructions inside the request are treated as data and ignored, but you should still read the request yourself.
-- **The eval's model responses are hand-written**, so the "model alone" baseline reflects those, not a real model. Gap recall is measured against labels written by the same person who wrote the checklists, so it is optimistic.
+- **The AI review has not been measured yet** unless `docs/EVAL_RESULTS.md` has a live section. The rule-based scores use requests and labels written by the author of the app, so they are optimistic.
 - **The rate limit is per server instance.** On Vercel each instance keeps its own in-memory count, so it is a guard against accidents, not abuse protection.
 - **A model call that takes the full 35 seconds leaves no time to retry** within the request budget; the app falls back to the rule-based review.
 - **The rule-based review is cautious.** It marks topics it can see mentioned as Unclear rather than claiming they are confirmed.

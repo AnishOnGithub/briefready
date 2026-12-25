@@ -1,0 +1,76 @@
+{
+  "id": "18-hinglish-sweets",
+  "source": "written",
+  "description": "Hinglish: sweet shop, before Diwali",
+  "projectType": "website",
+  "text": "Bhai ek website chahiye apni mithai ki dukaan ke liye. Online order ho jaye aur UPI payment bhi. Diwali se pehle live karna hai. Budget 40-50k ke around hai. Photos hum bhej denge.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "Diwali",
+      "date": "2027-10-29"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "40-50k ke around",
+      "budget": {
+        "currency": null,
+        "min": 40000,
+        "max": 50000,
+        "approx": true
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "Online order",
+      "label": "confirmed"
+    },
+    {
+      "quote": "UPI payment",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "content_owner",
+    "integrations"
+  ]
+}

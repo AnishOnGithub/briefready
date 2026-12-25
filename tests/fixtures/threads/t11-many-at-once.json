@@ -1,0 +1,51 @@
+{
+  "id": "t11-many-at-once",
+  "source": "written",
+  "description": "Budget, date and features change in one message",
+  "projectType": "web_app",
+  "text": "Client: We need a web app for our lending library. Members reserve toys and staff check them in. Budget is $15,000 and it should be live by 1 August 2027.\nMe: Perfect, I'll draft the brief.\nClient: The board met. We can go up to $18,000, but it must be live by 1 July 2027. We also need SMS reminders and a sales report. We no longer need to reserve toys online.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "budget",
+        "message": 2,
+        "quote": "up to $18,000",
+        "before": "15000",
+        "after": "18000"
+      },
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 2,
+        "quote": "by 1 July 2027",
+        "before": "2027-08-01",
+        "after": "2027-07-01"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "SMS reminders"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "sales report"
+      },
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "no longer need to reserve toys online"
+      }
+    ]
+  }
+}

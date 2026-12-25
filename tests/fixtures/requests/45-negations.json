@@ -1,0 +1,67 @@
+{
+  "id": "45-negations",
+  "source": "written",
+  "description": "What the client does not want",
+  "holdout": true,
+  "projectType": "mobile_app",
+  "text": "We want a very simple Android app for our bird club. Members record a sighting, add a photo and see it on a map. No login needed, no payments, no ads. We don't need an iPhone version. The club has 150 pounds a month for running it but nothing fixed for the build yet. No deadline, it's a hobby.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "Android"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "No login needed"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "record a sighting",
+      "label": "confirmed"
+    },
+    {
+      "quote": "add a photo",
+      "label": "confirmed"
+    },
+    {
+      "quote": "see it on a map",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "budget",
+    "deadline",
+    "maintenance"
+  ]
+}

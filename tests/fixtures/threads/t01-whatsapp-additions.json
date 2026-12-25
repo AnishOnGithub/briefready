@@ -1,0 +1,35 @@
+{
+  "id": "t01-whatsapp-additions",
+  "source": "written",
+  "description": "WhatsApp (brackets): new feature and earlier deadline",
+  "projectType": "website",
+  "me": "Arjun",
+  "text": "[12/01/27, 10:15] Meera Bakes: Hi, we need a website for our bakery with a contact form and a photo gallery. Launch by 15 March 2027. Budget is ₹60,000.\n[12/01/27, 10:22] Arjun: Thanks! How many pages do you have in mind?\n[12/01/27, 10:40] Meera Bakes: Five pages: home, menu, gallery, about, contact.\n[12/01/27, 10:41] Arjun: Great, I'll send the brief today.\n[20/01/27, 09:05] Meera Bakes: Morning! Customers should also be able to order cakes online.\n[20/01/27, 09:07] Meera Bakes: And we need it live by 1 March 2027, there's a food fair.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 4,
+        "quote": "order cakes online"
+      },
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 5,
+        "quote": "by 1 March 2027",
+        "before": "2027-03-15",
+        "after": "2027-03-01"
+      }
+    ]
+  }
+}

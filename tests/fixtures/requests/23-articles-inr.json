@@ -1,0 +1,60 @@
+{
+  "id": "23-articles-inr",
+  "source": "written",
+  "description": "Articles priced per piece",
+  "holdout": true,
+  "projectType": "content",
+  "text": "Looking for a writer for our personal finance blog. We need 12 articles a month, 1,500 words each, simple English that a first-time investor can follow. We pay ₹2,500 per article. Our editor reviews and uploads everything to the site. Every piece should target the keywords we send. First batch by 1 February 2027.",
+  "expected": [
+    {
+      "fieldKey": "content_types",
+      "label": "confirmed",
+      "quote": "articles"
+    },
+    {
+      "fieldKey": "quantity",
+      "label": "confirmed",
+      "quote": "12 articles a month, 1,500 words each"
+    },
+    {
+      "fieldKey": "audience_topics",
+      "label": "confirmed",
+      "quote": "first-time investor"
+    },
+    {
+      "fieldKey": "review_publish",
+      "label": "confirmed",
+      "quote": "Our editor reviews and uploads everything"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "confirmed",
+      "quote": "target the keywords we send"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 1 February 2027",
+      "date": "2027-02-01"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "₹2,500 per article",
+      "budget": {
+        "currency": "INR",
+        "min": 2500,
+        "max": 2500,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": [],
+  "notScored": [
+    "tone"
+  ]
+}

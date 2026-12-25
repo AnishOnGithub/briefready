@@ -1,0 +1,16 @@
+{
+  "id": "t15-gmail-reply",
+  "source": "written",
+  "description": "Gmail reply with quoted history",
+  "projectType": "content",
+  "me": "Nina Writes",
+  "text": "Yes, 6 blog posts a month is right, about 900 words each. Budget is €1,200 per month.\n\nOn Tue, 12 Jan 2027 at 10:03, Nina Writes <nina@example.com> wrote:\n> Hi Paul, is it still 6 blog posts a month?\n> What budget did you have in mind?",
+  "expected": {
+    "authors": [
+      "me",
+      "client"
+    ],
+    "agreeAfter": 0,
+    "changes": []
+  }
+}

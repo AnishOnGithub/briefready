@@ -1,0 +1,23 @@
+{
+  "id": "t07-removed-feature",
+  "source": "written",
+  "description": "Client drops a feature",
+  "projectType": "website",
+  "text": "Client: We need a website for our choir with a blog, an events calendar and a photo gallery. Budget is £900.\nMe: Understood, I'll send a brief.\nClient: We talked about it last night and we don't need the blog any more. The rest stays.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "we don't need the blog any more"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "t08-more-pages",
+  "source": "written",
+  "description": "Page count goes up",
+  "projectType": "website",
+  "text": "Client: We want a 5 page website for our law firm by 1 July 2027. Budget is ₹1.2 lakh.\nMe: Noted, thanks.\nClient: Hello, hope you had a good weekend.\nClient: The partners would now like 8 pages, one for each practice area.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "pages",
+        "message": 3,
+        "quote": "8 pages",
+        "before": "5",
+        "after": "8"
+      }
+    ]
+  }
+}

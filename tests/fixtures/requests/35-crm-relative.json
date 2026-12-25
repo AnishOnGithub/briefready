@@ -1,0 +1,91 @@
+{
+  "id": "35-crm-relative",
+  "source": "written",
+  "description": "Small CRM, relative deadline",
+  "holdout": true,
+  "projectType": "web_app",
+  "text": "Our sales team lives in spreadsheets and we'd like a simple CRM instead. Reps need to add leads, log calls and set follow-up reminders. Managers want a weekly report by email. About 4,000 contacts have to be imported from Excel. Everyone signs in with their Google Workspace account. It should sync with Gmail.\n\nRange is $10,000 to $12,000. We'd want it running by the end of next month.",
+  "expected": [
+    {
+      "fieldKey": "users_roles",
+      "label": "confirmed",
+      "quote": "Managers want a weekly report"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "signs in with their Google Workspace account"
+    },
+    {
+      "fieldKey": "data",
+      "label": "confirmed",
+      "quote": "4,000 contacts have to be imported from Excel"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "confirmed",
+      "quote": "sync with Gmail"
+    },
+    {
+      "fieldKey": "hosting",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "by the end of next month"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "$10,000 to $12,000",
+      "budget": {
+        "currency": "USD",
+        "min": 10000,
+        "max": 12000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "add leads",
+      "label": "confirmed"
+    },
+    {
+      "quote": "log calls",
+      "label": "confirmed"
+    },
+    {
+      "quote": "set follow-up reminders",
+      "label": "confirmed"
+    },
+    {
+      "quote": "weekly report by email",
+      "label": "confirmed"
+    },
+    {
+      "quote": "signs in with their Google Workspace account",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "purpose"
+  ]
+}

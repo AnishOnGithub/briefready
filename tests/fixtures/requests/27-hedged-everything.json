@@ -1,0 +1,82 @@
+{
+  "id": "27-hedged-everything",
+  "source": "written",
+  "description": "Client who is not sure about anything",
+  "holdout": true,
+  "projectType": "website",
+  "text": "So we might need a website, or maybe just a refresh of the old one. Perhaps five pages or so. A booking calendar would be nice to have, and possibly a blog down the line. Money wise somewhere around 2k, flexible. Hopefully sometime in spring. Not sure who writes the content yet.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "unclear",
+      "quote": "Perhaps five pages or so"
+    },
+    {
+      "fieldKey": "features",
+      "label": "unclear"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "unclear",
+      "quote": "Not sure who writes the content yet"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "sometime in spring"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "somewhere around 2k, flexible",
+      "budget": {
+        "currency": null,
+        "min": 2000,
+        "max": 2000,
+        "approx": true
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "booking calendar",
+      "label": "unclear"
+    },
+    {
+      "quote": "blog",
+      "label": "unclear"
+    }
+  ]
+}

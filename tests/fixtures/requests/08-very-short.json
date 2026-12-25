@@ -1,16 +1,58 @@
 {
   "id": "08-very-short",
+  "source": "written",
   "description": "Very short request",
+  "projectType": "mobile_app",
   "text": "Need an app. How much?",
-  "expectedProjectType": "mobile_app",
-  "expectedConfirmed": [],
-  "expectedMissing": [
-    "platforms",
-    "core_features",
-    "accounts",
-    "budget",
-    "deadline",
-    "purpose",
-    "acceptance"
-  ]
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": []
 }

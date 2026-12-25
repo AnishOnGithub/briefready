@@ -1,0 +1,79 @@
+{
+  "id": "31-best-price",
+  "source": "written",
+  "description": "Asks for a price, gives no figure",
+  "projectType": "website",
+  "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "integrations",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "product filters",
+      "label": "confirmed"
+    },
+    {
+      "quote": "size chart",
+      "label": "confirmed"
+    },
+    {
+      "quote": "order tracking",
+      "label": "confirmed"
+    },
+    {
+      "quote": "cash on delivery",
+      "label": "confirmed"
+    }
+  ]
+}

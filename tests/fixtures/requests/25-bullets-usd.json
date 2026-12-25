@@ -1,0 +1,92 @@
+{
+  "id": "25-bullets-usd",
+  "source": "written",
+  "description": "Bullet list app brief in dollars",
+  "holdout": true,
+  "projectType": "mobile_app",
+  "text": "App brief: meal planner\n\n- iOS first, Android later\n- users create a profile and log in with Apple\n- save recipes\n- build a weekly shopping list\n- share a list with family\n- push reminders at dinner time\n- subscription payments through the App Store\n- design: we have Figma files ready\n\nBudget: $30,000 - $35,000\nDeadline: May 14, 2027",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "log in with Apple"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "confirmed",
+      "quote": "Figma files ready"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "May 14, 2027",
+      "date": "2027-05-14"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "$30,000 - $35,000",
+      "budget": {
+        "currency": "USD",
+        "min": 30000,
+        "max": 35000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "create a profile",
+      "label": "confirmed"
+    },
+    {
+      "quote": "log in with Apple",
+      "label": "confirmed"
+    },
+    {
+      "quote": "save recipes",
+      "label": "confirmed"
+    },
+    {
+      "quote": "build a weekly shopping list",
+      "label": "confirmed"
+    },
+    {
+      "quote": "share a list with family",
+      "label": "confirmed"
+    },
+    {
+      "quote": "push reminders",
+      "label": "confirmed"
+    },
+    {
+      "quote": "subscription payments",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "platforms",
+    "integrations",
+    "store_accounts"
+  ]
+}

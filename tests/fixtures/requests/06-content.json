@@ -1,18 +1,53 @@
 {
   "id": "06-content",
+  "source": "written",
   "description": "Content writing retainer",
+  "projectType": "content",
   "text": "Hi, we're an insurance broker looking for a copywriter. We'd like 8 blog posts per month about home insurance, around 1,200 words each, in a friendly but expert tone. Budget is £1,000 per month. We'd like to start in February 2027. Our marketing lead will review drafts.",
-  "expectedProjectType": "content",
-  "expectedConfirmed": [
-    "8 blog posts per month",
-    "1,200 words",
-    "friendly but expert tone",
-    "£1,000 per month",
-    "marketing lead will review"
+  "expected": [
+    {
+      "fieldKey": "content_types",
+      "label": "confirmed",
+      "quote": "blog posts"
+    },
+    {
+      "fieldKey": "quantity",
+      "label": "confirmed",
+      "quote": "8 blog posts per month"
+    },
+    {
+      "fieldKey": "tone",
+      "label": "confirmed",
+      "quote": "friendly but expert tone"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "February 2027"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "£1,000 per month",
+      "budget": {
+        "currency": "GBP",
+        "min": 1000,
+        "max": 1000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "seo",
-    "acceptance",
-    "audience_topics"
+  "features": [],
+  "notScored": [
+    "audience_topics",
+    "review_publish"
   ]
 }

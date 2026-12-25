@@ -1,0 +1,83 @@
+{
+  "id": "17-studio-lakh",
+  "source": "written",
+  "description": "Interior studio, budget in lakh, exact date",
+  "projectType": "website",
+  "text": "Hi,\n\nWe are an interior design studio in Pune and need a 6 page website: home, about, services, projects, press and contact. We prefer WordPress because Neha from our office will update the projects page.\n\nWe already have the domain and hosting with GoDaddy. All content and photos will come from us. Please add an enquiry form and a WhatsApp button.\n\nOur budget is ₹1.5 lakh and we want to launch by 10 March 2027.\n\nRegards,\nStudio team",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "confirmed",
+      "quote": "6 page website"
+    },
+    {
+      "fieldKey": "features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "content_owner",
+      "label": "confirmed",
+      "quote": "All content and photos will come from us"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "cms",
+      "label": "confirmed",
+      "quote": "WordPress"
+    },
+    {
+      "fieldKey": "hosting_domain",
+      "label": "confirmed",
+      "quote": "domain and hosting with GoDaddy"
+    },
+    {
+      "fieldKey": "seo",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 10 March 2027",
+      "date": "2027-03-10"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "₹1.5 lakh",
+      "budget": {
+        "currency": "INR",
+        "min": 150000,
+        "max": 150000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "enquiry form",
+      "label": "confirmed"
+    },
+    {
+      "quote": "WhatsApp button",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "integrations"
+  ]
+}

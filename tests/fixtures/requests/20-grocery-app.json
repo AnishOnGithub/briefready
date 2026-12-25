@@ -1,0 +1,90 @@
+{
+  "id": "20-grocery-app",
+  "source": "written",
+  "description": "Grocery app, range in lakh, before Eid",
+  "holdout": true,
+  "projectType": "mobile_app",
+  "text": "Hello team, we run three grocery stores in Hyderabad and want a delivery app. Customers should be able to search for items, order groceries and pay by UPI. The rider needs to see the address on a map. Android only for now.\n\nWe can spend 2–3 lakh. It has to be ready before Eid because that is our busiest time. Login should be with mobile number and OTP.",
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "Android only"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "mobile number and OTP"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "before Eid",
+      "date": "2027-03-10"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "2–3 lakh",
+      "budget": {
+        "currency": null,
+        "min": 200000,
+        "max": 300000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "search for items",
+      "label": "confirmed"
+    },
+    {
+      "quote": "order groceries",
+      "label": "confirmed"
+    },
+    {
+      "quote": "pay by UPI",
+      "label": "confirmed"
+    },
+    {
+      "quote": "see the address on a map",
+      "label": "confirmed"
+    },
+    {
+      "quote": "OTP",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "integrations"
+  ]
+}

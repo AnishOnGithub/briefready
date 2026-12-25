@@ -1,0 +1,35 @@
+# Test data
+
+| Folder | What it holds |
+|---|---|
+| `requests/` | Client requests **written for this project**, each `"source": "written"` |
+| `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
+| `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
+| `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests. **No model produced them** |
+| `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
+
+Written requests are never described as real ones, and hand-written answers are never mixed with live ones in a result.
+
+## How requests are labelled
+
+`expected` has one entry for each checklist topic of the project type:
+
+- **confirmed**: the text gives an answer you could price against. `quote` is the evidence.
+- **unclear**: the text touches the topic, but the answer is vague, approximate, partial or hedged.
+- **missing**: the text says nothing about it. Asking "how much would it cost?" is not a budget.
+
+`features` lists the things the product must do, in the client's words. Hedged ones are `unclear`.
+`budget` and `date` hold the value a correct reading gives. For a festival, `date` is the next occurrence, which the app may only suggest.
+`notScored` names topics two careful people could label differently. They are left out of the scores rather than guessed.
+
+All dates are read as if today were 21 December 2026.
+
+`"holdout": true` marks a third of the newer requests. The rules were not tuned on them: only their totals are looked at, and they are reported separately.
+
+The labels were written by the same author as the code, by reading each text before running anything on it. That still favours the app compared with labels from strangers.
+
+## Adding a real message
+
+1. Replace names, companies, places that identify someone, emails, phone numbers and links.
+2. Save it as `requests/real/<number>-<short-name>.json` with `"source": "real-anonymised"` and the same fields as the others.
+3. Run `npm test`: it checks the format, that every quote is in the text, and that no email address or phone number was left in.

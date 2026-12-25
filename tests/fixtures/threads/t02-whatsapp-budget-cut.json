@@ -1,0 +1,28 @@
+{
+  "id": "t02-whatsapp-budget-cut",
+  "source": "written",
+  "description": "WhatsApp (dash): budget lowered",
+  "projectType": "mobile_app",
+  "me": "Dev",
+  "text": "05/02/27, 6:01 pm - Ravi: We want an Android app for our tiffin service. Customers should be able to choose a weekly plan and pay by UPI. Budget is 3 lakh.\n05/02/27, 6:10 pm - Dev: Got it. Is there a date you need it by?\n05/02/27, 6:15 pm - Ravi: 30 June 2027 is fine.\n05/02/27, 6:20 pm - Dev: Perfect, noted.\n09/02/27, 11:30 am - Ravi: Bad news, my partner says our budget is now 2 lakh only.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "budget",
+        "message": 4,
+        "quote": "2 lakh",
+        "before": "300000",
+        "after": "200000"
+      }
+    ]
+  }
+}

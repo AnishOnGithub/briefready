@@ -1,21 +1,82 @@
 {
   "id": "14-mobile-detailed",
+  "source": "written",
   "description": "Detailed Android app",
+  "projectType": "mobile_app",
   "text": "We're dog walkers and want an Android app (no iPhone for now) built in Flutter. Walkers log in with Google, owners see a live GPS map of the walk and get a photo when the dog is dropped off. Budget is $20k–$25k and it must be in the Play Store by 30 September 2027. We'll handle the Google Play account.",
-  "expectedProjectType": "mobile_app",
-  "expectedConfirmed": [
-    "Android",
-    "Flutter",
-    "log in with Google",
-    "live GPS map",
-    "photo",
-    "30 September 2027",
-    "Google Play account"
+  "expected": [
+    {
+      "fieldKey": "purpose",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "platforms",
+      "label": "confirmed",
+      "quote": "Android"
+    },
+    {
+      "fieldKey": "core_features",
+      "label": "confirmed"
+    },
+    {
+      "fieldKey": "accounts",
+      "label": "confirmed",
+      "quote": "log in with Google"
+    },
+    {
+      "fieldKey": "admin",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "store_accounts",
+      "label": "confirmed",
+      "quote": "Google Play account"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "by 30 September 2027",
+      "date": "2027-09-30"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "$20k–$25k",
+      "budget": {
+        "currency": "USD",
+        "min": 20000,
+        "max": 25000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
   ],
-  "expectedMissing": [
-    "acceptance",
-    "maintenance",
-    "admin",
-    "brand_refs"
+  "features": [
+    {
+      "quote": "log in with Google",
+      "label": "confirmed"
+    },
+    {
+      "quote": "live GPS map",
+      "label": "confirmed"
+    },
+    {
+      "quote": "get a photo",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "integrations"
   ]
 }

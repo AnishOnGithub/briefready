@@ -2,10 +2,25 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { AnswerCache } from "../lib/ai/cache";
 import { callModel, ModelUnavailableError } from "../lib/ai/call";
-import type { Provider } from "../lib/ai/types";
+import type { Provider, TokenUsage } from "../lib/ai/types";
 import { buildUserPrompt, SYSTEM_PROMPT } from "../lib/prompt";
 import { redact } from "../lib/redact";
 import { runRules } from "../lib/rules";
+import type { ModelOutput } from "../lib/types";
+
+/** One saved live answer. */
+export interface Recording {
+  kind: "live";
+  provider: string;
+  model: string;
+  date: string;
+  inputHash: string;
+  /** Time the whole call took, a repair retry included. */
+  ms: number;
+  attempts: number;
+  usage?: TokenUsage;
+  output: ModelOutput;
+}
 
 /** Slow enough for a free tier whose exact limits are only shown inside AI Studio. EVAL_RPM changes it. */
 const DEFAULT_RPM = 5;
