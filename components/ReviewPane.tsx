@@ -180,7 +180,7 @@ function ItemRow({
       id={`item-${item.id}`}
       tabIndex={-1}
       title={SOURCE_TITLE[item.source]}
-      className={`rise group relative flex gap-3 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
+      className={`rise group relative flex gap-3 max-md:flex-col max-md:gap-1.5 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
       style={{ animationDelay: `${delay}ms` }}
       onMouseEnter={() => setActiveId(item.id)}
       onMouseLeave={() => setActiveId(null)}
@@ -304,7 +304,7 @@ function ItemRow({
         </p>
       </div>
 
-      <div className="row-actions flex shrink-0 items-start gap-0.5">
+      <div className="row-actions flex shrink-0 items-start gap-0.5 max-md:-ml-1">
         {view === "status" && !editing && <LabelSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />}
         <IconButton
           small

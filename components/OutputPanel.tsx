@@ -170,11 +170,11 @@ export function BriefView({ brief, onSelectItem }: { brief: DraftBrief; onSelect
                     {r.values.length === 0 ? (
                       <span className="tbc">{TBC}</span>
                     ) : (
-                      <ul className="space-y-0.5">
+                      <ul>
                         {r.values.map((v, k) =>
                           onSelectItem ? (
                             <li key={k}>
-                              <button type="button" className="text-left hover:underline" onClick={() => onSelectItem(r.itemIds[k])}>
+                              <button type="button" className="min-h-6 text-left hover:underline" onClick={() => onSelectItem(r.itemIds[k])}>
                                 {v}
                               </button>
                             </li>
@@ -267,7 +267,7 @@ function QuestionsView({
                   {q.resolves.map((id) => {
                     const it = byId.get(id);
                     return it ? (
-                      <button key={id} type="button" onClick={() => onSelectItem(id)} className="underline decoration-field underline-offset-2 hover:text-fg">
+                      <button key={id} type="button" onClick={() => onSelectItem(id)} className="min-h-6 text-left underline decoration-field underline-offset-2 hover:text-fg">
                         {it.text.length > 40 ? `${it.text.slice(0, 40)}…` : it.text}
                       </button>
                     ) : null;

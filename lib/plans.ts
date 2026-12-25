@@ -20,4 +20,4 @@ export const PLAN_FEATURES: { name: string; cells: Record<PlanId, Cell> }[] = [
   { name: "Shared checklists, team briefs and seats", cells: { free: false, pro: false, team: "Roadmap" } },
 ];
 
-export const PRICE_NOTE = "Prices are a proposal. They start from what one AI review is estimated to cost at Gemini’s paid rate: about ₹1.";
+export const PRICE_NOTE = "Prices are a proposal. They start from what one AI review is estimated to cost at Gemini’s paid rate: less than ₹1.";

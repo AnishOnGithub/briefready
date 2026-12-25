@@ -50,3 +50,9 @@ describe("buildQuestions", () => {
     expect(buildQuestions(confirmed, "website")).toEqual([]);
   });
 });
+
+it("asks for the launch date, not for a date the client already gave exactly", async () => {
+  const { analyze } = await import("@/lib/analyze");
+  const r = await analyze({ text: "We need a website. We reopen on 3 May 2027 and it must be live a week before that." }, { provider: null, now: () => Date.parse("2026-12-21") });
+  expect(r.questions.map((q) => q.text)).toContain("The deadline is counted from “on 3 May 2027”. Which exact date must the work be ready by?");
+});

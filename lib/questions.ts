@@ -91,6 +91,7 @@ function unclearQuestion(item: ReviewItem, type: ProjectType): string {
   if (item.checklistField === "deadline") {
     const date = extractDates(quote)[0];
     if (date?.noYear) return `Which year is ${quoteShort(quote)}, and is that the launch or the handover date?`;
+    if (item.reason?.startsWith("The deadline is counted")) return `The deadline is counted from ${quoteShort(quote)}. Which exact date must the work be ready by?`;
     if (date) return `What exact calendar date do you mean by ${quoteShort(quote)}?`;
   }
   const vague = detectVagueTerms(quote)[0];
