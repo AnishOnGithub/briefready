@@ -21,6 +21,15 @@ export function Badge({ tone = "neutral", className = "", ...props }: ComponentP
   return <span className={`inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-full px-2 text-12 font-medium ${TONES[tone]} ${className}`} {...props} />;
 }
 
+/** Marks what would belong to the paid plan. Everything is open during the preview. */
+export function ProChip() {
+  return (
+    <span title="Part of Pro. Free during the preview." className="inline-flex h-[18px] items-center rounded-mark border border-accent px-1 font-mono text-12 font-medium text-accent">
+      PRO
+    </span>
+  );
+}
+
 /** Grey shape in the place of content that is on its way. Hidden from screen readers. */
 export function Skeleton({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`skeleton rounded-mark ${className}`} />;
@@ -32,7 +41,7 @@ export function EmptyState({ icon, title, children }: { icon?: ReactNode; title:
       {icon && <span className="mt-0.5 text-muted">{icon}</span>}
       <div>
         <p className="text-14 font-medium">{title}</p>
-        {children && <p className="mt-0.5 text-13 text-muted">{children}</p>}
+        {children && <div className="mt-0.5 text-13 text-muted">{children}</div>}
       </div>
     </div>
   );

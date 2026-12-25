@@ -11,7 +11,7 @@ const EXAMPLE: { label: Label; title: string }[] = [
 export function HowItWorks() {
   return (
     <ol className="grid gap-4 md:grid-cols-3 md:grid-rows-[auto_1fr]">
-      <Step n={1} title="Paste the request" text="An email, a chat message or notes from a call. Any length up to 8,000 characters.">
+      <Step n={1} title="Paste the request" text="An email, a chat message, notes from a call, or a whole WhatsApp or email conversation.">
         <p className="text-13">
           “We need a site with a <span className="mark mark-confirmed">contact form</span>, live <span className="mark mark-unclear">before Diwali</span>. What would it cost?”
         </p>

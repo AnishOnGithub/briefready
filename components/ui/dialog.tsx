@@ -12,9 +12,11 @@ interface Props {
   description?: string;
   children: ReactNode;
   wide?: boolean;
+  /** Slide in from the right edge and fill the height. */
+  drawer?: boolean;
 }
 
-export function Dialog({ open, onClose, title, description, children, wide }: Props) {
+export function Dialog({ open, onClose, title, description, children, wide, drawer }: Props) {
   // Dialogs here open from the keyboard or from menus, so focus goes back to wherever it was.
   const before = useRef<Element | null>(null);
   return (
@@ -30,7 +32,7 @@ export function Dialog({ open, onClose, title, description, children, wide }: Pr
             e.preventDefault();
             if (before.current instanceof HTMLElement) before.current.focus();
           }}
-          className={`pop no-print fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col rounded-card border border-line bg-surface shadow-float focus:outline-none ${wide ? "max-w-3xl" : "max-w-md"}`}
+          className={`no-print fixed z-50 flex flex-col border-line bg-surface shadow-float focus:outline-none ${drawer ? "slide inset-y-0 right-0 w-[min(32rem,calc(100vw-3rem))] border-l" : `pop inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] rounded-card border ${wide ? "max-w-3xl" : "max-w-md"}`}`}
         >
           <div className="flex items-start justify-between gap-4 px-5 pb-3 pt-4">
             <div>
@@ -44,7 +46,7 @@ export function Dialog({ open, onClose, title, description, children, wide }: Pr
               </Button>
             </D.Close>
           </div>
-          <div className="overflow-y-auto px-5 pb-5">{children}</div>
+          <div className={`min-h-0 overflow-y-auto ${drawer ? "flex-1" : "px-5 pb-5"}`}>{children}</div>
         </D.Content>
       </D.Portal>
     </D.Root>

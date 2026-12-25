@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { aiOn } from "../helpers/page";
 import { buildResult, runRules } from "@/lib/pipeline";
 import type { ModelOutput } from "@/lib/types";
 
@@ -36,6 +37,8 @@ test("edits, relabels, deletions and added points survive re-analysis and a repl
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(json) });
   });
 
+  await aiOn(page);
+
   await page.goto("/");
   await page.getByLabel("Client project request").fill(TEXT);
   await page.getByRole("button", { name: "Analyse request" }).click();
@@ -65,7 +68,7 @@ test("edits, relabels, deletions and added points survive re-analysis and a repl
   await expectMyChanges();
 
   await page.getByLabel("Client reply").fill("Launch by 14 February 2027.");
-  await page.getByRole("button", { name: /Merge reply/ }).click();
+  await page.getByRole("button", { name: "Merge reply" }).click();
   await expect(review.getByText(/14 February 2027/).first()).toBeVisible();
   await expectMyChanges();
 });

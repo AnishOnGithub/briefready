@@ -31,7 +31,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await review(page);
     await expectAccessible(page, "review by status");
     await page.getByRole("radio", { name: "By topic" }).click();
-    for (const tab of ["Deliverables checklist", /Client questions/]) {
+    for (const tab of ["Checklist", /Questions/, "Versions", "Alerts"]) {
       await page.getByRole("tab", { name: tab }).click();
       await expectAccessible(page, `review by topic, ${tab}`);
     }

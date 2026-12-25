@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronDown, CircleCheck, Copy, Download, Mail, Printer } from "lucide-react";
-import { useState, type ComponentProps } from "react";
+import { CircleCheck, Copy, Mail } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
 import {
   allToText,
   briefToText,
@@ -18,112 +18,129 @@ import {
 import { PRIORITY_NAMES } from "@/lib/categories";
 import { copyText, downloadText } from "@/lib/clipboard";
 import type { ClientQuestion, ReviewItem } from "@/lib/types";
+import type { BriefReadyState } from "@/lib/use-briefready";
+import { AlertsView } from "./AlertsView";
+import { VersionsView } from "./VersionsView";
 import { Badge, EmptyState } from "./ui/bits";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/field";
-import { Menu, MenuItem } from "./ui/menu";
 import { Segmented } from "./ui/segmented";
 import { Tab, TabList, TabPanel, Tabs } from "./ui/tabs";
 
-export type OutputTab = "brief" | "checklist" | "questions";
+export type OutputTab = "brief" | "checklist" | "questions" | "versions" | "alerts";
 
 interface Props {
-  brief: DraftBrief;
-  checklist: ReturnType<typeof buildChecklist>;
-  questions: ClientQuestion[];
-  items: ReviewItem[];
+  s: BriefReadyState;
   tab: OutputTab;
   setTab: (t: OutputTab) => void;
+  view: OutputView;
+  setView: (v: OutputView) => void;
+  onAgree: () => void;
   onToast: (msg: string) => void;
   onSelectItem: (id: string) => void;
 }
 
-const TABS: { id: OutputTab; label: string; short: string }[] = [
-  { id: "brief", label: "Draft brief", short: "Brief" },
-  { id: "checklist", label: "Deliverables checklist", short: "Checklist" },
-  { id: "questions", label: "Client questions", short: "Questions" },
-];
+/** Choices that must outlive the panel, which moves between a column, a drawer and a tab. */
+export interface OutputView {
+  format: TextFormat;
+  tone: Tone;
+  done: Record<string, boolean>;
+}
+export const DEFAULT_VIEW: OutputView = { format: "plain", tone: "friendly", done: {} };
 
-export function OutputPanel({ brief, checklist, questions, items, tab, setTab, onToast, onSelectItem }: Props) {
-  const [format, setFormat] = useState<TextFormat>("plain");
-  const [tone, setTone] = useState<Tone>("friendly");
-  const [done, setDone] = useState<Record<string, boolean>>({});
+const FAILED = "Copy failed: please select and copy manually";
 
-  const copy = async (what: string, text: string) => {
-    const ok = await copyText(text);
-    onToast(ok ? `${what} copied${what === "Message" ? "" : format === "markdown" ? " as Markdown" : " as plain text"}` : "Copy failed: please select and copy manually");
-  };
+export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, onSelectItem }: Props) {
+  const { brief, checklist, questions, items, versions, alerts } = s;
+  const { format, tone, done } = view;
+  const open = alerts.filter((a) => a.status === "open").length;
+  const copy = async (what: string, text: string, kind = format === "markdown" ? " as Markdown" : " as plain text") => onToast((await copyText(text)) ? `${what} copied${kind}` : FAILED);
+  const formats = (
+    <Segmented
+      label="Copy format"
+      value={format}
+      onChange={(f) => setView({ ...view, format: f })}
+      options={[
+        { value: "plain", label: "Plain text" },
+        { value: "markdown", label: "Markdown" },
+      ]}
+    />
+  );
 
   return (
-    <section aria-label="Outputs" className="rounded-card border border-line bg-surface">
+    <section aria-label="Outputs">
       <Tabs value={tab} onValueChange={(t) => setTab(t as OutputTab)}>
         <TabList aria-label="Output">
-          {TABS.map(({ id, label, short }) => (
-            <Tab key={id} value={id}>
-              <span className="hidden sm:inline">{label}</span>
-              <span className="sm:hidden">{short}</span>
-              {id === "questions" && <span className="font-mono text-12 text-muted">{questions.length}</span>}
-            </Tab>
-          ))}
+          <Tab value="brief">Brief</Tab>
+          <Tab value="checklist">Checklist</Tab>
+          <Tab value="questions">
+            Questions <Count n={questions.length} />
+          </Tab>
+          <Tab value="versions">
+            Versions <Count n={versions.length} />
+          </Tab>
+          <Tab value="alerts">
+            Alerts <Count n={open} strong />
+          </Tab>
         </TabList>
 
-        <div className="no-print flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-          <Segmented
-            label="Copy format"
-            value={format}
-            onChange={setFormat}
-            options={[
-              { value: "plain", label: "Plain text" },
-              { value: "markdown", label: "Markdown" },
-            ]}
-          />
-          <CopyButton onClick={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
-          <CopyButton onClick={() => copy("Checklist", checklistToText(checklist, format))} label="Copy checklist" />
-          <CopyButton onClick={() => copy("Questions", questionsToText(questions, format))} label="Copy questions" />
-          <CopyButton onClick={() => copy("Everything", allToText(brief, items, questions, format))} label="Copy all" />
-          <span className="ml-auto">
-            <Menu
-              trigger={
-                <Button size="sm">
-                  Export <ChevronDown size={14} aria-hidden />
-                </Button>
-              }
-            >
-              <MenuItem
-                onSelect={() => {
-                  downloadText("briefready-brief.md", allToText(brief, items, questions, "markdown"));
-                  onToast("Downloaded briefready-brief.md");
-                }}
-              >
-                <Download size={14} aria-hidden /> Download .md
-              </MenuItem>
-              {/* After the menu has closed, or the browser prints it too. */}
-              <MenuItem onSelect={() => setTimeout(() => window.print(), 200)}>
-                <Printer size={14} aria-hidden /> Print or save as PDF
-              </MenuItem>
-            </Menu>
-          </span>
-        </div>
-
-        <TabPanel value="brief" className="p-5 md:p-6">
+        <TabPanel value="brief" className="p-4">
+          <Actions>
+            {formats}
+            <CopyButton onClick={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
+          </Actions>
           <BriefView brief={brief} onSelectItem={onSelectItem} />
         </TabPanel>
-        <TabPanel value="checklist" className="p-5 md:p-6">
-          <ChecklistView checklist={checklist} done={done} setDone={setDone} />
+        <TabPanel value="checklist" className="p-4">
+          <Actions>
+            {formats}
+            <CopyButton onClick={() => copy("Checklist", checklistToText(checklist, format))} label="Copy checklist" />
+          </Actions>
+          <ChecklistView checklist={checklist} done={done} setDone={(d) => setView({ ...view, done: d })} />
         </TabPanel>
-        <TabPanel value="questions" className="p-5 md:p-6">
-          <QuestionsView
-            questions={questions}
-            items={items}
-            tone={tone}
-            setTone={setTone}
-            onCopyMessage={() => copy("Message", questionsToMessage(questions, tone))}
-            onSelectItem={onSelectItem}
-          />
+        <TabPanel value="questions" className="p-4">
+          <Actions>
+            <Segmented
+              label="Message tone"
+              value={tone}
+              onChange={(t) => setView({ ...view, tone: t })}
+              options={[
+                { value: "friendly", label: "Friendly" },
+                { value: "formal", label: "Formal" },
+              ]}
+            />
+            <CopyButton onClick={() => copy("Questions", questionsToText(questions, format))} label="Copy list" disabled={questions.length === 0} />
+            <Button size="sm" variant="primary" onClick={() => copy("Message", questionsToMessage(questions, tone), "")} disabled={questions.length === 0}>
+              <Mail size={14} aria-hidden /> Copy as message
+            </Button>
+          </Actions>
+          <QuestionsView questions={questions} items={items} onSelectItem={onSelectItem} />
+        </TabPanel>
+        <TabPanel value="versions" className="p-4">
+          <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} onAgree={onAgree} />
+        </TabPanel>
+        <TabPanel value="alerts" className="p-4">
+          <AlertsView alerts={alerts} agreedVersion={versions.at(-1)?.v} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => void copy("Note", t, "")} />
         </TabPanel>
       </Tabs>
     </section>
   );
+}
+
+function Count({ n, strong }: { n: number; strong?: boolean }) {
+  if (n === 0) return null;
+  return strong ? <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-12 text-accent-fg">{n}</span> : <span className="font-mono text-12 text-muted">{n}</span>;
+}
+
+const Actions = ({ children }: { children: ReactNode }) => <div className="no-print mb-4 flex flex-wrap items-center gap-2 border-b border-line pb-4">{children}</div>;
+
+/** Everything at once, for the toolbar. */
+export async function copyAll(s: BriefReadyState, format: TextFormat, onToast: (m: string) => void) {
+  onToast((await copyText(allToText(s.brief, s.items, s.questions, format))) ? "Everything copied" : FAILED);
+}
+export function downloadAll(s: BriefReadyState, onToast: (m: string) => void) {
+  downloadText("briefready-brief.md", allToText(s.brief, s.items, s.questions, "markdown"));
+  onToast("Downloaded briefready-brief.md");
 }
 
 function CopyButton({ label, ...props }: ComponentProps<typeof Button> & { label: string }) {
@@ -134,18 +151,18 @@ function CopyButton({ label, ...props }: ComponentProps<typeof Button> & { label
   );
 }
 
-export function BriefView({ brief, onSelectItem, printable }: { brief: DraftBrief; onSelectItem?: (id: string) => void; printable?: boolean }) {
+export function BriefView({ brief, onSelectItem }: { brief: DraftBrief; onSelectItem?: (id: string) => void }) {
   return (
     <article>
       <Badge className="mb-3">Draft for review</Badge>
-      <h2 className="text-20 font-semibold ">{brief.title}</h2>
+      <h2 className="text-16 font-semibold">{brief.title}</h2>
       <p className="mt-2 text-14 text-muted">{brief.summary}</p>
       <p className="mt-1 text-12 text-muted">Built only from confirmed points. Everything else is marked “{TBC}”.</p>
-      <div className={`mt-6 grid gap-x-10 gap-y-6 ${printable ? "" : "md:grid-cols-2"}`}>
+      <div className="mt-5 grid gap-y-5">
         {brief.sections.map((s) => (
           <section key={s.category} className="break-inside-avoid">
-            <h3 className="mb-2 border-b border-line pb-1 text-16 font-semibold">{s.title}</h3>
-            <dl className="space-y-1.5 text-14">
+            <h3 className="mb-2 border-b border-line pb-1 text-14 font-semibold">{s.title}</h3>
+            <dl className="space-y-1.5 text-13">
               {s.rows.map((r, i) => (
                 <div key={i} className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-3">
                   <dt className="text-muted">{r.label}</dt>
@@ -188,10 +205,10 @@ function ChecklistView({
   setDone: (d: Record<string, boolean>) => void;
 }) {
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="grid gap-6">
       {checklist.map((g) => (
         <fieldset key={g.category}>
-          <legend className="mb-2 text-16 font-semibold">{g.title}</legend>
+          <legend className="mb-2 text-14 font-semibold">{g.title}</legend>
           {g.entries.length === 0 ? (
             <p className="text-13 text-muted">
               <span className="tbc">{TBC}</span> No confirmed {g.title.toLowerCase()} yet.
@@ -221,37 +238,15 @@ function ChecklistView({
 function QuestionsView({
   questions,
   items,
-  tone,
-  setTone,
-  onCopyMessage,
   onSelectItem,
 }: {
   questions: ClientQuestion[];
   items: ReviewItem[];
-  tone: Tone;
-  setTone: (t: Tone) => void;
-  onCopyMessage: () => void;
   onSelectItem: (id: string) => void;
 }) {
   const byId = new Map(items.map((i) => [i.id, i]));
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <Segmented
-          label="Message tone"
-          value={tone}
-          onChange={setTone}
-          options={[
-            { value: "friendly", label: "Friendly" },
-            { value: "formal", label: "Formal" },
-          ]}
-        />
-        <Button variant="primary" onClick={onCopyMessage} disabled={questions.length === 0}>
-          <Mail size={14} aria-hidden /> Copy as message
-        </Button>
-        <span className="text-12 text-muted">Greeting, numbered questions and sign-off, ready to paste.</span>
-      </div>
-
       {questions.length === 0 ? (
         <EmptyState icon={<CircleCheck size={16} aria-hidden />} title="No open questions">
           Every point is confirmed.

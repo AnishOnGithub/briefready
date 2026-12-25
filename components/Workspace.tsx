@@ -1,0 +1,257 @@
+"use client";
+
+import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2, PanelRight, PencilLine, Printer, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { needsCheck } from "@/lib/confidence";
+import { threadSource } from "@/lib/thread";
+import type { BriefReadyState } from "@/lib/use-briefready";
+import { useMedia } from "@/lib/use-media";
+import { ModeBanner } from "./Notices";
+import { BriefView, copyAll, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
+import { ReadinessMeter } from "./ReadinessMeter";
+import { ReplyBox } from "./ReplyBox";
+import { ReviewPane } from "./ReviewPane";
+import { SourcePane } from "./SourcePane";
+import { ThreadPane } from "./ThreadPane";
+import { Button } from "./ui/button";
+import { Dialog } from "./ui/dialog";
+import { Menu, MenuItem } from "./ui/menu";
+import { Tab, TabList, Tabs } from "./ui/tabs";
+
+type Area = "source" | "review" | "outputs";
+const AREAS: { id: Area; name: string }[] = [
+  { id: "source", name: "Request" },
+  { id: "review", name: "Review" },
+  { id: "outputs", name: "Outputs" },
+];
+
+/** Below the header (56px) and the toolbar (53px). */
+const COLUMN = "xl:sticky xl:top-[7.5rem] xl:max-h-[calc(100dvh-8.5rem)]";
+const SOURCE = "md:sticky md:top-[7.5rem] md:max-h-[calc(100dvh-8.5rem)]";
+
+/**
+ * The review: what the client wrote, what it means, and what to do with it. Three columns on a
+ * desktop, two and a drawer on a tablet, one tab at a time on a phone.
+ */
+export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady: boolean; onToast: (m: string) => void }) {
+  const wide = useMedia("(min-width: 1280px)");
+  const phone = useMedia("(max-width: 767px)");
+  const [area, setArea] = useState<Area>("review");
+  const [drawer, setDrawer] = useState(false);
+  const [tab, setTab] = useState<OutputTab>("brief");
+  const [view, setView] = useState(DEFAULT_VIEW);
+  const [checkFirst, setCheckFirst] = useState(false);
+  if (!s.result) return null;
+
+  const focus = (id: string) =>
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      el.focus({ preventScroll: true });
+    });
+  const selectItem = (id: string) => {
+    setArea("review");
+    setDrawer(false);
+    s.setActiveId(id);
+    // After the drawer has closed and given its focus back.
+    if (drawer) setTimeout(() => focus(`item-${id}`), 200);
+    else focus(`item-${id}`);
+  };
+  // On a phone the areas share one scroll position; each one opens at its top.
+  const openArea = (a: Area) => {
+    setArea(a);
+    if (phone) requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+  };
+  const showOutput = (t: OutputTab) => {
+    setTab(t);
+    openArea("outputs");
+    if (!wide && !phone) setDrawer(true);
+  };
+  const selectAlert = (id: string) => {
+    showOutput("alerts");
+    setTimeout(() => focus(`alert-${id}`), wide || phone ? 0 : 200);
+  };
+  const showChecks = () => {
+    setCheckFirst(true);
+    const first = s.items.find(needsCheck);
+    if (first) selectItem(first.id);
+  };
+
+  const agreed = s.versions.at(-1)?.v;
+  const agree = () => {
+    const v = s.agree();
+    if (v) onToast(`Version ${v} agreed and saved in this tab`);
+  };
+  const checkLater = () => {
+    const n = s.checkLater();
+    if (n === null) return;
+    showOutput("alerts");
+    onToast(n === 0 ? "No changes to the agreed brief" : n === 1 ? "1 scope alert" : `${n} scope alerts`);
+  };
+  const clear = () => {
+    s.clearAll();
+    onToast("Everything cleared from this tab");
+  };
+  const all = () => void copyAll(s, view.format, onToast);
+  const download = () => downloadAll(s, onToast);
+  // After the menu has closed, or the browser prints it too.
+  const print = () => setTimeout(() => window.print(), 200);
+
+  const outputs = <OutputPanel s={s} tab={tab} setTab={setTab} view={view} setView={setView} onAgree={agree} onToast={onToast} onSelectItem={selectItem} />;
+  const pane = { activeId: s.activeId, setActiveId: s.setActiveId };
+
+  return (
+    <div>
+      <h1 className="sr-only">Review of the client’s request</h1>
+      <div role="toolbar" aria-label="Review actions" className="no-print sticky top-14 z-20 -mx-4 flex items-center gap-2 border-b border-line bg-canvas px-4 py-3 md:-mx-6 md:px-6">
+        <Button size="sm" onClick={s.editRequest}>
+          <PencilLine size={14} aria-hidden /> Edit request
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => void s.reanalyse()} className="max-md:hidden">
+          <RefreshCw size={14} aria-hidden /> Re-analyse
+        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          {s.agreedNow ? (
+            <span className="flex items-center gap-1.5 whitespace-nowrap px-1 text-13 font-medium text-confirmed">
+              <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
+            </span>
+          ) : (
+            <Button size="sm" variant="primary" onClick={agree}>
+              <FileCheck2 size={14} aria-hidden />
+              {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
+            </Button>
+          )}
+          <Button size="sm" onClick={all} className="max-md:hidden">
+            <Copy size={14} aria-hidden /> Copy all
+          </Button>
+          <span className="hidden md:block">
+            <Menu
+              trigger={
+                <Button size="sm">
+                  Export <ChevronDown size={14} aria-hidden />
+                </Button>
+              }
+            >
+              <MenuItem onSelect={download}>
+                <Download size={14} aria-hidden /> Download .md
+              </MenuItem>
+              <MenuItem onSelect={print}>
+                <Printer size={14} aria-hidden /> Print or save as PDF
+              </MenuItem>
+            </Menu>
+          </span>
+          <Button size="sm" variant="destructive" onClick={clear} className="max-md:hidden" aria-label="Clear everything">
+            <Eraser size={14} aria-hidden /> Clear
+          </Button>
+          <Button size="sm" onClick={() => setDrawer(true)} className="max-md:hidden xl:hidden">
+            <PanelRight size={14} aria-hidden /> Outputs
+          </Button>
+          <span className="md:hidden">
+            <Menu
+              trigger={
+                <Button variant="ghost" size="icon-sm" aria-label="More actions">
+                  <Ellipsis size={16} aria-hidden />
+                </Button>
+              }
+            >
+              <MenuItem onSelect={() => void s.reanalyse()}>
+                <RefreshCw size={14} aria-hidden /> Re-analyse
+              </MenuItem>
+              <MenuItem onSelect={all}>
+                <Copy size={14} aria-hidden /> Copy all
+              </MenuItem>
+              <MenuItem onSelect={download}>
+                <Download size={14} aria-hidden /> Download .md
+              </MenuItem>
+              <MenuItem onSelect={print}>
+                <Printer size={14} aria-hidden /> Print or save as PDF
+              </MenuItem>
+              <MenuItem onSelect={clear}>
+                <Eraser size={14} aria-hidden /> Clear everything
+              </MenuItem>
+            </Menu>
+          </span>
+        </div>
+      </div>
+
+      {phone && (
+        <Tabs value={area} onValueChange={(a) => openArea(a as Area)} className="no-print sticky top-[6.8125rem] z-10 -mx-4 bg-canvas">
+          <TabList aria-label="Sections" className="px-0">
+            {AREAS.map(({ id, name }) => (
+              // The areas stay in the page, so what is typed in one is kept while another shows.
+              <Tab key={id} value={id} aria-controls={`area-${id}`} className="flex-1 justify-center">
+                {name}
+              </Tab>
+            ))}
+          </TabList>
+        </Tabs>
+      )}
+
+      <div className="mt-5 grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)_minmax(0,6fr)]">
+        <div id="area-source" className={`${phone && area !== "source" ? "hidden" : "flex"} flex-col gap-4 ${SOURCE} md:overflow-y-auto`}>
+          {s.analysedMessages ? (
+            <ThreadPane title="Conversation" messages={s.analysedMessages} ranges={threadSource(s.analysedMessages).ranges} items={s.items} vague={s.result.vagueTerms} {...pane} onSelect={selectItem} />
+          ) : (
+            <SourcePane title="Original request" text={s.analysedText} items={s.items} origin="request" vague={s.result.vagueTerms} {...pane} onSelectItem={selectItem} />
+          )}
+          {s.analysedReply && <SourcePane title="Client reply" text={s.analysedReply} items={s.items} origin="reply" vague={[]} {...pane} onSelectItem={selectItem} />}
+          {s.later.length > 0 && <ThreadPane title="After the agreement" messages={s.later} alerts={s.alerts} {...pane} onSelect={selectAlert} />}
+          <ReplyBox
+            reply={s.reply}
+            setReply={s.setReply}
+            onMerge={() => void s.mergeReply()}
+            onCheck={checkLater}
+            agreedVersion={agreed}
+            diff={s.replyDiff}
+            again={Boolean(s.analysedReply) || Boolean(s.replyDiff)}
+          />
+        </div>
+
+        <div id="area-review" className={`${phone && area !== "review" ? "hidden" : ""} min-w-0 space-y-5`}>
+          <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={s.retry} />
+          <ReadinessMeter
+            readiness={s.readiness}
+            meta={s.result.meta}
+            hasReply={Boolean(s.analysedReply)}
+            thread={Boolean(s.analysedMessages)}
+            projectType={s.projectType}
+            onProjectTypeChange={s.setProjectType}
+            onShowChecks={showChecks}
+          />
+          <ReviewPane
+            items={s.items}
+            projectType={s.projectType}
+            activeId={s.activeId}
+            setActiveId={s.setActiveId}
+            updateItem={s.updateItem}
+            deleteItem={s.deleteItem}
+            resetItem={s.resetItem}
+            confirmCheck={s.confirmCheck}
+            checkFirst={checkFirst}
+            setCheckFirst={setCheckFirst}
+            addItem={s.addItem}
+            onToast={onToast}
+          />
+        </div>
+
+        {(wide || phone) && (
+          <div id="area-outputs" className={`${phone && area !== "outputs" ? "hidden" : ""} min-w-0 rounded-card border border-line bg-surface ${COLUMN} xl:overflow-y-auto`}>
+            {outputs}
+          </div>
+        )}
+      </div>
+
+      {!wide && !phone && (
+        <Dialog open={drawer} onClose={() => setDrawer(false)} title="Outputs" drawer>
+          {outputs}
+        </Dialog>
+      )}
+
+      {/* Print: a clean one-page brief */}
+      <div id="print-brief" className="hidden print:block">
+        <BriefView brief={s.brief} />
+      </div>
+    </div>
+  );
+}

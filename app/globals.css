@@ -211,6 +211,47 @@
 @keyframes pulse-soft {
   50% { opacity: 0.5; }
 }
+@keyframes slide {
+  from { transform: translateX(100%); }
+}
+@keyframes slide-out {
+  to { transform: translateX(100%); }
+}
+.slide { animation: slide 200ms ease-out both; }
+.slide[data-state="closed"] { animation: slide-out 150ms ease-in both; }
+
+/* A percentage that counts up to its value, and from the old value to a new one. */
+@property --pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes count-up {
+  from { --pct: 0; }
+}
+.count-up {
+  counter-reset: pct var(--pct);
+  transition: --pct 200ms ease-out;
+  animation: count-up 200ms ease-out;
+}
+.count-up::after { content: counter(pct) "%"; }
+
+/* A point's actions float over its corner until needed, so the text gets the full width. */
+@media (hover: hover) and (min-width: 768px) {
+  .row-actions {
+    position: absolute;
+    bottom: 0.25rem;
+    right: 0.375rem;
+    padding: 0.125rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+  .group:hover > .row-actions,
+  .group:focus-within > .row-actions { opacity: 1; }
+}
 .rise { animation: rise 200ms ease-out both; }
 .pop { animation: pop 150ms ease-out both; }
 .fade { animation: fade 150ms ease-out both; }

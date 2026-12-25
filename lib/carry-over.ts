@@ -67,8 +67,13 @@ export function carryOver({ previous, next, deleted, type, request, reply }: Car
   const settled = new Set(orphans.filter((o) => o.label !== "missing").map((o) => o.checklistField));
   const kept = items.filter((i) => !(i.label === "missing" && i.checklistField && settled.has(i.checklistField)));
 
+  // Changes accepted after an agreement came from later messages, which this analysis did not read.
+  const later = previous.filter((p) => p.origin === "later");
+  const replaced = new Set(later.map((p) => p.checklistField).filter(isSingleAnswer));
+  const current = [...kept, ...orphans.filter((o) => o.origin !== "later")].filter((i) => !replaced.has(i.checklistField));
+
   const mine = previous.filter((p) => p.source === "user");
-  return mergeChecklist([...kept, ...orphans, ...mine], type, dismissedFields(deleted));
+  return mergeChecklist([...current, ...later, ...mine], type, dismissedFields(deleted));
 }
 
 const shingles = (s: string) => {

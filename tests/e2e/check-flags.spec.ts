@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { aiOn } from "../helpers/page";
 import { analyze } from "@/lib/analyze";
 import { fakeProvider, recordedOutput } from "../helpers/ai";
 import { loadFixtures } from "@/scripts/fixtures";
@@ -7,6 +8,7 @@ test("points to check: reason, toggle, and settling one", async ({ page }) => {
   const f = loadFixtures().find((x) => x.id === "10-long-restaurant")!;
   const result = await analyze({ text: f.text }, { provider: fakeProvider(recordedOutput(f.id)) });
   await page.route("**/api/analyze", (r) => r.fulfill({ json: result }));
+  await aiOn(page);
   await page.goto("/");
   await page.getByLabel("Client project request").fill(f.text);
   await page.getByRole("button", { name: "Analyse request" }).click();

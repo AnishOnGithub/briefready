@@ -3,6 +3,7 @@
 import { Check, ChevronDown, CornerDownRight, Pencil, Plus, RotateCcw, Trash2, TriangleAlert, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_NAMES, CATEGORY_ORDER, LABEL_NAMES } from "@/lib/categories";
+import { messageNumber } from "@/lib/thread";
 import { priorityOf } from "@/lib/questions";
 import { CATEGORIES, LABELS } from "@/lib/schemas";
 import type { Category, Label, ProjectType, ReviewItem } from "@/lib/types";
@@ -43,6 +44,8 @@ const SOURCE_TITLE: Record<ReviewItem["source"], string> = {
   user: "Added by you",
 };
 
+const SOURCE_TAG: Record<ReviewItem["source"], string> = { model: "AI", rules: "rule", checklist: "checklist", user: "added by you" };
+
 export function ReviewPane(props: Props) {
   const { items, projectType, checkFirst, setCheckFirst } = props;
   const [groupBy, setGroupBy] = useState<GroupBy>("status");
@@ -63,7 +66,7 @@ export function ReviewPane(props: Props) {
   return (
     <section aria-label="Review" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-13 text-muted">Hover a point to see its words in the request. Change anything you disagree with.</p>
+        <h2 className="text-16 font-semibold">Points</h2>
         <Segmented
           label="Group points by"
           value={groupBy}
@@ -88,7 +91,7 @@ export function ReviewPane(props: Props) {
               .sort((a, b) => flaggedFirst(a, b) || Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
             const { Icon, text } = LABEL_META[label];
             return (
-              <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-28 lg:scroll-mt-20">
+              <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-40 md:scroll-mt-28">
                 <div className="mb-3">
                   <h3 id={`status-h-${label}`} className={`flex items-center gap-2 text-16 font-semibold ${text}`}>
                     <Icon size={16} aria-hidden strokeWidth={2.2} />
@@ -153,7 +156,7 @@ function ItemRow({
   const fromReply = item.origin === "reply";
   // A one- or two-word quote that the point already says adds nothing; longer quotes show where it came from.
   const showQuote =
-    item.quote && item.label !== "missing" && !(item.quote.trim().split(/\s+/).length <= 2 && item.text.toLowerCase().includes(item.quote.toLowerCase()));
+    item.quote && !item.history && item.label !== "missing" && !(item.quote.trim().split(/\s+/).length <= 2 && item.text.toLowerCase().includes(item.quote.toLowerCase()));
 
   const save = () => {
     const t = draft.trim();
@@ -163,8 +166,8 @@ function ItemRow({
 
   const details: string[] = [];
   if (view === "status") details.push(CATEGORY_NAMES[item.category]);
-  if (fromReply) details.push("from client reply");
-  if (item.source === "user") details.push("added by you");
+  details.push(fromReply ? "from client reply" : item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
+  if (item.messageId) details.push(`message ${messageNumber(item.messageId)}`);
   const from = item.changedFrom;
   const changeNote = from
     ? from.label !== item.label
@@ -177,7 +180,7 @@ function ItemRow({
       id={`item-${item.id}`}
       tabIndex={-1}
       title={SOURCE_TITLE[item.source]}
-      className={`rise group flex gap-3 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
+      className={`rise group relative flex gap-3 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
       style={{ animationDelay: `${delay}ms` }}
       onMouseEnter={() => setActiveId(item.id)}
       onMouseLeave={() => setActiveId(null)}
@@ -242,7 +245,6 @@ function ItemRow({
             {blocksQuote && (
               <Badge tone="missing">Blocks quote</Badge>
             )}
-            {needsCheck(item) && <CheckBadge item={item} onConfirm={() => confirmCheck(item.id)} />}
           </p>
         )}
 
@@ -255,6 +257,19 @@ function ItemRow({
             <span>
               <span className="sr-only">Quoted from the {fromReply ? "client reply" : "request"}: </span>“{item.quote}”
             </span>
+          </p>
+        )}
+
+        {item.history && (
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-12 text-muted">
+            <span className="sr-only">Changed over time: </span>
+            {[...item.history, { quote: item.quote ?? item.text, messageId: item.messageId }].map((h, n) => (
+              <span key={n} className={n === item.history!.length ? "text-fg" : ""}>
+                {n > 0 && <span aria-hidden>→ </span>}
+                <span className="font-mono">“{h.quote}”</span>
+                {h.messageId && ` (message ${messageNumber(h.messageId)})`}
+              </span>
+            ))}
           </p>
         )}
 
@@ -283,10 +298,13 @@ function ItemRow({
           </p>
         )}
 
-        {details.length > 0 && <p className="mt-1 text-12 text-muted">{details.join(" · ")}</p>}
+        <p className="mt-1 flex min-h-5 flex-wrap items-center gap-x-2 gap-y-1 text-12 text-muted">
+          {needsCheck(item) && <CheckBadge item={item} onConfirm={() => confirmCheck(item.id)} />}
+          {details.join(" · ")}
+        </p>
       </div>
 
-      <div className="flex shrink-0 items-start gap-0.5 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+      <div className="row-actions flex shrink-0 items-start gap-0.5">
         {view === "status" && !editing && <LabelSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />}
         <IconButton
           small

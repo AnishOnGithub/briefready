@@ -23,9 +23,10 @@ interface Props {
   health: HealthState;
   onShowShortcuts: () => void;
   onShowHowItWorks: () => void;
+  onShowPlans: () => void;
 }
 
-export function Header({ health, onShowShortcuts, onShowHowItWorks }: Props) {
+export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans }: Props) {
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -48,6 +49,9 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks }: Props) {
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
           <Button variant="ghost" size="sm" onClick={onShowHowItWorks}>
             How it works
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onShowPlans}>
+            Plans
           </Button>
           <Button variant="ghost" size="sm" asChild>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer">
@@ -77,6 +81,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks }: Props) {
               }
             >
               <MenuItem onSelect={onShowHowItWorks}>How it works</MenuItem>
+              <MenuItem onSelect={onShowPlans}>Plans</MenuItem>
               <MenuItem asChild>
                 <a href={GITHUB_URL} target="_blank" rel="noreferrer">
                   GitHub <ArrowUpRight size={14} aria-hidden />

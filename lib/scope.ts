@@ -1,8 +1,10 @@
+import { findField } from "./checklists";
 import { extractDates, longDate, type DateHit } from "./dates";
 import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
+import { mergeChecklist } from "./merge";
 import { extractMoney, type MoneyHit } from "./money";
 import { maskAiOrders } from "./rules";
-import type { ReviewItem, ScopeAlert, Span } from "./types";
+import type { Category, ProjectType, ReviewItem, ScopeAlert, Span } from "./types";
 
 /**
  * What a client message changes about a brief that was already agreed. Rules only: every value is
@@ -175,6 +177,37 @@ export function takenBack(items: ReviewItem[], text: string): Array<{ id: string
   return detectChanges(items, { id: "x", text }, new Date(0))
     .filter((a) => a.type === "removed" && a.itemId)
     .map((a) => ({ id: a.itemId!, quote: a.quote }));
+}
+
+/** The same change said twice needs one alert. */
+export const isRepeat = (a: ScopeAlert, others: ScopeAlert[]) =>
+  others.some((o) => o.status !== "dismissed" && o.what === a.what && o.type === a.type && (a.what === "feature" ? (a.itemId ? a.itemId === o.itemId : alike(a.quote, o.quote)) : a.after === o.after));
+
+const ITEM: Record<Exclude<ScopeAlert["what"], "feature">, { category: Category; text: (a: ScopeAlert) => string }> = {
+  deadline: { category: "timeline", text: (a) => a.after ?? a.quote },
+  budget: { category: "budget", text: (a) => `Budget: ${a.after}` },
+  pages: { category: "deliverables", text: (a) => a.after ?? a.quote },
+  platforms: { category: "deliverables", text: (a) => `Platforms: ${a.after}` },
+};
+
+/** Put an accepted change into the review. The new point quotes the message; the old value stays as its history. */
+export function applyAlert(items: ReviewItem[], a: ScopeAlert, type: ProjectType): ReviewItem[] {
+  const base = { id: `l-${a.id}`.slice(0, 64), quote: a.quote, span: a.span, quoteVerified: true, source: "rules" as const, origin: "later" as const, messageId: a.messageId };
+  let next: ReviewItem[];
+  if (a.type === "removed") next = items.filter((i) => i.id !== a.itemId);
+  else if (a.what === "feature") {
+    const field = findField(type, "features") ? "features" : findField(type, "core_features") ? "core_features" : undefined;
+    const text = a.quote.charAt(0).toUpperCase() + a.quote.slice(1);
+    next = [...items, { ...base, category: "features", label: a.hedged ? "unclear" : "confirmed", text, reason: a.hedged ? "Raised after the agreement, not decided" : undefined, checklistField: field, feature: a.feature }];
+  } else if (!a.after) {
+    // "We need it sooner": the agreed value no longer holds, and there is no new one yet.
+    next = items.map((i) => (i.id === a.itemId ? { ...i, label: "unclear", reason: `Message ${a.messageId.replace(/\D/g, "")}: “${a.quote}”. Ask for the new value` } : i));
+  } else {
+    const old = items.filter((i) => i.checklistField === a.what && i.label !== "missing");
+    const history = [...old.flatMap((i) => i.history ?? []), ...old.map((i) => ({ quote: i.changedFrom ? i.text : (i.quote ?? i.text), messageId: i.messageId }))].slice(-20);
+    next = [...items.filter((i) => i.checklistField !== a.what), { ...base, category: ITEM[a.what].category, label: "confirmed", text: ITEM[a.what].text(a), checklistField: a.what, ...(history.length ? { history } : {}) }];
+  }
+  return mergeChecklist(next, type);
 }
 
 const LINE: Record<ScopeAlert["what"], (a: ScopeAlert) => string> = {

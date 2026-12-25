@@ -5,6 +5,7 @@ import { PROJECT_TYPE_NAMES } from "@/lib/categories";
 import { PROJECT_TYPES } from "@/lib/schemas";
 import type { Readiness } from "@/lib/readiness";
 import type { AnalysisResult, Label, ProjectType } from "@/lib/types";
+import type { CSSProperties } from "react";
 import { LABEL_META } from "./LabelBadge";
 import { Select } from "./ui/field";
 
@@ -12,6 +13,7 @@ interface Props {
   readiness: Readiness;
   meta: AnalysisResult["meta"];
   hasReply?: boolean;
+  thread?: boolean;
   projectType: ProjectType;
   onProjectTypeChange: (t: ProjectType) => void;
   /** Bring the flagged points to the top. */
@@ -25,7 +27,7 @@ export const LABEL_MEANING: Record<Label, { title: string; short: string; long: 
   confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client, or confirmed by you. These go into the draft brief." },
 };
 
-export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onProjectTypeChange, onShowChecks }: Props) {
+export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks }: Props) {
   const pct = (n: number) => (r.total === 0 ? 0 : (n / r.total) * 100);
   const tone = r.level === "not_ready" ? "text-missing" : r.level === "ready_to_quote" ? "text-unclear" : "text-confirmed";
   const counts: Record<Label, number> = { missing: r.missing, unclear: r.unclear, confirmed: r.confirmed };
@@ -38,7 +40,8 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
           <p className="mt-1 max-w-prose text-14 text-muted">{r.detail}</p>
         </div>
         <p className="shrink-0 text-right">
-          <span className="text-28 font-semibold">{r.percent}%</span>
+          <span className="count-up text-28 font-semibold" style={{ "--pct": r.percent } as CSSProperties} aria-hidden />
+          <span className="sr-only">{r.percent}%</span>
           <span className="block text-12 text-muted">of points confirmed</span>
         </p>
       </div>
@@ -72,17 +75,22 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
         })}
       </ul>
 
-      {r.toCheck > 0 && (
-        <button type="button" onClick={onShowChecks} className="mt-3 flex items-center gap-1.5 rounded-control text-14 font-medium text-accent hover:underline">
+      {(r.blockers > 0 || r.toCheck > 0) && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {r.blockers > 0 && <span className="font-medium">{r.blockers === 1 ? "1 blocks the quote" : `${r.blockers} block the quote`}</span>}
+          {r.toCheck > 0 && (
+        <button type="button" onClick={onShowChecks} className="flex items-center gap-1.5 rounded-control text-14 font-medium text-accent hover:underline">
           <ScanSearch size={15} aria-hidden /> {r.toCheck === 1 ? "1 point to check" : `${r.toCheck} points to check`}
         </button>
+          )}
+        </p>
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-13 text-muted">
         <p className="flex items-center gap-1.5">
           <ShieldCheck size={13} aria-hidden className={meta.verifiedQuotes === meta.totalQuotes ? "text-confirmed" : "text-unclear"} />
           <span>
-            {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in {hasReply ? "the request and reply" : "your request"}
+            {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in {thread ? "the client’s messages" : hasReply ? "the request and reply" : "your request"}
             {meta.mode === "full" && meta.model ? ` · analysed by ${meta.model}` : ""}
             {meta.redacted ? " · emails and phone numbers masked" : ""}
           </span>

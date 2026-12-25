@@ -1,24 +1,30 @@
 import { ShieldCheck } from "lucide-react";
-import { aiReady, type HealthState } from "@/lib/use-health";
+import type { HealthState } from "@/lib/use-health";
 
 /**
  * Where the text goes, above the input. The Gemini wording follows Google's Gemini API terms
  * (effective 23 March 2026) and must not claim more than they say. Until we know the server's
  * settings, the strictest version is shown.
  */
-export function PrivacyNote({ id, health }: { id: string; health: HealthState }) {
+export function PrivacyNote({ id, health, quick }: { id: string; health: HealthState; quick: boolean }) {
   return (
     <p className="flex max-w-3xl items-start gap-2 text-13 text-muted" id={id}>
       <ShieldCheck size={14} className="mt-[3px] shrink-0" aria-hidden />
       <span>
-        <AiPart health={health} /> Our server never logs your text{health && !aiReady(health) ? "" : "; an AI review stays in its memory for about ten minutes"}. This tab keeps your work until you close it.
+        {quick ? (
+          <>The quick check runs in your browser: your text is not sent anywhere. </>
+        ) : (
+          <>
+            <AiPart health={health} /> Our server never logs your text; an AI review stays in its memory for about ten minutes.{" "}
+          </>
+        )}
+        This tab keeps your work until you close it.
       </span>
     </p>
   );
 }
 
 function AiPart({ health }: { health: HealthState }) {
-  if (health && !aiReady(health)) return <>Your text goes to our server for the rule-based review and is not sent to an AI.</>;
   if (health?.provider === "anthropic") return <>For the AI review, your text is sent to Anthropic&rsquo;s Claude API. Please don&rsquo;t paste confidential details.</>;
   const terms = (
     <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-fg">

@@ -8,18 +8,22 @@ import { mergeChecklist } from "./merge";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
 import { verifyQuotes } from "./quote-check";
+import type { ReviewPlan } from "./plans";
 import { computeReadiness } from "./readiness";
 import { redact as redactText } from "./redact";
-import { SessionStateSchema } from "./schemas";
+import { MAX_REQUEST_CHARS, MAX_THREAD_CHARS, SessionStateSchema } from "./schemas";
+import { applyAlert, detectChanges, isRepeat } from "./scope";
+import { messageNumber, parseThread, threadProblem, threadSource, type ParsedMessage } from "./thread";
+import { newVersion, sameAsLast } from "./versions";
 import { detectVagueTerms } from "./vague-terms";
-import type { AnalysisResult, Category, DeletedPoint, Label, ProjectType, ReviewItem, SessionState } from "./types";
+import type { AnalysisResult, BriefVersion, Category, DeletedPoint, Label, Message, ProjectType, ReviewItem, ScopeAlert, SessionState } from "./types";
 
 export const STEPS = ["Checking vague wording", "Extracting requirements", "Verifying quotes", "Building brief"] as const;
 
 export type Status =
   | { kind: "idle" }
-  | { kind: "loading"; step: number; purpose: "analyse" | "merge" }
-  | { kind: "error"; error: UiError; purpose: "analyse" | "merge" }
+  | { kind: "loading"; step: number; purpose: Purpose }
+  | { kind: "error"; error: UiError; purpose: Purpose }
   | { kind: "done" };
 
 export interface ReplyDiff {
@@ -41,11 +45,38 @@ function readSession(): SessionState | null {
   }
   return null;
 }
+/** Everything one analysis reads. */
+interface Job {
+  text: string;
+  messages?: Message[];
+  reply?: string;
+  projectType?: ProjectType;
+}
+export type InputMode = "single" | "conversation";
+type Purpose = "analyse" | "merge" | "again";
+
+interface Options {
+  /** What the user chose for new reviews. */
+  plan: ReviewPlan;
+  /** Today's AI reviews are used up: a new request gets the quick check. */
+  limitReached: boolean;
+  /** A new request got its AI review. Re-checking the same request is not counted. */
+  onAiReview: () => void;
+}
+
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let userCounter = 0;
 
-export function useBriefReady() {
+export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
   const [text, setText] = useState("");
+  const [inputMode, setInputMode] = useState<InputMode>("single");
+  const [threadRaw, setThreadRawState] = useState("");
+  const [messages, setMessages] = useState<ParsedMessage[]>([]);
+  /** The messages behind the review. Undefined when it is of a single message. */
+  const [analysedMessages, setAnalysedMessages] = useState<Message[] | undefined>(undefined);
+  const [later, setLater] = useState<Message[]>([]);
+  const [versions, setVersions] = useState<BriefVersion[]>([]);
+  const [alerts, setAlerts] = useState<ScopeAlert[]>([]);
   /** Masking is on unless the user turns it off. */
   const [redact, setRedact] = useState(true);
   const [reply, setReply] = useState("");
@@ -74,6 +105,13 @@ export function useBriefReady() {
       setResult(saved.result);
       setItems(saved.items);
       setDeleted(saved.deleted ?? []);
+      setInputMode(saved.inputMode ?? "single");
+      setThreadRawState(saved.threadRaw ?? "");
+      setMessages(saved.messages?.length ? saved.messages : saved.threadRaw?.trim() ? parseThread(saved.threadRaw).messages : []);
+      setAnalysedMessages(saved.analysedMessages);
+      setLater(saved.later ?? []);
+      setVersions(saved.versions ?? []);
+      setAlerts(saved.alerts ?? []);
       if (saved.projectType) setProjectTypeState(saved.projectType);
       if (saved.result) setStatus({ kind: "done" });
     }
@@ -92,12 +130,17 @@ export function useBriefReady() {
     try {
       sessionStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ v: 1, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted }),
+        JSON.stringify({
+          v: 1, redact, analysedText, analysedReply, result, items, projectType, deleted,
+          inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts,
+          // Far beyond what can be analysed anyway; without a cap one huge paste would make the whole session unreadable.
+          text: text.slice(0, MAX_REQUEST_CHARS * 2), reply: reply.slice(0, MAX_REQUEST_CHARS * 2), threadRaw: threadRaw.slice(0, MAX_THREAD_CHARS * 3),
+        }),
       );
     } catch {
       /* quota or private mode: state just won't survive a reload */
     }
-  }, [restored, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted]);
+  }, [restored, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts]);
 
   /* ---------- derived, live from the edited items ---------- */
   const questions = useMemo(() => buildQuestions(items, projectType, result?.questions ?? []), [items, projectType, result]);
@@ -105,6 +148,7 @@ export function useBriefReady() {
   const checklist = useMemo(() => buildChecklist(items), [items]);
   const readiness = useMemo(() => computeReadiness(items, projectType), [items, projectType]);
   const liveVague = useMemo(() => detectVagueTerms(text), [text]);
+  const agreedNow = useMemo(() => sameAsLast(items, versions), [items, versions]);
 
   const announce = (its: ReviewItem[]) => {
     const c = its.filter((i) => i.label === "confirmed").length;
@@ -115,49 +159,45 @@ export function useBriefReady() {
 
   /** Runs the 4 real steps. Returns the new items, or null on failure. */
   const run = useCallback(
-    async (purpose: "analyse" | "merge", body: { text: string; reply?: string; projectType?: ProjectType }) => {
+    async (purpose: Purpose, job: Job, quick: boolean) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setAnnouncement("");
+      const sources = { request: job.text, ranges: job.messages && threadSource(job.messages).ranges, reply: job.reply };
 
       // Step 1: vague wording, checked locally (no network).
       setStatus({ kind: "loading", step: 0, purpose });
-      runRules(body.text);
+      const rules = runRules(job.text);
       await tick();
 
       // Step 2: the server extracts requirements (AI, or the rules when AI is not available).
+      // A quick check never leaves the browser: the same rules run here.
       setStatus({ kind: "loading", step: 1, purpose });
-      const outcome = await postAnalyze({ text: body.text, reply: body.reply, projectType: body.projectType, redact }, { signal: ctrl.signal });
-      if (ctrl.signal.aborted && !outcome.ok && outcome.error.kind === "cancelled") {
-        setStatus(result ? { kind: "done" } : { kind: "idle" });
-        return null;
-      }
-
+      const local = (why: { fallback?: "unavailable"; notice?: string } = {}) => buildResult({ sources, rules, mode: "rules_only", override: job.projectType, startedAt: Date.now(), redacted: /\[(?:email|phone) hidden\]/.test(`${job.text}${job.reply ?? ""}`), ...why });
       let res: AnalysisResult;
-      if (outcome.ok) {
-        res = outcome.result;
-      } else if (outcome.error.kind === "invalid_response") {
-        // The reply failed validation: fall back to the rule-based review, built here in the browser.
-        const started = Date.now();
-        res = buildResult({
-          sources: { request: body.text, reply: body.reply },
-          rules: runRules(body.text),
-          mode: "rules_only",
-          fallback: "unavailable",
-          override: body.projectType,
-          startedAt: started,
-          notice: "The server's reply could not be read, so this is the rule-based review.",
-        });
-      } else {
-        setStatus({ kind: "error", error: outcome.error, purpose });
-        return null;
+      if (quick) res = local();
+      else {
+        const outcome = await postAnalyze({ text: job.messages ? "" : job.text, messages: job.messages, reply: job.reply, projectType: job.projectType, redact }, { signal: ctrl.signal });
+        if (ctrl.signal.aborted && !outcome.ok && outcome.error.kind === "cancelled") {
+          setStatus(result ? { kind: "done" } : { kind: "idle" });
+          return null;
+        }
+        if (outcome.ok) {
+          res = outcome.result;
+        } else if (outcome.error.kind === "invalid_response") {
+          // The reply failed validation: fall back to the rule-based review, built here in the browser.
+          res = local({ fallback: "unavailable", notice: "The server's reply could not be read, so this is the rule-based review." });
+        } else {
+          setStatus({ kind: "error", error: outcome.error, purpose });
+          return null;
+        }
       }
 
       // Step 3: verify every quote again, here, against the exact text on screen.
       setStatus({ kind: "loading", step: 2, purpose });
       await tick();
-      const checked = verifyQuotes(res.items, { request: body.text, reply: body.reply });
+      const checked = verifyQuotes(res.items, sources);
 
       // Step 4: build the brief, checklist and questions (derived from items).
       setStatus({ kind: "loading", step: 3, purpose });
@@ -167,17 +207,37 @@ export function useBriefReady() {
     [redact, result],
   );
 
+  const mask = useCallback((t: string) => (redact ? redactText(t).text : t), [redact]);
+
+  const forgetAgreement = () => {
+    setLater([]);
+    setVersions([]);
+    setAlerts([]);
+  };
+
   const analyse = useCallback(async () => {
-    const raw = text;
-    if (!raw.trim() || status.kind === "loading") return;
-    const sent = redact ? redactText(raw).text : raw;
+    if (status.kind === "loading") return;
+    let job: Job;
+    if (inputMode === "conversation") {
+      if (messages.length === 0 || threadProblem(messages)) return;
+      const sent: Message[] = messages.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: mask(t) }));
+      job = { text: threadSource(sent).text, messages: sent };
+    } else {
+      if (!text.trim()) return;
+      job = { text: mask(text) };
+    }
     // The user's changes follow the same request through an edit; another client's message starts fresh.
-    const same = isSameRequest(analysedText, sent);
-    const out = await run("analyse", { text: sent });
+    const same = isSameRequest(analysedText, job.text);
+    const out = await run("analyse", job, plan === "quick" || (limitReached && !same));
     if (!out) return;
-    const next = same ? carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: sent }) : out.items;
-    if (!same) setDeleted([]);
-    setAnalysedText(sent);
+    if (!same && out.res.meta.mode === "full") onAiReview();
+    const next = same ? carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: job.text }) : out.items;
+    if (!same) {
+      setDeleted([]);
+      forgetAgreement();
+    }
+    setAnalysedText(job.text);
+    setAnalysedMessages(job.messages);
     setAnalysedReply(undefined);
     setReply("");
     setReplyDiff(null);
@@ -186,16 +246,50 @@ export function useBriefReady() {
     setProjectTypeState(out.res.projectType);
     setStatus({ kind: "done" });
     announce(next);
-  }, [text, redact, run, status.kind, analysedText, items, deleted]);
+  }, [text, inputMode, messages, mask, run, status.kind, analysedText, items, deleted, plan, limitReached, onAiReview]);
+
+  /** The same texts once more, keeping the user's changes and any merged reply. */
+  const reanalyse = useCallback(async () => {
+    if (!analysedText || status.kind === "loading") return;
+    const out = await run("again", { text: analysedText, messages: analysedMessages, reply: analysedReply, projectType }, plan === "quick");
+    if (!out) return;
+    const next = carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: analysedText, reply: analysedReply });
+    setResult(out.res);
+    setItems(next);
+    setProjectTypeState(out.res.projectType);
+    setStatus({ kind: "done" });
+    announce(next);
+  }, [analysedText, analysedMessages, analysedReply, projectType, run, items, deleted, status.kind, plan]);
+
+  /** Read a pasted message, or several, as the continuation of what is already there. */
+  const readMore = useCallback(
+    (raw: string, after: Message[]): ParsedMessage[] => {
+      const known = messages.find((m) => m.author === "me")?.name;
+      const start = Math.max(0, ...after.map((m) => messageNumber(m.id)));
+      return parseThread(raw, known).messages.map((m, i) => ({ ...m, id: `m${start + i + 1}`, text: mask(m.text) }));
+    },
+    [messages, mask],
+  );
 
   const mergeReply = useCallback(async () => {
     if (!reply.trim() || !analysedText || status.kind === "loading") return;
-    const sentReply = redact ? redactText(reply).text : reply;
     const prev = items;
-    const out = await run("merge", { text: analysedText, reply: sentReply, projectType });
+    const added = analysedMessages && readMore(reply, analysedMessages);
+    const all = added && [...analysedMessages, ...added.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: t }))];
+    if (all) {
+      const problem = threadProblem(all);
+      if (problem) {
+        setStatus({ kind: "error", purpose: "merge", error: { kind: "validation", title: "The conversation is too long", message: problem, retryable: false } });
+        return;
+      }
+    }
+    const sentReply = all ? undefined : mask(reply);
+    const sentText = all ? threadSource(all).text : analysedText;
+    const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, plan === "quick");
     if (!out) return;
-    const merged = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: analysedText, reply: sentReply });
-    const fromReply = merged.filter((i) => i.origin === "reply" && i.label === "confirmed");
+    const merged = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
+    const newIds = new Set(added?.map((m) => m.id));
+    const fromReply = merged.filter((i) => i.label === "confirmed" && (i.origin === "reply" || (i.messageId && newIds.has(i.messageId))));
     const resolved = prev
       .filter((p) => isOpen(p) && p.source !== "user")
       .filter(
@@ -204,23 +298,75 @@ export function useBriefReady() {
           merged.some((n) => n.id === p.id && n.label === "confirmed"),
       )
       .map((p) => p.text);
-    setAnalysedReply(sentReply);
+    if (all && added) {
+      setAnalysedText(sentText);
+      setAnalysedMessages(all);
+      setMessages((m) => [...m, ...added]);
+      setReply("");
+    } else setAnalysedReply(sentReply);
     setResult(out.res);
     setItems(merged);
     setProjectTypeState(out.res.projectType);
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, analysedText, redact, items, run, projectType, deleted, status.kind]);
+  }, [reply, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, status.kind, plan]);
+
+  /* ---------- conversation input ---------- */
+  const setThreadRaw = useCallback((raw: string, me?: string) => {
+    setThreadRawState(raw);
+    setMessages(raw.trim() ? parseThread(raw, me).messages : []);
+  }, []);
+
+  /* ---------- agreement and scope ---------- */
+  const agree = useCallback(() => {
+    if (sameAsLast(items, versions)) return null;
+    const v = newVersion(items, versions, Date.now());
+    setVersions([...versions, v]);
+    return v.v;
+  }, [items, versions]);
+
+  /** Compare a message that came after the agreement with the agreed brief. Rules only, in this browser. */
+  const checkLater = useCallback((): number | null => {
+    if (!reply.trim() || versions.length === 0) return null;
+    const before = [...(analysedMessages ?? [{ id: "m1", author: "client" as const, text: analysedText }]), ...later];
+    const added = readMore(reply, before);
+    const found: ScopeAlert[] = [];
+    added.forEach((m, n) => {
+      if (m.author !== "client") return;
+      const asked = (added[n - 1] ?? before.at(-1))?.author === "me" ? (added[n - 1] ?? before.at(-1))!.text : "";
+      for (const a of detectChanges(items, m, new Date(), asked)) if (!isRepeat(a, [...alerts, ...found])) found.push(a);
+    });
+    setLater([...later, ...added.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: t }))]);
+    setAlerts([...alerts, ...found]);
+    setReply("");
+    setAnnouncement(found.length === 0 ? "No changes to the agreed brief in this message." : `${found.length} scope ${found.length === 1 ? "alert" : "alerts"}.`);
+    return found.length;
+  }, [reply, versions.length, analysedMessages, analysedText, later, readMore, items, alerts]);
+
+  const settleAlert = useCallback(
+    (id: string, status: "accepted" | "dismissed" | "open") => {
+      const a = alerts.find((x) => x.id === id);
+      if (!a) return;
+      if (status === "accepted") {
+        const gone = a.type === "removed" ? items.find((i) => i.id === a.itemId) : undefined;
+        if (gone && gone.source !== "user") setDeleted((d) => [...d, toDeleted(gone)].slice(-200));
+        setItems(applyAlert(items, a, projectType));
+      }
+      setAlerts(alerts.map((x) => (x.id === id ? { ...x, status } : x)));
+    },
+    [alerts, items, projectType],
+  );
 
   const cancel = useCallback(() => abortRef.current?.abort(), []);
 
   const retry = useCallback(() => {
-    // Repeat what did not work: from the banner, that is the reply merge if there is one.
-    const merging = status.kind === "error" ? status.purpose === "merge" : Boolean(analysedReply);
-    if (merging) void mergeReply();
+    // Repeat what did not work: from the banner, that is the review on screen.
+    const purpose = status.kind === "error" ? status.purpose : "again";
+    if (purpose === "merge") void mergeReply();
+    else if (purpose === "again") void reanalyse();
     else void analyse();
-  }, [status, analysedReply, analyse, mergeReply]);
+  }, [status, analyse, reanalyse, mergeReply]);
 
   const dismissError = useCallback(() => setStatus(result ? { kind: "done" } : { kind: "idle" }), [result]);
 
@@ -290,6 +436,10 @@ export function useBriefReady() {
     setItems([]);
     setDeleted([]);
     setReplyDiff(null);
+    setThreadRawState("");
+    setMessages([]);
+    setAnalysedMessages(undefined);
+    forgetAgreement();
     setProjectTypeState("other");
     setStatus({ kind: "idle" });
     setAnnouncement("Everything cleared.");
@@ -302,11 +452,13 @@ export function useBriefReady() {
 
   return {
     // input
-    text, setText, redact, setRedact, reply, setReply, liveVague,
+    text, setText, redact, setRedact, reply, setReply, liveVague, inputMode, setInputMode, threadRaw, setThreadRaw, messages, setMessages,
     // analysis
-    status, result, analysedText, analysedReply, analyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
+    status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
     items, projectType, setProjectType, updateItem, deleteItem, addItem, activeId, setActiveId,
+    // after the agreement
+    versions, agree, agreedNow, later, alerts, checkLater, settleAlert,
     // outputs
     questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
   };

@@ -54,3 +54,16 @@ Sam`,
 export const PLACEHOLDER = `Paste the client's message here, e.g.
 
 "Hi, we need a modern website for our bakery, built quickly. Customers should be able to order cakes online. How much would it cost?"`;
+
+export const THREAD_PLACEHOLDER = `Paste a WhatsApp export, an email chain, or lines that start with a name, e.g.
+
+Client: We need a website for our bakery, live by 14 February.
+Me: Do you have a budget in mind?
+Client: Around £1,500.`;
+
+/** A conversation that changes its mind, and the message that arrives after the brief is agreed. */
+export const SAMPLE_THREAD = `[12/01/2027, 10:15] Priya (Bakery): Hi! We need a new website for our bakery. It should show our menu and have a contact form. We need it ASAP.
+[12/01/2027, 10:32] You: Lovely. Which date do you need it live, and what is the budget?
+[12/01/2027, 11:05] Priya (Bakery): Budget is £1,800. Let's say live by 1 March 2027.
+[12/01/2027, 11:20] You: How many pages?
+[12/01/2027, 11:48] Priya (Bakery): 5 pages. Actually make it 15 March 2027, we're away the week before.`;

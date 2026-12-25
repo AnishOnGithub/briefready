@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { aiOn } from "../helpers/page";
 import { analyze } from "@/lib/analyze";
 import { SAMPLES } from "@/lib/samples";
 import type { AnalysisResult } from "@/lib/types";
@@ -22,6 +23,8 @@ test("paste, analyse, edit, relabel and copy the brief", async ({ page }) => {
     expect(body.text).toBe(request);
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(result) });
   });
+
+  await aiOn(page);
 
   await page.goto("/");
 

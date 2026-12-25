@@ -6,9 +6,9 @@ import { Card, Skeleton } from "./ui/bits";
 import { Button } from "./ui/button";
 
 /** The real steps of the analysis, over the shape of the review that is coming. */
-export function AnalysisProgress({ step, onCancel, purpose }: { step: number; onCancel: () => void; purpose: "analyse" | "merge" }) {
+export function AnalysisProgress({ step, onCancel, purpose }: { step: number; onCancel: () => void; purpose: "analyse" | "merge" | "again" }) {
   return (
-    <section aria-label="Analysis progress" className="fade grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-label="Analysis progress" className="fade grid items-start gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
       <Card className="p-5">
         <h1 className="text-16 font-semibold">{purpose === "merge" ? "Merging the client’s reply" : "Reading the request"}</h1>
         <ol className="mt-4 space-y-2.5" aria-live="polite">

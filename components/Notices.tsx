@@ -1,6 +1,6 @@
 "use client";
 
-import { Info, RotateCcw, TriangleAlert, WifiOff, X } from "lucide-react";
+import { Info, RotateCcw, TriangleAlert, WifiOff, X, Zap } from "lucide-react";
 import type { UiError } from "@/lib/api-client";
 import type { AnalysisResult } from "@/lib/types";
 import { Button, IconButton } from "./ui/button";
@@ -27,8 +27,18 @@ export function ErrorPanel({ error, onRetry, onDismiss }: { error: UiError; onRe
 }
 
 /** Calm banner above a review made without AI. Retry is offered only when trying again can help. */
-export function ModeBanner({ meta, onRetry }: { meta: AnalysisResult["meta"]; onRetry: () => void }) {
+export function ModeBanner({ meta, aiReady, onRetry }: { meta: AnalysisResult["meta"]; aiReady: boolean; onRetry: () => void }) {
   if (meta.mode === "full") return null;
+  if (!meta.fallback && !meta.notice)
+    return (
+      <p className="no-print flex items-start gap-2.5 rounded-card border border-line bg-surface px-4 py-2 text-13 text-muted">
+        <Zap size={14} className="mt-[3px] shrink-0" aria-hidden />
+        <span>
+          Quick check: made by rules in your browser. Nothing was sent.
+          {aiReady ? " For wording the rules can’t read, choose “Full AI review” under Edit request." : ""}
+        </span>
+      </p>
+    );
   const canRetry = meta.fallback === "busy" || meta.fallback === "unavailable";
   return (
     <div role="status" className="no-print flex flex-wrap items-center gap-x-3 gap-y-2 rounded-card bg-unclear-tint px-4 py-2 text-13">
