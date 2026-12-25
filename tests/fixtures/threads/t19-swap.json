@@ -1,0 +1,30 @@
+{
+  "id": "t19-swap",
+  "source": "written",
+  "description": "One feature swapped for another",
+  "holdout": true,
+  "projectType": "web_app",
+  "text": "Client: We want a web app for our repair workshop. Customers book a repair slot and get SMS updates. Staff upload photos of the bike. Budget is £9,000.\nMe: Great, I've written it up.\nClient: Please drop the SMS updates and send email updates instead. Everything else as agreed.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "drop the SMS updates"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "send email updates"
+      }
+    ]
+  }
+}

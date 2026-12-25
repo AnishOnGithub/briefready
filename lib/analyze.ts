@@ -5,6 +5,7 @@ import type { Provider } from "./ai/types";
 import { isGeminiPaidTier } from "./config";
 import { buildResult, runRules } from "./pipeline";
 import { redact } from "./redact";
+import { threadSource } from "./thread";
 import type { AnalysisResult, AnalyzeRequest, Fallback } from "./types";
 
 const NOTICES: Record<Fallback, string> = {
@@ -43,11 +44,13 @@ export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Prom
   const startedAt = now();
   const log = deps.log ?? (() => {});
 
+  const messages = req.messages?.filter((m) => m.text.trim()).map((m) => (req.redact ? { ...m, text: redact(m.text).text } : m));
+  const thread = messages && threadSource(messages);
   const red = req.redact ? redact(req.text) : null;
   const replyRed = req.redact && req.reply ? redact(req.reply) : null;
-  const text = red?.text ?? req.text;
+  const text = thread?.text ?? red?.text ?? req.text;
   const reply = (replyRed?.text ?? req.reply)?.trim() ? (replyRed?.text ?? req.reply) : undefined;
-  const sources = { request: text, reply };
+  const sources = { request: text, ranges: thread?.ranges, reply };
   const rules = runRules(text, new Date(startedAt));
   const common = { sources, rules, override: req.projectType, startedAt, now, redacted: Boolean(req.redact) && MASKED.test(`${text}\n${reply ?? ""}`) };
 
@@ -65,7 +68,7 @@ export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Prom
   try {
     const res = await callModel(
       provider,
-      { text, reply, rulesType: rules.projectType, override: req.projectType, vague: rules.vague },
+      { text, reply, messages, rulesType: rules.projectType, override: req.projectType, vague: rules.vague },
       { now, sleepFn: deps.sleepFn, cache: deps.cache ?? sharedCache },
     );
     const result = buildResult({ ...common, mode: "full", modelOutput: res.output, model: res.model });

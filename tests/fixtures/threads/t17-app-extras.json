@@ -1,0 +1,36 @@
+{
+  "id": "t17-app-extras",
+  "source": "written",
+  "description": "Two extras asked in passing",
+  "holdout": true,
+  "projectType": "mobile_app",
+  "me": "Zoya",
+  "text": "[02/02/27, 11:00] Imran Tours: We need an app for our tour company, iPhone and Android. Travellers should be able to see their itinerary and chat with the guide. Budget 4 lakh, launch 1 August 2027.\n[02/02/27, 11:12] Zoya: Do they need to log in?\n[02/02/27, 11:15] Imran Tours: Yes, log in with phone number.\n[02/02/27, 11:16] Zoya: Perfect, sending the brief.\n[10/02/27, 09:30] Imran Tours: Brief is fine. My son was saying the app should show the live location of the bus.\n[10/02/27, 09:41] Zoya: We can look at that. Anything else?\n[10/02/27, 09:50] Imran Tours: Offline maps would be nice if possible.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 4,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 4,
+        "quote": "show the live location of the bus"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 6,
+        "quote": "Offline maps",
+        "hedged": true
+      }
+    ]
+  }
+}

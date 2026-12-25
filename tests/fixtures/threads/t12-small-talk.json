@@ -9,12 +9,11 @@
     "authors": [
       "client",
       "me",
-      "client",
       "me",
       "client",
       "client"
     ],
-    "agreeAfter": 4,
+    "agreeAfter": 3,
     "changes": []
   }
 }

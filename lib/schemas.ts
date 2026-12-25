@@ -26,7 +26,10 @@ export const ModeSchema = z.enum(["full", "rules_only"]);
 /** Why a review was made without AI. "busy" and "unavailable" may work on a retry. */
 export const FallbackSchema = z.enum(["not_configured", "region", "busy", "unavailable"]);
 export const SourceSchema = z.enum(["rules", "model", "checklist", "user"]);
-export const OriginSchema = z.enum(["request", "reply"]);
+/** Which text the model quotes. */
+export const ModelOriginSchema = z.enum(["request", "reply"]);
+/** "later": a client message that came after the brief was agreed. */
+export const OriginSchema = z.enum(["request", "reply", "later"]);
 export const PrioritySchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
 export const MAX_REQUEST_CHARS = 8000;
@@ -71,6 +74,10 @@ export const ReviewItemSchema = z.object({
   feature: z.string().max(40).optional(),
   /** Set by code: the point only reports a vague word. Worth asking about, but it does not block pricing alone. */
   vague: z.boolean().optional(),
+  /** The message the quote comes from, when the source is a conversation. */
+  messageId: z.string().max(12).optional(),
+  /** What earlier messages said about the same single-answer topic, oldest first. */
+  history: z.array(z.object({ quote: z.string().max(400), messageId: z.string().max(12).optional() })).max(20).optional(),
   check: CheckSchema.optional(),
   /** Set in the browser when the user says a flagged point is right. */
   checkDone: z.boolean().optional(),
@@ -91,6 +98,42 @@ export const VagueTermSchema = z.object({
   span: SpanSchema,
   why: z.string().min(1),
 });
+
+/* ------------------------------------------------------------------ */
+/* Conversations                                                        */
+/* ------------------------------------------------------------------ */
+
+export const MAX_THREAD_CHARS = 20_000;
+export const MAX_MESSAGES = 40;
+
+export const MessageSchema = z.object({
+  id: z.string().min(1).max(12),
+  author: z.enum(["client", "me"]),
+  timestamp: z.string().max(60).optional(),
+  text: z.string().max(MAX_THREAD_CHARS),
+});
+
+export const ScopeAlertSchema = z.object({
+  id: z.string().max(80),
+  type: z.enum(["added", "changed", "removed"]),
+  what: z.enum(["feature", "deadline", "budget", "pages", "platforms"]),
+  messageId: z.string().max(12),
+  quote: z.string().max(400),
+  span: SpanSchema,
+  before: z.string().max(400).optional(),
+  after: z.string().max(400).optional(),
+  /** What it means for the quote or the plan, in one line. */
+  effect: z.string().max(200),
+  /** "Maybe", "if possible": raised, not decided. */
+  hedged: z.boolean().optional(),
+  /** The agreed point it changes or removes. */
+  itemId: z.string().max(64).optional(),
+  feature: z.string().max(40).optional(),
+  status: z.enum(["open", "accepted", "dismissed"]),
+});
+
+export const VersionItemSchema = ReviewItemSchema.pick({ id: true, category: true, text: true, quote: true, checklistField: true });
+export const BriefVersionSchema = z.object({ v: z.number().int().positive(), at: z.number(), items: z.array(VersionItemSchema).max(200) });
 
 export const AnalysisResultSchema = z.object({
   projectType: ProjectTypeSchema,
@@ -116,25 +159,31 @@ export const AnalysisResultSchema = z.object({
 /* API boundary                                                        */
 /* ------------------------------------------------------------------ */
 
-export const AnalyzeRequestSchema = z.object({
-  text: z
-    .string({ error: "Please paste a project request." })
-    .refine((t) => t.trim().length > 0, { message: "Please paste a project request." })
-    .refine((t) => t.length <= MAX_REQUEST_CHARS, {
-      message: `The request is too long. Please keep it under ${MAX_REQUEST_CHARS.toLocaleString("en-GB")} characters.`,
-    }),
-  /** The client's reply to our questions (extra: merge the client's reply). */
-  reply: z
-    .string()
-    .max(MAX_REQUEST_CHARS, {
-      message: `The reply is too long. Please keep it under ${MAX_REQUEST_CHARS.toLocaleString("en-GB")} characters.`,
-    })
-    .optional(),
-  /** User override of the detected project type. */
-  projectType: ProjectTypeSchema.optional(),
-  /** Mask emails and phone numbers before the text is sent to the AI. */
-  redact: z.boolean().optional(),
-});
+export const AnalyzeRequestSchema = z
+  .object({
+    text: z.string({ error: "Please paste a project request." }).default(""),
+    /** A conversation, instead of `text`. */
+    messages: z.array(MessageSchema).max(MAX_MESSAGES, { message: `Please keep the conversation under ${MAX_MESSAGES} messages.` }).optional(),
+    /** The client's reply to our questions (extra: merge the client's reply). */
+    reply: z
+      .string()
+      .max(MAX_REQUEST_CHARS, {
+        message: `The reply is too long. Please keep it under ${MAX_REQUEST_CHARS.toLocaleString("en-GB")} characters.`,
+      })
+      .optional(),
+    /** User override of the detected project type. */
+    projectType: ProjectTypeSchema.optional(),
+    /** Mask emails and phone numbers before the text is sent to the AI. */
+    redact: z.boolean().optional(),
+  })
+  .superRefine((r, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+    if (r.messages) {
+      if (!r.messages.some((m) => m.author === "client" && m.text.trim())) fail("The conversation has no message from the client.");
+      if (r.messages.reduce((n, m) => n + m.text.length, 0) > MAX_THREAD_CHARS) fail(`The conversation is too long. Please keep it under ${MAX_THREAD_CHARS.toLocaleString("en-GB")} characters.`);
+    } else if (!r.text.trim()) fail("Please paste a project request.");
+    else if (r.text.length > MAX_REQUEST_CHARS) fail(`The request is too long. Please keep it under ${MAX_REQUEST_CHARS.toLocaleString("en-GB")} characters.`);
+  });
 
 export const ApiErrorSchema = z.object({
   error: z.object({ code: z.string(), message: z.string() }),
@@ -160,7 +209,7 @@ export const ModelItemSchema = z.object({
     .nullable()
     .describe("Unclear: why, in one line. Missing: which decision is not settled. Null for confirmed."),
   checklistField: z.string().nullable().describe("Key of the checklist field this item covers, or null"),
-  from: OriginSchema.describe("Which text the quote comes from: the original request or the client's reply"),
+  from: ModelOriginSchema.describe("Which text the quote comes from: the original request or the client's reply"),
 });
 
 export const ModelQuestionSchema = z.object({
@@ -180,8 +229,19 @@ export const ModelOutputSchema = z.object({
 export const SessionStateSchema = z.object({
   v: z.literal(1),
   text: z.string().max(MAX_REQUEST_CHARS * 2),
+  /** What the user is working on: one message, or a conversation. */
+  inputMode: z.enum(["single", "conversation"]).optional(),
+  /** The pasted conversation, and its messages as the user corrected them. */
+  threadRaw: z.string().max(MAX_THREAD_CHARS * 3).optional(),
+  messages: z.array(MessageSchema.extend({ name: z.string().max(80).optional() })).max(400).optional(),
+  /** The messages that were analysed. Set only when the review is of a conversation. */
+  analysedMessages: z.array(MessageSchema).max(MAX_MESSAGES).optional(),
+  /** Messages that arrived after the brief was agreed. */
+  later: z.array(MessageSchema).max(200).optional(),
+  versions: z.array(BriefVersionSchema).max(50).optional(),
+  alerts: z.array(ScopeAlertSchema).max(400).optional(),
   /** The exact text that was analysed (after optional redaction). Highlights point into it. */
-  analysedText: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
+  analysedText: z.string().max(MAX_THREAD_CHARS * 2).optional(),
   reply: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
   analysedReply: z.string().max(MAX_REQUEST_CHARS * 2).optional(),
   result: AnalysisResultSchema.nullable(),

@@ -35,7 +35,7 @@ const LEXICON: Array<[FeatureKey, RegExp]> = [
   ["notifications", /\b(?:push notifications?|(?:sms|email|whatsapp|text) (?:notifications?|reminders?|alerts?|updates?)|notifications?|reminders?)\b/gi],
   ["chat", /\b(?:live chat|chatbot|in-app (?:chat|messaging)|whatsapp (?:chat|button|integration)|chat (?:feature|support|function))\b/gi],
   ["admin", /\b(?:admin (?:panel|dashboard|area|login|section)|(?:admin |staff |sales |reporting |analytics )?dashboards?|back ?office|cms)\b/gi],
-  ["maps", /\b(?:(?:live )?(?:gps )?maps?(?= of|\b)|store locator|live location|gps tracking|google maps?|directions)\b/gi],
+  ["maps", /\b(?:(?:live |offline |interactive )?(?:gps )?maps?(?= of|\b)|store locator|live location|gps tracking|google maps?|directions)\b/gi],
   ["search", /\b(?:search (?:bar|function|feature|box|filters?)|(?:product |search )?filters?|product search)\b/gi],
   ["reviews", /\b(?:(?:customer|client|user|product) (?:reviews?|ratings?|testimonials?)|testimonials?|reviews and ratings|star ratings?)\b/gi],
   ["blog", /\b(?:blog(?: section| page)?|news section)\b(?! posts?)/gi],
@@ -64,7 +64,7 @@ const VERBS: Array<[FeatureKey, RegExp]> = [
   ["reviews", /^(?:rate|review|leave (?:a )?(?:reviews?|ratings?|feedback))\b/i],
   ["admin", /^(?:manage|update|edit|approve|assign|add|delete|publish)\b/i],
   ["export", /^(?:export|download|print)\b/i],
-  ["other", /^(?:register|pick|vote|reply|swap|invite|see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
+  ["other", /^(?:show|display|calculate|register|pick|vote|reply|swap|invite|see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
 ];
 
 /** Kinds of people: a list, plus the endings most job and role names share ("technicians", "tutors"). */
@@ -84,6 +84,7 @@ const ABILITY = new RegExp(
     String.raw`\b(?:lets?|allow(?:s|ing)?|enable(?:s)?|help(?:s)?)\s+(?:the |our |my )?[a-z]+(?:\s[a-z]+)?\s(?:to\s)?`,
     String.raw`\b(?:${PERSON})\s(?:(?:can|could|should|must|will|may|needs? to|wants? to|have to|has to|to)\s(?:also\s)?(?:be able to\s)?)?`,
     String.raw`\b(?:app|tool|system|platform|portal|software)\s(?:to|where)\s`,
+    String.raw`\b(?:app|site|website|system|platform|portal|it)\s(?:should|must|needs? to|could|has to)\s(?:also\s)?(?=(?:show|send|display|remind|notify|calculate|generate|track|export)\b)`,
     String.raw`\bfeatures?(?: like| such as|:)\s+`,
   ].join("|"),
   "gi",
@@ -159,7 +160,9 @@ export function extractFeatures(text: string): FeatureHit[] {
       const object = rest.slice(verb.m[0].length).match(OBJECT)?.[0] ?? "";
       const end = at + lead + verb.m[0].length + object.length;
       // "see" or "get" with nothing after it says nothing; "log in" and "pay" stand alone.
-      if (object || !["other", "admin", "tracking", "search"].includes(verb.key)) add(verb.key, at + lead, end);
+      // "customer reviews" is a noun: the -s forms count only with an object ("the team approves them").
+      const alone = !["other", "admin", "tracking", "search"].includes(verb.key) && !/(?<!acces)(?:ws|ts|ks|ys|rs|es)$/i.test(verb.m[0]);
+      if (object || alone) add(verb.key, at + lead, end);
       // Continue with the next entry of the same list, skipping the tail of this one.
       const tail = text.slice(end).match(/^[^,.;!?\n]*?(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)/i);
       if (!tail) break;
@@ -197,15 +200,19 @@ export function extractFeatures(text: string): FeatureHit[] {
   }
 
   // One point per named feature: "payments" twice is still one feature. Distinct actions all stay.
+  // "Maybe a photo blog" and later "yes, add the photo blog": the plain mention counts, unless it is
+  // a bare word like "payment", which may be about something else.
+  const plain = (h: FeatureHit) => !h.hedged && /\s/.test(h.quote);
   const seen = new Set<string>();
   return hits
-    .sort((a, b) => a.span.start - b.span.start)
+    .sort((a, b) => Number(plain(b)) - Number(plain(a)) || a.span.start - b.span.start)
     .filter((h) => {
       const id = ["other", "admin", "search", "contact_form", "upload"].includes(h.key) ? `${h.key}:${h.quote.toLowerCase()}` : h.key;
       if (seen.has(id)) return false;
       seen.add(id);
       return true;
-    });
+    })
+    .sort((a, b) => a.span.start - b.span.start);
 }
 
 /** Feature lists make sense for things that are built, not for logos or articles. */
@@ -225,14 +232,17 @@ const PLATFORM = String.raw`(?:ios|iphones?|ipads?|android|apple)`;
 const PLATFORMS = new RegExp(String.raw`\bboth platforms\b|\b${PLATFORM}\b(?:\s*(?:,|/|&|\+|and|or|as well as)\s*(?:an?\s+)?${PLATFORM}\b)*`, "gi");
 
 export function extractPlatforms(text: string): PhraseHit | null {
+  let best: PhraseHit | null = null;
   for (const m of text.matchAll(PLATFORMS)) {
     const span = { start: m.index, end: m.index + m[0].length };
     const s = sentenceAround(text, m.index);
     if (NEGATED.test(text.slice(s.start, m.index))) continue;
     if (/^\s*(?:account|developer|pay\b|music)/i.test(text.slice(span.end))) continue;
-    return { quote: m[0], span, hedged: /\bor\b/i.test(m[0]) || isHedged(text, span) };
+    // "Half the club has iPhones, so it has to work on iPhone and Android": the fullest mention.
+    const names = (q: string) => q.match(new RegExp(PLATFORM, "gi"))?.length ?? 2;
+    if (!best || names(m[0]) > names(best.quote)) best = { quote: m[0], span, hedged: /\bor\b/i.test(m[0]) || isHedged(text, span) };
   }
-  return null;
+  return best;
 }
 
 const COUNT = "\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|twelve";

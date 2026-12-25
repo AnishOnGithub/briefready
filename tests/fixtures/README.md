@@ -22,6 +22,8 @@ Written requests are never described as real ones, and hand-written answers are 
 `budget` and `date` hold the value a correct reading gives. For a festival, `date` is the next occurrence, which the app may only suggest.
 `notScored` names topics two careful people could label differently. They are left out of the scores rather than guessed.
 
+Conversations list who wrote each message (media placeholders such as `<Media omitted>` are not messages), after how many messages the brief is agreed, and each change that follows: its type, the message, the client's words, and the value before and after.
+
 All dates are read as if today were 21 December 2026.
 
 `"holdout": true` marks a third of the newer requests. The rules were not tuned on them: only their totals are looked at, and they are reported separately.

@@ -2,21 +2,25 @@ import type { z } from "zod";
 import type {
   AnalysisResultSchema,
   AnalyzeRequestSchema,
+  BriefVersionSchema,
   CategorySchema,
   CheckSchema,
   ClientQuestionSchema,
   DeletedPointSchema,
   FallbackSchema,
   LabelSchema,
+  MessageSchema,
   ModeSchema,
   ModelItemSchema,
   ModelOutputSchema,
   ModelQuestionSchema,
   ProjectTypeSchema,
   ReviewItemSchema,
+  ScopeAlertSchema,
   SessionStateSchema,
   SpanSchema,
   VagueTermSchema,
+  VersionItemSchema,
 } from "./schemas";
 
 export type Label = z.infer<typeof LabelSchema>;
@@ -38,8 +42,22 @@ export type ModelQuestion = z.infer<typeof ModelQuestionSchema>;
 export type ModelOutput = z.infer<typeof ModelOutputSchema>;
 export type SessionState = z.infer<typeof SessionStateSchema>;
 
+export type Message = z.infer<typeof MessageSchema>;
+export type ScopeAlert = z.infer<typeof ScopeAlertSchema>;
+export type VersionItem = z.infer<typeof VersionItemSchema>;
+export type BriefVersion = z.infer<typeof BriefVersionSchema>;
+
+/** Where a client message sits in the joined text of a conversation. */
+export interface MessageRange {
+  id: string;
+  start: number;
+  end: number;
+}
+
 /** The texts quotes can point into. */
 export interface Sources {
   request: string;
+  /** Set when the request is a conversation: a quote must lie within one message. */
+  ranges?: MessageRange[];
   reply?: string;
 }

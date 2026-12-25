@@ -1,0 +1,33 @@
+{
+  "id": "t20-email-budget-up",
+  "source": "written",
+  "description": "Email reply raising the budget, with quoted history",
+  "holdout": true,
+  "projectType": "website",
+  "me": "Rosa Design",
+  "text": "Good news: the trustees agreed to raise the budget to £6,500. We would also like a donation page.\n\nOn Mon, 15 Feb 2027 at 14:20, Rosa Design <rosa@example.com> wrote:\n> Hello Ben, the brief is attached.\n>\n> On Fri, 12 Feb 2027 at 09:00, Ben Hill <ben@example.org> wrote:\n>> We need a website for our charity with a news section. Budget is £5,000. Launch 1 June 2027.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "budget",
+        "message": 2,
+        "quote": "£6,500",
+        "before": "5000",
+        "after": "6500"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "donation page"
+      }
+    ]
+  }
+}

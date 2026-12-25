@@ -60,6 +60,9 @@ const VAGUE_TEXT: Record<string, (t: string) => string> = {
   approx: (t) => `Figure given as "${t}…"`,
 };
 
+/** "I'm away until 3 April": a date, but not one for the project. */
+const NOT_A_DEADLINE = /\b(?:away|on holiday|on vacation|travell?ing|out of (?:the )?office|meeting|call(?: you)?)\b[^.!?\n]{0,30}$/i;
+
 const isQuotedLine = (text: string, at: number) => /^\s*>/.test(text.slice(text.lastIndexOf("\n", at - 1) + 1, at + 1));
 
 type Origin = "request" | "reply";
@@ -98,6 +101,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
   const items: ReviewItem[] = [];
 
   for (const d of rules.dates) {
+    if (NOT_A_DEADLINE.test(text.slice(sentenceAround(text, d.span.start).start, d.span.start))) continue;
     const { quote, span } = deadlinePhrase(text, d);
     if (covered(span)) continue;
     const reason = dateReason(d);

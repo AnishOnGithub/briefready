@@ -1,4 +1,4 @@
-import type { ReviewItem, Sources, Span } from "./types";
+import type { MessageRange, ReviewItem, Sources, Span } from "./types";
 
 /**
  * Improvement 1: quote grounding.
@@ -55,6 +55,8 @@ export function normalise(input: string): Normalised {
   return { text, map };
 }
 
+const messageAt = (ranges: MessageRange[], start: number, end: number) => ranges.find((r) => start >= r.start && end <= r.end)?.id;
+
 /** Strip wrapping quote marks, a trailing full stop and surrounding whitespace the model may add. */
 export function cleanQuote(quote: string): string {
   let q = quote.trim();
@@ -101,8 +103,8 @@ export function findQuoteSpans(text: string, quote: string): Span[] {
 }
 
 /** Find one span for a quote. If the same phrase appears more than once, prefer an occurrence not yet used. */
-export function findQuote(text: string, quote: string, used?: Set<string>): Span | null {
-  const spans = findQuoteSpans(text, quote);
+export function findQuote(text: string, quote: string, used?: Set<string>, within?: MessageRange[]): Span | null {
+  const spans = findQuoteSpans(text, quote).filter((s) => !within || within.some((r) => s.start >= r.start && s.end <= r.end));
   if (spans.length === 0) return null;
   const free = used ? spans.find((s) => !used.has(`${s.start}:${s.end}`)) : undefined;
   const pick = free ?? spans[0];
@@ -133,7 +135,8 @@ export function verifyQuotes(items: ReviewItem[], sources: Sources): QuoteCheckR
   const out: ReviewItem[] = [];
 
   for (const item of items) {
-    if (item.source === "user") {
+    // Points taken from a message after the agreement were checked against that message when added.
+    if (item.source === "user" || item.origin === "later") {
       out.push(item);
       continue;
     }
@@ -151,10 +154,11 @@ export function verifyQuotes(items: ReviewItem[], sources: Sources): QuoteCheckR
     total++;
     const origin = item.origin ?? "request";
     const text = origin === "reply" ? (sources.reply ?? "") : sources.request;
-    const span = text ? findQuote(text, quote, used[origin]) : null;
+    const span = text ? findQuote(text, quote, used[origin === "reply" ? "reply" : "request"], origin === "request" ? sources.ranges : undefined) : null;
     if (span) {
       verified++;
-      out.push({ ...item, quote: text.slice(span.start, span.end), span, quoteVerified: true, downgraded: undefined });
+      const messageId = origin === "request" && sources.ranges ? messageAt(sources.ranges, span.start, span.end) : item.messageId;
+      out.push({ ...item, quote: text.slice(span.start, span.end), span, messageId, quoteVerified: true, downgraded: undefined });
     } else {
       out.push({
         ...item,

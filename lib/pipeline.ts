@@ -4,6 +4,7 @@ import { findField } from "./checklists";
 import { flagItems } from "./confidence";
 import { assignStableIds } from "./ids";
 import { mergeChecklist } from "./merge";
+import { applyTimeline } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
@@ -95,6 +96,8 @@ export function buildResult(input: BuildInput): AnalysisResult {
     verifiedQuotes = checked.verifiedQuotes;
     totalQuotes = checked.totalQuotes;
   }
+
+  if (sources.ranges) items = applyTimeline(items, sources.ranges, sources.request);
 
   // The client's reply. When the model read it, the rules only add stated dates and amounts it missed.
   // Without the model, every parser reads the reply: amounts, dates, features, platforms and pages.

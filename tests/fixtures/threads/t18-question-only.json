@@ -1,0 +1,17 @@
+{
+  "id": "t18-question-only",
+  "source": "written",
+  "description": "Client asks what a change would cost, decides nothing",
+  "holdout": true,
+  "projectType": "website",
+  "text": "Client: We need a website for our bookshop with an events calendar. Budget is €4,000 and it should be live by 1 October 2027.\nMe: Thanks, brief is on its way.\nClient: Quick question, how long does hosting usually take to set up? And is SSL included?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": []
+  }
+}

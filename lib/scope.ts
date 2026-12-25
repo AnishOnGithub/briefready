@@ -1,0 +1,203 @@
+import { extractDates, longDate, type DateHit } from "./dates";
+import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
+import { extractMoney, type MoneyHit } from "./money";
+import { maskAiOrders } from "./rules";
+import type { ReviewItem, ScopeAlert, Span } from "./types";
+
+/**
+ * What a client message changes about a brief that was already agreed. Rules only: every value is
+ * read by the same parsers as the review and compared with the agreed one, so a repeated point is
+ * not a change, and nothing is sent to an AI.
+ */
+
+const GENERIC: ReadonlySet<FeatureKey> = new Set(["other", "admin", "upload", "export", "search", "contact_form", "tracking"]);
+const FILLER = new Set("a an the our my your their to and or of for on in with by at from is be can able also please add need want would like online see view get have should must customers people users members clients patients students they we i you it so that this one some any more now new all each".split(" "));
+const words = (s: string) =>
+  new Set(
+    s
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 1 && !FILLER.has(w))
+      .map((w) => w.replace(/(?:ies)$/, "y").replace(/(?<!s)s$/, "").replace(/(?:ing|ment)$/, "")),
+  );
+const alike = (a: string, b: string) => {
+  const [x, y] = [words(a), words(b)];
+  const shared = [...x].filter((w) => y.has(w)).length;
+  return shared > 0 && shared >= Math.min(x.size, y.size) / 2;
+};
+
+const isFeature = (i: ReviewItem) => i.category === "features" || i.checklistField === "features" || i.checklistField === "core_features" || Boolean(i.feature);
+const said = (i: ReviewItem) => (i.changedFrom ? i.text : (i.quote ?? i.text));
+
+function matchFeature(agreed: ReviewItem[], key: FeatureKey | undefined, quote: string): ReviewItem | undefined {
+  const features = agreed.filter(isFeature);
+  return (
+    features.find((i) => alike(`${said(i)} ${i.text}`, quote)) ??
+    features.find((i) => {
+      if (!key || GENERIC.has(key)) return false;
+      return (i.feature ?? extractFeatures(said(i))[0]?.key) === key;
+    })
+  );
+}
+
+/* ---------- values ---------- */
+
+const PLATFORM = (s: string) => [...new Set([.../\bboth\b/i.test(s) ? ["ios", "android"] : [], ...(/\b(?:ios|iphones?|ipads?|apple)\b/i.test(s) ? ["ios"] : []), ...(/\bandroid\b/i.test(s) ? ["android"] : [])])].sort();
+const PLATFORM_NAME: Record<string, string> = { ios: "iPhone", android: "Android" };
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+export function pageCount(s: string): number | undefined {
+  if (/\b(?:one|single)[- ]pager?\b/i.test(s)) return 1;
+  const m = s.match(/\b(\d{1,3}|[a-z]+)[ -](?:[a-z]+ )?pages?\b/i)?.[1].toLowerCase();
+  if (!m) return undefined;
+  const n = /^\d/.test(m) ? Number(m) : NUMBER_WORDS.indexOf(m);
+  return n > 0 ? n : undefined;
+}
+const amount = (m: MoneyHit) => String(m.max ?? m.min ?? "");
+const moneyIn = (s: string) => extractMoney(s)[0] ?? extractMoney(`budget ${s}`)[0];
+const sameMoney = (a: MoneyHit, b: MoneyHit) => amount(a) === amount(b) && (a.min === b.min || a.min === undefined || b.min === undefined) && (!a.currency || !b.currency || a.currency === b.currency);
+
+/* ---------- which amounts and dates are about this project ---------- */
+
+const ABOUT_BUDGET = /\b(?:budget\w*|spend\w*|afford|go (?:up |down )?to|stretch|can (?:do|pay|manage)|pay you|cap|price|cost)\b/i;
+const SOMEONE_ELSE = /\b(?:cousin|friend|brother|sister|neighbou?r|competitor|someone|other (?:quote|agency|studio)|another (?:quote|agency|studio)|last (?:year|time)|paid|charged)\b/i;
+const ABOUT_DEADLINE = /\b(?:live|launch\w*|ready|deadline|need(?:ed|s)?|done|finish\w*|deliver\w*|by|before|no later than|mov(?:e|ed|ing)|instead|tak|chahiye|go-?live|date|online|up)\b/i;
+const NOT_A_DEADLINE = /\b(?:away|holiday|vacation|travel\w*|out of (?:the )?office|meeting|call|invoice|deposit|opened|founded|born)\b|\b(?:i|we)(?:['’]ll| will| can) (?:sign|pay|send|get back|reply|confirm|call|let you know)\b/i;
+const ASKED_BUDGET = /\b(?:budget|spend|price range)\b/i;
+const ASKED_DATE = /\b(?:when|date|deadline|by what|kab)\b/i;
+
+const sentence = (text: string, at: Span) => {
+  const s = sentenceAround(text, at.start);
+  return text.slice(s.start, Math.max(s.end, at.end));
+};
+
+const EFFECT: Record<string, string> = {
+  feature_added: "New feature after agreement: likely needs a revised quote",
+  feature_maybe: "A possible extra, not decided: ask before you plan or price it",
+  feature_removed: "Feature dropped after agreement: check whether the price changes",
+  deadline_earlier: "Less time than agreed: check the plan and any rush cost",
+  deadline_later: "More time than agreed: check your schedule and payment dates",
+  deadline_new: "No date was agreed: check this one fits your plan",
+  deadline_sooner: "The client wants it earlier, with no date: ask which date they mean",
+  budget_down: "Lower budget than agreed: check what still fits",
+  budget_up: "Higher budget than agreed: note what it is meant to cover",
+  budget_new: "No budget was agreed: check it covers the brief",
+  pages_up: "More pages than agreed: likely needs a revised quote",
+  pages_down: "Fewer pages than agreed: check whether the price changes",
+  platforms_up: "Another platform after agreement: likely needs a revised quote",
+  platforms_down: "Fewer platforms than agreed: check whether the price changes",
+};
+
+const REMOVE = [
+  /(?:\b(?:we|i)\s+)?\b(?:(?:don['’]?t|do not|won['’]?t|will not)\s+(?:actually\s+)?(?:need|want|require)|no longer (?:need|want|require))\s+([^.,;!?\n]{3,70}?)(?=\s*(?:[.,;!?\n]|$)|\s+(?:because|as|since|but)\b)/gi,
+  /\b(?:(?:let['’]?s|please|we can|you can)\s+)?(?:drop|remove|skip|leave out|scrap|take out|forget about)\s+([^.,;!?\n]{3,70}?)(?=\s*(?:[.,;!?\n]|$)|\s+(?:because|as|since|but|and)\b)/gi,
+];
+const SOONER = /\b(?:(?:need|want|have) (?:it|this) (?:sooner|earlier|faster)|bring (?:it|the (?:launch|deadline|date)) forward|(?:sooner|earlier) than (?:planned|agreed|we said))\b/i;
+
+/** Alerts for one client message, in reading order. `asked` is what the user wrote just before it. */
+export function detectChanges(agreed: ReviewItem[], message: { id: string; text: string }, today: Date, asked = ""): ScopeAlert[] {
+  const text = maskAiOrders(message.text);
+  const settled = agreed.filter((i) => i.label === "confirmed");
+  const out: ScopeAlert[] = [];
+  const add = (type: ScopeAlert["type"], what: ScopeAlert["what"], span: Span, effect: string, more: Partial<ScopeAlert> = {}) =>
+    out.push({ id: `${message.id}-${what}-${span.start}`, type, what, messageId: message.id, quote: message.text.slice(span.start, span.end), span, effect: EFFECT[effect], status: "open", ...more });
+  const of = (field: string) => agreed.filter((i) => i.checklistField === field && i.label !== "missing");
+
+  // Removed features. Their words are not read as anything else.
+  const gone: Span[] = [];
+  for (const re of REMOVE)
+    for (const m of text.matchAll(re)) {
+      const span = { start: m.index, end: m.index + m[0].length };
+      const target = m[1].replace(/\b(?:any ?more|any longer|after all|for now)\b/gi, "").trim();
+      const hit = matchFeature(settled, extractFeatures(`users can ${target}. With ${target}`)[0]?.key, target);
+      gone.push(span);
+      if (hit && !out.some((a) => a.itemId === hit.id)) add("removed", "feature", span, "feature_removed", { before: hit.text, itemId: hit.id });
+    }
+  const kept = settled.filter((i) => !out.some((a) => a.itemId === i.id));
+  const isGone = (s: Span) => gone.some((g) => g.start < s.end && s.start < g.end);
+
+  // Deadline.
+  const dates = extractDates(text, today).filter((d) => d.iso && !d.anchor && !d.relative && !isGone(d.span));
+  const deadline = dates.find((d) => !NOT_A_DEADLINE.test(sentence(text, d.span)) && (ABOUT_DEADLINE.test(sentence(text, d.span)) || ASKED_DATE.test(asked)));
+  const oldDates = of("deadline").flatMap((i) => extractDates(said(i), today).map((d) => ({ i, d }))).filter((x): x is { i: ReviewItem; d: DateHit & { iso: string } } => Boolean(x.d.iso));
+  if (deadline && !oldDates.some((o) => o.d.iso === deadline.iso)) {
+    const before = oldDates.at(-1);
+    const start = deadlineStart(text, deadline.span.start);
+    const span = { start, end: deadline.span.end };
+    if (before) add("changed", "deadline", span, deadline.iso! < before.d.iso ? "deadline_earlier" : "deadline_later", { before: longDate(before.d.iso), after: longDate(deadline.iso!), itemId: before.i.id });
+    else add("added", "deadline", span, "deadline_new", { after: longDate(deadline.iso!), itemId: of("deadline")[0]?.id });
+  } else if (!deadline) {
+    const m = text.match(SOONER);
+    if (m) add("changed", "deadline", { start: m.index!, end: m.index! + m[0].length }, "deadline_sooner", { before: oldDates.at(-1) ? longDate(oldDates.at(-1)!.d.iso) : undefined, hedged: true });
+  }
+
+  // Budget.
+  const money = extractMoney(text).find((b) => !isGone(b.span) && !SOMEONE_ELSE.test(sentence(text, b.span)) && (ABOUT_BUDGET.test(sentence(text, b.span)) || ASKED_BUDGET.test(asked)));
+  const oldMoney = of("budget").flatMap((i) => { const m = moneyIn(said(i)); return m ? [{ i, m }] : []; });
+  if (money && !oldMoney.some((o) => sameMoney(o.m, money))) {
+    const before = oldMoney.at(-1);
+    if (before) add("changed", "budget", money.span, Number(amount(money)) < Number(amount(before.m)) ? "budget_down" : "budget_up", { before: before.m.raw, after: money.raw, itemId: before.i.id });
+    else add("added", "budget", money.span, "budget_new", { after: money.raw, itemId: of("budget")[0]?.id });
+  }
+
+  // Page count.
+  const pages = extractPages(text);
+  const newCount = pages && pageCount(pages.quote);
+  const oldPages = of("pages").flatMap((i) => { const n = pageCount(said(i)); return n ? [{ i, n }] : []; }).at(-1);
+  if (pages && newCount && oldPages && oldPages.n !== newCount) add("changed", "pages", pages.span, newCount > oldPages.n ? "pages_up" : "pages_down", { before: `${oldPages.n} pages`, after: `${newCount} pages`, itemId: oldPages.i.id });
+
+  // Platforms.
+  const platforms = extractPlatforms(text);
+  const oldPlatforms = of("platforms").at(-1);
+  if (platforms && oldPlatforms) {
+    const [was, now] = [PLATFORM(said(oldPlatforms)), PLATFORM(platforms.quote)];
+    const all = [...new Set([...was, ...now])].sort();
+    const name = (p: string[]) => p.map((x) => PLATFORM_NAME[x]).join(" and ");
+    if (all.length > was.length) add("changed", "platforms", platforms.span, "platforms_up", { before: name(was), after: name(all), itemId: oldPlatforms.id });
+  }
+
+  // New features.
+  const rest = gone.reduce((t, g) => t.slice(0, g.start) + " ".repeat(g.end - g.start) + t.slice(g.end), text);
+  for (const f of extractFeatures(rest)) {
+    if (matchFeature(kept, f.key, f.quote)) continue;
+    add("added", "feature", f.span, f.hedged ? "feature_maybe" : "feature_added", { feature: f.key, ...(f.hedged ? { hedged: true } : {}) });
+  }
+  return out.sort((a, b) => a.span.start - b.span.start);
+}
+
+function deadlineStart(text: string, at: number): number {
+  const m = text.slice(Math.max(0, at - 16), at).match(/\b(?:by|before|on|until)\s+(?:the\s+)?$/i);
+  return m ? at - m[0].length : at;
+}
+
+/** Features the client takes back later in the same conversation, before anything is agreed. */
+export function takenBack(items: ReviewItem[], text: string): Array<{ id: string; quote: string }> {
+  return detectChanges(items, { id: "x", text }, new Date(0))
+    .filter((a) => a.type === "removed" && a.itemId)
+    .map((a) => ({ id: a.itemId!, quote: a.quote }));
+}
+
+const LINE: Record<ScopeAlert["what"], (a: ScopeAlert) => string> = {
+  feature: (a) => (a.type === "removed" ? `Removed: ${a.before}` : `${a.hedged ? "Possible addition" : "Added"}: ${a.quote}`),
+  deadline: (a) => (a.after ? `Deadline: ${a.before ? `${a.before} → ` : ""}${a.after}` : `Deadline: earlier than ${a.before ?? "planned"} (“${a.quote}”)`),
+  budget: (a) => `Budget: ${a.before ? `${a.before} → ` : ""}${a.after}`,
+  pages: (a) => `Pages: ${a.before} → ${a.after}`,
+  platforms: (a) => `Platforms: ${a.before} → ${a.after}`,
+};
+
+/** A short, polite message to the client about what changed since the agreement. */
+export function changeRequestNote(alerts: ScopeAlert[], version: number): string {
+  const live = alerts.filter((a) => a.status !== "dismissed");
+  const one = live.length === 1;
+  return [
+    "Hi,",
+    "",
+    `Thanks for your message. Compared with the brief we agreed (version ${version}), I see ${one ? "one change" : `${live.length} changes`}:`,
+    "",
+    ...live.map((a) => `- ${LINE[a.what](a)}`),
+    "",
+    `Before I go ahead, I’ll check what ${one ? "this means" : "these mean"} for the price and the schedule and send you an updated quote.${live.some((a) => a.hedged) ? " For the points that are not decided yet, please tell me whether you want them in this project." : ""}`,
+    "",
+    `Have I understood ${one ? "it" : "everything"} correctly?`,
+  ].join("\n");
+}

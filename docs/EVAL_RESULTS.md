@@ -18,14 +18,32 @@ The free review, with no AI. The rules were improved while looking at the first 
 | Project type | 100% (34/34) | 100% (12/12) | 100% (46/46) |
 | Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (256/257) | 97% (71/73) | 99% (327/330) |
 | Label accuracy (right one of the three) | 98% (356/363) | 93% (115/123) | 97% (471/486) |
-| Features found | 100% (75/75) | 74% (25/34) | 92% (100/109) |
-| Feature points that are real features | 96% (75/78) | 78% (25/32) | 91% (100/110) |
+| Features found | 100% (75/75) | 71% (24/34) | 91% (99/109) |
+| Feature points that are real features | 96% (75/78) | 77% (24/31) | 91% (99/109) |
 | Budget read correctly (currency, limits, approximate or not) | 100% (32/32) | 91% (10/11) | 98% (42/43) |
 | Date read correctly | 100% (15/15) | 100% (7/7) | 100% (22/22) |
 
 ## AI review, from live answers
 
 **Not measured yet.** No live answers have been recorded: that needs a Gemini key. Run `npm run eval -- --record`, then `npm run eval`. Until then nothing here says how accurate the AI review is.
+
+## Scope alerts
+
+21 written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.
+
+| Measure | Written before the rules (15) | Written after (6) |
+|---|---|---|
+| Conversations with every author right | 100% (15/15) | 100% (6/6) |
+| added: alerts that are real changes (precision) | 100% (7/7) | 100% (4/4) |
+| added: real changes that raise an alert (recall) | 100% (7/7) | 100% (4/4) |
+| changed: alerts that are real changes (precision) | 100% (7/7) | 100% (3/3) |
+| changed: real changes that raise an alert (recall) | 100% (7/7) | 100% (3/3) |
+| removed: alerts that are real changes (precision) | 100% (2/2) | 100% (1/1) |
+| removed: real changes that raise an alert (recall) | 100% (2/2) | 100% (1/1) |
+| Alerts with the right quote | 100% (16/16) | 100% (8/8) |
+| Alerts with the right before and after | 100% (16/16) | 100% (8/8) |
+
+The second group was written after the rules, to test them on conversations they were not made for. **On its first run, 5 of its 8 changes were right and there was one false alarm** (“I’ll sign by 3 March” read as a new deadline). Those misses were then fixed, so the table shows the rules after that. Expect a new conversation to do more like the first run than like the table.
 
 ## Guards, tested with hand-written answers
 

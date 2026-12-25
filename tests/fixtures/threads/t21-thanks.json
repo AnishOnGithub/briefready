@@ -1,0 +1,19 @@
+{
+  "id": "t21-thanks",
+  "source": "written",
+  "description": "Only thanks and an invoice question",
+  "holdout": true,
+  "projectType": "website",
+  "text": "Client: Website for our dance school please, with class booking. £1,900, live before 1 September 2027.\nMe: Anything else it needs?\nClient: No that's all.\nMe: Here is the brief and the invoice for the deposit.\nClient: Thank you, looks great! I paid the £500 deposit today, and I'll sign by 3 March 2027.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": []
+  }
+}

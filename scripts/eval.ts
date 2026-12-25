@@ -12,10 +12,11 @@ import path from "node:path";
 import { getProvider } from "../lib/ai/provider";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { ModelOutput } from "../lib/types";
-import { FIXTURES_DIR, loadFixtures, type Fixture } from "./fixtures";
+import { FIXTURES_DIR, loadFixtures, loadThreads, type Fixture } from "./fixtures";
 import { liveReport, loadLive } from "./live-report";
 import { recordAll } from "./record";
-import { metricsTable, runFixture, type Run } from "./run";
+import { metricsTable, pct, runFixture, type Run } from "./run";
+import { scoreThread, type ThreadScore } from "./score-threads";
 
 const DOC = path.resolve(import.meta.dirname, "../docs/EVAL_RESULTS.md");
 const LIVE_DIR = path.join(FIXTURES_DIR, "recorded-live");
@@ -23,6 +24,23 @@ const LIVE_DIR = path.join(FIXTURES_DIR, "recorded-live");
 function handWritten(id: string): ModelOutput | null {
   const file = path.join(FIXTURES_DIR, "recorded", `${id}.json`);
   return existsSync(file) ? ModelOutputSchema.parse(JSON.parse(readFileSync(file, "utf8"))) : null;
+}
+
+/** How well the scope rules spot changes after an agreement. */
+function scopeTable(sets: Array<[string, ThreadScore[]]>): string[] {
+  const row = (name: string, get: (s: ThreadScore[]) => [number, number]) => `| ${name} | ${sets.map(([, s]) => pct(get(s))).join(" | ")} |`;
+  const count = (s: ThreadScore[], f: (t: ThreadScore) => number) => s.reduce((n, t) => n + f(t), 0);
+  return [
+    `| Measure | ${sets.map(([n, s]) => `${n} (${s.length})`).join(" | ")} |`,
+    `|---|${sets.map(() => "---|").join("")}`,
+    row("Conversations with every author right", (s) => [count(s, (t) => Number(t.authorsOk)), s.length]),
+    ...(["added", "changed", "removed"] as const).flatMap((type) => [
+      row(`${type}: alerts that are real changes (precision)`, (s) => [count(s, (t) => t.matched.filter((m) => m.alert.type === type).length), count(s, (t) => t.alerts.filter((a) => a.type === type).length)]),
+      row(`${type}: real changes that raise an alert (recall)`, (s) => [count(s, (t) => t.matched.filter((m) => m.alert.type === type).length), count(s, (t) => t.expected.filter((c) => c.type === type).length)]),
+    ]),
+    row("Alerts with the right quote", (s) => [count(s, (t) => t.matched.filter((m) => m.quoteOk).length), count(s, (t) => t.alerts.length)]),
+    row("Alerts with the right before and after", (s) => [count(s, (t) => t.matched.filter((m) => m.valuesOk).length), count(s, (t) => t.alerts.length)]),
+  ];
 }
 
 async function main() {
@@ -45,6 +63,10 @@ async function main() {
   const hand = await Promise.all(fixtures.flatMap((f) => (handWritten(f.id) ? [runFixture(f, handWritten(f.id))] : [])));
   const live = existsSync(LIVE_DIR) ? await Promise.all(readdirSync(LIVE_DIR).sort().map((d) => loadLive(path.join(LIVE_DIR, d), fixtures))) : [];
   const liveRuns = live.flatMap((l) => l.runs.map((r) => r.run));
+
+  const fixtureThreads = loadThreads();
+  const threads = await Promise.all(fixtureThreads.map(scoreThread));
+  const late = new Set(fixtureThreads.filter((t) => t.holdout).map((t) => t.id));
 
   const all = [...rules, ...hand, ...liveRuns];
   const ungrounded = all.reduce((n, r) => n + r.ungrounded, 0);
@@ -76,6 +98,17 @@ async function main() {
     ]),
     "",
     ...liveReport(live, rules),
+    "## Scope alerts",
+    "",
+    `${threads.length} written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.`,
+    "",
+    ...scopeTable([
+      ["Written before the rules", threads.filter((t) => !late.has(t.id))],
+      ["Written after", threads.filter((t) => late.has(t.id))],
+    ]),
+    "",
+    "The second group was written after the rules, to test them on conversations they were not made for. **On its first run, 5 of its 8 changes were right and there was one false alarm** (“I’ll sign by 3 March” read as a new deadline). Those misses were then fixed, so the table shows the rules after that. Expect a new conversation to do more like the first run than like the table.",
+    "",
     "## Guards, tested with hand-written answers",
     "",
     `${hand.length} answers in \`tests/fixtures/recorded/\` were **written by hand** in the shape a model must return. No model produced them, so they say nothing about how good the AI is. They test the code around it: request 09 obeys a prompt injection and request 13 invents facts with false quotes. The quote check moved ${downgraded} invented or unsupported Confirmed points down to Unclear.`,
@@ -92,7 +125,8 @@ async function main() {
   console.log(md.slice(md.indexOf("## Rule-based review"), md.indexOf("## Guards, tested with hand-written answers")).join("\n"));
   console.log(`Confirmed without a matching quote: ${ungrounded}. Question faults: ${faults.length}.`);
   for (const f of faults) console.log(`  ${f}`);
-  if (ungrounded || faults.length) process.exitCode = 1;
+  const wrongQuote = threads.flatMap((t) => t.alerts.filter((a) => !fixtureThreads.find((f) => f.id === t.id)!.text.replace(/\n>+ ?/g, "\n").includes(a.quote))).length;
+  if (ungrounded || faults.length || wrongQuote) process.exitCode = 1;
 }
 
 void main();

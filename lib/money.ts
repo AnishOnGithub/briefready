@@ -73,7 +73,7 @@ const MONEY_CONTEXT = /\b(budget\w*|spend\w*|afford|pay you|quote|cost\w*|price\
 const COUNTED =
   /^\s*(?:\+\s*)?(?:(?!(?:a|per|each|every)\s)[a-z]+\s)?(users?|customers?|people|members?|followers?|subscribers?|downloads?|visitors?|views?|words?|pages?|products?|items?|sku'?s|photos?|images?|posts?|articles?|orders?|students?|guests?|seats?|covers|employees|staff|run\b|race|km|miles?|metres?|meters?|litres?|liters?|bottles?|kg|px|dpi|mb|gb|days?|weeks?|months?|years?|hours?|minutes?|options?|rounds?|concepts?|screens?|locations?|branches|am\b|pm\b|st\b|nd\b|rd\b|th\b|%)/i;
 /** Amounts that describe the client's business, not what they will pay for the project. */
-const NOT_BUDGET = /\b(sell(?:s|ing)?|sold|revenue|turnover|sales of|raised|tickets?|vouchers?|products? (?:from|at|cost)|priced (?:at|from)|donations?|salary|earn\w*)\b[^.!?\n]{0,40}$/i;
+const NOT_BUDGET = /\b(paid|charged|sell(?:s|ing)?|sold|revenue|turnover|sales of|raised|tickets?|vouchers?|products? (?:from|at|cost)|priced (?:at|from)|donations?|salary|earn\w*)\b[^.!?\n]{0,40}$/i;
 
 const PERIOD = /^\s?(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)\b|^\s?monthly\b/i;
 /** "website for cafe, 50k, asap": an amount that is a whole entry of its own. */

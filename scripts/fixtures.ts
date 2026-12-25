@@ -38,6 +38,8 @@ export const ThreadFixtureSchema = z.strictObject({
   id: z.string(),
   source: z.enum(["written", "real-anonymised"]),
   description: z.string(),
+  /** Written after the scope rules, to test them on conversations they were not made for. */
+  holdout: z.boolean().optional(),
   projectType: ProjectTypeSchema,
   /** The freelancer's name in the export, as the user would pick it. */
   me: z.string().optional(),

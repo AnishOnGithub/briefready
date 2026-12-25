@@ -1,0 +1,36 @@
+{
+  "id": "t16-later-launch",
+  "source": "written",
+  "description": "Launch pushed back, fewer pages",
+  "holdout": true,
+  "projectType": "website",
+  "text": "Client: Hi, we'd like a 7 page website for our nursery with an enquiry form. Budget £3,200. Needs to be live by 5 April 2027.\nMe: Sounds good. Do you have photos?\nClient: Yes, plenty.\nMe: Great, the brief is attached.\nClient: Our building work is late so there's no rush any more, let's launch on 10 May 2027. Also five pages are enough.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 4,
+        "quote": "10 May 2027",
+        "before": "2027-04-05",
+        "after": "2027-05-10"
+      },
+      {
+        "type": "changed",
+        "what": "pages",
+        "message": 4,
+        "quote": "five pages",
+        "before": "7",
+        "after": "5"
+      }
+    ]
+  }
+}
