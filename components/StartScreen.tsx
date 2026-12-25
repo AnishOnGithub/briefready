@@ -1,0 +1,37 @@
+import { ArrowLeft } from "lucide-react";
+import type { ComponentProps } from "react";
+import { HowItWorks } from "./HowItWorks";
+import { RequestInput } from "./RequestInput";
+import { SampleChips } from "./SampleChips";
+import { Button } from "./ui/button";
+
+interface Props extends ComponentProps<typeof RequestInput> {
+  /** Set when there is an earlier review to go back to. */
+  onBack?: () => void;
+}
+
+export function StartScreen({ onBack, ...input }: Props) {
+  return (
+    <div className="mx-auto max-w-4xl">
+      {onBack && (
+        <Button variant="ghost" size="sm" onClick={onBack} className="-ml-2.5 mb-4">
+          <ArrowLeft size={14} aria-hidden /> Back to the last review
+        </Button>
+      )}
+      <h1 className="text-28 font-semibold text-balance md:text-40">Find the gaps before you quote</h1>
+      <p className="mb-6 mt-2 max-w-2xl text-16 text-muted md:mt-3">
+        Paste a client’s request. See what it confirms, what is unclear and what is missing, with the questions to send back.
+      </p>
+      <RequestInput {...input} />
+      <div className="mt-4">
+        <SampleChips onPick={(s) => input.onChange(s.text)} />
+      </div>
+      <section id="how-it-works" aria-labelledby="how-title" className="mt-16 pb-8 md:mt-24">
+        <h2 id="how-title" tabIndex={-1} className="mb-4 text-20 font-semibold focus:outline-none">
+          How it works
+        </h2>
+        <HowItWorks />
+      </section>
+    </div>
+  );
+}

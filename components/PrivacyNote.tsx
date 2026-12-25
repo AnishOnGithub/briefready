@@ -8,8 +8,8 @@ import { aiReady, type HealthState } from "@/lib/use-health";
  */
 export function PrivacyNote({ id, health }: { id: string; health: HealthState }) {
   return (
-    <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-3" id={id}>
-      <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden />
+    <p className="flex max-w-3xl items-start gap-2 text-13 text-muted" id={id}>
+      <ShieldCheck size={14} className="mt-[3px] shrink-0" aria-hidden />
       <span>
         <AiPart health={health} /> Our server never logs your text{health && !aiReady(health) ? "" : "; an AI review stays in its memory for about ten minutes"}. This tab keeps your work until you close it.
       </span>
@@ -21,7 +21,7 @@ function AiPart({ health }: { health: HealthState }) {
   if (health && !aiReady(health)) return <>Your text goes to our server for the rule-based review and is not sent to an AI.</>;
   if (health?.provider === "anthropic") return <>For the AI review, your text is sent to Anthropic&rsquo;s Claude API. Please don&rsquo;t paste confidential details.</>;
   const terms = (
-    <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
+    <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-fg">
       Google&rsquo;s terms
     </a>
   );
@@ -34,7 +34,7 @@ function AiPart({ health }: { health: HealthState }) {
   return (
     <>
       For the AI review, your text is sent to Google&rsquo;s Gemini API. On the free tier Google uses it to improve its products, and human reviewers may read it ({terms}).{" "}
-      <strong className="font-medium text-ink-2">Please don&rsquo;t paste confidential or personal details.</strong> For business use, 18 and over.
+      <strong className="font-medium text-fg">Please don&rsquo;t paste confidential or personal details.</strong> For business use, 18 and over.
     </>
   );
 }

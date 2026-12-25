@@ -47,7 +47,7 @@ test("edits, relabels, deletions and added points survive re-analysis and a repl
   await page.getByLabel("Edit point").press("Enter");
   await page.getByLabel("Label for: £3,000").selectOption("unclear");
   await page.getByRole("button", { name: "Delete: blog" }).click();
-  await page.getByRole("button", { name: "Add a point to Confirmed" }).click();
+  await page.getByRole("button", { name: "Add point to Confirmed" }).click();
   await page.getByLabel("New point for Confirmed").fill("Agreed by phone: two languages");
   await page.getByRole("button", { name: "Add", exact: true }).click();
 

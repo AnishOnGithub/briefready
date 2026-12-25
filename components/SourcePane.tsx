@@ -88,12 +88,12 @@ export function SourcePane({ title, text, items, origin, vague, activeId, setAct
 
   return (
     <section aria-label={title} className="flex min-h-0 flex-col">
-      <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-3">{title}</h2>
-      <div ref={ref} className="relative min-h-0 overflow-auto rounded-sm border border-rule bg-paper-2 py-3">
-        <ol className="font-serif text-[1.02rem] leading-[1.9]">
+      <h2 className="mb-2 text-13 font-medium text-muted">{title}</h2>
+      <div ref={ref} className="relative min-h-0 overflow-auto rounded-card border border-line bg-surface py-3">
+        <ol className="text-14 leading-7">
           {lines.map((pieces, n) => (
-            <li key={n} className="grid grid-cols-[2.75rem_1fr] pr-4">
-              <span aria-hidden className="select-none pr-3 text-right font-mono text-[0.7rem] leading-[2.7] text-ink-3">
+            <li key={n} className="grid grid-cols-[2.5rem_1fr] pr-4">
+              <span aria-hidden className="select-none pr-3 text-right font-mono text-12 leading-7 text-muted">
                 {n + 1}
               </span>
               <span className="min-w-0 whitespace-pre-wrap break-words">
@@ -131,8 +131,7 @@ function PieceView({
     <mark
       data-item={m.itemId}
       data-active={activeId === m.itemId}
-      className={`mark mark-${m.label} text-inherit`}
-      style={{ color: "inherit" }}
+      className={`mark mark-${m.label}`}
       role="button"
       tabIndex={0}
       aria-label={`“${m.quote}”: ${LABEL_NAMES[m.label]}, ${m.text}. Show this point in the review.`}

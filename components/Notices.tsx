@@ -3,24 +3,25 @@
 import { Info, RotateCcw, TriangleAlert, WifiOff, X } from "lucide-react";
 import type { UiError } from "@/lib/api-client";
 import type { AnalysisResult } from "@/lib/types";
+import { Button, IconButton } from "./ui/button";
 
 export function ErrorPanel({ error, onRetry, onDismiss }: { error: UiError; onRetry: () => void; onDismiss: () => void }) {
   const Icon = error.kind === "offline" ? WifiOff : TriangleAlert;
   return (
-    <div role="alert" className="rise flex items-start gap-3 border-l-2 border-missing bg-paper-2 px-4 py-3">
-      <Icon size={18} className="mt-0.5 shrink-0 text-missing" aria-hidden />
-      <div className="flex-1">
+    <div role="alert" className="rise flex items-start gap-3 rounded-card bg-missing-tint px-4 py-3">
+      <Icon size={16} className="mt-[3px] shrink-0 text-missing" aria-hidden />
+      <div className="min-w-0 flex-1">
         <p className="font-medium">{error.title}</p>
-        <p className="text-sm text-ink-2">{error.message}</p>
+        <p className="text-13">{error.message}</p>
+        {error.retryable && (
+          <Button size="sm" onClick={onRetry} className="mt-2.5">
+            <RotateCcw size={14} aria-hidden /> Retry
+          </Button>
+        )}
       </div>
-      {error.retryable && (
-        <button type="button" onClick={onRetry} className="inline-flex items-center gap-1.5 rounded-sm border border-ink px-3 py-1.5 text-sm font-medium hover:bg-ink hover:text-paper">
-          <RotateCcw size={14} aria-hidden /> Retry
-        </button>
-      )}
-      <button type="button" onClick={onDismiss} aria-label="Dismiss message" className="rounded p-1 text-ink-3 hover:text-ink">
+      <IconButton label="Dismiss message" small onClick={onDismiss} className="-mr-1.5 -mt-0.5">
         <X size={16} aria-hidden />
-      </button>
+      </IconButton>
     </div>
   );
 }
@@ -30,13 +31,15 @@ export function ModeBanner({ meta, onRetry }: { meta: AnalysisResult["meta"]; on
   if (meta.mode === "full") return null;
   const canRetry = meta.fallback === "busy" || meta.fallback === "unavailable";
   return (
-    <div role="status" className="no-print flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-unclear-mark bg-paper-2 px-4 py-2.5 text-sm">
-      <Info size={16} className="shrink-0 text-unclear" aria-hidden />
-      <span className="flex-1 text-ink-2">{meta.notice ?? "This is the rule-based review."}</span>
+    <div role="status" className="no-print flex flex-wrap items-center gap-x-3 gap-y-2 rounded-card bg-unclear-tint px-4 py-2 text-13">
+      <span className="flex min-w-0 flex-1 basis-60 items-start gap-2.5">
+        <Info size={16} className="mt-0.5 shrink-0 text-unclear" aria-hidden />
+        <span>{meta.notice ?? "This is the rule-based review."}</span>
+      </span>
       {canRetry && (
-        <button type="button" onClick={onRetry} className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4">
+        <Button size="sm" onClick={onRetry}>
           <RotateCcw size={14} aria-hidden /> Retry
-        </button>
+        </Button>
       )}
     </div>
   );

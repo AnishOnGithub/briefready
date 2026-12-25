@@ -153,10 +153,11 @@ Open http://localhost:3000. The footer says **AI ready (Gemini)**, or **Rule-bas
 | Zod 4 | Validation at every boundary (request body, model output, API response, session storage) |
 | chrono-node | Date extraction |
 | lucide-react | Icons |
-| Vitest, Playwright, tsx | Tests, end-to-end test, eval script |
+| radix-ui | Accessible behaviour for dialogs, menus, tabs, tooltips and segmented controls |
+| Vitest, Playwright, @axe-core/playwright, tsx | Tests, end-to-end tests, accessibility checks, eval script |
 | ESLint with eslint-config-next | Lint |
 
-**Fonts** (Google Fonts, served through `next/font`): Fraunces, IBM Plex Sans, IBM Plex Mono.
+**Fonts** (Google Fonts, served through `next/font`): Geist and Geist Mono.
 
 No other templates, UI kits or copied code were used.
 

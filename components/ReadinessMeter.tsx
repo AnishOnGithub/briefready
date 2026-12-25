@@ -6,6 +6,7 @@ import { PROJECT_TYPES } from "@/lib/schemas";
 import type { Readiness } from "@/lib/readiness";
 import type { AnalysisResult, Label, ProjectType } from "@/lib/types";
 import { LABEL_META } from "./LabelBadge";
+import { Select } from "./ui/field";
 
 interface Props {
   readiness: Readiness;
@@ -28,26 +29,26 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
   const counts: Record<Label, number> = { missing: r.missing, unclear: r.unclear, confirmed: r.confirmed };
 
   return (
-    <section aria-label="Brief readiness" className="rounded-sm border border-rule bg-paper-2 p-5">
+    <section aria-label="Brief readiness" className="rounded-card border border-line bg-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
         <div className="min-w-0 flex-1">
-          <h2 className={`font-serif text-2xl leading-tight ${tone}`}>{r.headline}</h2>
-          <p className="mt-1 max-w-prose text-[0.95rem] leading-snug text-ink-2">{r.detail}</p>
+          <h2 className={`text-20 font-semibold ${tone}`}>{r.headline}</h2>
+          <p className="mt-1 max-w-prose text-14 text-muted">{r.detail}</p>
         </div>
         <p className="shrink-0 text-right">
-          <span className="font-serif text-3xl leading-none tabular-nums">{r.percent}%</span>
-          <span className="block text-xs text-ink-3">of points confirmed</span>
+          <span className="text-28 font-semibold">{r.percent}%</span>
+          <span className="block text-12 text-muted">of points confirmed</span>
         </p>
       </div>
 
       <div
-        className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-paper-3"
+        className="mt-4 flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-subtle"
         role="img"
         aria-label={`${r.confirmed} confirmed, ${r.unclear} unclear, ${r.missing} missing`}
       >
-        <div className="bg-confirmed transition-[width] duration-500" style={{ width: `${pct(r.confirmed)}%` }} />
-        <div className="bg-unclear-mark transition-[width] duration-500" style={{ width: `${pct(r.unclear)}%` }} />
-        <div className="bg-missing transition-[width] duration-500" style={{ width: `${pct(r.missing)}%` }} />
+        <div className="bg-confirmed transition-[width] duration-200" style={{ width: `${pct(r.confirmed)}%` }} />
+        <div className="bg-unclear-solid transition-[width] duration-200" style={{ width: `${pct(r.unclear)}%` }} />
+        <div className="bg-missing transition-[width] duration-200" style={{ width: `${pct(r.missing)}%` }} />
       </div>
 
       {/* Legend that explains each colour and jumps to its section */}
@@ -56,20 +57,20 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
           const { Icon, text } = LABEL_META[l];
           return (
             <li key={l}>
-              <a href={`#status-${l}`} className="group block rounded-sm text-sm">
+              <a href={`#status-${l}`} className="group block rounded-control text-14">
                 <span className={`flex items-center gap-1.5 font-medium ${text}`}>
                   <Icon size={15} aria-hidden strokeWidth={2.2} className="shrink-0" />
-                  <span className="font-semibold tabular-nums">{counts[l]}</span>
+                  <span className="font-mono font-medium">{counts[l]}</span>
                   <span className="group-hover:underline">{LABEL_MEANING[l].title.toLowerCase()}</span>
                 </span>
-                <span className="block pl-[21px] text-xs text-ink-3">{LABEL_MEANING[l].short}</span>
+                <span className="block pl-[21px] text-12 text-muted">{LABEL_MEANING[l].short}</span>
               </a>
             </li>
           );
         })}
       </ul>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule pt-3 text-xs text-ink-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-13 text-muted">
         <p className="flex items-center gap-1.5">
           <ShieldCheck size={13} aria-hidden className={meta.verifiedQuotes === meta.totalQuotes ? "text-confirmed" : "text-unclear"} />
           <span>
@@ -80,17 +81,16 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, projectType, onPr
         </p>
         <label className="flex items-center gap-2">
           Project type
-          <select
+          <Select
             value={projectType}
             onChange={(e) => onProjectTypeChange(e.target.value as ProjectType)}
-            className="rounded-sm border border-rule-strong bg-paper px-2 py-1 text-sm text-ink"
           >
             {PROJECT_TYPES.map((t) => (
               <option key={t} value={t}>
                 {PROJECT_TYPE_NAMES[t]}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </div>
     </section>

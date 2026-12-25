@@ -9,16 +9,18 @@ import { useHealth } from "@/lib/use-health";
 import { AnalysisProgress } from "./AnalysisProgress";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { HowItWorks } from "./HowItWorks";
 import { ErrorPanel, ModeBanner } from "./Notices";
 import { BriefView, OutputPanel, type OutputTab } from "./OutputPanel";
 import { ReadinessMeter } from "./ReadinessMeter";
 import { ReplyMerge } from "./ReplyMerge";
-import { RequestInput } from "./RequestInput";
 import { ReviewPane } from "./ReviewPane";
-import { SampleChips } from "./SampleChips";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { SourcePane } from "./SourcePane";
+import { StartScreen } from "./StartScreen";
 import { Toast, useToast } from "./Toast";
+import { Button } from "./ui/button";
+import { Dialog } from "./ui/dialog";
 
 type MobileTab = "request" | "review" | "brief";
 
@@ -30,6 +32,7 @@ export function BriefReadyApp() {
   const health = useHealth();
   const { toast, show } = useToast();
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [howOpen, setHowOpen] = useState(false);
   const [outTab, setOutTab] = useState<OutputTab>("brief");
   const [mobileTab, setMobileTab] = useState<MobileTab>("review");
 
@@ -37,6 +40,14 @@ export function BriefReadyApp() {
   // Review shows when there is a result and we are not loading or back in edit mode.
   const showReview = s.result !== null && (s.status.kind === "done" || s.status.kind === "error");
   const inputMode = s.status.kind === "idle" || (s.status.kind === "error" && s.result === null);
+
+  // On the start screen the steps are further down the page; elsewhere they open in a dialog.
+  const showHowItWorks = () => {
+    const title = document.getElementById("how-title");
+    if (!title) return setHowOpen(true);
+    title.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    title.focus({ preventScroll: true });
+  };
 
   const copyBrief = useCallback(async () => {
     const ok = await copyText(briefToText(s.brief, "plain"));
@@ -84,14 +95,14 @@ export function BriefReadyApp() {
 
   return (
     <>
-      <Header onShowShortcuts={() => setShortcutsOpen(true)} />
-      <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-5 py-6 md:px-8 md:py-8">
+      <Header health={health} onShowShortcuts={() => setShortcutsOpen(true)} onShowHowItWorks={showHowItWorks} />
+      <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 md:px-6 md:py-10">
         <p className="sr-only" aria-live="polite" role="status">
           {s.announcement}
         </p>
 
         {s.status.kind === "error" && (
-          <div className="mx-auto mb-5 max-w-3xl">
+          <div className="mx-auto mb-6 max-w-4xl">
             <ErrorPanel error={s.status.error} onRetry={s.retry} onDismiss={s.dismissError} />
           </div>
         )}
@@ -99,62 +110,48 @@ export function BriefReadyApp() {
         {loading && s.status.kind === "loading" && <AnalysisProgress step={s.status.step} onCancel={s.cancel} purpose={s.status.purpose} />}
 
         {inputMode && (
-          <div className="rise mx-auto max-w-3xl">
-            <h2 className="mb-5 font-serif text-3xl leading-tight md:text-[2.4rem]">
-              Paste the client&rsquo;s request. <span className="italic text-ink-2">We&rsquo;ll mark it up.</span>
-            </h2>
-            <RequestInput value={s.text} onChange={s.setText} onAnalyse={() => void s.analyse()} busy={loading} redact={s.redact} onRedactChange={s.setRedact} health={health} />
-            {s.liveVague.length > 0 && (
-              <p className="mt-3 text-sm text-ink-2">
-                <span className="vague">Vague wording</span> spotted already:{" "}
-                {s.liveVague
-                  .slice(0, 6)
-                  .map((v) => `“${v.term}”`)
-                  .join(", ")}
-                {s.liveVague.length > 6 ? ` and ${s.liveVague.length - 6} more` : ""}.
-              </p>
-            )}
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-rule pt-4">
-              <SampleChips onPick={(smp) => s.setText(smp.text)} disabled={loading} />
-              {s.result && (
-                <button type="button" onClick={() => s.dismissError()} className="ml-auto text-sm text-ink-2 underline underline-offset-4 hover:text-ink">
-                  Back to the last review
-                </button>
-              )}
-            </div>
-          </div>
+          <StartScreen
+            value={s.text}
+            onChange={s.setText}
+            onAnalyse={() => void s.analyse()}
+            redact={s.redact}
+            onRedactChange={s.setRedact}
+            health={health}
+            vague={s.liveVague}
+            onBack={s.result ? s.dismissError : undefined}
+          />
         )}
 
         {showReview && s.result && (
           <div className="space-y-6">
             <div className="no-print flex flex-wrap items-center gap-3">
-              <button type="button" onClick={s.editRequest} className="inline-flex items-center gap-1.5 rounded-sm border border-rule-strong px-3 py-1.5 text-sm hover:border-ink">
+              <h1 className="sr-only">Review of the client’s request</h1>
+              <Button onClick={s.editRequest}>
                 <PencilLine size={14} aria-hidden /> Edit request
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="destructive"
                 onClick={() => {
                   s.clearAll();
                   show("Everything cleared from this tab");
                 }}
-                className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm text-ink-2 hover:text-missing"
               >
                 <Eraser size={14} aria-hidden /> Clear everything
-              </button>
+              </Button>
               <div className="w-full md:ml-auto md:w-auto md:min-w-[22rem]">
                 <ModeBanner meta={s.result.meta} onRetry={s.retry} />
               </div>
             </div>
 
             {/* Mobile: Request / Review / Brief tabs */}
-            <div role="tablist" aria-label="Sections" className="no-print sticky top-0 z-20 -mx-5 flex border-b border-rule bg-paper px-5 lg:hidden">
+            <div role="tablist" aria-label="Sections" className="no-print sticky top-14 z-20 -mx-4 flex border-b border-line bg-canvas px-4 md:-mx-6 md:px-6 lg:hidden">
               {(["request", "review", "brief"] as MobileTab[]).map((t) => (
                 <button
                   key={t}
                   role="tab"
                   aria-selected={mobileTab === t}
                   onClick={() => setMobileTab(t)}
-                  className={`flex-1 border-b-2 py-2.5 text-sm capitalize ${mobileTab === t ? "border-ink font-medium" : "border-transparent text-ink-2"}`}
+                  className={`flex-1 border-b-2 py-2.5 text-13 capitalize ${mobileTab === t ? "border-accent font-medium" : "border-transparent font-medium text-muted"}`}
                 >
                   {t}
                 </button>
@@ -163,7 +160,7 @@ export function BriefReadyApp() {
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div className={`${mobileTab === "request" ? "block" : "hidden"} lg:block`}>
-                <div className="flex flex-col gap-5 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)]">
+                <div className="flex flex-col gap-5 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100vh-5.5rem)]">
                   <SourcePane
                     title="Original request"
                     text={s.analysedText}
@@ -231,6 +228,9 @@ export function BriefReadyApp() {
       </main>
       <Footer health={health} />
       <Toast toast={toast} />
+      <Dialog open={howOpen} onClose={() => setHowOpen(false)} title="How it works" wide>
+        <HowItWorks />
+      </Dialog>
       <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </>
   );
@@ -238,7 +238,7 @@ export function BriefReadyApp() {
 
 function Legend() {
   return (
-    <p className="no-print flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">
+    <p className="no-print flex flex-wrap items-center gap-x-4 gap-y-1 text-12 text-muted">
       <span>
         <span className="mark mark-confirmed">confirmed</span>
       </span>

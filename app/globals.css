@@ -4,198 +4,240 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: "the editor's proof"                                 */
-/* Paper, ink, hairline rules and exactly one colour per label.        */
-/* Text colours are tuned for WCAG AA (>= 4.5:1) on their background. */
+/* Tokens. Components use only these; Tailwind's own colours, type     */
+/* sizes and radii are switched off below so nothing else can creep in.*/
+/* Text pairs are WCAG AA in both themes (tests/unit/design-tokens).   */
 /* ------------------------------------------------------------------ */
 :root {
-  --paper: #f6f3ec;
-  --paper-2: #efeadf; /* panels, input well */
-  --paper-3: #e6e0d2; /* pressed / hover */
-  --ink: #1a1a1a;
-  --ink-2: #4a4740; /* secondary text, 8.4:1 on paper */
-  --ink-3: #6b665c; /* tertiary text, 5.2:1 on paper */
-  --rule: #d6cfbf; /* hairline rules */
-  --rule-strong: #b9b09c;
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --subtle: #f1f1f3; /* hover, wells, tracks */
+  --line: #e7e7e9;
+  --field: #8a8b94; /* borders of things you type in or tick: 3:1 */
+  --fg: #0a0a0b;
+  --muted: #5f6068;
 
-  /* Label colours: text-safe ink and a soft highlighter wash */
-  --confirmed: #1f6b4a; /* 5.8:1 on paper, 5.4:1 on paper-2 */
-  --confirmed-wash: rgba(46, 150, 103, 0.22);
-  --unclear: #8a5a12; /* 5.3:1 on paper, 4.9:1 on paper-2 (the #B7791F amber is used for marks, not text) */
-  --unclear-mark: #b7791f;
-  --unclear-wash: rgba(232, 176, 60, 0.34);
-  --missing: #b23a0b; /* 5.4:1 on paper, 5.0:1 on paper-2 */
-  --missing-wash: rgba(214, 87, 38, 0.18);
+  --accent: #1d4ed8;
+  --accent-hover: #1a43ba;
+  --accent-fg: #ffffff;
+  --accent-tint: #eef3ff;
 
-  --focus: #1a1a1a;
-  --shadow: 0 1px 0 rgba(26, 26, 26, 0.04);
+  --confirmed: #047857;
+  --confirmed-tint: #ecfdf5;
+  --confirmed-mark: #c6f0db; /* highlighter behind source text */
+  --unclear: #92500a;
+  --unclear-tint: #fff7e6;
+  --unclear-mark: #fde5ab;
+  --unclear-solid: #c26a08; /* bars and underlines */
+  --missing: #c2330a;
+  --missing-tint: #fff1ec;
+  --missing-mark: #ffd8cb;
+
+  --overlay: rgb(10 10 11 / 0.4);
+  --float: 0 8px 24px -8px rgb(10 10 11 / 0.16), 0 2px 6px -2px rgb(10 10 11 / 0.08);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #161513; /* ink background */
-  --paper-2: #1f1e1b;
-  --paper-3: #2a2925;
-  --ink: #f1ece1; /* paper text */
-  --ink-2: #c9c2b3;
-  --ink-3: #a39c8d;
-  --rule: #38362f;
-  --rule-strong: #514d44;
+  --canvas: #0b0b0d;
+  --surface: #141417;
+  --subtle: #1d1d21;
+  --line: #26262b;
+  --field: #6b6b75;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
 
-  --confirmed: #74d1a3;
-  --confirmed-wash: rgba(80, 190, 140, 0.22);
-  --unclear: #e9b552;
-  --unclear-mark: #e9b552;
-  --unclear-wash: rgba(233, 181, 82, 0.24);
-  --missing: #f2895a;
-  --missing-wash: rgba(242, 137, 90, 0.2);
+  --accent: #7aa5ff;
+  --accent-hover: #98baff;
+  --accent-fg: #0b0b0d;
+  --accent-tint: #16203a;
 
-  --focus: #f1ece1;
-  --shadow: none;
+  --confirmed: #4ade9f;
+  --confirmed-tint: #0e2a20;
+  --confirmed-mark: #15442f;
+  --unclear: #f5b94a;
+  --unclear-tint: #2e2210;
+  --unclear-mark: #4d3812;
+  --unclear-solid: #f5b94a;
+  --missing: #ff8a62;
+  --missing-tint: #331710;
+  --missing-mark: #572515;
+
+  --overlay: rgb(0 0 0 / 0.6);
+  --float: 0 8px 24px -8px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-paper-3: var(--paper-3);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-rule: var(--rule);
-  --color-rule-strong: var(--rule-strong);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-tint: var(--accent-tint);
   --color-confirmed: var(--confirmed);
+  --color-confirmed-tint: var(--confirmed-tint);
   --color-unclear: var(--unclear);
+  --color-unclear-tint: var(--unclear-tint);
+  --color-unclear-solid: var(--unclear-solid);
   --color-missing: var(--missing);
-  --color-confirmed-wash: var(--confirmed-wash);
-  --color-unclear-wash: var(--unclear-wash);
-  --color-missing-wash: var(--missing-wash);
-  --color-unclear-mark: var(--unclear-mark);
+  --color-missing-tint: var(--missing-tint);
+  --color-overlay: var(--overlay);
 
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* The type scale. text-14 is body text. */
+  --text-12: 0.75rem;
+  --text-12--line-height: 1rem;
+  --text-13: 0.8125rem;
+  --text-13--line-height: 1.25rem;
+  --text-14: 0.875rem;
+  --text-14--line-height: 1.375rem;
+  --text-16: 1rem;
+  --text-16--line-height: 1.5rem;
+  --text-20: 1.25rem;
+  --text-20--line-height: 1.75rem;
+  --text-20--letter-spacing: -0.012em;
+  --text-28: 1.75rem;
+  --text-28--line-height: 2.25rem;
+  --text-28--letter-spacing: -0.02em;
+  --text-40: 2.5rem;
+  --text-40--line-height: 2.75rem;
+  --text-40--letter-spacing: -0.032em;
+
+  --radius-mark: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --shadow-float: var(--float); /* floating layers only */
 }
 
-html,
-body {
-  background: var(--paper);
-  color: var(--ink);
+@layer base {
+  html,
+  body {
+    background: var(--canvas);
+    color: var(--fg);
+  }
+  html {
+    scroll-padding-top: 4.5rem; /* clears the sticky header */
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  /* One focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  button:not(:disabled),
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  font-feature-settings: "kern", "liga";
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: var(--unclear-wash);
-}
-
-/* Visible, consistent focus ring everywhere */
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* ------------------------------------------------------------------ */
-/* Highlighter marks: soft, slightly irregular underlay, not boxes.    */
-/* ------------------------------------------------------------------ */
+/* Highlights in the source text */
 .mark {
-  --wash: transparent;
-  background-color: transparent; /* drop the browser's default yellow <mark> */
-  color: inherit;
-  background-image: linear-gradient(
-    100deg,
-    transparent 0.15em,
-    var(--wash) 0.3em,
-    var(--wash) calc(100% - 0.35em),
-    transparent calc(100% - 0.1em)
-  );
-  background-size: 100% 72%;
-  background-position: 0 70%;
-  background-repeat: no-repeat;
-  border-radius: 0.3em 0.15em 0.35em 0.2em;
-  padding: 0 0.12em;
-  margin: 0 -0.12em;
+  background: var(--mark);
+  color: var(--fg);
+  border-radius: 4px;
+  padding: 0.1em 0.15em;
+  margin: 0 -0.15em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  cursor: pointer;
-  transition: background-size 160ms ease, filter 160ms ease;
+  transition: box-shadow 150ms ease-out;
 }
-.mark-confirmed { --wash: var(--confirmed-wash); }
-.mark-unclear { --wash: var(--unclear-wash); }
-.mark-missing { --wash: var(--missing-wash); }
-.mark[data-active="true"] {
-  background-size: 100% 100%;
-  background-position: 0 50%;
-  filter: saturate(1.8);
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  text-decoration-color: var(--ink-2);
-}
+.mark-confirmed { --mark: var(--confirmed-mark); --edge: var(--confirmed); }
+.mark-unclear { --mark: var(--unclear-mark); --edge: var(--unclear); }
+.mark-missing { --mark: var(--missing-mark); --edge: var(--missing); }
+.mark[role="button"] { cursor: pointer; }
+.mark[data-active="true"] { box-shadow: 0 0 0 1.5px var(--edge); }
 
-/* Proofreader's wavy underline for vague terms */
+/* Wavy underline for vague words */
 .vague {
-  text-decoration-line: underline;
-  text-decoration-style: wavy;
-  text-decoration-color: var(--unclear-mark);
-  text-decoration-thickness: 1.5px;
+  text-decoration: underline wavy var(--unclear-solid) 1.5px;
   text-underline-offset: 4px;
 }
 
-/* Placeholder text in the brief ("To be confirmed") */
+/* "To be confirmed" in the brief */
 .tbc {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  letter-spacing: 0.02em;
-  color: var(--ink-3);
-  border: 1px dashed var(--rule-strong);
-  border-radius: 3px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px dashed var(--field);
+  border-radius: 4px;
   padding: 0.05em 0.45em;
   white-space: nowrap;
 }
 
-/* Hairline paper texture: very subtle ruled-paper feel on the input */
-.ruled {
-  background-image: linear-gradient(to bottom, transparent calc(1.75rem - 1px), var(--rule) 1px);
-  background-size: 100% 1.75rem;
-  background-position: 0 0.7rem; /* matches the textarea's top padding so text sits on the rules */
-  background-attachment: local;
-  line-height: 1.75rem;
-}
-
-/* Restrained entrance motion */
+/* Motion: 150-200ms, CSS only */
 @keyframes rise {
   from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
 }
-.rise {
-  animation: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.98); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes leave {
+  to { opacity: 0; }
+}
+@keyframes pulse-soft {
+  50% { opacity: 0.5; }
+}
+.rise { animation: rise 200ms ease-out both; }
+.pop { animation: pop 150ms ease-out both; }
+.fade { animation: fade 150ms ease-out both; }
+.pop[data-state="closed"],
+.fade[data-state="closed"] { animation: leave 150ms ease-out both; }
+.skeleton {
+  background: var(--subtle);
+  animation: pulse-soft 1.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Print: a clean one-page draft brief                                 */
-/* ------------------------------------------------------------------ */
+/* Print: a clean one-page draft brief */
 @media print {
   :root, [data-theme="dark"] {
-    --paper: #fff;
-    --paper-2: #fff;
-    --ink: #000;
-    --ink-2: #222;
-    --ink-3: #444;
-    --rule: #bbb;
+    --canvas: #fff;
+    --surface: #fff;
+    --fg: #000;
+    --muted: #444;
+    --line: #bbb;
     color-scheme: light;
   }
   body * { visibility: hidden; }

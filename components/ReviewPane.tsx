@@ -1,12 +1,16 @@
 "use client";
 
-import { Check, CornerDownRight, Pencil, Plus, RotateCcw, Trash2, TriangleAlert, X } from "lucide-react";
+import { Check, ChevronDown, CornerDownRight, Pencil, Plus, RotateCcw, Trash2, TriangleAlert, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_NAMES, CATEGORY_ORDER, LABEL_NAMES } from "@/lib/categories";
 import { priorityOf } from "@/lib/questions";
 import { CATEGORIES, LABELS } from "@/lib/schemas";
 import type { Category, Label, ProjectType, ReviewItem } from "@/lib/types";
 import { LABEL_META } from "./LabelBadge";
+import { Badge } from "./ui/bits";
+import { Button, IconButton } from "./ui/button";
+import { Input, Select, Textarea } from "./ui/field";
+import { Segmented } from "./ui/segmented";
 import { LABEL_MEANING } from "./ReadinessMeter";
 
 interface Props {
@@ -51,21 +55,16 @@ export function ReviewPane(props: Props) {
   return (
     <section aria-label="Review" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-ink-2">Hover a point to see its words in the request. Change anything you disagree with.</p>
-        <div role="radiogroup" aria-label="Group points by" className="flex rounded-sm border border-rule-strong text-xs">
-          {(["status", "topic"] as GroupBy[]).map((g) => (
-            <button
-              key={g}
-              type="button"
-              role="radio"
-              aria-checked={groupBy === g}
-              onClick={() => setGroupBy(g)}
-              className={`px-2.5 py-1 ${groupBy === g ? "bg-ink text-paper" : "text-ink-2 hover:text-ink"}`}
-            >
-              By {g}
-            </button>
-          ))}
-        </div>
+        <p className="text-13 text-muted">Hover a point to see its words in the request. Change anything you disagree with.</p>
+        <Segmented
+          label="Group points by"
+          value={groupBy}
+          onChange={setGroupBy}
+          options={[
+            { value: "status", label: "By status" },
+            { value: "topic", label: "By topic" },
+          ]}
+        />
       </div>
 
       {groupBy === "status"
@@ -75,19 +74,19 @@ export function ReviewPane(props: Props) {
               .sort((a, b) => Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
             const { Icon, text } = LABEL_META[label];
             return (
-              <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-16">
-                <div className="mb-1 border-b border-rule pb-2">
-                  <h3 id={`status-h-${label}`} className={`flex items-center gap-2 font-serif text-xl ${text}`}>
-                    <Icon size={18} aria-hidden strokeWidth={2.2} />
+              <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-28 lg:scroll-mt-20">
+                <div className="mb-3">
+                  <h3 id={`status-h-${label}`} className={`flex items-center gap-2 text-16 font-semibold ${text}`}>
+                    <Icon size={16} aria-hidden strokeWidth={2.2} />
                     {LABEL_MEANING[label].title}
-                    <span className="font-sans text-sm font-normal text-ink-3">{inGroup.length}</span>
+                    <span className="font-mono text-13 font-normal text-muted">{inGroup.length}</span>
                   </h3>
-                  <p className="mt-0.5 text-sm text-ink-2">{LABEL_MEANING[label].long}</p>
+                  <p className="mt-0.5 text-13 text-muted">{LABEL_MEANING[label].long}</p>
                 </div>
                 {inGroup.length === 0 ? (
-                  <p className="py-3 text-sm text-ink-3">None.</p>
+                  <p className="py-3 text-13 text-muted">None.</p>
                 ) : (
-                  <ul className="divide-y divide-rule/70">
+                  <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
                     {inGroup.map((item) => (
                       <ItemRow key={item.id} {...props} item={item} view="status" blocksQuote={blocks(item)} delay={nextDelay()} />
                     ))}
@@ -101,13 +100,13 @@ export function ReviewPane(props: Props) {
             const inCat = items.filter((i) => i.category === cat);
             return (
               <div key={cat} role="group" aria-labelledby={`cat-${cat}`}>
-                <div className="mb-1 flex items-baseline gap-3 border-b border-rule pb-1">
-                  <h3 id={`cat-${cat}`} className="font-serif text-lg">
+                <div className="mb-3 flex items-baseline gap-2">
+                  <h3 id={`cat-${cat}`} className="text-16 font-semibold">
                     {CATEGORY_NAMES[cat]}
                   </h3>
-                  <span className="text-xs text-ink-3">{inCat.length}</span>
+                  <span className="font-mono text-13 text-muted">{inCat.length}</span>
                 </div>
-                <ul className="divide-y divide-rule/70">
+                <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
                   {inCat.map((item) => (
                     <ItemRow key={item.id} {...props} item={item} view="topic" blocksQuote={blocks(item)} delay={nextDelay()} />
                   ))}
@@ -163,7 +162,7 @@ function ItemRow({
       id={`item-${item.id}`}
       tabIndex={-1}
       title={SOURCE_TITLE[item.source]}
-      className={`rise group relative flex gap-3 py-3 pl-3 pr-1 transition-colors duration-200 ${active ? meta.wash : ""}`}
+      className={`rise group flex gap-3 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
       style={{ animationDelay: `${delay}ms` }}
       onMouseEnter={() => setActiveId(item.id)}
       onMouseLeave={() => setActiveId(null)}
@@ -172,7 +171,6 @@ function ItemRow({
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setActiveId(null);
       }}
     >
-      <span aria-hidden className={`absolute left-0 top-3 bottom-3 w-[3px] rounded transition-colors duration-300 ${meta.bar}`} />
       <div className="min-w-0 flex-1">
         {view === "topic" && (
           <div className="mb-1">
@@ -191,7 +189,7 @@ function ItemRow({
             <label className="sr-only" htmlFor={`edit-${item.id}`}>
               Edit point
             </label>
-            <textarea
+            <Textarea
               id={`edit-${item.id}`}
               autoFocus
               rows={2}
@@ -208,38 +206,36 @@ function ItemRow({
                   setEditing(false);
                 }
               }}
-              className="w-full resize-y rounded-sm border border-ink bg-paper px-2 py-1 text-[0.95rem]"
-            />
-            <button type="submit" className="rounded p-1.5 text-confirmed hover:bg-paper-3" aria-label="Save edit">
+                          />
+            <IconButton type="submit" small label="Save edit">
               <Check size={16} aria-hidden />
-            </button>
-            <button
-              type="button"
-              className="rounded p-1.5 text-ink-3 hover:bg-paper-3"
-              aria-label="Cancel edit"
+            </IconButton>
+            <IconButton
+              small
+              label="Cancel edit"
               onClick={() => {
                 setDraft(item.text);
                 setEditing(false);
               }}
             >
               <X size={16} aria-hidden />
-            </button>
+            </IconButton>
           </form>
         ) : (
-          <p className="flex flex-wrap items-baseline gap-x-2 text-[1rem] leading-snug">
+          <p className="flex flex-wrap items-baseline gap-x-2 text-14 font-medium">
             <span>{item.text}</span>
             {blocksQuote && (
-              <span className="rounded-sm bg-missing-wash px-1.5 py-px text-[0.7rem] font-semibold uppercase tracking-wide text-missing">Blocks quote</span>
+              <Badge tone="missing">Blocks quote</Badge>
             )}
           </p>
         )}
 
         {/* The analysis' reason no longer applies once the user has changed the label. */}
-        {item.reason && (!from || from.label === item.label) && <p className="mt-0.5 text-sm leading-snug text-ink-2">{item.reason}</p>}
+        {item.reason && (!from || from.label === item.label) && <p className="mt-0.5 text-13 text-muted">{item.reason}</p>}
 
         {showQuote && (
-          <p className="mt-1 flex items-start gap-1 text-sm italic text-ink-3">
-            <CornerDownRight size={13} aria-hidden className="relative top-[3px] shrink-0" />
+          <p className="mt-1.5 flex items-start gap-1.5 font-mono text-12 text-muted">
+            <CornerDownRight size={13} aria-hidden className="mt-px shrink-0" />
             <span>
               <span className="sr-only">Quoted from the {fromReply ? "client reply" : "request"}: </span>“{item.quote}”
             </span>
@@ -247,21 +243,23 @@ function ItemRow({
         )}
 
         {item.quoteVerified === false && (
-          <p className="mt-1 inline-flex items-center gap-1 rounded-sm border border-unclear px-1.5 py-px text-[0.72rem] font-medium text-unclear">
-            <TriangleAlert size={12} aria-hidden /> Quote not found, please check
+          <p className="mt-1.5">
+            <Badge tone="unclear">
+              <TriangleAlert size={12} aria-hidden /> Quote not found, please check
+            </Badge>
           </p>
         )}
 
         {changeNote && (
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs">
-            <span className="rounded-sm border border-dashed border-rule-strong px-1.5 py-px font-medium text-ink-2">{changeNote}</span>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-12">
+            <Badge>{changeNote}</Badge>
             <button
               type="button"
               onClick={() => {
                 resetItem(item.id);
                 onToast("Point reset to the analysis");
               }}
-              className="inline-flex items-center gap-1 rounded px-1 py-px text-ink-2 underline decoration-rule-strong underline-offset-2 hover:text-ink"
+              className="inline-flex items-center gap-1 rounded-control px-1 py-px text-muted underline decoration-field underline-offset-2 hover:text-fg"
               aria-label={`Reset to the analysis: ${item.text}`}
             >
               <RotateCcw size={11} aria-hidden /> Reset
@@ -269,79 +267,57 @@ function ItemRow({
           </p>
         )}
 
-        {details.length > 0 && <p className="mt-1 text-xs text-ink-3">{details.join(" · ")}</p>}
+        {details.length > 0 && <p className="mt-1 text-12 text-muted">{details.join(" · ")}</p>}
       </div>
 
       <div className="flex shrink-0 items-start gap-0.5 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
-        {view === "status" && <MoveSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />}
-        <button
-          type="button"
+        {view === "status" && !editing && <LabelSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />}
+        <IconButton
+          small
+          label={`Edit: ${item.text}`}
+          hint="Edit"
           onClick={() => {
             setDraft(item.text);
             setEditing(true);
           }}
-          className="rounded p-1.5 text-ink-3 hover:bg-paper-3 hover:text-ink"
-          aria-label={`Edit: ${item.text}`}
-          title="Edit"
         >
           <Pencil size={15} aria-hidden />
-        </button>
-        <button
-          type="button"
+        </IconButton>
+        <IconButton
+          small
+          variant="destructive"
+          label={`Delete: ${item.text}`}
+          hint="Delete"
           onClick={() => {
             deleteItem(item.id);
             onToast("Point deleted");
           }}
-          className="rounded p-1.5 text-ink-3 hover:bg-paper-3 hover:text-missing"
-          aria-label={`Delete: ${item.text}`}
-          title="Delete"
         >
           <Trash2 size={15} aria-hidden />
-        </button>
+        </IconButton>
       </div>
     </li>
   );
 }
 
-/** Quiet "move to" control used in the status view, where the section already shows the label. */
-function MoveSelect({ label, onChange, itemText }: { label: Label; onChange: (l: Label) => void; itemText: string }) {
-  return (
-    <select
-      value={label}
-      onChange={(e) => onChange(e.target.value as Label)}
-      aria-label={`Label for: ${itemText}`}
-      title="Change label"
-      className="mr-1 cursor-pointer rounded-sm border border-rule-strong bg-paper py-1 pl-1.5 pr-1 text-xs text-ink-2 hover:text-ink"
-    >
-      {LABELS.map((l) => (
-        <option key={l} value={l}>
-          {l === label ? LABEL_NAMES[l] : `Move to ${LABEL_NAMES[l].toLowerCase()}`}
-        </option>
-      ))}
-    </select>
-  );
-}
-
+/** Change a point's label. Also shows it, so it carries the label's own colour. */
 function LabelSelect({ label, onChange, itemText }: { label: Label; onChange: (l: Label) => void; itemText: string }) {
-  const { Icon, text, border } = LABEL_META[label];
+  const { text, tint } = LABEL_META[label];
   return (
-    <span className={`relative inline-flex items-center gap-1 rounded-full border ${border} py-0.5 pl-1.5 pr-1 transition-colors duration-300 ${text}`}>
-      <Icon size={14} aria-hidden strokeWidth={2.2} />
+    <span className={`relative inline-flex h-7 items-center rounded-full ${tint} ${text}`}>
       <select
         value={label}
         onChange={(e) => onChange(e.target.value as Label)}
         aria-label={`Label for: ${itemText}`}
-        className={`cursor-pointer appearance-none bg-transparent pr-3 text-xs font-semibold ${text} focus:outline-none`}
+        className="h-full appearance-none rounded-full bg-transparent pl-2.5 pr-6 text-12 font-medium"
       >
         {LABELS.map((l) => (
-          <option key={l} value={l} className="text-ink">
+          <option key={l} value={l} className="bg-surface text-fg">
             {LABEL_NAMES[l]}
           </option>
         ))}
       </select>
-      <span aria-hidden className="pointer-events-none absolute right-1.5 text-[0.55rem]">
-        ▾
-      </span>
+      <ChevronDown size={12} aria-hidden className="pointer-events-none absolute right-2" />
     </span>
   );
 }
@@ -362,14 +338,9 @@ function AddItem({ category, label: fixedLabel, addItem }: { category?: Category
 
   if (!open) {
     return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mt-1 inline-flex items-center gap-1 rounded px-1 py-1 text-xs text-ink-3 hover:text-ink"
-        aria-label={`Add a point to ${where}`}
-      >
+      <Button variant="ghost" size="sm" onClick={() => setOpen(true)} className="-ml-2.5 mt-1" aria-label={`Add point to ${where}`}>
         <Plus size={13} aria-hidden /> Add point
-      </button>
+      </Button>
     );
   }
   return (
@@ -386,7 +357,7 @@ function AddItem({ category, label: fixedLabel, addItem }: { category?: Category
       <label className="sr-only" htmlFor={`add-${key}`}>
         New point for {where}
       </label>
-      <input
+      <Input
         ref={inputRef}
         id={`add-${key}`}
         value={text}
@@ -394,51 +365,51 @@ function AddItem({ category, label: fixedLabel, addItem }: { category?: Category
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
         placeholder="e.g. Five pages: home, menu, about, order, contact"
-        className="min-w-[12rem] flex-1 rounded-sm border border-rule-strong bg-paper px-2 py-1.5 text-sm"
+        className="min-w-48 flex-1"
       />
       {category ? (
         <>
           <label className="sr-only" htmlFor={`add-label-${key}`}>
             Label
           </label>
-          <select
+          <Select
             id={`add-label-${key}`}
             value={label}
             onChange={(e) => setLabel(e.target.value as Label)}
-            className="rounded-sm border border-rule-strong bg-paper px-2 py-1.5 text-sm"
+            className="h-9"
           >
             {LABELS.map((l) => (
               <option key={l} value={l}>
                 {LABEL_NAMES[l]}
               </option>
             ))}
-          </select>
+          </Select>
         </>
       ) : (
         <>
           <label className="sr-only" htmlFor={`add-cat-${key}`}>
             Topic
           </label>
-          <select
+          <Select
             id={`add-cat-${key}`}
             value={cat}
             onChange={(e) => setCat(e.target.value as Category)}
-            className="rounded-sm border border-rule-strong bg-paper px-2 py-1.5 text-sm"
+            className="h-9"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {CATEGORY_NAMES[c]}
               </option>
             ))}
-          </select>
+          </Select>
         </>
       )}
-      <button type="submit" disabled={!text.trim()} className="rounded-sm bg-ink px-3 py-1.5 text-sm text-paper disabled:opacity-40">
+      <Button variant="primary" type="submit" disabled={!text.trim()}>
         Add
-      </button>
-      <button type="button" onClick={() => setOpen(false)} className="px-2 py-1.5 text-sm text-ink-2">
+      </Button>
+      <Button variant="ghost" onClick={() => setOpen(false)}>
         Cancel
-      </button>
+      </Button>
     </form>
   );
 }

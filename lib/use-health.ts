@@ -25,3 +25,18 @@ export const PROVIDER_LABEL = { gemini: "Gemini", anthropic: "Claude" } as const
 
 /** Can this visitor get an AI review? */
 export const aiReady = (h: HealthState) => Boolean(h?.aiConfigured && !h.unavailable);
+
+export interface AiStatus {
+  tone: "ready" | "limited" | "down" | "loading";
+  /** For the header. */
+  short: string;
+  /** For the footer. */
+  text: string;
+}
+
+export function aiStatus(h: HealthState): AiStatus {
+  if (h === undefined) return { tone: "loading", short: "Checking…", text: "Checking service…" };
+  if (h === null) return { tone: "down", short: "Offline", text: "Server unreachable" };
+  if (aiReady(h) && h.provider) return { tone: "ready", short: "AI ready", text: `AI ready (${PROVIDER_LABEL[h.provider]})` };
+  return { tone: "limited", short: "Rules only", text: h.unavailable === "region" ? "Rule-based only (AI not offered in your country yet)" : "Rule-based only" };
+}

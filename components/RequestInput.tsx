@@ -3,7 +3,11 @@
 import { ArrowRight } from "lucide-react";
 import { PLACEHOLDER } from "@/lib/samples";
 import type { HealthState } from "@/lib/use-health";
+import type { VagueTerm } from "@/lib/types";
 import { PrivacyNote } from "./PrivacyNote";
+import { Kbd } from "./ui/bits";
+import { Button } from "./ui/button";
+import { Checkbox } from "./ui/field";
 
 export const MAX_CHARS = 8000;
 
@@ -11,65 +15,65 @@ interface Props {
   value: string;
   onChange: (v: string) => void;
   onAnalyse: () => void;
-  busy: boolean;
   redact: boolean;
   onRedactChange: (v: boolean) => void;
-  compact?: boolean;
   health: HealthState;
+  vague: VagueTerm[];
 }
 
-export function RequestInput({ value, onChange, onAnalyse, busy, redact, onRedactChange, compact, health }: Props) {
+/** One box: the text on top, everything you can do with it along the bottom edge. */
+export function RequestInput({ value, onChange, onAnalyse, redact, onRedactChange, health, vague }: Props) {
   const len = value.length;
   const over = len > MAX_CHARS;
-  const empty = value.trim().length === 0;
+  const words = [...new Set(vague.map((v) => `“${v.term}”`))];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="space-y-3">
       <PrivacyNote id="privacy-note" health={health} />
-      <label htmlFor="request" className="sr-only">
-        Client project request
-      </label>
-      <textarea
-        id="request"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={PLACEHOLDER}
-        aria-describedby="privacy-note char-count"
-        aria-invalid={over}
-        spellCheck={false}
-        className={`ruled w-full resize-y rounded-sm border border-rule bg-paper-2 px-5 py-[0.875rem] font-serif text-[1.075rem] text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none ${
-          compact ? "min-h-[12rem]" : "min-h-[22rem]"
-        }`}
-      />
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button
-          type="button"
-          onClick={onAnalyse}
-          disabled={busy || empty || over}
-          className="group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
-          aria-keyshortcuts="Control+Enter Meta+Enter"
-        >
-          {busy ? "Analysing…" : "Analyse request"}
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-        </button>
-        <span className="font-mono text-xs text-ink-3">Ctrl/⌘ + Enter</span>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-2">
-          <input
-            type="checkbox"
-            checked={redact}
-            onChange={(e) => onRedactChange(e.target.checked)}
-            className="h-4 w-4 accent-[var(--ink)]"
-          />
-          Mask emails &amp; phone numbers before sending
+      <div
+        className={`rounded-card border bg-surface transition-colors focus-within:outline-1 ${over ? "border-missing outline-missing" : "border-field focus-within:border-accent focus-within:outline-accent"}`}
+      >
+        <label htmlFor="request" className="sr-only">
+          Client project request
         </label>
-        <span
-          id="char-count"
-          className={`ml-auto font-mono text-xs ${over ? "font-semibold text-missing" : "text-ink-3"}`}
-          aria-live="polite"
-        >
-          {len.toLocaleString()} / {MAX_CHARS.toLocaleString()}
-          {over ? " · too long" : ""}
-        </span>
+        <textarea
+          id="request"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={PLACEHOLDER}
+          aria-describedby="privacy-note char-count"
+          aria-invalid={over}
+          spellCheck={false}
+          className="block min-h-60 w-full resize-y rounded-t-card bg-transparent p-4 text-16 outline-none"
+        />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line p-3">
+          <label className="flex cursor-pointer items-center gap-2 text-13">
+            <Checkbox checked={redact} onChange={(e) => onRedactChange(e.target.checked)} />
+            Mask emails &amp; phone numbers
+          </label>
+          <span id="char-count" className={`font-mono text-12 sm:ml-auto ${over ? "font-medium text-missing" : "text-muted"}`} aria-live={over ? "polite" : "off"}>
+            {len.toLocaleString("en")} / {MAX_CHARS.toLocaleString("en")}
+            {over ? " · too long" : ""}
+          </span>
+          <Button variant="primary" onClick={onAnalyse} disabled={value.trim() === "" || over} className="w-full sm:w-auto" aria-keyshortcuts="Control+Enter Meta+Enter">
+            Analyse request <ArrowRight size={16} aria-hidden />
+          </Button>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-13 text-muted">
+        <p className="md:min-h-5">
+          {words.length > 0 && (
+            <>
+              Vague so far: {words.slice(0, 6).join(", ")}
+              {words.length > 6 ? ` and ${words.length - 6} more` : ""}
+            </>
+          )}
+        </p>
+        <p className="hidden items-center gap-1 md:flex">
+          <Kbd>Ctrl / ⌘</Kbd>
+          <Kbd>Enter</Kbd>
+          <span className="ml-1">to analyse</span>
+        </p>
       </div>
     </div>
   );
