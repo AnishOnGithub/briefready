@@ -1,0 +1,152 @@
+import type { Span } from "./types";
+
+/**
+ * Money parser: Indian and international amounts, units, ranges, bounds and hedges.
+ *
+ * "₹2 lakh", "Rs. 40,000", "2–3 lakh", "between 40k and 60k", "under 1L", "around £15,000".
+ * Amounts with no currency and only a light unit (50k, 1L, 40000) count when the words around
+ * them are about money, so "1,200 words" and "5k run" are not budgets.
+ */
+export type Currency = "INR" | "USD" | "GBP" | "EUR" | "AUD" | "CAD";
+
+export interface MoneyHit {
+  /** null when the text gives no currency ("budget 50k", "3 lakh"). */
+  currency: Currency | null;
+  /** Lowest and highest amount stated. A single figure sets both; "under 1L" sets max only. */
+  min?: number;
+  max?: number;
+  /** Hedged ("around", "roughly", "-ish", "flexible"): not a figure to rely on. */
+  approx: boolean;
+  /** Exactly as written, including the bound or hedge word. */
+  raw: string;
+  span: Span;
+}
+
+const NUM = String.raw`\d[\d,]*(?:\.\d+)?`;
+const PRE = String.raw`(?:₹|rs\.?|inr|us\$|usd|a\$|aud|c\$|cad|\$|£|gbp|€|eur)`;
+const UNIT = String.raw`(?:lakhs?|lacs?|crores?|cr|thousand|million|mn|k|l|m)`;
+const POST = String.raw`(?:rupees|rs\.?|inr|pounds|dollars|euros?|usd|gbp|eur|aud|cad)`;
+/** One amount: optional currency, number, optional unit, optional trailing currency or "/-". */
+const amount = (n: string) =>
+  String.raw`(?<pre${n}>${PRE})?\s?(?<num${n}>${NUM})(?:\s?-?(?<unit${n}>${UNIT})(?![a-z]))?(?:\s?(?<post${n}>${POST})(?![a-z]))?(?:\s?/-)?`;
+const AMOUNT = new RegExp(String.raw`(?<![\w.,/-])${amount("A")}(?:\s?(?:-|–|—|to|and|or)\s?${amount("B")})?`, "gi");
+
+const CURRENCY: Array<[RegExp, Currency]> = [
+  [/^(₹|rs\.?|inr|rupees)$/i, "INR"],
+  [/^(a\$|aud)$/i, "AUD"],
+  [/^(c\$|cad)$/i, "CAD"],
+  [/^(us\$|\$|usd|dollars)$/i, "USD"],
+  [/^(£|gbp|pounds)$/i, "GBP"],
+  [/^(€|eur|euros?)$/i, "EUR"],
+];
+const currencyOf = (...marks: Array<string | undefined>): Currency | null => {
+  for (const m of marks) {
+    const hit = m && CURRENCY.find(([re]) => re.test(m));
+    if (hit) return hit[1];
+  }
+  return null;
+};
+
+function unitValue(unit: string | undefined): number {
+  const u = unit?.toLowerCase();
+  if (!u) return 1;
+  if (u === "k" || u === "thousand") return 1e3;
+  if (u === "l" || u.startsWith("la")) return 1e5;
+  if (u.startsWith("cr")) return 1e7;
+  return 1e6;
+}
+/** Units that only ever count money in client messages. */
+const strongUnit = (u: string | undefined) => /^(lakhs?|lacs?|crores?|cr)$/i.test(u ?? "");
+/** "5 m" and "2 l" are usually metres and litres, so the short units must be written like money: 5M, 1L. */
+const unitWrittenRight = (u: string | undefined) => !u || !/^[lm]$/.test(u) || u === "m";
+
+const MAX_WORDS = "under|below|up ?to|upto|max(?:imum)?(?: of)?|(?:not|no) more than|less than|within|at most|cap(?:ped)? (?:at|of)";
+const MIN_WORDS = "at least|min(?:imum)?(?: of)?|over|above|more than|upwards of|starting (?:at|from)";
+const HEDGE_WORDS =
+  "around|approx(?:\\.|imately)?|roughly|about|circa|~|maybe|perhaps|probably|possibly|somewhere (?:around|between|near)|in the region of|give or take|say|ballpark(?: of)?|hopefully|ideally";
+const BEFORE = new RegExp(String.raw`(?:^|[\s(,:])((?:(?:${HEDGE_WORDS}|${MAX_WORDS}|${MIN_WORDS}|between|from)\s*)+)$`, "i");
+const AFTER_HEDGE = /^\s?(?:-?ish\b|or so\b|approx(?:\.|imately)?|roughly|give or take|\(?(?:flexible|negotiable|tbd|to be decided|not fixed|not final)\)?|ke (?:around|aas ?paas|kareeb)\b|(?:,| but| and)? ?(?:it(?:'s| is) )?(?:flexible|negotiable|tbd)\b)/i;
+const AFTER_BOUND = /^\s?(max(?:imum)?|tops|tak|min(?:imum)?)\b/i; // "50k tak": up to 50k
+
+const MONEY_CONTEXT = /\b(budget\w*|spend\w*|afford|pay you|quote|cost\w*|price\w*|invest\w*|set aside|funds?|fees?)\b/i;
+/** Things people count that are not money: "3 lakh users", "1,200 words", "10k run". */
+const COUNTED =
+  /^\s*(?:\+\s*)?(?:[a-z]+\s)?(users?|customers?|people|members?|followers?|subscribers?|downloads?|visitors?|views?|words?|pages?|products?|items?|sku'?s|photos?|images?|posts?|articles?|orders?|students?|guests?|seats?|covers|employees|staff|run\b|race|km|miles?|metres?|meters?|litres?|liters?|bottles?|kg|px|dpi|mb|gb|days?|weeks?|months?|years?|hours?|minutes?|options?|rounds?|concepts?|screens?|locations?|branches|am\b|pm\b|st\b|nd\b|rd\b|th\b|%)/i;
+/** Amounts that describe the client's business, not what they will pay for the project. */
+const NOT_BUDGET = /\b(sell(?:s|ing)?|sold|revenue|turnover|sales of|raised|tickets?|vouchers?|products? (?:from|at|cost)|priced (?:at|from)|donations?|salary|earn\w*)\b[^.!?\n]{0,40}$/i;
+
+const toNumber = (s: string) => Number(s.replace(/,/g, ""));
+
+export function extractMoney(text: string): MoneyHit[] {
+  const out: MoneyHit[] = [];
+  for (const m of text.matchAll(AMOUNT)) {
+    const g = m.groups!;
+    let end = m.index + m[0].length;
+    let hasB = g.numB !== undefined;
+    // "£3,000 and 5 pages": the second number is not part of the amount.
+    const secondIsCount = hasB && !g.preB && !g.unitB && !g.postB && COUNTED.test(text.slice(end, end + 30));
+    if (secondIsCount) {
+      hasB = false;
+      end = m.index + m[0].slice(0, m[0].search(/\s?(?:-|–|—|\bto\b|\band\b|\bor\b)\s?\d/i)).length;
+    }
+    const lead = m[0].length - m[0].trimStart().length;
+    let start = m.index + lead;
+
+    const unitB = hasB ? g.unitB : undefined;
+    const units = [g.unitA, unitB];
+    if (!units.every(unitWrittenRight)) continue;
+    const currency = currencyOf(g.preA, g.postA, hasB ? g.preB : undefined, hasB ? g.postB : undefined);
+
+    const after = text.slice(end, end + 40);
+    const before = text.slice(Math.max(0, start - 48), start);
+    const sentence = text.slice(Math.max(text.lastIndexOf("\n", start - 1), text.lastIndexOf(". ", start - 1)) + 1, end + (after.search(/[.!?\n]/) + 1 || after.length));
+    const word = before.match(BEFORE)?.[1] ?? "";
+    const context = MONEY_CONTEXT.test(sentence);
+
+    if (!currency) {
+      if (COUNTED.test(after)) continue;
+      const unit = units.find(Boolean);
+      const plain = !unit;
+      if (plain) {
+        // A bare number needs "budget" (or similar) in the sentence and must look like an amount.
+        const digits = g.numA.replace(/\D/g, "").length;
+        if (!context || digits < 3 || /^(19|20)\d\d$/.test(g.numA)) continue;
+      } else if (!strongUnit(unit) && !context && !word) continue;
+      if (/^m$/.test(unit ?? "") && !context) continue;
+    }
+    if (NOT_BUDGET.test(before) && !/\bbudget\b/i.test(before)) continue;
+
+    let a = toNumber(g.numA);
+    const b = hasB ? toNumber(g.numB) : a;
+    // "2–3 lakh" and "£5-8k": the first number takes the second one's unit.
+    a *= g.unitA ? unitValue(g.unitA) : hasB && unitB && a <= b ? unitValue(unitB) : 1;
+    const top = hasB ? b * unitValue(unitB ?? (g.unitA && b < a ? g.unitA : undefined)) : a;
+
+    if (word) start -= before.length - before.lastIndexOf(word);
+    const hedgeAfter = after.match(AFTER_HEDGE);
+    const boundAfter = after.match(AFTER_BOUND);
+    if (hedgeAfter) end += hedgeAfter[0].length;
+    else if (boundAfter) end += boundAfter[0].length;
+
+    const approx = new RegExp(String.raw`(?:^|\s)(?:${HEDGE_WORDS})(?:\s|$)`, "i").test(word) || Boolean(hedgeAfter);
+    const isMax = !hasB && (new RegExp(MAX_WORDS, "i").test(word) || /^\s?(max|tops|tak)/i.test(boundAfter?.[0] ?? ""));
+    const isMin = !hasB && !isMax && (new RegExp(`${MIN_WORDS}|\\bfrom\\b`, "i").test(word) || /^\s?min/i.test(boundAfter?.[0] ?? ""));
+
+    const period = text.slice(end).match(/^\s?(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)\b|^\s?monthly\b/i);
+    if (period) end += period[0].length;
+
+    const raw = text.slice(start, end).trimEnd();
+    out.push({
+      currency,
+      ...(isMax ? {} : { min: Math.min(a, top) }),
+      ...(isMin ? {} : { max: Math.max(a, top) }),
+      approx,
+      raw,
+      span: { start, end: start + raw.length },
+    });
+  }
+  return out;
+}
+
+/** A ceiling, a figure or a range can be priced against; an approximate or minimum-only one cannot. */
+export const isFirmAmount = (h: MoneyHit) => !h.approx && h.max !== undefined;

@@ -1,0 +1,203 @@
+import type { ProjectType, Span } from "./types";
+
+/**
+ * Feature, platform and page extraction by rule.
+ *
+ * A feature is something people do ("book classes") or a named part of the product
+ * ("contact form", "push notifications"). Bare nouns ("members", "classes") are not features.
+ * Every hit is its own point with its own quote.
+ */
+export type FeatureKey =
+  | "booking" | "payments" | "ordering" | "accounts" | "tracking" | "chat" | "notifications" | "upload"
+  | "search" | "maps" | "admin" | "reviews" | "blog" | "contact_form" | "newsletter" | "multilingual"
+  | "analytics" | "export" | "gallery" | "calendar" | "other";
+
+export interface FeatureHit {
+  key: FeatureKey;
+  quote: string;
+  span: Span;
+  /** "maybe", "if possible", "ideally": mentioned but not decided. */
+  hedged: boolean;
+}
+
+/** Named product parts. Order matters: the first match on a phrase wins. */
+const LEXICON: Array<[FeatureKey, RegExp]> = [
+  ["contact_form", /\b(?:contact|enquiry|inquiry|quote|lead|feedback|sign-?up|registration) forms?\b/gi],
+  ["booking", /\b(?:(?:online|table|class|appointment|room|event|ticket) (?:booking|reservation|scheduling)s?|booking (?:system|form|page|calendar|engine|feature)|appointment scheduling|online appointments?)\b/gi],
+  ["payments", /\b(?:(?:online|card|upi|in-app|secure) payments?|payment gateway|pay(?:ment)? by card|checkout|razorpay|stripe|paypal|paytm|upi|payments?)\b/gi],
+  ["ordering", /\b(?:online (?:orders?|ordering|shop|store)|shopping cart|gift voucher shop|cart|e-?commerce(?: store| site)?)\b/gi],
+  ["accounts", /\b(?:user accounts?|member accounts?|customer accounts?|(?:user |member |staff |customer |google |social )?log-?ins?|sign-?ups?|user registration|otp)\b/gi],
+  ["notifications", /\b(?:push notifications?|(?:sms|email|whatsapp|text) (?:notifications?|reminders?|alerts?|updates?)|notifications?|reminders?)\b/gi],
+  ["chat", /\b(?:live chat|chatbot|in-app (?:chat|messaging)|whatsapp (?:chat|button|integration)|chat (?:feature|support|function))\b/gi],
+  ["admin", /\b(?:admin (?:panel|dashboard|area|login|section)|(?:admin |staff |sales |reporting |analytics )?dashboards?|back ?office|cms)\b/gi],
+  ["maps", /\b(?:(?:live )?(?:gps )?maps?(?= of|\b)|store locator|live location|gps tracking|google maps?|directions)\b/gi],
+  ["search", /\b(?:search (?:bar|function|feature|box|filters?)|product search|filters?)\b/gi],
+  ["reviews", /\b(?:(?:customer|client|user|product) (?:reviews?|ratings?|testimonials?)|testimonials?|reviews and ratings|star ratings?)\b/gi],
+  ["blog", /\b(?:blog(?: section| page)?|news section)\b(?! posts?)/gi],
+  ["newsletter", /\b(?:newsletter(?: sign-?up)?|mailing list|email sign-?up)\b/gi],
+  ["multilingual", /\b(?:multi-?lingual|multi-?language|bilingual|(?:two|three|\d) languages|(?:hindi|english|marathi|tamil|french|arabic) and (?:hindi|english|marathi|tamil|french|arabic)(?: versions?)?)\b/gi],
+  ["analytics", /\b(?:google analytics|analytics|(?:sales|monthly|weekly|usage) reports?|reporting)\b/gi],
+  ["tracking", /\b(?:(?:order|progress|workout|delivery|attendance|habit|inventory|stock) (?:tracking|tracker|management))\b/gi],
+  ["upload", /\b(?:(?:file|photo|image|document|video) uploads?)\b/gi],
+  ["export", /\b(?:(?:csv|excel|pdf) exports?|export to (?:csv|excel|pdf))\b/gi],
+  ["gallery", /\b(?:(?:photo|image|video|project) gallery|gallery|instagram feed)\b/gi],
+  ["calendar", /\b(?:(?:class|weekly|event) (?:timetable|calendar|schedule))\b/gi],
+];
+
+/** What a verb is about, so "track their workouts" and "progress tracking" share a key. */
+const VERBS: Array<[FeatureKey, RegExp]> = [
+  ["booking", /^(?:re)?(?:book|reserve|schedule)\b/i],
+  ["payments", /^(?:pay (?:by|with|via|through) (?:card|upi|cash|stripe|paypal|razorpay|paytm|invoice)|pay|checkout|check out|donate|subscribe)\b/i],
+  ["ordering", /^(?:order|buy|purchase|sell|shop)\b/i],
+  ["accounts", /^(?:log ?in|sign ?in|sign ?up|register|create (?:an? |their )?(?:account|profile))\b/i],
+  ["tracking", /^(?:track|monitor|record|log)\b/i],
+  ["chat", /^(?:chat|message|talk to)\b/i],
+  ["notifications", /^(?:(?:get|receive|send) (?:push |sms |email |whatsapp |automatic )?(?:notifications?|reminders?|alerts?)|notify|remind)\b/i],
+  ["upload", /^(?:upload|attach|submit)\b/i],
+  ["search", /^(?:search|filter|find|browse|sort)\b/i],
+  ["reviews", /^(?:rate|review|leave (?:a )?(?:reviews?|ratings?|feedback))\b/i],
+  ["admin", /^(?:manage|update|edit|approve|assign|add|delete|publish)\b/i],
+  ["export", /^(?:export|download|print)\b/i],
+  ["other", /^(?:see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
+];
+
+/**
+ * Words that introduce what the product must let people do. "you" and "we" are left out after
+ * "can" ("can you build", "can we launch") because those are about the work, not the product.
+ */
+const ABILITY = new RegExp(
+  [
+    String.raw`\b(?:be |been )?able to\s+`,
+    String.raw`\b(?:lets?|allow(?:s|ing)?|enable(?:s)?|help(?:s)?)\s+(?:the |our |my )?[a-z]+(?:\s[a-z]+)?\s(?:to\s)?`,
+    String.raw`\b(?:users|customers|members|clients|patients|students|parents|teachers|drivers|owners|visitors|guests|people|staff|admins?|managers?|walkers|buyers|sellers|vendors|they|team|manager|receptionist|coaches|trainers)\s(?:(?:can|could|should|must|will|may|need to|want to|to)\s(?:also\s)?)?`,
+    String.raw`\bfeatures?(?: like| such as|:)\s+`,
+  ].join("|"),
+  "gi",
+);
+const HEDGE = /\b(maybe|perhaps|possibly|probably|might|ideally|if possible|if you can|nice to have|would be nice|could also|somehow|eventually|later on|optional(?:ly)?|not sure|or something|down the line|phase (?:2|two)|if (?:the )?budget allows)\b/i;
+const NEGATED = /\b(?:no|not|don'?t|doesn'?t|do not|does not|without|never|instead of|rather than|already have|currently|can no longer|unable to)\b[^,.;!?\n]*$/i;
+
+const DETERMINER = String.raw`(?:the|a|an|their|our|your|his|her|my|all|any|some|new|which|for|with|back)`;
+/** Verb plus its object: up to three words, stopping before the next clause. */
+const STOP = String.raw`(?:and|or|then|so|before|after|when|while|if|but|because|through|via|using|from|on|in|at|by|to|with|for|without|every|is|are|was|online)`;
+const OBJECT = new RegExp(String.raw`^(?:\s+${DETERMINER}\b)*(?:\s+(?!${STOP}\b)[\p{L}\p{N}'’&-]+){1,3}(?:\s+online\b)?`, "iu");
+
+const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+
+/** Where the sentence (or bullet line) around an offset starts and ends. */
+export function sentenceAround(text: string, at: number): Span {
+  let start = at;
+  while (start > 0 && !/[.!?;\n]/.test(text[start - 1])) start--;
+  let end = at;
+  while (end < text.length && !/[.!?;\n]/.test(text[end])) end++;
+  return { start, end: Math.min(text.length, end + 1) };
+}
+
+/**
+ * A hedge applies to the list entry it stands in ("see the menu and maybe order cakes": only the
+ * second), to the whole sentence when it opens or closes it, and never across sentences.
+ */
+export function isHedged(text: string, span: Span): boolean {
+  const s = sentenceAround(text, span.start);
+  const sentence = text.slice(s.start, s.end);
+  if (new RegExp(`^[\\s\\-•*]*(?:and |also |but |then )?${HEDGE.source}`, "i").test(sentence)) return true;
+  if (new RegExp(`${HEDGE.source}\\s*[.!?]*\\s*$`, "i").test(sentence)) return true;
+  const before = text.slice(s.start, span.start);
+  const cut = Math.max(before.lastIndexOf(","), ...[...before.matchAll(/\b(?:and|or|but)\b/gi)].map((m) => m.index), 0);
+  const rest = text.slice(span.end, s.end);
+  const next = rest.search(/,|\b(?:and|but)\b/i);
+  return HEDGE.test(before.slice(cut)) || HEDGE.test(next === -1 ? rest : rest.slice(0, next));
+}
+
+/** Sign-offs, greetings and contact details are never features. */
+const NOISE_LINE = /^\s*(?:thanks|thank you|regards|kind regards|best|cheers|hi|hello|hey|dear)\b[^.\n]{0,40}$/i;
+
+export function extractFeatures(text: string): FeatureHit[] {
+  const hits: FeatureHit[] = [];
+  const add = (key: FeatureKey, start: number, end: number) => {
+    const span = { start, end };
+    if (hits.some((h) => overlaps(h.span, span))) return;
+    const s = sentenceAround(text, start);
+    if (NOISE_LINE.test(text.slice(s.start, s.end))) return;
+    if (NEGATED.test(text.slice(s.start, start))) return;
+    hits.push({ key, quote: text.slice(start, end), span, hedged: isHedged(text, span) });
+  };
+
+  // 1. Things people can do: "Members can book classes, see the timetable and get reminders."
+  for (const m of text.matchAll(ABILITY)) {
+    let at = m.index + m[0].length;
+    for (let guard = 0; guard < 12; guard++) {
+      const lead = text.slice(at).match(/^\s*(?:(?:also|easily|quickly|just|then|maybe|perhaps|possibly|ideally|to|can|should|and)\s+)*/i)![0].length;
+      const rest = text.slice(at + lead, at + lead + 120);
+      const verb = VERBS.map(([key, re]) => ({ key, m: rest.match(re) })).find((v) => v.m);
+      if (!verb?.m) break;
+      const object = rest.slice(verb.m[0].length).match(OBJECT)?.[0] ?? "";
+      const end = at + lead + verb.m[0].length + object.length;
+      // "see" or "get" with nothing after it says nothing; "log in" and "pay" stand alone.
+      if (object || !["other", "admin", "tracking", "search"].includes(verb.key)) add(verb.key, at + lead, end);
+      // Continue with the next entry of the same list, skipping the tail of this one.
+      const tail = text.slice(end).match(/^[^,.;!?\n]*?(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)/i);
+      if (!tail) break;
+      at = end + tail[0].length;
+    }
+  }
+
+  // 2. Named parts of the product, wherever they stand.
+  for (const [key, re] of LEXICON) for (const m of text.matchAll(re)) add(key, m.index, m.index + m[0].length);
+
+  // One point per named feature: "payments" twice is still one feature. Distinct actions all stay.
+  const seen = new Set<string>();
+  return hits
+    .sort((a, b) => a.span.start - b.span.start)
+    .filter((h) => {
+      const id = h.key === "other" || h.key === "admin" || h.key === "search" ? `${h.key}:${h.quote.toLowerCase()}` : h.key;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+}
+
+/** Feature lists make sense for things that are built, not for logos or articles. */
+export const hasFeatures = (type: ProjectType) => type !== "design_branding" && type !== "content";
+
+/* ------------------------------------------------------------------ */
+/* Platforms and pages                                                  */
+/* ------------------------------------------------------------------ */
+
+export interface PhraseHit {
+  quote: string;
+  span: Span;
+  hedged: boolean;
+}
+
+const PLATFORM = String.raw`(?:ios|iphones?|ipads?|android|apple)`;
+const PLATFORMS = new RegExp(String.raw`\bboth platforms\b|\b${PLATFORM}\b(?:\s*(?:,|/|&|\+|and|or|as well as)\s*(?:an?\s+)?${PLATFORM}\b)*`, "gi");
+
+export function extractPlatforms(text: string): PhraseHit | null {
+  for (const m of text.matchAll(PLATFORMS)) {
+    const span = { start: m.index, end: m.index + m[0].length };
+    const s = sentenceAround(text, m.index);
+    if (NEGATED.test(text.slice(s.start, m.index))) continue;
+    if (/^\s*(?:account|developer|pay\b|music)/i.test(text.slice(span.end))) continue;
+    return { quote: m[0], span, hedged: /\bor\b/i.test(m[0]) || isHedged(text, span) };
+  }
+  return null;
+}
+
+const COUNT = "\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|twelve";
+const PAGES = new RegExp(
+  String.raw`\b(?:${COUNT})[ -]pages?\b(?:\s+(?:web ?)?site)?(?:\s*[:(]\s*[^.;\n)]+\)?)?|\bpages?\s*:\s*[^.;\n]+|\b(?:one|single)[- ]pager?\b`,
+  "gi",
+);
+
+export function extractPages(text: string): PhraseHit | null {
+  for (const m of text.matchAll(PAGES)) {
+    const quote = m[0].trimEnd();
+    const span = { start: m.index, end: m.index + quote.length };
+    const before = text.slice(Math.max(0, m.index - 16), m.index);
+    const s = sentenceAround(text, m.index);
+    if (NEGATED.test(text.slice(s.start, m.index))) continue;
+    return { quote, span, hedged: /\b(around|about|roughly|approx\w*|maybe|say|up to)\s*$/i.test(before) || isHedged(text, span) };
+  }
+  return null;
+}
