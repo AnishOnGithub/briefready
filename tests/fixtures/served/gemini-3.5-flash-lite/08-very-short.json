@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:45:07.136Z",
+  "at": "2026-12-26T13:02:38.919Z",
   "text": "Need an app. How much?",
   "result": {
     "projectType": "mobile_app",
     "summary": "Mobile app request. Confirmed so far: An app.",
     "items": [
       {
-        "id": "p-1auijgc1vejsgi",
+        "id": "p-1bh1e2u1f6stbw",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An app",
@@ -19,18 +19,33 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "c-core_features",
-        "category": "features",
-        "label": "missing",
-        "text": "Core features and screens",
-        "reason": "What the app should do or contain is not stated",
+        "id": "p-vgvn4x1p3ov4v",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Asks how much it will cost",
+        "quote": "How much?",
+        "span": {
+          "start": 13,
+          "end": 22
+        },
+        "reason": "Asking how much does not state a budget or range",
+        "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "core_features"
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the app should achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
       },
       {
         "id": "c-platforms",
@@ -43,24 +58,24 @@
         "checklistField": "platforms"
       },
       {
+        "id": "c-core_features",
+        "category": "features",
+        "label": "missing",
+        "text": "Core features",
+        "reason": "What the app does is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
         "text": "Deadline",
-        "reason": "No target date or deadline given",
+        "reason": "No launch date or timeframe is given",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
-      },
-      {
-        "id": "c-budget",
-        "category": "budget",
-        "label": "missing",
-        "text": "Budget",
-        "reason": "No budget or range given",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
       },
       {
         "id": "c-accounts",
@@ -130,17 +145,18 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Should the app run on iPhone, Android or both?",
+        "text": "What is the main thing this app should do?",
         "resolves": [
-          "c-platforms"
+          "c-purpose",
+          "c-core_features"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "What is the main purpose of the app and what core features should it have?",
+        "text": "Should the app run on iPhone, Android or both?",
         "resolves": [
-          "c-core_features"
+          "c-platforms"
         ]
       },
       {
@@ -164,7 +180,7 @@
         "priority": 1,
         "text": "Do you have a budget range in mind?",
         "resolves": [
-          "c-budget"
+          "p-vgvn4x1p3ov4v"
         ]
       },
       {
@@ -198,13 +214,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 1,
-      "totalQuotes": 1,
-      "ms": 9255
+      "verifiedQuotes": 2,
+      "totalQuotes": 2,
+      "ms": 1884
     }
   },
   "usage": {
-    "inputTokens": 2647,
-    "outputTokens": 601
+    "inputTokens": 2809,
+    "outputTokens": 714
   }
 }

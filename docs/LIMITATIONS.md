@@ -2,8 +2,8 @@
 
 ## Quality
 
-- **The AI review is better at finding features than at labelling gaps.** In 47 live reviews it found all 111 stated features, but gave the right label for 90% of topics, against 97% for the rules. Its commonest mistake is calling the main goal Confirmed when the client only named what to build.
-- **"Check this" catches few mistakes.** It marked 8 of the 49 wrong labels in those reviews. A point without the flag can still be wrong.
+- **The AI review finds more features than the rules, and labels slightly worse.** In 47 live reviews it found all 111 stated features and gave the right label for 95% of topics, against 97% for the rules. Its commonest mistake now is calling something Confirmed that is only partly settled, such as "live before March 15" with no year.
+- **"Check this" catches some mistakes, not most.** It marked 9 of the 24 wrong labels in those reviews. A point without the flag can still be wrong.
 - **One answer per request was measured.** The AI answers differently each time.
 - **All test data was written for this project,** and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
 - **The quick check misses unusual wording.** It says Missing or Unclear when it is not sure.

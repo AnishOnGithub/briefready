@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:16.627Z",
+  "at": "2026-12-26T13:06:50.362Z",
   "text": "Our cricket scores site gets 3 lakh users a month and we have 10k followers on Instagram. We now want an app for iPhone and Android with live scores, match alerts and a fantasy league. There are 5,000 matches in our database. Tell us what it would cost.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for iPhone and Android; Live scores; Match alerts (+3 more).",
+    "summary": "Mobile app request. Confirmed so far: An app for iPhone and Android; Live scores feature; Match alerts feature (+3 more).",
     "items": [
       {
         "id": "p-1cku1j1yfzrtj",
@@ -26,7 +26,7 @@
         "id": "p-1d5pkew1qusbam",
         "category": "features",
         "label": "confirmed",
-        "text": "Live scores",
+        "text": "Live scores feature",
         "quote": "live scores",
         "span": {
           "start": 137,
@@ -41,7 +41,7 @@
         "id": "p-18fozt31pb2z4l",
         "category": "features",
         "label": "confirmed",
-        "text": "Match alerts",
+        "text": "Match alerts feature",
         "quote": "match alerts",
         "span": {
           "start": 150,
@@ -53,13 +53,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1gfao71j2cz53",
+        "id": "p-64dstsrkcnii",
         "category": "features",
         "label": "confirmed",
-        "text": "A fantasy league",
-        "quote": "a fantasy league",
+        "text": "Fantasy league feature",
+        "quote": "fantasy league",
         "span": {
-          "start": 167,
+          "start": 169,
           "end": 183
         },
         "quoteVerified": true,
@@ -68,10 +68,10 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-rk91n1jkisth",
+        "id": "p-vguo7x1i9zmvz",
         "category": "technical",
         "label": "confirmed",
-        "text": "Database with 5,000 matches",
+        "text": "Database containing 5,000 matches",
         "quote": "5,000 matches in our database",
         "span": {
           "start": 195,
@@ -79,48 +79,17 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "integrations"
+        "origin": "request"
       },
       {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "The specific goals or audience needs for the app are not stated",
+        "text": "Main goal",
+        "reason": "What the app should achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
-      },
-      {
-        "id": "c-accounts",
-        "category": "technical",
-        "label": "missing",
-        "text": "User accounts and login",
-        "reason": "Whether users need accounts or logins is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "accounts"
-      },
-      {
-        "id": "c-admin",
-        "category": "technical",
-        "label": "missing",
-        "text": "Admin and content management",
-        "reason": "Who updates content or manages the admin is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "admin"
-      },
-      {
-        "id": "c-deadline",
-        "category": "timeline",
-        "label": "missing",
-        "text": "Deadline",
-        "reason": "No launch date or timeframe given",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "deadline"
       },
       {
         "id": "c-budget",
@@ -131,6 +100,16 @@
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No timeline or launch date given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
       },
       {
         "id": "p-5okg8i1jvmcsk",
@@ -148,6 +127,24 @@
         "feature": "other"
       },
       {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "User accounts and login",
+        "reason": "Whether users sign in, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-admin",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Admin / who updates content",
+        "reason": "Who keeps the app's content up to date, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "admin"
+      },
+      {
         "id": "c-brand_refs",
         "category": "content_responsibilities",
         "label": "missing",
@@ -155,6 +152,15 @@
         "reason": "No logo, brand guide or examples of the wanted look are given",
         "source": "checklist",
         "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
       },
       {
         "id": "c-store_accounts",
@@ -188,13 +194,21 @@
       {
         "id": "q1",
         "priority": 1,
+        "text": "Will users need to create an account and log in?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
         "text": "When do you need the app to launch?",
         "resolves": [
           "c-deadline"
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 1,
         "text": "Do you have a budget range in mind?",
         "resolves": [
@@ -202,31 +216,19 @@
         ]
       },
       {
-        "id": "q3",
-        "priority": 1,
-        "text": "Will users need to create accounts to log in?",
-        "resolves": [
-          "c-accounts"
-        ]
-      },
-      {
         "id": "q4",
         "priority": 2,
-        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "text": "What is the main goal you want this app to achieve?",
         "resolves": [
-          "c-purpose",
-          "c-acceptance"
+          "c-purpose"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Besides the features you listed, what else should the app do?",
+        "text": "Who on your team will update the app's content, and how often?",
         "resolves": [
-          "p-1d5pkew1qusbam",
-          "p-18fozt31pb2z4l",
-          "p-1gfao71j2cz53",
-          "p-5okg8i1jvmcsk"
+          "c-admin"
         ]
       },
       {
@@ -240,17 +242,18 @@
       {
         "id": "q7",
         "priority": 2,
-        "text": "How will your team manage the database and update content?",
+        "text": "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
         "resolves": [
-          "c-admin"
+          "c-integrations",
+          "c-store_accounts"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
-          "c-store_accounts"
+          "c-acceptance"
         ]
       }
     ],
@@ -260,11 +263,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 2332
+      "ms": 1851
     }
   },
   "usage": {
-    "inputTokens": 2521,
-    "outputTokens": 1078
+    "inputTokens": 2683,
+    "outputTokens": 833
   }
 }

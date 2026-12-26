@@ -1,42 +1,40 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:45:39.074Z",
+  "at": "2026-12-26T13:03:08.923Z",
   "text": "Hi – we’d like a “simple” landing page for our app launch. It’s a one-pager with a sign-up form that sends emails to Mailchimp. Launch date: 12 March 2027. Budget’s £800–£1,000.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A one-page landing page for an app launch; Sign-up form; Launch date 12 March 2027; Budget £800–£1,000 (+1 more).",
+    "summary": "Website request. Confirmed so far: A landing page for an app launch; A one-pager; Sign-up form; Launch date: 12 March 2027; Budget is £800 to £1,000 (+1 more).",
     "items": [
       {
-        "id": "p-65suu017ht8hm",
+        "id": "p-1ojpib5psnexn",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A one-page landing page for an app launch",
-        "quote": "one-pager",
+        "text": "A landing page for an app launch",
+        "quote": "landing page for our app launch",
         "span": {
-          "start": 66,
+          "start": 26,
+          "end": 57
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-gr1ai8fztwum",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A one-pager",
+        "quote": "It’s a one-pager",
+        "span": {
+          "start": 59,
           "end": 75
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
-      },
-      {
-        "id": "p-cjqjc217m2duo",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Style: simple",
-        "quote": "simple” landing page",
-        "span": {
-          "start": 18,
-          "end": 38
-        },
-        "reason": "'simple' has no measurable test",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "brand_refs"
       },
       {
         "id": "p-16ckruglyl84e",
@@ -57,7 +55,7 @@
         "id": "p-1adjql0ujycga",
         "category": "technical",
         "label": "confirmed",
-        "text": "Sign-up form sends emails to Mailchimp",
+        "text": "Sends emails to Mailchimp",
         "quote": "sends emails to Mailchimp",
         "span": {
           "start": 101,
@@ -69,13 +67,13 @@
         "checklistField": "integrations"
       },
       {
-        "id": "p-1kgouflep8khv",
+        "id": "p-1urnixg9nib6e",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch date 12 March 2027",
-        "quote": "12 March 2027",
+        "text": "Launch date: 12 March 2027",
+        "quote": "Launch date: 12 March 2027",
         "span": {
-          "start": 141,
+          "start": 128,
           "end": 154
         },
         "quoteVerified": true,
@@ -84,13 +82,13 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-ppvckrv3h9rl",
+        "id": "p-6os9nu1lrrtl8",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget £800–£1,000",
-        "quote": "£800–£1,000",
+        "text": "Budget is £800 to £1,000",
+        "quote": "Budget’s £800–£1,000",
         "span": {
-          "start": 165,
+          "start": 156,
           "end": 176
         },
         "quoteVerified": true,
@@ -99,11 +97,27 @@
         "checklistField": "budget"
       },
       {
+        "id": "p-cjqjc217m2duo",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Style: simple",
+        "quote": "simple” landing page",
+        "span": {
+          "start": 18,
+          "end": 38
+        },
+        "reason": "'simple' has no measurable technical spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
         "id": "c-content_owner",
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Content owner",
-        "reason": "Who provides text and images is not stated",
+        "reason": "Who provides the text and images is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
@@ -184,7 +198,7 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "Will you supply all the text and images for the landing page?",
+        "text": "Will you supply the text and images for the page?",
         "resolves": [
           "c-content_owner"
         ]
@@ -216,7 +230,7 @@
       {
         "id": "q7",
         "priority": 2,
-        "text": "Could you share examples of other landing pages whose style you like?",
+        "text": "Could you share examples of other landing page designs you like?",
         "resolves": [
           "p-cjqjc217m2duo"
         ]
@@ -244,13 +258,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 6,
-      "totalQuotes": 6,
-      "ms": 2187
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 2423
     }
   },
   "usage": {
-    "inputTokens": 2540,
-    "outputTokens": 912
+    "inputTokens": 2702,
+    "outputTokens": 992
   }
 }

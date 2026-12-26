@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:47:54.111Z",
+  "at": "2026-12-26T13:05:27.847Z",
   "text": "Hi sir, gym ke liye app banwana hai, Android aur iPhone dono. Members apni attendance dekh sake, trainer ke saath chat kar sake aur fees online pay kar sake. Budget 3 lakh tak hai, usse zyada nahi. April end tak chahiye. Logo ready hai.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for a gym; App for Android and iPhone; Members can view their attendance; Members can chat with their trainer; Budget up to 3 lakh (+2 more).",
+    "summary": "Mobile app request. Confirmed so far: An app for a gym; Runs on Android and iPhone; Members can view their attendance; Members can chat with their trainer; Budget up to 3 lakh (+2 more).",
     "items": [
       {
-        "id": "p-hh1gerzr8chl",
+        "id": "p-v83b5h1k7gp8z",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An app for a gym",
@@ -19,14 +19,13 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-s0y7wstw8eje",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "App for Android and iPhone",
+        "text": "Runs on Android and iPhone",
         "quote": "Android aur iPhone dono",
         "span": {
           "start": 37,
@@ -101,7 +100,7 @@
         "id": "p-urqz4m1rmojqo",
         "category": "timeline",
         "label": "unclear",
-        "text": "Delivery by April end",
+        "text": "Needed by April end",
         "quote": "April end tak chahiye",
         "span": {
           "start": 198,
@@ -129,11 +128,21 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the gym wants the app to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-accounts",
         "category": "technical",
         "label": "missing",
         "text": "User accounts and login",
-        "reason": "How members and trainers log in or authenticate is not stated",
+        "reason": "How members log in and manage accounts is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "accounts"
@@ -143,7 +152,7 @@
         "category": "technical",
         "label": "missing",
         "text": "Admin and content management",
-        "reason": "Who manages gym data and admin functions is not stated",
+        "reason": "Who updates content and manages the admin panel is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "admin"
@@ -152,10 +161,21 @@
         "id": "c-integrations",
         "category": "technical",
         "label": "missing",
-        "text": "Integrations with other tools",
-        "reason": "Which existing tools or services it must connect to is not stated",
-        "source": "checklist",
+        "text": "Payment gateway",
+        "reason": "Which payment gateway to use for online fees is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "integrations"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the app will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
       },
       {
         "id": "c-store_accounts",
@@ -165,15 +185,6 @@
         "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
         "source": "checklist",
         "checklistField": "store_accounts"
-      },
-      {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria / definition of done",
-        "reason": "Nothing says how the work will be checked and signed off",
-        "source": "checklist",
-        "checklistField": "acceptance"
       },
       {
         "id": "c-maintenance",
@@ -197,7 +208,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "How should members and trainers log into the app?",
+        "text": "How should members log in to their accounts?",
         "resolves": [
           "c-accounts"
         ]
@@ -205,15 +216,15 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "Who will manage the gym admin panel and update member details?",
+        "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
-          "c-admin"
+          "c-purpose"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Which payment gateway would you like to use for online fee payments?",
         "resolves": [
           "c-integrations"
         ]
@@ -221,13 +232,21 @@
       {
         "id": "q5",
         "priority": 2,
+        "text": "Who will manage the gym members and attendance data from the admin side?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
         "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
           "c-store_accounts"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
@@ -235,7 +254,7 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -249,11 +268,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 2379
+      "ms": 2809
     }
   },
   "usage": {
-    "inputTokens": 2516,
-    "outputTokens": 1028
+    "inputTokens": 2678,
+    "outputTokens": 1363
   }
 }

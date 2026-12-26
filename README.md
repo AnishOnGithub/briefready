@@ -129,7 +129,7 @@ From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
 - **Rules:** the right label for 97% of topics overall, 93% on requests held back from tuning.
 - **Scope alerts:** on six conversations written after the rules, the first run got 5 of 8 changes right, with one false alarm. Those misses have been fixed since.
-- **AI review (Gemini 3.5 Flash-Lite, 47 live reviews):** it found every stated feature, 111 of 111, against 101 for the rules. It gave the right label for 90% of topics (89% on the held-back ones), fewer than the rules. Half of its wrong labels are one habit: calling the main goal Confirmed when the client only named what to build. About $0.003 a review at the paid rate.
+- **AI review (Gemini 3.5 Flash-Lite, 47 live reviews):** it found every stated feature, 111 of 111, against 101 for the rules. It gave the right label for 95% of topics, against 97% for the rules. About $0.004 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
 

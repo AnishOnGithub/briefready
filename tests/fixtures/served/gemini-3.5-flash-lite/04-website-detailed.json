@@ -1,17 +1,31 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:44:37.130Z",
+  "at": "2026-12-26T13:02:08.912Z",
   "text": "Hello,\n\nWe're a dental clinic in Bristol and need a new 4-page website: Home, Treatments, About and Contact. It must be built on WordPress so our receptionist can edit opening hours.\n\nPatients should be able to book appointments through our existing Calendly account. We will supply all text and photos.\n\nWe already own the domain brightsmiles.co.uk and want the site live by 15 April 2027. Our budget is £4,500.\n\nThanks,\nDr Shah",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A 4-page website: Home, Treatments, About and Contact; A website for a dental clinic in Bristol; Patients can book appointments through Calendly account; Launch live by 15 April 2027; Budget is £4,500 (+3 more).",
+    "summary": "Website request. Confirmed so far: A website for a dental clinic in Bristol; Four pages: Home, Treatments, About and Contact; Patients can book appointments through an existing Calendly account; Launch by 15 April 2027; Budget is £4,500 (+4 more).",
     "items": [
+      {
+        "id": "p-2sn5xz1k7d9at",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a dental clinic in Bristol",
+        "quote": "a dental clinic in Bristol",
+        "span": {
+          "start": 14,
+          "end": 40
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
       {
         "id": "p-uk47m517euas7",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A 4-page website: Home, Treatments, About and Contact",
+        "text": "Four pages: Home, Treatments, About and Contact",
         "quote": "4-page website: Home, Treatments, About and Contact",
         "span": {
           "start": 56,
@@ -23,25 +37,10 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-1623s8c14khze",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "A website for a dental clinic in Bristol",
-        "quote": "dental clinic in Bristol",
-        "span": {
-          "start": 16,
-          "end": 40
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
-      },
-      {
         "id": "p-dn6ont1kyjypz",
         "category": "technical",
         "label": "confirmed",
-        "text": "Built on WordPress for receptionist to edit opening hours",
+        "text": "Built on WordPress so the receptionist can edit opening hours",
         "quote": "built on WordPress so our receptionist can edit opening hours",
         "span": {
           "start": 120,
@@ -53,10 +52,10 @@
         "checklistField": "cms"
       },
       {
-        "id": "p-jjn84vbxuhx",
+        "id": "p-12hezy710onob5",
         "category": "features",
         "label": "confirmed",
-        "text": "Patients can book appointments through Calendly account",
+        "text": "Patients can book appointments through an existing Calendly account",
         "quote": "book appointments through our existing Calendly account",
         "span": {
           "start": 211,
@@ -65,13 +64,13 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "integrations"
+        "checklistField": "features"
       },
       {
         "id": "p-3z45verqz0cw",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client will supply all text and photos",
+        "text": "Client supplies all text and photos",
         "quote": "We will supply all text and photos",
         "span": {
           "start": 268,
@@ -86,7 +85,7 @@
         "id": "p-16yn1kj109vpdd",
         "category": "technical",
         "label": "confirmed",
-        "text": "Already own the domain brightsmiles.co.uk",
+        "text": "Client already owns the domain brightsmiles.co.uk",
         "quote": "own the domain brightsmiles.co.uk",
         "span": {
           "start": 316,
@@ -101,7 +100,7 @@
         "id": "p-1im3twcdte7e6",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch live by 15 April 2027",
+        "text": "Launch by 15 April 2027",
         "quote": "live by 15 April 2027",
         "span": {
           "start": 368,
@@ -125,18 +124,14 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "budget",
-        "check": {
-          "kind": "loose_quote",
-          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
-        }
+        "checklistField": "budget"
       },
       {
         "id": "c-hosting_domain",
         "category": "technical",
         "label": "missing",
         "text": "Hosting provider",
-        "reason": "Where the website will be hosted is not stated",
+        "reason": "Where the site will be hosted is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "hosting_domain"
@@ -150,6 +145,29 @@
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
+      },
+      {
+        "id": "p-qncxo7j4igvd",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Tools it must connect to: Calendly",
+        "quote": "Calendly",
+        "span": {
+          "start": 250,
+          "end": 258
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -183,13 +201,21 @@
       {
         "id": "q1",
         "priority": 2,
-        "text": "Besides booking appointments, what else should the site do?",
+        "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
-          "p-jjn84vbxuhx"
+          "c-purpose"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "Besides booking appointments, what else should the site do?",
+        "resolves": [
+          "p-12hezy710onob5"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -197,15 +223,15 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
-        "text": "Which web hosting provider do you use or prefer for the WordPress site?",
+        "text": "Which hosting provider do you use or prefer for the WordPress site?",
         "resolves": [
           "c-hosting_domain"
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "How will you decide the website is finished and ready to launch?",
         "resolves": [
@@ -213,7 +239,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -221,7 +247,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -233,13 +259,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 2421
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 5295
     }
   },
   "usage": {
-    "inputTokens": 2575,
-    "outputTokens": 1060
+    "inputTokens": 2737,
+    "outputTokens": 1054
   }
 }

@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:16.583Z",
+  "at": "2026-12-26T13:03:46.430Z",
   "text": "Hi,\n\nWe are an interior design studio in Pune and need a 6 page website: home, about, services, projects, press and contact. We prefer WordPress because Neha from our office will update the projects page.\n\nWe already have the domain and hosting with GoDaddy. All content and photos will come from us. Please add an enquiry form and a WhatsApp button.\n\nOur budget is ₹1.5 lakh and we want to launch by 10 March 2027.\n\nRegards,\nStudio team",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for an interior design studio; Six pages: home, about, services, projects, press and contact; Enquiry form; WhatsApp button; Launch by 10 March 2027; Budget of ₹1.5 lakh (+3 more).",
+    "summary": "Website request. Confirmed so far: Website for an interior design studio; Six pages: home, about, services, projects, press and contact; Enquiry form; WhatsApp button; Launch by 10 March 2027; Budget is ₹1.5 lakh (+3 more).",
     "items": [
       {
-        "id": "p-131n1ng34iwyy",
+        "id": "p-j20w66n4oxb0",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for an interior design studio",
+        "text": "Website for an interior design studio",
         "quote": "interior design studio",
         "span": {
           "start": 15,
@@ -19,8 +19,7 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-1rcoxgw1n4no7u",
@@ -38,13 +37,13 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-s8rbvfryc0ll",
+        "id": "p-z2bs4bpjwfxt",
         "category": "technical",
         "label": "confirmed",
         "text": "Built on WordPress so Neha can update the projects page",
-        "quote": "prefer WordPress because Neha from our office will update the projects page",
+        "quote": "WordPress because Neha from our office will update the projects page",
         "span": {
-          "start": 128,
+          "start": 135,
           "end": 203
         },
         "quoteVerified": true,
@@ -53,13 +52,13 @@
         "checklistField": "cms"
       },
       {
-        "id": "p-1bfyktd79gqh3",
+        "id": "p-1rsq9pi139f5vk",
         "category": "technical",
         "label": "confirmed",
-        "text": "Domain and hosting with GoDaddy are already set up",
-        "quote": "already have the domain and hosting with GoDaddy",
+        "text": "Domain and hosting with GoDaddy",
+        "quote": "domain and hosting with GoDaddy",
         "span": {
-          "start": 209,
+          "start": 226,
           "end": 257
         },
         "quoteVerified": true,
@@ -71,7 +70,7 @@
         "id": "p-1btxgjxkywai3",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client supplies all content and photos",
+        "text": "All content and photos supplied by the client",
         "quote": "All content and photos will come from us",
         "span": {
           "start": 259,
@@ -83,13 +82,13 @@
         "checklistField": "content_owner"
       },
       {
-        "id": "p-14113dr6f6p5",
+        "id": "p-6fyylkxkmim2",
         "category": "features",
         "label": "confirmed",
         "text": "Enquiry form",
-        "quote": "an enquiry form",
+        "quote": "add an enquiry form",
         "span": {
-          "start": 312,
+          "start": 308,
           "end": 327
         },
         "quoteVerified": true,
@@ -113,13 +112,13 @@
         "checklistField": "features"
       },
       {
-        "id": "p-1urtlajozogvx",
+        "id": "p-1v44wuptsjwkb",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget of ₹1.5 lakh",
-        "quote": "budget is ₹1.5 lakh",
+        "text": "Budget is ₹1.5 lakh",
+        "quote": "Our budget is ₹1.5 lakh",
         "span": {
-          "start": 356,
+          "start": 352,
           "end": 375
         },
         "quoteVerified": true,
@@ -141,6 +140,16 @@
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the studio wants the website to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
       },
       {
         "id": "c-acceptance",
@@ -193,14 +202,22 @@
       {
         "id": "q1",
         "priority": 2,
-        "text": "Besides the enquiry form and the whatsApp button, what else should the site do?",
+        "text": "What is the main goal you want this website to achieve for your studio?",
         "resolves": [
-          "p-14113dr6f6p5",
-          "p-7tjnqa15wgns8"
+          "c-purpose"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "Besides adding an enquiry form and the whatsApp button, what else should the site do?",
+        "resolves": [
+          "p-6fyylkxkmim2",
+          "p-7tjnqa15wgns8"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -208,7 +225,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -216,15 +233,15 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
-        "text": "How will you decide the site is finished and ready to launch?",
+        "text": "How will you decide the website is finished and ready to launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -232,7 +249,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -246,11 +263,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 5807
+      "ms": 5301
     }
   },
   "usage": {
-    "inputTokens": 2572,
-    "outputTokens": 995
+    "inputTokens": 2734,
+    "outputTokens": 1121
   }
 }

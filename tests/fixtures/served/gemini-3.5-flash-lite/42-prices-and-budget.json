@@ -1,35 +1,34 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:24.129Z",
+  "at": "2026-12-26T13:06:57.864Z",
   "text": "I make wedding cakes that sell for ₹8,000 to ₹25,000. Last year's turnover was 18 lakh. I want a simple website with a photo gallery, a price list and a form to request a tasting. For the website I can spend ₹60,000. I'll write the text and I have good photos.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a wedding cake maker; Photo gallery; Price list; Budget ₹60,000 (+2 more).",
+    "summary": "Website request. Confirmed so far: A website for wedding cakes; Photo gallery; Price list; Budget of ₹60,000 (+2 more).",
     "items": [
       {
-        "id": "p-1mrbyyk1o21fm6",
+        "id": "p-khzwlswjdamy",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for a wedding cake maker",
-        "quote": "website with a photo",
+        "text": "A website for wedding cakes",
+        "quote": "website with a photo gallery",
         "span": {
           "start": 104,
-          "end": 124
+          "end": 132
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "p-19iadze4dt0vo",
+        "id": "p-13l31i58fzk5b",
         "category": "features",
         "label": "confirmed",
         "text": "Photo gallery",
-        "quote": "a photo gallery",
+        "quote": "photo gallery",
         "span": {
-          "start": 117,
+          "start": 119,
           "end": 132
         },
         "quoteVerified": true,
@@ -71,7 +70,7 @@
         "id": "p-s3xbkw1eem0oa",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget ₹60,000",
+        "text": "Budget of ₹60,000",
         "quote": "spend ₹60,000",
         "span": {
           "start": 202,
@@ -86,7 +85,7 @@
         "id": "p-s30kiikw4628",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client writes the text and supplies good photos",
+        "text": "Client writes the text and provides good photos",
         "quote": "I'll write the text and I have good photos",
         "span": {
           "start": 217,
@@ -98,13 +97,13 @@
         "checklistField": "content_owner"
       },
       {
-        "id": "p-1q3xkfq1k6utis",
+        "id": "p-11n6cjv1jy6ap",
         "category": "constraints",
         "label": "unclear",
         "text": "Look and feel: simple",
-        "quote": "a simple website",
+        "quote": "simple website",
         "span": {
-          "start": 95,
+          "start": 97,
           "end": 111
         },
         "reason": "'simple' has no measurable test",
@@ -114,14 +113,14 @@
         "checklistField": "brand_refs"
       },
       {
-        "id": "c-deadline",
-        "category": "timeline",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Deadline",
-        "reason": "No launch date or deadline is stated",
+        "text": "Main goal",
+        "reason": "What the client wants the website to achieve is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "deadline"
+        "checklistField": "purpose"
       },
       {
         "id": "c-pages",
@@ -134,14 +133,14 @@
         "checklistField": "pages"
       },
       {
-        "id": "c-hosting_domain",
-        "category": "technical",
+        "id": "c-deadline",
+        "category": "timeline",
         "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain is not stated",
+        "text": "Deadline",
+        "reason": "No launch date or timeframe given",
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting_domain"
+        "checklistField": "deadline"
       },
       {
         "id": "c-cms",
@@ -151,6 +150,15 @@
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -209,35 +217,36 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "Besides the photo gallery, the price list and the form to request a tasting, what else should the site do?",
+        "text": "What is the main goal you want this website to achieve?",
         "resolves": [
-          "p-19iadze4dt0vo",
-          "p-1l064yfmz0uc1",
-          "p-17fweu11v2ewlr"
+          "c-purpose"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting arranged?",
+        "text": "Besides the photo gallery, the price list and the form to request a tasting, what else should the site do?",
         "resolves": [
-          "c-hosting_domain"
+          "p-13l31i58fzk5b",
+          "p-1l064yfmz0uc1",
+          "p-17fweu11v2ewlr"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Will your team need to update the site yourselves after launch?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-cms"
+          "c-integrations"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
-          "c-integrations"
+          "c-cms",
+          "c-hosting_domain"
         ]
       },
       {
@@ -251,9 +260,9 @@
       {
         "id": "q8",
         "priority": 2,
-        "text": "Could you share examples of website designs you like for your photo gallery and price list?",
+        "text": "Could you share a couple of website designs that you like?",
         "resolves": [
-          "p-1q3xkfq1k6utis"
+          "p-11n6cjv1jy6ap"
         ]
       }
     ],
@@ -272,11 +281,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2330
+      "ms": 2888
     }
   },
   "usage": {
-    "inputTokens": 2554,
-    "outputTokens": 1083
+    "inputTokens": 2716,
+    "outputTokens": 1068
   }
 }

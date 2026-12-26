@@ -1,26 +1,25 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:48:46.622Z",
+  "at": "2026-12-26T13:06:20.357Z",
   "text": "My boss said \"money is no object\" and then \"keep it cheap\", so I honestly don't know the budget. We need a booking portal for our four meeting rooms. Staff pick a room, book a slot and invite colleagues. He also said \"yesterday would be ideal\" for the deadline, which is not helpful. It has to work with Outlook calendars.",
   "result": {
     "projectType": "web_app",
     "summary": "Web app request. Confirmed so far: A booking portal for four meeting rooms; Staff pick a room; Staff book a slot (+2 more).",
     "items": [
       {
-        "id": "p-ghkqyz95qugp",
+        "id": "p-11uxbgm18tztqk",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A booking portal for four meeting rooms",
-        "quote": "booking portal for our four meeting rooms",
+        "quote": "a booking portal for our four meeting rooms",
         "span": {
-          "start": 107,
+          "start": 105,
           "end": 148
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-av4hsy1wru03s",
@@ -86,13 +85,13 @@
         "id": "p-jx6n458hcp7n",
         "category": "budget",
         "label": "unclear",
-        "text": "Budget contradictions: money is no object versus keep it cheap",
+        "text": "Budget is contradictory: money is no object versus keep it cheap",
         "quote": "money is no object",
         "span": {
           "start": 14,
           "end": 32
         },
-        "reason": "'money is no object' gives no figure",
+        "reason": "Conflicting statements provide no clear budget figure",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -102,34 +101,34 @@
         "id": "p-s2bk771k1xd45",
         "category": "timeline",
         "label": "unclear",
-        "text": "Wanted yesterday",
+        "text": "Deadline is yesterday would be ideal",
         "quote": "yesterday would be ideal",
         "span": {
           "start": 218,
           "end": 242
         },
-        "reason": "'yesterday would be ideal' is not a real date",
+        "reason": "'yesterday' is a joke and has no date",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
       },
       {
-        "id": "c-hosting",
-        "category": "technical",
+        "id": "c-accounts",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Hosting and environments",
-        "reason": "Where the portal will be hosted is not stated",
+        "text": "Login and authentication",
+        "reason": "How staff log in to the portal is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting"
+        "checklistField": "accounts"
       },
       {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
         "text": "Acceptance criteria",
-        "reason": "How the project will be signed off is not stated",
+        "reason": "How the portal will be signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
@@ -147,7 +146,11 @@
         "reason": "Not settled in the text: confirm it",
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "users_roles"
+        "checklistField": "users_roles",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “Staff” in the text."
+        }
       },
       {
         "id": "p-o0yshqdl3e40",
@@ -166,13 +169,13 @@
         "vague": true
       },
       {
-        "id": "c-accounts",
-        "category": "features",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Login and authentication",
-        "reason": "How people sign in is not stated",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
         "source": "checklist",
-        "checklistField": "accounts"
+        "checklistField": "purpose"
       },
       {
         "id": "c-data",
@@ -193,6 +196,15 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where it runs and who pays for hosting is not stated",
+        "source": "checklist",
+        "checklistField": "hosting"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -206,17 +218,17 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Who will use the system, and do different people need different access?",
+        "text": "How should people log in, for example email and password, or Google?",
         "resolves": [
-          "p-1apfwxacuicx4"
+          "c-accounts"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "How should people log in, for example email and password, or Google?",
+        "text": "Who will use the system, and do different people need different access?",
         "resolves": [
-          "c-accounts"
+          "p-1apfwxacuicx4"
         ]
       },
       {
@@ -239,6 +251,15 @@
       {
         "id": "q5",
         "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
         "text": "Besides picking a room, booking a slot and inviting colleagues, what else should the app do?",
         "resolves": [
           "p-av4hsy1wru03s",
@@ -247,7 +268,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -255,20 +276,12 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Is there existing data to move across, and do you have a preferred place to host it?",
         "resolves": [
           "c-data",
           "c-hosting"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -295,11 +308,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 2325
+      "ms": 2339
     }
   },
   "usage": {
-    "inputTokens": 2732,
-    "outputTokens": 1048
+    "inputTokens": 2894,
+    "outputTokens": 632
   }
 }

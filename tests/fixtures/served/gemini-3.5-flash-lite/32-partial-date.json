@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:48:09.113Z",
+  "at": "2026-12-26T13:05:42.847Z",
   "text": "We're a two-person architecture practice and want a portfolio site with a project gallery and a short contact form. Launch before March 15. We can go to 80k max. Squarespace is fine if that keeps it simple to edit.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A portfolio site for a two-person architecture practice; Project gallery; Short contact form; Launch before March 15; Budget up to 80k max (+1 more).",
+    "summary": "Website request. Confirmed so far: A portfolio website for a two-person architecture practice; Project gallery; Short contact form; Launch before March 15; Budget up to 80k max (+1 more).",
     "items": [
       {
-        "id": "p-1oz7thusropk4",
+        "id": "p-11fowsouwf72q",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A portfolio site for a two-person architecture practice",
+        "text": "A portfolio website for a two-person architecture practice",
         "quote": "a portfolio site",
         "span": {
           "start": 50,
@@ -19,8 +19,7 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-1ox05sb1l8k0ct",
@@ -106,11 +105,26 @@
         }
       },
       {
+        "id": "p-bgcm129ewgoc",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Keep editing simple",
+        "quote": "keeps it simple to edit",
+        "span": {
+          "start": 190,
+          "end": 213
+        },
+        "reason": "'simple' is a subjective preference, not a measurable spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
         "text": "Page list and page count",
-        "reason": "Which pages besides the portfolio are needed is not stated",
+        "reason": "Which pages are needed beyond the gallery is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
@@ -120,25 +134,29 @@
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Content owner",
-        "reason": "Who will supply text and images is not stated",
+        "reason": "Who will supply the text and project photos is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
       },
       {
-        "id": "p-1lz8nrnpducmp",
-        "category": "acceptance",
-        "label": "unclear",
-        "text": "Quality described as \"simple\"",
-        "quote": "simple",
-        "span": {
-          "start": 199,
-          "end": 205
-        },
-        "reason": "'simple' has no measurable test",
-        "quoteVerified": true,
-        "source": "rules",
-        "vague": true
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who sets up the hosting and domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -148,15 +166,6 @@
         "reason": "No logo, brand guide or examples of the wanted look are given",
         "source": "checklist",
         "checklistField": "brand_refs"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain name is not stated",
-        "source": "checklist",
-        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -199,13 +208,21 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Besides the portfolio and contact form, what other pages do you need?",
+        "text": "Besides a project gallery and a contact form, what other pages do you need?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "What is the main thing this project should achieve for your business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Besides the project gallery and the short contact form, what else should the site do?",
         "resolves": [
@@ -214,15 +231,15 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
-        "text": "Will you supply all the text and project photos, or do you need help with content?",
+        "text": "Will you provide all the project photos and text, or do you need help with content?",
         "resolves": [
           "c-content_owner"
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -230,27 +247,19 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "text": "Do you already have a domain name and a Squarespace account set up?",
         "resolves": [
           "c-hosting_domain"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
           "c-integrations"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "When you say “simple”, what would you check before signing off?",
-        "resolves": [
-          "p-1lz8nrnpducmp"
         ]
       },
       {
@@ -277,11 +286,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 1938
+      "ms": 6128
     }
   },
   "usage": {
-    "inputTokens": 2527,
-    "outputTokens": 823
+    "inputTokens": 2689,
+    "outputTokens": 1050
   }
 }

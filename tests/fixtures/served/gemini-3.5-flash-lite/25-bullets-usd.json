@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:47:16.597Z",
+  "at": "2026-12-26T13:04:49.388Z",
   "text": "App brief: meal planner\n\n- iOS first, Android later\n- users create a profile and log in with Apple\n- save recipes\n- build a weekly shopping list\n- share a list with family\n- push reminders at dinner time\n- subscription payments through the App Store\n- design: we have Figma files ready\n\nBudget: $30,000 - $35,000\nDeadline: May 14, 2027",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: Meal planner mobile app; Users create a profile and log in with Apple; Save recipes; Deadline May 14, 2027; Budget $30,000 - $35,000 (+6 more).",
+    "summary": "Mobile app request. Confirmed so far: Meal planner mobile app; iOS first, Android later; Users create a profile and log in with Apple; Save recipes; Deadline May 14, 2027; Budget $30,000 - $35,000 (+5 more).",
     "items": [
       {
-        "id": "p-qgrp0q7ijo8s",
+        "id": "p-fcc3kg14xi0h6",
         "category": "deliverables",
         "label": "confirmed",
         "text": "Meal planner mobile app",
@@ -19,12 +19,11 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-1kljrfu13jkcl0",
-        "category": "technical",
+        "category": "deliverables",
         "label": "confirmed",
         "text": "iOS first, Android later",
         "quote": "iOS first, Android later",
@@ -128,13 +127,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-llaj4m1657wh8",
+        "id": "p-1jpkrgiy2xdew",
         "category": "constraints",
         "label": "confirmed",
-        "text": "Design: Figma files ready",
-        "quote": "design: we have Figma files ready",
+        "text": "Figma files ready for design",
+        "quote": "we have Figma files ready",
         "span": {
-          "start": 252,
+          "start": 260,
           "end": 285
         },
         "quoteVerified": true,
@@ -173,32 +172,33 @@
         "checklistField": "deadline"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the app aims to achieve for users or the business is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-admin",
         "category": "technical",
         "label": "missing",
-        "text": "Admin system",
-        "reason": "Who updates content or manages the app is not stated",
+        "text": "Admin tool",
+        "reason": "Who updates content or manages users is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "admin"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the app will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
-      },
-      {
         "id": "c-integrations",
         "category": "technical",
         "label": "missing",
-        "text": "Integrations with other tools",
-        "reason": "Which existing tools or services it must connect to is not stated",
-        "source": "checklist",
+        "text": "Integrations",
+        "reason": "Any third party tools or APIs needed are not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "integrations"
       },
       {
@@ -206,17 +206,29 @@
         "category": "technical",
         "label": "missing",
         "text": "App store accounts and publishing",
-        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
-        "source": "checklist",
+        "reason": "Who owns and handles developer accounts is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the app will be tested and signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
       },
       {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
-        "text": "Maintenance and support after launch",
-        "reason": "Who looks after it after launch is not stated",
-        "source": "checklist",
+        "text": "Maintenance and support",
+        "reason": "Post launch support is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "maintenance"
       }
     ],
@@ -224,20 +236,15 @@
       {
         "id": "q1",
         "priority": 2,
-        "text": "Besides the features you listed, what else should the app do?",
+        "text": "What is the main goal you want this meal planner app to achieve?",
         "resolves": [
-          "p-1v6ikm41kbjqf2",
-          "p-y1q5c55pp4n7",
-          "p-1wxnw7p1vc3g4n",
-          "p-15nv02f17tjyet",
-          "p-vzjju01g5353y",
-          "p-xx316dpjq91j"
+          "c-purpose"
         ]
       },
       {
         "id": "q2",
         "priority": 2,
-        "text": "Who on your team will update the app's content, and how often?",
+        "text": "Will you need an admin panel to manage content and users?",
         "resolves": [
           "c-admin"
         ]
@@ -245,7 +252,7 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Besides saving recipes and sharing lists, do you need any external tool integrations?",
         "resolves": [
           "c-integrations"
         ]
@@ -253,7 +260,7 @@
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "text": "Do you already have Apple Developer accounts set up for publishing?",
         "resolves": [
           "c-store_accounts"
         ]
@@ -261,7 +268,7 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "How will you decide the app is finished and ready to launch?",
+        "text": "How will you test and decide the app is ready for launch?",
         "resolves": [
           "c-acceptance"
         ]
@@ -269,7 +276,7 @@
       {
         "id": "q6",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "Will you need ongoing maintenance and support after the app launches?",
         "resolves": [
           "c-maintenance"
         ]
@@ -281,11 +288,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 11,
       "totalQuotes": 11,
-      "ms": 2590
+      "ms": 2444
     }
   },
   "usage": {
-    "inputTokens": 2555,
-    "outputTokens": 1293
+    "inputTokens": 2717,
+    "outputTokens": 1042
   }
 }

@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:39.090Z",
+  "at": "2026-12-26T13:04:08.933Z",
   "text": "Hello team, we run three grocery stores in Hyderabad and want a delivery app. Customers should be able to search for items, order groceries and pay by UPI. The rider needs to see the address on a map. Android only for now.\n\nWe can spend 2–3 lakh. It has to be ready before Eid because that is our busiest time. Login should be with mobile number and OTP.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: A delivery app for three grocery stores; Android only platform; Customers can search for items; Customers can order groceries; Budget of 2-3 lakh (+3 more).",
+    "summary": "Mobile app request. Confirmed so far: A delivery app for three grocery stores in Hyderabad; Android only for now; Customers can search for items; Customers can order groceries; Budget of 2 to 3 lakh (+3 more).",
     "items": [
       {
-        "id": "p-1lc2ly41dk0hea",
+        "id": "p-11x0d0u1mgwkkc",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A delivery app for three grocery stores",
+        "text": "A delivery app for three grocery stores in Hyderabad",
         "quote": "want a delivery app",
         "span": {
           "start": 57,
@@ -19,8 +19,7 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-cs7rzow0nth6",
@@ -68,13 +67,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-ot78wv1qu3zwx",
+        "id": "p-vtrpczg4oakt",
         "category": "features",
         "label": "confirmed",
-        "text": "Rider needs to see the address on a map",
-        "quote": "see the address on a map",
+        "text": "The rider needs to see the address on a map",
+        "quote": "rider needs to see the address on a map",
         "span": {
-          "start": 175,
+          "start": 160,
           "end": 199
         },
         "quoteVerified": true,
@@ -86,7 +85,7 @@
         "id": "p-1morwe61grujoo",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Android only platform",
+        "text": "Android only for now",
         "quote": "Android only for now",
         "span": {
           "start": 201,
@@ -101,7 +100,7 @@
         "id": "p-rvfdfxh9zrmb",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget of 2-3 lakh",
+        "text": "Budget of 2 to 3 lakh",
         "quote": "spend 2–3 lakh",
         "span": {
           "start": 231,
@@ -144,11 +143,21 @@
         "checklistField": "accounts"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the stores want the app to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-admin",
         "category": "technical",
         "label": "missing",
         "text": "Admin and content management",
-        "reason": "Who updates the store products and inventory is not stated",
+        "reason": "Who updates items, prices and manages orders is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "admin"
@@ -204,7 +213,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which exact calendar date does Eid fall on this year?",
+        "text": "What exact calendar date is Eid, and is that deadline firm?",
         "resolves": [
           "p-lguh8wtbcmia"
         ]
@@ -212,21 +221,29 @@
       {
         "id": "q2",
         "priority": 2,
+        "text": "What is the main business goal you want this app to achieve?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
           "c-brand_refs"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
-        "text": "Who will manage the store products, inventory, and orders in the app?",
+        "text": "Who will manage the store inventory, update item prices, and view incoming orders?",
         "resolves": [
           "c-admin"
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -234,7 +251,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
@@ -242,7 +259,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "How will you decide the app is finished and ready to launch?",
         "resolves": [
@@ -250,7 +267,7 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -264,11 +281,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 2337
+      "ms": 10376
     }
   },
   "usage": {
-    "inputTokens": 2540,
-    "outputTokens": 1132
+    "inputTokens": 2702,
+    "outputTokens": 1266
   }
 }

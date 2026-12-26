@@ -1,17 +1,31 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:54.093Z",
+  "at": "2026-12-26T13:04:26.884Z",
   "text": "Hi! Starting a small clothing label called Neel and need a logo, hang tags and Instagram templates. Our buyers are women aged 25 to 40 in big cities. I love the look of Fabindia and Good Earth. Budget under 1L. Need it in 3 weeks. We need the source files too, full ownership please.",
   "result": {
     "projectType": "design_branding",
-    "summary": "Design / branding request. Confirmed so far: Logo for a clothing label; Hang tags; Budget under 1L (+4 more).",
+    "summary": "Design / branding request. Confirmed so far: Branding deliverables for a clothing label called Neel; A logo (+5 more).",
     "items": [
+      {
+        "id": "p-4dntfb1wj81tp",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Branding deliverables for a clothing label called Neel",
+        "quote": "clothing label called Neel",
+        "span": {
+          "start": 21,
+          "end": 47
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
       {
         "id": "p-hp10j1ufcqxp",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Logo for a clothing label",
+        "text": "A logo",
         "quote": "need a logo",
         "span": {
           "start": 52,
@@ -54,7 +68,7 @@
       },
       {
         "id": "p-1wwrhjd1brjycj",
-        "category": "constraints",
+        "category": "deliverables",
         "label": "confirmed",
         "text": "Target audience: women aged 25 to 40 in big cities",
         "quote": "women aged 25 to 40 in big cities",
@@ -85,23 +99,28 @@
       {
         "id": "p-6t9q9d150gx1z",
         "category": "budget",
-        "label": "confirmed",
+        "label": "unclear",
         "text": "Budget under 1L",
         "quote": "Budget under 1L",
         "span": {
           "start": 194,
           "end": 209
         },
+        "reason": "'1L' is informal and an upper bound rather than a fixed sum",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "budget"
+        "checklistField": "budget",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “under 1L” as a clear answer."
+        }
       },
       {
         "id": "p-1m7c12z19238i5",
         "category": "timeline",
         "label": "unclear",
-        "text": "Deadline in 3 weeks",
+        "text": "Needed in 3 weeks",
         "quote": "in 3 weeks",
         "span": {
           "start": 219,
@@ -117,7 +136,7 @@
         "id": "p-g1rdfl1enz4sn",
         "category": "technical",
         "label": "confirmed",
-        "text": "Source files and full ownership",
+        "text": "Source files included with full ownership",
         "quote": "source files too, full ownership please",
         "span": {
           "start": 243,
@@ -133,17 +152,17 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Concepts and revision rounds",
-        "reason": "Number of initial design concepts and revision rounds is not stated",
+        "reason": "Number of initial concepts and revision rounds is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "concepts_revisions"
       },
       {
         "id": "c-formats_usage",
-        "category": "technical",
+        "category": "deliverables",
         "label": "missing",
-        "text": "File formats and where the designs will be used",
-        "reason": "Specific export formats and usage contexts are not fully stated",
+        "text": "File formats and where designs will be used",
+        "reason": "Specific file formats and usage contexts are not fully detailed",
         "source": "model",
         "origin": "request",
         "checklistField": "formats_usage"
@@ -163,7 +182,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "How many initial design concepts and revision rounds would you like included?",
+        "text": "How many initial concept options and revision rounds do you need?",
         "resolves": [
           "c-concepts_revisions"
         ]
@@ -171,23 +190,31 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "What exact calendar date do you need the final designs delivered by?",
+        "text": "What exact calendar date do you need all designs completed by?",
         "resolves": [
           "p-1m7c12z19238i5"
         ]
       },
       {
         "id": "q3",
-        "priority": 2,
-        "text": "What specific file formats do you need for print and digital use?",
+        "priority": 1,
+        "text": "Could you clarify the exact budget amount in numbers?",
         "resolves": [
-          "c-formats_usage"
+          "p-6t9q9d150gx1z"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "How will you decide when the designs are finalized and approved?",
+        "text": "Which specific file formats do you need for print and digital use?",
+        "resolves": [
+          "c-formats_usage"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide when the logo, hang tags and templates are finished?",
         "resolves": [
           "c-acceptance"
         ]
@@ -197,13 +224,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 2248
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 5511
     }
   },
   "usage": {
-    "inputTokens": 2503,
-    "outputTokens": 1189
+    "inputTokens": 2665,
+    "outputTokens": 1338
   }
 }

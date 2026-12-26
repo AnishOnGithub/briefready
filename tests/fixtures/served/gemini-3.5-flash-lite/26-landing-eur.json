@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:47:24.099Z",
+  "at": "2026-12-26T13:04:56.890Z",
   "text": "Hallo! We sell reusable coffee cups and need one landing page for our Black Friday campaign. It should have a countdown timer, a newsletter signup and a buy button that goes to our existing Shopify store. We send the texts and the product photos. Budget is max. €1.200. Can you also look after it until the campaign is over?",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A landing page for a Black Friday campaign; Campaign maintenance until the campaign is over; Countdown timer; Newsletter signup; Budget is max. €1.200 (+5 more).",
+    "summary": "Website request. Confirmed so far: One landing page for a Black Friday campaign; Countdown timer; Newsletter signup; Budget is max. €1.200 (+5 more).",
     "items": [
       {
-        "id": "p-uul7dz16nbc0l",
+        "id": "p-1k0gwbxs4et7r",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A landing page for a Black Friday campaign",
+        "text": "One landing page for a Black Friday campaign",
         "quote": "one landing page for our Black Friday campaign",
         "span": {
           "start": 45,
@@ -20,7 +20,7 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "purpose"
+        "checklistField": "pages"
       },
       {
         "id": "p-vrsdh21hyfetw",
@@ -56,7 +56,7 @@
         "id": "p-rx41eureijeg",
         "category": "features",
         "label": "confirmed",
-        "text": "Buy button that goes to an existing Shopify store",
+        "text": "Buy button linking to existing Shopify store",
         "quote": "a buy button that goes to our existing Shopify store",
         "span": {
           "start": 151,
@@ -71,7 +71,7 @@
         "id": "p-1oweu5c1pfhcj2",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client sends the texts and the product photos",
+        "text": "Client sends the texts and product photos",
         "quote": "We send the texts and the product photos",
         "span": {
           "start": 205,
@@ -99,9 +99,9 @@
       },
       {
         "id": "p-v4qyykgu7lom",
-        "category": "deliverables",
+        "category": "technical",
         "label": "confirmed",
-        "text": "Campaign maintenance until the campaign is over",
+        "text": "Maintenance until the campaign is over",
         "quote": "look after it until the campaign is over",
         "span": {
           "start": 283,
@@ -116,8 +116,8 @@
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
-        "text": "Launch deadline",
-        "reason": "The exact launch date for Black Friday is not stated",
+        "text": "Deadline",
+        "reason": "The exact date for launch is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline",
@@ -145,24 +145,6 @@
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
-      },
-      {
-        "id": "p-1s55wxw1uo8i42",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "One landing page",
-        "quote": "one landing page",
-        "span": {
-          "start": 45,
-          "end": 61
-        },
-        "quoteVerified": true,
-        "source": "rules",
-        "checklistField": "pages",
-        "check": {
-          "kind": "missed",
-          "why": "The AI marked this Missing, but the rules found “one landing page” in the text."
-        }
       },
       {
         "id": "p-1lqmw5pfb1nzf",
@@ -193,6 +175,15 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-brand_refs",
         "category": "content_responsibilities",
         "label": "missing",
@@ -215,13 +206,21 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "What exact date do you need the landing page launched by for Black Friday?",
+        "text": "What exact date does the landing page need to be live by?",
         "resolves": [
           "c-deadline"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "What is the main thing this project should achieve for your business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Besides the countdown timer, the newsletter signup and buying button, what else should the site do?",
         "resolves": [
@@ -231,7 +230,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -239,7 +238,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Where should the landing page be hosted, and do you have a domain ready?",
         "resolves": [
@@ -247,15 +246,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide the landing page is finished and ready to launch?",
+        "text": "How will you decide the page is finished and ready for launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -267,13 +266,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 1924
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 5460
     }
   },
   "usage": {
-    "inputTokens": 2536,
-    "outputTokens": 669
+    "inputTokens": 2698,
+    "outputTokens": 1047
   }
 }

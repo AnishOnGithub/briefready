@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:31.587Z",
+  "at": "2026-12-26T13:04:01.433Z",
   "text": "website for cafe, 50k, asap",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a cafe; Budget is 50k.",
+    "summary": "Website request. Confirmed so far: Website for a cafe; Budget of 50k.",
     "items": [
       {
-        "id": "p-73titj11ruykx",
+        "id": "p-1xw15p11c24ydj",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for a cafe",
+        "text": "Website for a cafe",
         "quote": "website for cafe",
         "span": {
           "start": 0,
@@ -19,14 +19,13 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-6ssg9r1w76s9t",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget is 50k",
+        "text": "Budget of 50k",
         "quote": "50k",
         "span": {
           "start": 18,
@@ -68,10 +67,20 @@
         "category": "features",
         "label": "missing",
         "text": "Key features",
-        "reason": "What features the website should have is not stated",
+        "reason": "Key features such as online menu or booking are not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "features"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the cafe wants the website to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
       },
       {
         "id": "c-content_owner",
@@ -150,7 +159,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the website?",
+        "text": "Which pages do you need for the cafe website?",
         "resolves": [
           "c-pages"
         ]
@@ -158,7 +167,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Besides being a website for a cafe, what features should it include?",
+        "text": "Besides the website for a cafe, what features should it include, such as an online menu or contact form?",
         "resolves": [
           "c-features"
         ]
@@ -174,6 +183,14 @@
       {
         "id": "q4",
         "priority": 2,
+        "text": "What is the main goal you want this website to achieve for your cafe?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
           "c-content_owner",
@@ -181,27 +198,20 @@
         ]
       },
       {
-        "id": "q5",
-        "priority": 2,
-        "text": "Will your team need to update the site yourselves after launch?",
-        "resolves": [
-          "c-cms"
-        ]
-      },
-      {
         "id": "q6",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-hosting_domain"
+          "c-integrations"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
-          "c-integrations"
+          "c-cms",
+          "c-hosting_domain"
         ]
       },
       {
@@ -228,11 +238,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 3,
       "totalQuotes": 3,
-      "ms": 3798
+      "ms": 6836
     }
   },
   "usage": {
-    "inputTokens": 2485,
-    "outputTokens": 600
+    "inputTokens": 2647,
+    "outputTokens": 742
   }
 }

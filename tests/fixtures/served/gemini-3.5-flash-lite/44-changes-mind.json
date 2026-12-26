@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:39.132Z",
+  "at": "2026-12-26T13:07:12.868Z",
   "text": "We need a 5 page website for our plumbing business. Actually make that 7 pages, one for each area we cover plus home and contact. Customers must be able to request a callback. Budget 1,200 pounds. By Easter ideally.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: Seven pages: home, contact, and one for each of the five areas covered; Website for a plumbing business; Customers must be able to request a callback; Budget 1,200 pounds.",
+    "summary": "Website request. Confirmed so far: Seven pages: home, contact, and one for each area covered; A website for a plumbing business; Customers must be able to request a callback; Budget 1,200 pounds.",
     "items": [
       {
-        "id": "p-16nu6vi16tmmi4",
+        "id": "p-1yc8dmd66wpl3",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Seven pages: home, contact, and one for each of the five areas covered",
-        "quote": "make that 7 pages, one for each area we cover plus home and contact",
+        "text": "Seven pages: home, contact, and one for each area covered",
+        "quote": "7 pages, one for each area we cover plus home and contact",
         "span": {
-          "start": 61,
+          "start": 71,
           "end": 128
         },
         "quoteVerified": true,
@@ -23,28 +23,27 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-2o4cc71l1qe1t",
+        "id": "p-xf5u5c13461a6",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Website for a plumbing business",
-        "quote": "for our plumbing business",
+        "text": "A website for a plumbing business",
+        "quote": "website for our plumbing business",
         "span": {
-          "start": 25,
+          "start": 17,
           "end": 50
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "p-dm9ebg13b4jhe",
+        "id": "p-1xd96p615dr7do",
         "category": "features",
         "label": "confirmed",
         "text": "Customers must be able to request a callback",
-        "quote": "request a callback",
+        "quote": "Customers must be able to request a callback",
         "span": {
-          "start": 156,
+          "start": 130,
           "end": 174
         },
         "quoteVerified": true,
@@ -71,7 +70,7 @@
         "id": "p-bovalruvod8d",
         "category": "timeline",
         "label": "unclear",
-        "text": "Launch by Easter",
+        "text": "Deadline by Easter ideally",
         "quote": "By Easter ideally",
         "span": {
           "start": 197,
@@ -104,6 +103,35 @@
         "checklistField": "hosting_domain"
       },
       {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS or editing needs",
+        "reason": "Whether the client needs to edit the site themselves is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-brand_refs",
         "category": "content_responsibilities",
         "label": "missing",
@@ -111,15 +139,6 @@
         "reason": "No logo, brand guide or examples of the wanted look are given",
         "source": "checklist",
         "checklistField": "brand_refs"
-      },
-      {
-        "id": "c-cms",
-        "category": "technical",
-        "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
-        "source": "checklist",
-        "checklistField": "cms"
       },
       {
         "id": "c-integrations",
@@ -140,15 +159,6 @@
         "checklistField": "seo"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria / definition of done",
-        "reason": "Nothing says how the work will be checked and signed off",
-        "source": "checklist",
-        "checklistField": "acceptance"
-      },
-      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -162,7 +172,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Do you need the site live by a specific date for Easter, and is that firm?",
+        "text": "What exact calendar date do you mean by “By Easter ideally”?",
         "resolves": [
           "p-bovalruvod8d"
         ]
@@ -170,31 +180,32 @@
       {
         "id": "q2",
         "priority": 2,
-        "text": "Besides requesting a callback, what else should the site do?",
+        "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
-          "p-dm9ebg13b4jhe"
+          "c-purpose"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "Will you supply all the text and photos, or do you need help with content?",
+        "text": "Besides requesting a callback, what else should the site do?",
         "resolves": [
-          "c-content_owner"
+          "p-1xd96p615dr7do"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
+          "c-content_owner",
           "c-brand_refs"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Do you already have hosting and a domain name set up?",
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
         "resolves": [
           "c-hosting_domain"
         ]
@@ -239,11 +250,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 5,
       "totalQuotes": 5,
-      "ms": 1929
+      "ms": 2320
     }
   },
   "usage": {
-    "inputTokens": 2532,
-    "outputTokens": 828
+    "inputTokens": 2694,
+    "outputTokens": 1092
   }
 }

@@ -1,32 +1,31 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:01.624Z",
+  "at": "2026-12-26T13:06:35.360Z",
   "text": "नमस्ते, हमें अपने कोचिंग सेंटर के लिए एक वेबसाइट चाहिए। Website में courses की जानकारी, contact form और online admission form होना चाहिए। Budget ₹75,000 है और हमें यह 5 April 2027 तक चाहिए। धन्यवाद",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a coaching centre; Courses information on the website; Contact form; Deadline 5 April 2027; Budget ₹75,000 (+1 more).",
+    "summary": "Website request. Confirmed so far: A website for a coaching center; Course information section; Contact form; Deadline of 5 April 2027; Budget ₹75,000 (+1 more).",
     "items": [
       {
-        "id": "p-1yj7t9cj5jpwa",
+        "id": "p-f9fcdziat24p",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for a coaching centre",
-        "quote": "अपने कोचिंग सेंटर के लिए एक वेबसाइट",
+        "text": "A website for a coaching center",
+        "quote": "अपने कोचिंग सेंटर के लिए एक वेबसाइट चाहिए",
         "span": {
           "start": 13,
-          "end": 48
+          "end": 54
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-1uk5omzdb1wgl",
         "category": "features",
         "label": "confirmed",
-        "text": "Courses information on the website",
+        "text": "Course information section",
         "quote": "courses की जानकारी",
         "span": {
           "start": 68,
@@ -83,14 +82,14 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-j7qrjv1wd3fj9",
+        "id": "p-1jyxpqa17hhd3o",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Deadline 5 April 2027",
-        "quote": "5 April 2027 तक",
+        "text": "Deadline of 5 April 2027",
+        "quote": "5 April 2027 तक चाहिए",
         "span": {
           "start": 167,
-          "end": 182
+          "end": 188
         },
         "quoteVerified": true,
         "source": "model",
@@ -111,11 +110,50 @@
         "id": "c-content_owner",
         "category": "content_responsibilities",
         "label": "missing",
-        "text": "Content ownership",
+        "text": "Content owner",
         "reason": "Who will supply text and images is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS or editing needs",
+        "reason": "Whether the client needs to edit the site themselves is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -125,24 +163,6 @@
         "reason": "No logo, brand guide or examples of the wanted look are given",
         "source": "checklist",
         "checklistField": "brand_refs"
-      },
-      {
-        "id": "c-cms",
-        "category": "technical",
-        "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
-        "source": "checklist",
-        "checklistField": "cms"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain name is not stated",
-        "source": "checklist",
-        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -163,15 +183,6 @@
         "checklistField": "seo"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria / definition of done",
-        "reason": "Nothing says how the work will be checked and signed off",
-        "source": "checklist",
-        "checklistField": "acceptance"
-      },
-      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -185,13 +196,21 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Besides courses information, contact form, and online admission form, what other pages or features do you need?",
+        "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "What is the main thing this project should achieve for your business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Besides the courses की जानकारी, the contact form and the online admission form, what else should the site do?",
         "resolves": [
@@ -201,18 +220,11 @@
         ]
       },
       {
-        "id": "q3",
-        "priority": 2,
-        "text": "Will you be providing all the text and images, or do we need to create them?",
-        "resolves": [
-          "c-content_owner"
-        ]
-      },
-      {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
+          "c-content_owner",
           "c-brand_refs"
         ]
       },
@@ -255,11 +267,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 2264
+      "ms": 6989
     }
   },
   "usage": {
-    "inputTokens": 2515,
-    "outputTokens": 836
+    "inputTokens": 2677,
+    "outputTokens": 1293
   }
 }

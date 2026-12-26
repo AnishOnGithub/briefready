@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:47:09.096Z",
+  "at": "2026-12-26T13:04:41.887Z",
   "text": "Can you look at this one?\n\n---------- Forwarded message ---------\nFrom: Office <office@example.org>\nDate: Mon, 14 Dec 2026 at 09:12\nSubject: New website for the trust\n\nDear all,\n\nThe trust needs a new website by 30 April 2027 so that donors can find our annual reports. We need an online donations page, an events calendar and a news section. Volunteers must be able to sign up for events.\n\nThe board has approved up to £7,500. We will write the text ourselves. Photos still need to be taken.\n\n> On 10 Dec 2026, Treasurer wrote:\n> We only have £3,000 for this.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A new website for the trust; Online donations page; Events calendar; Website needed by 30 April 2027 (+4 more).",
+    "summary": "Website request. Confirmed so far: A new website for the trust; Main goal: donors can find annual reports; Online donations page; Events calendar; Website needed by 30 April 2027; Budget: up to £7,500 (+4 more).",
     "items": [
       {
-        "id": "p-1m5bvytzpn5yj",
+        "id": "p-7e0h3r1mu8wet",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A new website for the trust",
@@ -19,12 +19,22 @@
         },
         "quoteVerified": true,
         "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1hf79m516bgqob",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Main goal: donors can find annual reports",
+        "quote": "so that donors can find our annual reports",
+        "span": {
+          "start": 226,
+          "end": 268
+        },
+        "quoteVerified": true,
+        "source": "model",
         "origin": "request",
-        "checklistField": "purpose",
-        "check": {
-          "kind": "loose_quote",
-          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
-        }
+        "checklistField": "purpose"
       },
       {
         "id": "p-1t125sq1243qj8",
@@ -42,13 +52,13 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-1drcyog13hjog6",
+        "id": "p-1sgle55riqpvb",
         "category": "features",
         "label": "confirmed",
         "text": "Online donations page",
-        "quote": "online donations page",
+        "quote": "an online donations page",
         "span": {
-          "start": 281,
+          "start": 278,
           "end": 302
         },
         "quoteVerified": true,
@@ -57,13 +67,13 @@
         "checklistField": "features"
       },
       {
-        "id": "p-6qqdxipe5254",
+        "id": "p-1rr02j71vaaacd",
         "category": "features",
         "label": "confirmed",
         "text": "Events calendar",
-        "quote": "events calendar",
+        "quote": "an events calendar",
         "span": {
-          "start": 307,
+          "start": 304,
           "end": 322
         },
         "quoteVerified": true,
@@ -72,13 +82,13 @@
         "checklistField": "features"
       },
       {
-        "id": "p-znbhuh1thbkz",
+        "id": "p-1jwsh1gou5xda",
         "category": "features",
         "label": "confirmed",
         "text": "News section",
-        "quote": "news section",
+        "quote": "a news section",
         "span": {
-          "start": 329,
+          "start": 327,
           "end": 341
         },
         "quoteVerified": true,
@@ -102,16 +112,16 @@
         "checklistField": "features"
       },
       {
-        "id": "p-sxowe4yzvuaq",
+        "id": "p-1rld8ny16rtyk8",
         "category": "budget",
         "label": "unclear",
-        "text": "Conflicting budget figures mentioned",
-        "quote": "up to £7,500",
+        "text": "Conflicting budget figures provided",
+        "quote": "We only have £3,000 for this.",
         "span": {
-          "start": 414,
-          "end": 426
+          "start": 531,
+          "end": 560
         },
-        "reason": "Conflicting figures given between £7,500 and £3,000",
+        "reason": "The treasurer stated £3,000 while the board approved up to £7,500",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -122,13 +132,13 @@
         }
       },
       {
-        "id": "p-1d9pjwq1t17ah4",
+        "id": "p-lm5sk21dc2ym0",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Text written by the client",
-        "quote": "write the text ourselves",
+        "text": "Client writes the text",
+        "quote": "We will write the text ourselves",
         "span": {
-          "start": 436,
+          "start": 428,
           "end": 460
         },
         "quoteVerified": true,
@@ -140,13 +150,13 @@
         "id": "p-2lt0eb52vi4l",
         "category": "content_responsibilities",
         "label": "unclear",
-        "text": "Photos still need to be taken",
+        "text": "Photos need to be taken",
         "quote": "Photos still need to be taken",
         "span": {
           "start": 462,
           "end": 491
         },
-        "reason": "Who will take and supply the photos is not specified",
+        "reason": "It is unclear who will take the photos",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -157,32 +167,31 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Page list and page count",
-        "reason": "Which specific pages are needed is not stated",
+        "reason": "Which pages are needed is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
       },
       {
-        "id": "c-hosting_domain",
+        "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Hosting and domain arrangements are not stated",
+        "text": "CMS or editing needs",
+        "reason": "What system will be used to edit the site is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting_domain"
+        "checklistField": "cms"
       },
       {
-        "id": "p-6in4rx13yxycv",
+        "id": "p-sxowe4yzvuaq",
         "category": "budget",
-        "label": "unclear",
-        "text": "Budget given only as “£3,000”",
-        "quote": "£3,000",
+        "label": "confirmed",
+        "text": "Budget: up to £7,500",
+        "quote": "up to £7,500",
         "span": {
-          "start": 544,
-          "end": 550
+          "start": 414,
+          "end": 426
         },
-        "reason": "From an older, quoted message: confirm which amount holds",
         "quoteVerified": true,
         "source": "rules",
         "checklistField": "budget"
@@ -218,13 +227,13 @@
         "checklistField": "brand_refs"
       },
       {
-        "id": "c-cms",
+        "id": "c-hosting_domain",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
         "source": "checklist",
-        "checklistField": "cms"
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -267,7 +276,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "text": "Which pages do you need on the website?",
         "resolves": [
           "c-pages"
         ]
@@ -275,16 +284,15 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Is “up to £7,500” your ceiling, or is there room to move?",
+        "text": "Is the budget £3,000 or up to £7,500?",
         "resolves": [
-          "p-sxowe4yzvuaq",
-          "p-6in4rx13yxycv"
+          "p-1rld8ny16rtyk8"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "Will you provide the text and photos, or should we source them?",
+        "text": "Who will be taking the photos for the website?",
         "resolves": [
           "p-2lt0eb52vi4l"
         ]
@@ -300,17 +308,17 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "text": "Do you have a preferred system for editing the website?",
         "resolves": [
-          "c-hosting_domain"
+          "c-cms"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Will your team need to update the site yourselves after launch?",
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
         "resolves": [
-          "c-cms"
+          "c-hosting_domain"
         ]
       },
       {
@@ -334,13 +342,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 12,
-      "totalQuotes": 12,
-      "ms": 2682
+      "verifiedQuotes": 13,
+      "totalQuotes": 13,
+      "ms": 2952
     }
   },
   "usage": {
-    "inputTokens": 2630,
-    "outputTokens": 1222
+    "inputTokens": 2792,
+    "outputTokens": 1292
   }
 }

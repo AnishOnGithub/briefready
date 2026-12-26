@@ -2,13 +2,13 @@
 
 ## Last full run
 
-Run on **26 December 2026** on commit **`b25b4a3`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **26 December 2026** on commit **`7980e4d`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **496 passed**, 0 failed |
+| Unit and route tests | `npm test` | **506 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **37 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 

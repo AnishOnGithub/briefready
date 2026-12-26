@@ -1,12 +1,26 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:44:52.133Z",
+  "at": "2026-12-26T13:02:23.916Z",
   "text": "Hi, we're an insurance broker looking for a copywriter. We'd like 8 blog posts per month about home insurance, around 1,200 words each, in a friendly but expert tone. Budget is £1,000 per month. We'd like to start in February 2027. Our marketing lead will review drafts.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: Eight blog posts per month; Content types: blog posts; Budget £1,000 per month (+2 more).",
+    "summary": "Content request. Confirmed so far: Copywriter for an insurance broker; Eight blog posts per month; Budget is £1,000 per month (+3 more).",
     "items": [
+      {
+        "id": "p-rhv7ye2r4rhc",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Copywriter for an insurance broker",
+        "quote": "an insurance broker",
+        "span": {
+          "start": 10,
+          "end": 29
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
       {
         "id": "p-1mj1zr936rcbr",
         "category": "deliverables",
@@ -23,8 +37,38 @@
         "checklistField": "quantity"
       },
       {
-        "id": "p-4ohhzz1ash371",
+        "id": "p-1hum1r0qf42z6",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Content type: blog posts",
+        "quote": "blog posts",
+        "span": {
+          "start": 68,
+          "end": 78
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_types"
+      },
+      {
+        "id": "p-omus84md8eee",
         "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Marketing lead will review drafts",
+        "quote": "Our marketing lead will review drafts",
+        "span": {
+          "start": 232,
+          "end": 269
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "review_publish"
+      },
+      {
+        "id": "p-4ohhzz1ash371",
+        "category": "constraints",
         "label": "confirmed",
         "text": "Topics about home insurance",
         "quote": "about home insurance",
@@ -38,16 +82,31 @@
         "checklistField": "audience_topics"
       },
       {
+        "id": "p-8wrh3n1l7djap",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget is £1,000 per month",
+        "quote": "Budget is £1,000 per month",
+        "span": {
+          "start": 167,
+          "end": 193
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
         "id": "p-ju5icrx3x5pd",
-        "category": "content_responsibilities",
+        "category": "deliverables",
         "label": "unclear",
-        "text": "Word count around 1,200 words each",
+        "text": "Length around 1,200 words each",
         "quote": "around 1,200 words each",
         "span": {
           "start": 111,
           "end": 134
         },
-        "reason": "'around' makes the figure approximate",
+        "reason": "'around' makes the word count approximate",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -58,13 +117,13 @@
         }
       },
       {
-        "id": "p-1ie02mg116xdd2",
+        "id": "p-uz1wecwzwtmi",
         "category": "constraints",
         "label": "unclear",
-        "text": "Tone of voice: friendly but expert",
-        "quote": "friendly but expert tone",
+        "text": "Tone: friendly but expert",
+        "quote": "in a friendly but expert tone",
         "span": {
-          "start": 141,
+          "start": 136,
           "end": 165
         },
         "reason": "'friendly' is a taste, not a spec",
@@ -76,21 +135,6 @@
           "kind": "disagree",
           "why": "The rules read “in a friendly but expert tone” as a clear answer."
         }
-      },
-      {
-        "id": "p-8wrh3n1l7djap",
-        "category": "budget",
-        "label": "confirmed",
-        "text": "Budget £1,000 per month",
-        "quote": "Budget is £1,000 per month",
-        "span": {
-          "start": 167,
-          "end": 193
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
       },
       {
         "id": "p-vt4e3c77c0zi",
@@ -109,60 +153,31 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-cbktrmibixh0",
-        "category": "content_responsibilities",
-        "label": "confirmed",
-        "text": "Marketing lead reviews drafts",
-        "quote": "marketing lead will review drafts",
-        "span": {
-          "start": 236,
-          "end": 269
-        },
-        "quoteVerified": true,
+        "id": "c-seo",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "SEO keywords",
+        "reason": "Whether SEO keywords should be included is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "review_publish"
+        "checklistField": "seo"
       },
       {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
         "text": "Acceptance criteria",
-        "reason": "How the posts will be signed off or approved is not stated",
+        "reason": "How drafts are approved and published is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
-      },
-      {
-        "id": "c-seo",
-        "category": "technical",
-        "label": "missing",
-        "text": "SEO keywords and guidelines",
-        "reason": "Whether specific SEO keywords or guidelines must be followed is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "seo"
-      },
-      {
-        "id": "p-1hum1r0qf42z6",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Content types: blog posts",
-        "quote": "blog posts",
-        "span": {
-          "start": 68,
-          "end": 78
-        },
-        "quoteVerified": true,
-        "source": "rules",
-        "checklistField": "content_types"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Do you need exactly 1,200 words per post, or is there a strict range?",
+        "text": "Should the word count of around 1,200 words be a strict maximum or minimum?",
         "resolves": [
           "p-ju5icrx3x5pd"
         ]
@@ -170,7 +185,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Which specific date in February 2027 do you need work to begin?",
+        "text": "What exact date in February 2027 do you need the first posts delivered?",
         "resolves": [
           "p-vt4e3c77c0zi"
         ]
@@ -178,7 +193,7 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "How many revision rounds are included before the posts are finally approved?",
+        "text": "Besides the marketing lead reviewing drafts, what else is needed for final sign-off?",
         "resolves": [
           "c-acceptance"
         ]
@@ -188,13 +203,13 @@
         "priority": 2,
         "text": "Could you share two or three examples that feel “friendly” to you?",
         "resolves": [
-          "p-1ie02mg116xdd2"
+          "p-uz1wecwzwtmi"
         ]
       },
       {
         "id": "q5",
         "priority": 3,
-        "text": "Do you have specific SEO keywords or a style guide we should follow?",
+        "text": "Do you want us to include specific SEO keywords for each blog post?",
         "resolves": [
           "c-seo"
         ]
@@ -221,13 +236,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 2353
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 6450
     }
   },
   "usage": {
-    "inputTokens": 2521,
-    "outputTokens": 1091
+    "inputTokens": 2683,
+    "outputTokens": 1232
   }
 }

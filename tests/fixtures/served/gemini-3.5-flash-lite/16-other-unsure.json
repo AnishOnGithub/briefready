@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:09.081Z",
+  "at": "2026-12-26T13:03:38.928Z",
   "text": "Hi, I'm organising a charity fun run in June and need help setting up registration and a results page. Not sure what's possible. My email is sam@example.org or call 07700 900123.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A charity fun run website; Registration feature; A results page.",
+    "summary": "Website request. Confirmed so far: Registration and a results page for a charity fun run; Setting up registration; A results page.",
     "items": [
       {
-        "id": "p-ma3tvkr21nbq",
+        "id": "p-17iyfg21ehtmkg",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A charity fun run website",
+        "text": "Registration and a results page for a charity fun run",
         "quote": "charity fun run",
         "span": {
           "start": 21,
@@ -20,7 +20,6 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "purpose",
         "check": {
           "kind": "hedged",
           "why": "Marked Confirmed, but the client’s words include “fun”."
@@ -30,7 +29,7 @@
         "id": "p-1v2kvehvi52f3",
         "category": "features",
         "label": "confirmed",
-        "text": "Registration feature",
+        "text": "Setting up registration",
         "quote": "setting up registration",
         "span": {
           "start": 59,
@@ -73,6 +72,16 @@
         "checklistField": "deadline"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the project should achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
@@ -93,26 +102,6 @@
         "checklistField": "budget"
       },
       {
-        "id": "c-content_owner",
-        "category": "content_responsibilities",
-        "label": "missing",
-        "text": "Content owner",
-        "reason": "Who provides text and images is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "content_owner"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "hosting_domain"
-      },
-      {
         "id": "p-m83cp1v5k7qr",
         "category": "constraints",
         "label": "unclear",
@@ -129,6 +118,15 @@
         "vague": true
       },
       {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner (text and images)",
+        "reason": "Who writes the text and supplies the photos is not stated",
+        "source": "checklist",
+        "checklistField": "content_owner"
+      },
+      {
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
@@ -136,6 +134,15 @@
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -202,6 +209,15 @@
       {
         "id": "q4",
         "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
         "text": "Besides the setting up registration and the results page, what else should the site do?",
         "resolves": [
           "p-1v2kvehvi52f3",
@@ -209,7 +225,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -218,7 +234,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -226,20 +242,12 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -258,12 +266,12 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 5,
       "totalQuotes": 5,
-      "ms": 2248,
+      "ms": 4826,
       "redacted": true
     }
   },
   "usage": {
-    "inputTokens": 2698,
-    "outputTokens": 500
+    "inputTokens": 2860,
+    "outputTokens": 793
   }
 }

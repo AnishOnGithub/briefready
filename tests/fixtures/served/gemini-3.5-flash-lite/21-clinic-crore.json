@@ -1,26 +1,25 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:46.592Z",
+  "at": "2026-12-26T13:04:19.381Z",
   "text": "We operate 14 diagnostic centres and want one web based system to replace our current software. Receptionists register patients, lab technicians upload reports, and doctors view reports from anywhere. Patients should get an SMS alert when a report is ready.\n\nAbout 6 years of patient records must be migrated from the old database. We want it hosted on AWS in the Mumbai region.\n\nApproved budget: Rs. 1.2 crore. Go-live is planned for 1 September 2027.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web-based system to replace current software for 14 diagnostic centres; User types: Receptionists register patients, lab technicians; Receptionists register patients; Lab technicians upload reports; Go-live planned for 1 September 2027; Approved budget: Rs. 1.2 crore (+3 more).",
+    "summary": "Web app request. Confirmed so far: A web based system to replace current software; User types: Receptionists register patients, lab technicians; Receptionists register patients; Lab technicians upload reports; Go-live planned for 1 September 2027; Approved budget Rs. 1.2 crore (+3 more).",
     "items": [
       {
-        "id": "p-ckf7uxez1rqj",
+        "id": "p-1u872w0imbpnu",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A web-based system to replace current software for 14 diagnostic centres",
-        "quote": "one web based system to replace our current software",
+        "text": "A web based system to replace current software",
+        "quote": "one web based system",
         "span": {
           "start": 42,
-          "end": 94
+          "end": 62
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-1s54geo1r4quti",
@@ -68,14 +67,14 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1mnvapy1usb1as",
+        "id": "p-1pkvtts1jvhq72",
         "category": "features",
         "label": "confirmed",
         "text": "Patients get an SMS alert when a report is ready",
-        "quote": "Patients should get an SMS alert when a report is ready",
+        "quote": "Patients should get an SMS alert",
         "span": {
           "start": 201,
-          "end": 256
+          "end": 233
         },
         "quoteVerified": true,
         "source": "model",
@@ -86,7 +85,7 @@
         "id": "p-1rcp2611ykrjdb",
         "category": "technical",
         "label": "unclear",
-        "text": "Migrate about 6 years of patient records from the old database",
+        "text": "Migrate about 6 years of patient records",
         "quote": "About 6 years of patient records",
         "span": {
           "start": 259,
@@ -121,7 +120,7 @@
         "id": "p-h4b77i1k6wgho",
         "category": "budget",
         "label": "confirmed",
-        "text": "Approved budget: Rs. 1.2 crore",
+        "text": "Approved budget Rs. 1.2 crore",
         "quote": "Approved budget: Rs. 1.2 crore",
         "span": {
           "start": 380,
@@ -148,32 +147,18 @@
         "checklistField": "deadline"
       },
       {
-        "id": "c-accounts",
-        "category": "technical",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Login and authentication",
-        "reason": "Authentication method is not stated",
+        "text": "Main purpose and goal",
+        "reason": "The specific goals or success criteria for replacing the current software are not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "accounts"
-      },
-      {
-        "id": "c-data",
-        "category": "technical",
-        "label": "missing",
-        "text": "Existing database structure for migration",
-        "reason": "The type and structure of the old database are not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "data",
-        "check": {
-          "kind": "missed",
-          "why": "Marked Missing, but the rules found “6 years of patient records must be migrated from the old…” in the text."
-        }
+        "checklistField": "purpose"
       },
       {
         "id": "c-acceptance",
-        "category": "acceptance",
+        "category": "technical",
         "label": "missing",
         "text": "Acceptance criteria",
         "reason": "How the system will be signed off is not stated",
@@ -193,11 +178,16 @@
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "users_roles",
-        "check": {
-          "kind": "missed",
-          "why": "The AI marked this Missing, but the rules found “Receptionists register patients, lab technicians” in the text."
-        }
+        "checklistField": "users_roles"
+      },
+      {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Login and authentication",
+        "reason": "How people sign in is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
       },
       {
         "id": "c-brand_refs",
@@ -231,7 +221,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "How should users log in, for example standard passwords or two-factor authentication?",
+        "text": "How should people log in, for example email and password, or Google?",
         "resolves": [
           "c-accounts"
         ]
@@ -239,22 +229,37 @@
       {
         "id": "q2",
         "priority": 2,
+        "text": "What are the main issues with your current software that this new system should solve?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
           "c-brand_refs"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
-        "text": "What type of database is the old software using for the record migration?",
+        "text": "Exact number of patient records need to be migrated from the old database?",
         "resolves": [
-          "p-1rcp2611ykrjdb",
-          "c-data"
+          "p-1rcp2611ykrjdb"
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the system is finished and ready for go-live?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -262,15 +267,7 @@
         ]
       },
       {
-        "id": "q5",
-        "priority": 2,
-        "text": "How will you decide the system is ready to go live on 1 September 2027?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -293,11 +290,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 10,
       "totalQuotes": 10,
-      "ms": 2036
+      "ms": 4515
     }
   },
   "usage": {
-    "inputTokens": 2743,
-    "outputTokens": 841
+    "inputTokens": 2905,
+    "outputTokens": 1198
   }
 }

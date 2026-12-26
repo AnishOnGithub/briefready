@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:09.126Z",
+  "at": "2026-12-26T13:06:42.861Z",
   "text": "<div class=\"msg\"><p>Name: Farah</p><p>We need a <b>recipe website</b> with a <i>search bar</i> and user accounts so people can save favourites.</p><ul><li>Budget: $4,000</li><li>Deadline: 2027-06-15</li></ul><script>alert(\"hi\")</script></div>",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A recipe website; Search bar; User accounts so people can save favourites; Deadline: 2027-06-15; Budget: $4,000.",
+    "summary": "Website request. Confirmed so far: A recipe website; A search bar; User accounts so people can save favourites; Deadline: 2027-06-15; Budget: $4,000.",
     "items": [
       {
-        "id": "p-nuylhf1cgci81",
+        "id": "p-1l2ehdx4t10ar",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A recipe website",
@@ -19,14 +19,13 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-18rg0cw1vqa7vu",
         "category": "features",
         "label": "confirmed",
-        "text": "Search bar",
+        "text": "A search bar",
         "quote": "search bar",
         "span": {
           "start": 80,
@@ -53,13 +52,13 @@
         "checklistField": "features"
       },
       {
-        "id": "p-c22qfx7hla1",
+        "id": "p-gq4bzcn33yam",
         "category": "budget",
         "label": "confirmed",
         "text": "Budget: $4,000",
-        "quote": "$4,000",
+        "quote": "Budget: $4,000",
         "span": {
-          "start": 163,
+          "start": 155,
           "end": 169
         },
         "quoteVerified": true,
@@ -68,19 +67,29 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-bv9yhf1c6a24x",
+        "id": "p-1u1it211ohkwyv",
         "category": "timeline",
         "label": "confirmed",
         "text": "Deadline: 2027-06-15",
-        "quote": "2027-06-15",
+        "quote": "Deadline: 2027-06-15",
         "span": {
-          "start": 188,
+          "start": 178,
           "end": 198
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the website wants to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
       },
       {
         "id": "c-pages",
@@ -97,10 +106,20 @@
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Content owner",
-        "reason": "Who will supply the text and photos is not stated",
+        "reason": "Who provides text and images is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-brand_refs",
@@ -119,15 +138,6 @@
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain name is not stated",
-        "source": "checklist",
-        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -170,13 +180,21 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the recipe website besides the main pages?",
+        "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
+        "priority": 2,
+        "text": "What is the main thing this project should achieve for your business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Besides the search bar and the accounts, what else should the site do?",
         "resolves": [
@@ -185,35 +203,28 @@
         ]
       },
       {
-        "id": "q3",
-        "priority": 2,
-        "text": "Will you be providing all the recipes, text, and images yourself?",
-        "resolves": [
-          "c-content_owner"
-        ]
-      },
-      {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
+          "c-content_owner",
           "c-brand_refs"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Will your team need to update the site yourselves after launch?",
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
         "resolves": [
-          "c-cms"
+          "c-hosting_domain"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "text": "Will your team need to update the site yourselves after launch?",
         "resolves": [
-          "c-hosting_domain"
+          "c-cms"
         ]
       },
       {
@@ -239,11 +250,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 5,
       "totalQuotes": 5,
-      "ms": 1660
+      "ms": 2184
     }
   },
   "usage": {
-    "inputTokens": 2544,
-    "outputTokens": 739
+    "inputTokens": 2706,
+    "outputTokens": 1035
   }
 }

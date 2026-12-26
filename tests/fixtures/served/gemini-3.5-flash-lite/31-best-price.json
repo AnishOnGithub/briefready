@@ -1,45 +1,55 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:48:01.612Z",
+  "at": "2026-12-26T13:05:35.347Z",
   "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: An ecommerce website; Sell sarees, around 200 products; Product filters (+3 more).",
+    "summary": "Website request. Confirmed so far: An ecommerce website; Sell sarees; Product filters (+3 more).",
     "items": [
       {
-        "id": "p-1yf7s2q146u3nw",
+        "id": "p-5191nv27ahsl",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An ecommerce website",
-        "quote": "an ecommerce website",
+        "quote": "ecommerce website",
         "span": {
-          "start": 35,
+          "start": 38,
           "end": 55
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "p-ei6ggj1433dix",
+        "id": "p-ioekeqvjv4us",
         "category": "features",
         "label": "confirmed",
-        "text": "Sell sarees, around 200 products",
-        "quote": "sell sarees, around 200 products",
+        "text": "Sell sarees",
+        "quote": "sell sarees",
         "span": {
           "start": 60,
-          "end": 92
+          "end": 71
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "features",
-        "check": {
-          "kind": "hedged",
-          "why": "Marked Confirmed, but the client’s words include “around”."
-        }
+        "checklistField": "features"
+      },
+      {
+        "id": "p-8hdg2713rri45",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Around 200 products",
+        "quote": "around 200 products",
+        "span": {
+          "start": 73,
+          "end": 92
+        },
+        "reason": "'around' makes the product count approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
       },
       {
         "id": "p-9s62bvmz3hm5",
@@ -105,33 +115,17 @@
         "id": "p-1btkvgw14o1c1m",
         "category": "budget",
         "label": "unclear",
-        "text": "Best price for the website",
+        "text": "Best price quotation",
         "quote": "best price",
         "span": {
           "start": 20,
           "end": 30
         },
-        "reason": "'best' is a taste, not a spec",
+        "reason": "'best' has no measurable test",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
-      },
-      {
-        "id": "p-1835kw6e6aktk",
-        "category": "budget",
-        "label": "unclear",
-        "text": "Around 200 products",
-        "quote": "around 200 products",
-        "span": {
-          "start": 73,
-          "end": 92
-        },
-        "reason": "'around' makes the figure approximate",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "features"
       },
       {
         "id": "c-deadline",
@@ -148,20 +142,20 @@
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Content owner",
-        "reason": "Who will supply product descriptions, photos and other content is not stated",
+        "reason": "Who will supply product descriptions and images is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
       },
       {
-        "id": "c-hosting_domain",
-        "category": "technical",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain is not stated",
+        "text": "Main goal",
+        "reason": "What the client wants the website to achieve is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting_domain"
+        "checklistField": "purpose"
       },
       {
         "id": "c-pages",
@@ -189,6 +183,15 @@
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -231,37 +234,51 @@
       {
         "id": "q1",
         "priority": 1,
+        "text": "Is the figure you gave a firm limit or a rough guide?",
+        "resolves": [
+          "p-8hdg2713rri45"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
         "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
-        "id": "q2",
-        "priority": 1,
-        "text": "Is there a date you need this finished by, and is it fixed?",
-        "resolves": [
-          "c-deadline"
-        ]
-      },
-      {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind for this project?",
+        "text": "When do you need this finished, and what budget range do you have in mind?",
         "resolves": [
+          "c-deadline",
           "p-1btkvgw14o1c1m"
         ]
       },
       {
         "id": "q4",
-        "priority": 1,
-        "text": "Is the figure you gave a firm limit or a rough guide?",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "p-1835kw6e6aktk"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
         "id": "q5",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the site do?",
+        "resolves": [
+          "p-ioekeqvjv4us",
+          "p-9s62bvmz3hm5",
+          "p-3ftnogmskzqm",
+          "p-vz0qk0sfoy7q",
+          "p-rwnsq16rvwif"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -270,7 +287,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -278,20 +295,12 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -318,11 +327,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 3234
+      "ms": 2717
     }
   },
   "usage": {
-    "inputTokens": 2530,
-    "outputTokens": 1196
+    "inputTokens": 2692,
+    "outputTokens": 1198
   }
 }

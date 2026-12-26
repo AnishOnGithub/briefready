@@ -35,23 +35,23 @@ Reviews of 47 requests as a running copy of the site returned them (2026-12-26),
 | Measure | Rules only (47) | gemini-3.5-flash-lite (47) |
 |---|---|---|
 | Project type | 100% (47/47) | 96% (45/47) |
-| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (335/338) | 90% (304/338) |
-| Label accuracy (right one of the three) | 97% (482/497) | 90% (448/497) |
+| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (335/338) | 97% (328/338) |
+| Label accuracy (right one of the three) | 97% (482/497) | 95% (473/497) |
 | Features found | 91% (101/111) | 100% (111/111) |
-| Feature points that are real features | 91% (101/111) | 91% (111/122) |
-| Budget read correctly (currency, limits, approximate or not) | 98% (43/44) | 98% (43/44) |
+| Feature points that are real features | 91% (101/111) | 93% (111/120) |
+| Budget read correctly (currency, limits, approximate or not) | 98% (43/44) | 95% (42/44) |
 | Date read correctly | 100% (23/23) | 96% (22/23) |
-| Label accuracy on the held-back requests only | 93% (115/123) | 89% (109/123) |
-| Topic labelled wrongly most often | brand_refs, 3 of 15 | purpose, 26 of 49 |
+| Label accuracy on the held-back requests only | 93% (115/123) | 96% (118/123) |
+| Topic labelled wrongly most often | brand_refs, 3 of 15 | brand_refs, 4 of 24 |
 | Confirmed points without a matching quote (must be 0) | 0 | 0 |
 | Features the rules find and this review loses (must be 0) | n/a | 0 |
-| Confirmed points moved to Unclear by the quote check | n/a | 1 |
+| Confirmed points moved to Unclear by the quote check | n/a | 0 |
 | Points the safety net added from the rules | n/a | 31 |
-| Wrong labels that say “Check this” (higher is better) | n/a | 16% (8/49) |
-| Right labels that say “Check this” (lower is better) | n/a | 2% (13/559) |
-| Time per review, median and 95th percentile | n/a | 2.38 s, 5.82 s |
-| Tokens per review, average | n/a | 2594 in, 1006 out |
-| Cost per review at the paid rate | $0 | $0.0033 |
+| Wrong labels that say “Check this” (higher is better) | n/a | 38% (9/24) |
+| Right labels that say “Check this” (lower is better) | n/a | 2% (9/584) |
+| Time per review, median and 95th percentile | n/a | 2.89 s, 6.99 s |
+| Tokens per review, average | n/a | 2756 in, 1099 out |
+| Cost per review at the paid rate | $0 | $0.0036 |
 
 Prices: gemini-3.5-flash-lite, $0.30 in and $2.50 out per million tokens. Within the free tier a review costs nothing.
 
@@ -81,4 +81,5 @@ The second group was written after the rules, to test them on conversations they
 
 - The requests and their labels were written by the author of the app. Labels from strangers, and real client messages, would be a harder test.
 - Topics that two careful people could label differently are left out (`notScored`), which flatters every score a little.
+- The held-back requests are a fair test of the rules, less so of the AI review: its mistakes on all requests were looked at before the main goal was fixed on 26 December 2026.
 - An invented fact that really is in the text, such as an injected “budget £50,000”, passes the quote check. The defences there are the prompt, the rule that skips orders to an AI, and the person reading the review.

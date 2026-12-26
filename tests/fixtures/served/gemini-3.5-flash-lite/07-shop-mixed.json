@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:44:59.635Z",
+  "at": "2026-12-26T13:02:31.417Z",
   "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: An online shop for handmade soy candles; Customers pay by card through Stripe; Online shop (+1 more).",
+    "summary": "Website request. Confirmed so far: An online shop for handmade soy candles; Customers pay by card through Stripe (+2 more).",
     "items": [
       {
-        "id": "p-12ubw4w1p9i8oq",
+        "id": "p-f4p4dqmxdrsg",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An online shop for handmade soy candles",
@@ -19,17 +19,16 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "p-9z3u96146e1b0",
+        "id": "p-1ivwf4t1e86kvf",
         "category": "technical",
         "label": "confirmed",
         "text": "Built on Shopify",
-        "quote": "on Shopify",
+        "quote": "online shop on Shopify",
         "span": {
-          "start": 53,
+          "start": 41,
           "end": 63
         },
         "quoteVerified": true,
@@ -41,7 +40,7 @@
         "id": "p-r5r7yt1kuhhkf",
         "category": "deliverables",
         "label": "unclear",
-        "text": "Roughly 30 products",
+        "text": "Product count of roughly 30 products",
         "quote": "roughly 30 products",
         "span": {
           "start": 69,
@@ -54,7 +53,7 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-ykjw4m4t48s8",
+        "id": "p-r35q5yubik04",
         "category": "features",
         "label": "confirmed",
         "text": "Customers pay by card through Stripe",
@@ -66,17 +65,17 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "integrations"
+        "checklistField": "features"
       },
       {
-        "id": "p-1lw5gx2ixouus",
+        "id": "p-1j2gxp2fhioaw",
         "category": "features",
         "label": "unclear",
         "text": "Instagram feed on the home page",
-        "quote": "Maybe an Instagram feed",
+        "quote": "Maybe an Instagram feed on the home page",
         "span": {
           "start": 128,
-          "end": 151
+          "end": 168
         },
         "reason": "'Maybe' leaves it undecided whether this is in scope",
         "quoteVerified": true,
@@ -114,26 +113,35 @@
         "id": "c-content_owner",
         "category": "content_responsibilities",
         "label": "missing",
-        "text": "Content responsibilities",
-        "reason": "Who provides text and product photos is not stated",
+        "text": "Content owner",
+        "reason": "Who provides product descriptions, photos and text is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
       },
       {
-        "id": "p-1owoom11102cp3",
-        "category": "features",
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the online shop should achieve for the business is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-zjagm8vlfyyy",
+        "category": "technical",
         "label": "confirmed",
-        "text": "Online shop",
-        "quote": "online shop",
+        "text": "Tools it must connect to: Stripe",
+        "quote": "Stripe",
         "span": {
-          "start": 41,
-          "end": 52
+          "start": 120,
+          "end": 126
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "features",
-        "feature": "ordering"
+        "checklistField": "integrations"
       },
       {
         "id": "c-brand_refs",
@@ -193,9 +201,9 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Should “an Instagram feed” definitely be part of this project?",
+        "text": "Should “an Instagram feed on the home page” definitely be part of this project?",
         "resolves": [
-          "p-1lw5gx2ixouus"
+          "p-1j2gxp2fhioaw"
         ]
       },
       {
@@ -217,14 +225,22 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Besides paying and the online shop, what else should the site do?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "p-ykjw4m4t48s8",
-          "p-1owoom11102cp3"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
         "id": "q6",
+        "priority": 2,
+        "text": "Besides paying, what else should the site do?",
+        "resolves": [
+          "p-r35q5yubik04"
+        ]
+      },
+      {
+        "id": "q7",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -233,19 +249,11 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Do you already have a domain name and hosting, or should we set them up?",
         "resolves": [
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -272,11 +280,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2177
+      "ms": 4950
     }
   },
   "usage": {
-    "inputTokens": 2530,
-    "outputTokens": 955
+    "inputTokens": 2692,
+    "outputTokens": 1055
   }
 }

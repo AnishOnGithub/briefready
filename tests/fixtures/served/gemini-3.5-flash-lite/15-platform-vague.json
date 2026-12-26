@@ -1,26 +1,25 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:01.579Z",
+  "at": "2026-12-26T13:03:31.426Z",
   "text": "We want a platform like Airbnb but for parking spaces. Drivers find and pay for a space, owners list theirs. It needs to be scalable and launch ASAP. Budget is flexible.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A platform like Airbnb but for parking spaces; User types: Drivers find and pay for a space, owners; Drivers find and pay for a space; Owners list their parking spaces.",
+    "summary": "Web app request. Confirmed so far: A platform like Airbnb but for parking spaces; User types: Drivers find and pay for a space, owners; Drivers find and pay for a space; Owners list theirs.",
     "items": [
       {
-        "id": "p-zeyfoj9w6e3h",
+        "id": "p-1nxvrnuyi9a84",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A platform like Airbnb but for parking spaces",
-        "quote": "platform like Airbnb but for parking spaces",
+        "quote": "a platform like Airbnb but for parking spaces",
         "span": {
-          "start": 10,
+          "start": 8,
           "end": 53
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-xb3hx417w9mwi",
@@ -41,7 +40,7 @@
         "id": "p-duktbakhjreo",
         "category": "features",
         "label": "confirmed",
-        "text": "Owners list their parking spaces",
+        "text": "Owners list theirs",
         "quote": "owners list theirs",
         "span": {
           "start": 89,
@@ -53,10 +52,10 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1m0g3zf1wqhgx9",
-        "category": "constraints",
+        "id": "p-1vr21dp1tm8e2b",
+        "category": "technical",
         "label": "unclear",
-        "text": "Platform needs to be scalable",
+        "text": "Scalable performance",
         "quote": "It needs to be scalable",
         "span": {
           "start": 109,
@@ -65,7 +64,8 @@
         "reason": "'scalable' has no measurable test",
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
+        "origin": "request",
+        "checklistField": "hosting"
       },
       {
         "id": "p-7szjy0ix1bza",
@@ -87,7 +87,7 @@
         "id": "p-1ckkgh91jqe4gz",
         "category": "budget",
         "label": "unclear",
-        "text": "Budget is flexible",
+        "text": "Flexible budget",
         "quote": "Budget is flexible",
         "span": {
           "start": 150,
@@ -100,14 +100,14 @@
         "checklistField": "budget"
       },
       {
-        "id": "c-hosting",
-        "category": "technical",
+        "id": "c-acceptance",
+        "category": "acceptance",
         "label": "missing",
-        "text": "Hosting and environments",
-        "reason": "Where the app will be hosted is not stated",
+        "text": "Acceptance criteria",
+        "reason": "How the platform will be signed off is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting"
+        "checklistField": "acceptance"
       },
       {
         "id": "p-1hgou6v1gicxjh",
@@ -121,7 +121,20 @@
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "users_roles"
+        "checklistField": "users_roles",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “Drivers find and pay for a space, owners” in the text."
+        }
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-accounts",
@@ -160,15 +173,6 @@
         "checklistField": "integrations"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria / definition of done",
-        "reason": "Nothing says how the work will be checked and signed off",
-        "source": "checklist",
-        "checklistField": "acceptance"
-      },
-      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -190,7 +194,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "When you say ASAP, what exact date do you need the platform launched by?",
+        "text": "When you say “asap”, what date do you need it finished by?",
         "resolves": [
           "p-7szjy0ix1bza"
         ]
@@ -198,13 +202,22 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have an approximate budget range in mind?",
+        "text": "Do you have a budget range in mind, rather than “budget is flexible”?",
         "resolves": [
           "p-1ckkgh91jqe4gz"
         ]
       },
       {
         "id": "q4",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Besides the features you listed, what else should the app do?",
         "resolves": [
@@ -213,7 +226,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -221,28 +234,20 @@
         ]
       },
       {
-        "id": "q6",
-        "priority": 2,
-        "text": "Which existing tools should it connect to, and is there any data to move across?",
-        "resolves": [
-          "c-integrations",
-          "c-data"
-        ]
-      },
-      {
         "id": "q7",
         "priority": 2,
-        "text": "Where do you plan to host the platform?",
+        "text": "Is there existing data to move across, and do you have a preferred place to host it?",
         "resolves": [
-          "c-hosting"
+          "c-data",
+          "p-1vr21dp1tm8e2b"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-acceptance"
+          "c-integrations"
         ]
       }
     ],
@@ -277,11 +282,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 1838
+      "ms": 2265
     }
   },
   "usage": {
-    "inputTokens": 2703,
-    "outputTokens": 838
+    "inputTokens": 2865,
+    "outputTokens": 979
   }
 }

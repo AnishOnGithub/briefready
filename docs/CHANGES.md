@@ -46,4 +46,20 @@ One real request, a gym app with two features, came back from the AI review with
 
 The AI review was also measured for the first time, on 47 live reviews: see [EVAL_RESULTS.md](EVAL_RESULTS.md).
 
-**A larger model was tried and could not be measured.** A temporary copy of the app ran `gemini-3.8-flash` on the free tier the same day. None of its 10 reviews was completed: Google answered "overloaded" (503) or took longer than the app's 35-second limit. At the same token counts it would cost about $0.011 a review from January 2027, against $0.0033. The default stays `gemini-3.5-flash-lite`.
+**A larger model was tried and could not be measured.** A temporary copy of the app ran `gemini-3.8-flash` on the free tier the same day. None of its 10 reviews was completed: Google answered "overloaded" (503) or took longer than the app's 35-second limit. At the same token counts it would cost about $0.011 a review from January 2027, against $0.0033 for Flash-Lite. The default stays `gemini-3.5-flash-lite`.
+
+## The main goal (26 December 2026)
+
+Half of the AI's wrong labels were one habit: "a website for my bakery" was filed under the main goal as Confirmed. That names what to build, not what it should achieve, and the question about the goal was never asked. An example in our own prompt taught it to do so.
+
+- The prompt says what a goal is, and the example is corrected.
+- Code checks it too. The point stays, but the main goal is Missing unless the client gave one.
+- A client who has a logo is no longer asked for one when another word about the look, such as "simple", is still vague.
+
+| 47 live reviews, one answer each | Before | After |
+|---|---|---|
+| Wrong labels on the main goal | 26 | 0 |
+| Right label, all topics | 90% (448/497) | 95% (473/497) |
+| Gaps not shown as Confirmed | 90% (304/338) | 97% (328/338) |
+| Stated features found | 111 of 111 | 111 of 111 |
+| Cost per review at the paid rate | $0.0033 | $0.0036 |

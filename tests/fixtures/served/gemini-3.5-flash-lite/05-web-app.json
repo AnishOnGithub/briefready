@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:44:44.631Z",
+  "at": "2026-12-26T13:02:16.414Z",
   "text": "We need a web app to track equipment loans in our school. Staff should log in, see which laptops and cameras are out, and check items back in. The office manager needs an admin dashboard and an export to CSV. It should be simple and secure. No rush, sometime next term.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web app to track equipment loans in our school; Staff can log in; See which laptops and cameras are out (+4 more).",
+    "summary": "Web app request. Confirmed so far: A web app to track equipment loans in a school; Staff can log in; View which laptops and cameras are out (+4 more).",
     "items": [
       {
-        "id": "p-ghp43k19aey0e",
+        "id": "p-11yygfm1gb9400",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A web app to track equipment loans in our school",
+        "text": "A web app to track equipment loans in a school",
         "quote": "a web app to track equipment loans in our school",
         "span": {
           "start": 8,
@@ -19,8 +19,7 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-9cshxq14x1vns",
@@ -41,7 +40,7 @@
         "id": "p-19kg7v11th4lkv",
         "category": "features",
         "label": "confirmed",
-        "text": "See which laptops and cameras are out",
+        "text": "View which laptops and cameras are out",
         "quote": "see which laptops and cameras are out",
         "span": {
           "start": 79,
@@ -71,7 +70,7 @@
         "id": "p-1i2zut715zwdvh",
         "category": "features",
         "label": "confirmed",
-        "text": "Office manager admin dashboard",
+        "text": "Admin dashboard for the office manager",
         "quote": "admin dashboard",
         "span": {
           "start": 171,
@@ -114,10 +113,10 @@
         "checklistField": "brand_refs"
       },
       {
-        "id": "p-10j7bpm8q8ihk",
-        "category": "technical",
+        "id": "p-1tk8rev1od9shx",
+        "category": "constraints",
         "label": "unclear",
-        "text": "Security requirements: secure",
+        "text": "Security requirement: secure",
         "quote": "secure",
         "span": {
           "start": 233,
@@ -132,7 +131,7 @@
         "id": "p-as7xl01bpygey",
         "category": "timeline",
         "label": "unclear",
-        "text": "Wanted sometime next term",
+        "text": "Timeline: sometime next term",
         "quote": "sometime next term",
         "span": {
           "start": 250,
@@ -153,6 +152,16 @@
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main purpose",
+        "reason": "The main goal of the web app is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
       },
       {
         "id": "p-zdep0h1yutdp3",
@@ -219,7 +228,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "What exact date do you need the app ready by next term?",
+        "text": "When you say sometime next term, what exact target date do you need?",
         "resolves": [
           "p-as7xl01bpygey"
         ]
@@ -235,21 +244,35 @@
       {
         "id": "q3",
         "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-9cshxq14x1vns",
+          "p-19kg7v11th4lkv",
+          "p-1nip5b7tvjxh",
+          "p-1i2zut715zwdvh",
+          "p-1cu7ynidkx5n0",
+          "p-zdep0h1yutdp3"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
         "text": "Is there existing data, like spreadsheets, that must be moved into the new system?",
         "resolves": [
           "c-data"
         ]
       },
       {
-        "id": "q4",
-        "priority": 2,
-        "text": "What specific security standards or compliance does the app need to meet?",
-        "resolves": [
-          "p-10j7bpm8q8ihk"
-        ]
-      },
-      {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -257,7 +280,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Do you have a preferred place to host it, or should we recommend one?",
         "resolves": [
@@ -265,17 +288,9 @@
         ]
       },
       {
-        "id": "q7",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
         "id": "q8",
         "priority": 2,
-        "text": "When you say “simple”, what would you check before signing off?",
+        "text": "Could you share examples of other apps whose simple design you like?",
         "resolves": [
           "p-163ofnm4u422k"
         ]
@@ -304,11 +319,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 10,
       "totalQuotes": 10,
-      "ms": 4474
+      "ms": 5085
     }
   },
   "usage": {
-    "inputTokens": 2530,
-    "outputTokens": 1030
+    "inputTokens": 2692,
+    "outputTokens": 1199
   }
 }

@@ -22,11 +22,11 @@ Measured on 47 live reviews ([results](EVAL_RESULTS.md)), at Gemini's paid price
 
 | | Average | Price |
 |---|---|---|
-| Input | 2,594 tokens | $0.30 per million → $0.0008 |
-| Output, with thinking | 1,006 tokens | $2.50 per million → $0.0025 |
-| **One review** | | **about $0.0033, or ₹0.30 at ₹90 to the dollar** |
+| Input | 2,756 tokens | $0.30 per million → $0.0008 |
+| Output, with thinking | 1,099 tokens | $2.50 per million → $0.0027 |
+| **One review** | | **about $0.0036, or ₹0.32 at ₹90 to the dollar** |
 
-A Pro user who runs 200 AI reviews a month would cost about ₹60. "Unlimited" would need a fair-use limit.
+A Pro user who runs 200 AI reviews a month would cost about ₹65. "Unlimited" would need a fair-use limit.
 
 The quick check, scope alerts, versions and notes run in the user's browser and cost nothing, however often they are used. That is what makes a useful free plan affordable.
 

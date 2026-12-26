@@ -1,32 +1,31 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:45:24.072Z",
+  "at": "2026-12-26T13:02:53.923Z",
   "text": "Dear team,\n\nI own Trattoria Lucia, a family Italian restaurant in York with 60 covers. Our current website is ten years old, does not work on mobiles and we can no longer update it ourselves, so we would like a complete rebuild.\n\nWhat we need:\n- A home page with photos of the restaurant and our story\n- Menus (lunch, dinner, wine) that we can update ourselves every season\n- Online table booking; we currently take bookings by phone and would like to use OpenTable\n- A gift voucher shop where customers can buy vouchers for £25, £50 or £100\n- A private dining page with an enquiry form for events of up to 30 guests\n- Opening hours, a map and parking information\n- Links to Instagram and TripAdvisor\n\nWe will provide the menus and the text about our history. We have some old photos but would like professional photography if you can arrange it.\n\nTiming: we are reopening after a refurbishment on 3 May 2027 and the website must be live a week before that.\n\nBudget: we have set aside between £6,000 and £8,000 for the website, plus whatever the photography costs.\n\nOur nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access.\n\nPlease let me know if you need anything else.\n\nKind regards,\nLucia Romano",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: Website rebuild for Trattoria Lucia; Home page with restaurant photos and story; Menus that can be updated seasonally; Website live by 26 April 2027; Budget between £6,000 and £8,000 plus photography (+8 more).",
+    "summary": "Website request. Confirmed so far: A website rebuild for Trattoria Lucia; A home page with photos of the restaurant and our story; Menus that can be updated every season; Online table booking using OpenTable; Website live by 26 April 2027; Budget between £6,000 and £8,000 (+8 more).",
     "items": [
       {
-        "id": "p-5ne5lo16ewkni",
+        "id": "p-1osb4ma1um8j3w",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Website rebuild for Trattoria Lucia",
-        "quote": "like a complete rebuild",
+        "text": "A website rebuild for Trattoria Lucia",
+        "quote": "complete rebuild",
         "span": {
-          "start": 204,
+          "start": 211,
           "end": 227
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-121zswt6njr13",
-        "category": "features",
+        "category": "deliverables",
         "label": "confirmed",
-        "text": "Home page with restaurant photos and story",
+        "text": "A home page with photos of the restaurant and our story",
         "quote": "A home page with photos of the restaurant and our story",
         "span": {
           "start": 246,
@@ -38,10 +37,10 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-1k2op6s1plebki",
+        "id": "p-9wfwsx1msmw3z",
         "category": "features",
         "label": "confirmed",
-        "text": "Menus that can be updated seasonally",
+        "text": "Menus that can be updated every season",
         "quote": "Menus (lunch, dinner, wine) that we can update ourselves every season",
         "span": {
           "start": 304,
@@ -50,7 +49,7 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "pages"
+        "checklistField": "cms"
       },
       {
         "id": "p-x7b761asxplz",
@@ -71,7 +70,7 @@
         "id": "p-1bvekiv1p9el2p",
         "category": "features",
         "label": "confirmed",
-        "text": "Gift voucher shop for £25, £50, or £100 vouchers",
+        "text": "A gift voucher shop for £25, £50 or £100",
         "quote": "A gift voucher shop where customers can buy vouchers for £25, £50 or £100",
         "span": {
           "start": 468,
@@ -84,9 +83,9 @@
       },
       {
         "id": "p-16qofmt1f7b0iz",
-        "category": "features",
+        "category": "deliverables",
         "label": "confirmed",
-        "text": "Private dining page with enquiry form for up to 30 guests",
+        "text": "A private dining page with an enquiry form for up to 30 guests",
         "quote": "A private dining page with an enquiry form for events of up to 30 guests",
         "span": {
           "start": 544,
@@ -99,9 +98,9 @@
       },
       {
         "id": "p-4s778h10t8rjj",
-        "category": "features",
+        "category": "deliverables",
         "label": "confirmed",
-        "text": "Opening hours, map, and parking information",
+        "text": "Opening hours, a map and parking information",
         "quote": "Opening hours, a map and parking information",
         "span": {
           "start": 619,
@@ -113,7 +112,7 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-1oxqrhr18hk11l",
+        "id": "p-1x45t6n1fjctm5",
         "category": "features",
         "label": "confirmed",
         "text": "Links to Instagram and TripAdvisor",
@@ -125,7 +124,7 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "integrations"
+        "checklistField": "features"
       },
       {
         "id": "p-19pvtrd18ddgon",
@@ -143,16 +142,16 @@
         "checklistField": "content_owner"
       },
       {
-        "id": "p-1pj55sk1ddfeyq",
+        "id": "p-xl2uwe183szlo",
         "category": "content_responsibilities",
         "label": "unclear",
-        "text": "Professional photography needed",
-        "quote": "would like professional photography if you can arrange it",
+        "text": "Professional photography arranged by the builder",
+        "quote": "professional photography if you can arrange it",
         "span": {
-          "start": 788,
+          "start": 799,
           "end": 845
         },
-        "reason": "'if you can arrange it' makes photography optional depending on agency availability",
+        "reason": "'if you can arrange it' leaves professional photography optional and unconfirmed",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -178,14 +177,14 @@
         }
       },
       {
-        "id": "p-3myiwdb884xf",
+        "id": "p-10miukr14uup7h",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget between £6,000 and £8,000 plus photography",
-        "quote": "between £6,000 and £8,000 for the website, plus whatever the photography costs",
+        "text": "Budget between £6,000 and £8,000",
+        "quote": "between £6,000 and £8,000 for the website",
         "span": {
           "start": 985,
-          "end": 1063
+          "end": 1026
         },
         "quoteVerified": true,
         "source": "model",
@@ -233,18 +232,34 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-1i89xpb2ye93",
-        "category": "technical",
+        "id": "p-wegs1w11uzziq",
+        "category": "features",
         "label": "confirmed",
-        "text": "Editing needs: that we can update ourselves every season",
-        "quote": "that we can update ourselves every season",
+        "text": "Enquiry form",
+        "quote": "enquiry form",
         "span": {
-          "start": 332,
-          "end": 373
+          "start": 574,
+          "end": 586
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "cms"
+        "checklistField": "features",
+        "feature": "contact_form"
+      },
+      {
+        "id": "p-15kdfkp1gftnvn",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Map",
+        "quote": "map",
+        "span": {
+          "start": 636,
+          "end": 639
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "features",
+        "feature": "maps"
       },
       {
         "id": "p-19uffxm1mb7by4",
@@ -260,6 +275,15 @@
         "quoteVerified": true,
         "source": "rules",
         "vague": true
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -309,13 +333,21 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "Would you like us to arrange the professional photography for the site?",
+        "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
-          "p-1pj55sk1ddfeyq"
+          "c-purpose"
         ]
       },
       {
         "id": "q4",
+        "priority": 2,
+        "text": "Would you like us to arrange and quote for professional photography for the restaurant?",
+        "resolves": [
+          "p-xl2uwe183szlo"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -323,15 +355,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide the website is finished and ready to launch?",
+        "text": "How will you test and sign off the website before launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -339,7 +371,7 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -368,13 +400,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 16,
-      "totalQuotes": 16,
-      "ms": 3052
+      "verifiedQuotes": 17,
+      "totalQuotes": 17,
+      "ms": 6599
     }
   },
   "usage": {
-    "inputTokens": 2798,
-    "outputTokens": 1503
+    "inputTokens": 2960,
+    "outputTokens": 1506
   }
 }

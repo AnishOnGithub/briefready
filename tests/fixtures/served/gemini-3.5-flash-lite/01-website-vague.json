@@ -1,90 +1,22 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:44:14.020Z",
+  "at": "2026-12-26T13:01:46.406Z",
   "text": "Hi there,\n\nWe run a small bakery and need a modern website built quickly. It should look clean and work well on phones.\n\nCustomers should be able to see our menu and maybe order cakes online. We also want a contact form.\n\nCan you let me know how much this would cost?\n\nThanks, Priya",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a bakery; Customers can see the menu; Contact form.",
+    "summary": "Website request. Confirmed so far: A website for a small bakery; Customers can see our menu; Contact form.",
     "items": [
       {
-        "id": "p-18gjattnme8f",
+        "id": "p-byoi9h4tiy2v",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for a bakery",
-        "quote": "run a small bakery and need a modern website",
+        "text": "A website for a small bakery",
+        "quote": "run a small bakery",
         "span": {
           "start": 14,
-          "end": 58
+          "end": 32
         },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "purpose",
-        "check": {
-          "kind": "hedged",
-          "why": "Marked Confirmed, but the client’s words include “modern”."
-        }
-      },
-      {
-        "id": "p-xjy6s21gqvgtk",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: modern",
-        "quote": "modern website",
-        "span": {
-          "start": 44,
-          "end": 58
-        },
-        "reason": "'modern' is a taste, not a spec",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "brand_refs"
-      },
-      {
-        "id": "p-oa28eo1o8jj9y",
-        "category": "timeline",
-        "label": "unclear",
-        "text": "Wanted quickly",
-        "quote": "built quickly",
-        "span": {
-          "start": 59,
-          "end": 72
-        },
-        "reason": "'quickly' has no date",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "deadline"
-      },
-      {
-        "id": "p-2h4sze9ocxq4",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: clean",
-        "quote": "look clean",
-        "span": {
-          "start": 84,
-          "end": 94
-        },
-        "reason": "'clean' is a taste, not a spec",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "brand_refs"
-      },
-      {
-        "id": "p-110s2xu11gk8eg",
-        "category": "acceptance",
-        "label": "unclear",
-        "text": "Works well on phones",
-        "quote": "work well on phones",
-        "span": {
-          "start": 99,
-          "end": 118
-        },
-        "reason": "'work well' has no measurable test",
         "quoteVerified": true,
         "source": "model",
         "origin": "request"
@@ -93,7 +25,7 @@
         "id": "p-1wrzfo1djwo2f",
         "category": "features",
         "label": "confirmed",
-        "text": "Customers can see the menu",
+        "text": "Customers can see our menu",
         "quote": "see our menu",
         "span": {
           "start": 149,
@@ -136,6 +68,69 @@
         "checklistField": "features"
       },
       {
+        "id": "p-xjy6s21gqvgtk",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: modern",
+        "quote": "modern website",
+        "span": {
+          "start": 44,
+          "end": 58
+        },
+        "reason": "'modern' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-2h4sze9ocxq4",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: clean",
+        "quote": "look clean",
+        "span": {
+          "start": 84,
+          "end": 94
+        },
+        "reason": "'clean' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-2a80gw1nds0hq",
+        "category": "technical",
+        "label": "unclear",
+        "text": "Work well on phones",
+        "quote": "work well on phones",
+        "span": {
+          "start": 99,
+          "end": 118
+        },
+        "reason": "'work well' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-oa28eo1o8jj9y",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted quickly",
+        "quote": "built quickly",
+        "span": {
+          "start": 59,
+          "end": 72
+        },
+        "reason": "'quickly' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
@@ -149,11 +144,20 @@
         "id": "c-budget",
         "category": "budget",
         "label": "missing",
-        "text": "Budget",
+        "text": "Budget range",
         "reason": "No budget or range given",
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-content_owner",
@@ -248,6 +252,15 @@
       {
         "id": "q4",
         "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
           "c-content_owner",
@@ -256,7 +269,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
+        "priority": 2,
+        "text": "When you say “work well”, what would you check before signing off?",
+        "resolves": [
+          "p-2a80gw1nds0hq"
+        ]
+      },
+      {
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -264,28 +285,12 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "When you say “work well”, what would you check before signing off?",
-        "resolves": [
-          "p-110s2xu11gk8eg"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -336,11 +341,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 7807
+      "ms": 5061
     }
   },
   "usage": {
-    "inputTokens": 2602,
-    "outputTokens": 1137
+    "inputTokens": 2764,
+    "outputTokens": 1121
   }
 }

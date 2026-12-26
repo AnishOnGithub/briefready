@@ -1,32 +1,31 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:46:24.085Z",
+  "at": "2026-12-26T13:03:53.932Z",
   "text": "Bhai ek website chahiye apni mithai ki dukaan ke liye. Online order ho jaye aur UPI payment bhi. Diwali se pehle live karna hai. Budget 40-50k ke around hai. Photos hum bhej denge.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a sweet shop; Online ordering; UPI payment (+1 more).",
+    "summary": "Website request. Confirmed so far: A website for a sweet shop; Online orders; UPI payment integration (+1 more).",
     "items": [
       {
-        "id": "p-w1qu1m76iceo",
+        "id": "p-1kz6vib6xgkcd",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A website for a sweet shop",
-        "quote": "website chahiye apni mithai ki dukaan",
+        "quote": "apni mithai ki dukaan ke liye",
         "span": {
-          "start": 8,
-          "end": 45
+          "start": 24,
+          "end": 53
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "p-yyzyyuo3z4vg",
         "category": "features",
         "label": "confirmed",
-        "text": "Online ordering",
+        "text": "Online orders",
         "quote": "Online order ho jaye",
         "span": {
           "start": 55,
@@ -41,7 +40,7 @@
         "id": "p-104lx7ky8rmfe",
         "category": "features",
         "label": "confirmed",
-        "text": "UPI payment",
+        "text": "UPI payment integration",
         "quote": "UPI payment bhi",
         "span": {
           "start": 80,
@@ -53,14 +52,14 @@
         "checklistField": "features"
       },
       {
-        "id": "p-cg0alr6v4zhh",
+        "id": "p-15d600p1b9fhnz",
         "category": "timeline",
         "label": "unclear",
-        "text": "Live before Diwali",
-        "quote": "Diwali se pehle live karna",
+        "text": "Launch before Diwali",
+        "quote": "Diwali se pehle live karna hai",
         "span": {
           "start": 97,
-          "end": 123
+          "end": 127
         },
         "reason": "A festival, not a date: Diwali is next around 29 October 2027. Confirm the exact date",
         "quoteVerified": true,
@@ -69,16 +68,16 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-8l5lf415fimte",
+        "id": "p-1oeq93a33cy94",
         "category": "budget",
         "label": "unclear",
         "text": "Budget around 40-50k",
-        "quote": "Budget 40-50k ke around",
+        "quote": "Budget 40-50k ke around hai",
         "span": {
           "start": 129,
-          "end": 152
+          "end": 156
         },
-        "reason": "'around' is an approximation, not a fixed budget",
+        "reason": "'around' and lack of currency makes the exact budget approximate",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -108,6 +107,25 @@
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Text content",
+        "reason": "Who will write the text for the website is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -177,7 +195,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Besides online ordering and UPI payment, which pages do you need?",
+        "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
@@ -185,21 +203,30 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Which date do you need the site live by for Diwali?",
+        "text": "What exact calendar date do you mean by “Diwali se pehle live karna hai”?",
         "resolves": [
-          "p-cg0alr6v4zhh"
+          "p-15d600p1b9fhnz"
         ]
       },
       {
         "id": "q3",
         "priority": 1,
-        "text": "Is your budget strictly between 40k and 50k?",
+        "text": "Is “Budget 40-50k ke around hai” your ceiling, or is there room to move?",
         "resolves": [
-          "p-8l5lf415fimte"
+          "p-1oeq93a33cy94"
         ]
       },
       {
         "id": "q4",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Besides the features you listed, what else should the site do?",
         "resolves": [
@@ -208,15 +235,16 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
+          "c-content_owner",
           "c-brand_refs"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -224,20 +252,12 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -247,11 +267,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 4507
+      "ms": 2622
     }
   },
   "usage": {
-    "inputTokens": 2514,
-    "outputTokens": 805
+    "inputTokens": 2676,
+    "outputTokens": 953
   }
 }

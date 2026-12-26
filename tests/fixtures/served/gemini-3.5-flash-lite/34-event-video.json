@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:48:24.117Z",
+  "at": "2026-12-26T13:05:57.851Z",
   "text": "We're holding our 25th anniversary dinner on 6 February 2027 and want a three-minute film to open the evening. We'll supply old photographs and a list of people to interview. You handle filming, editing and music. We have £2,000 set aside. My director signs off the final cut.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: A three-minute film to open the 25th anniversary dinner; Builder handles filming, editing and music; Anniversary dinner on 6 February 2027; Budget £2,000 (+2 more).",
+    "summary": "Content request. Confirmed so far: A three-minute film to open the 25th anniversary dinner; Builder handles filming, editing and music; Anniversary dinner on 6 February 2027; Budget is £2,000 (+2 more).",
     "items": [
       {
-        "id": "p-peugdi154impw",
+        "id": "p-1fjvse91ev3in3",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A three-minute film to open the 25th anniversary dinner",
-        "quote": "a three-minute film to open the evening",
+        "quote": "three-minute film to open the evening",
         "span": {
-          "start": 70,
+          "start": 72,
           "end": 109
         },
         "quoteVerified": true,
@@ -22,13 +22,13 @@
         "origin": "request"
       },
       {
-        "id": "p-16e3hno9tuozm",
+        "id": "p-9r79ix1gnoqqr",
         "category": "timeline",
         "label": "confirmed",
         "text": "Anniversary dinner on 6 February 2027",
-        "quote": "on 6 February 2027",
+        "quote": "6 February 2027",
         "span": {
-          "start": 42,
+          "start": 45,
           "end": 60
         },
         "quoteVerified": true,
@@ -68,7 +68,7 @@
         "id": "p-1v2j0ey1glbl5w",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget £2,000",
+        "text": "Budget is £2,000",
         "quote": "£2,000 set aside",
         "span": {
           "start": 222,
@@ -80,13 +80,13 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-1ubdeyt5g8jnn",
+        "id": "p-18h7k29gatcnf",
         "category": "acceptance",
         "label": "confirmed",
         "text": "Director signs off the final cut",
-        "quote": "My director signs off the final cut",
+        "quote": "director signs off the final cut",
         "span": {
-          "start": 240,
+          "start": 243,
           "end": 275
         },
         "quoteVerified": true,
@@ -95,11 +95,11 @@
         "checklistField": "acceptance"
       },
       {
-        "id": "p-1j279hdr6vti3",
+        "id": "p-142w4yafucdgk",
         "category": "deliverables",
         "label": "missing",
-        "text": "Shooting location and logistics",
-        "reason": "Where filming takes place and logistics are not stated",
+        "text": "Main purpose",
+        "reason": "The purpose and goal of the project is not stated",
         "source": "model",
         "origin": "request"
       },
@@ -162,9 +162,9 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Where will the filming take place and do we need to travel?",
+        "text": "What is the main goal or message you want this film to convey?",
         "resolves": [
-          "p-1j279hdr6vti3"
+          "p-142w4yafucdgk"
         ]
       },
       {
@@ -222,11 +222,11 @@
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 1816
+      "ms": 1539
     }
   },
   "usage": {
-    "inputTokens": 2711,
-    "outputTokens": 760
+    "inputTokens": 2873,
+    "outputTokens": 451
   }
 }

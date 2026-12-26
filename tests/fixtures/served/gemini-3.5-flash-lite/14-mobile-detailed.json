@@ -1,41 +1,39 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:45:54.076Z",
+  "at": "2026-12-26T13:03:23.924Z",
   "text": "We're dog walkers and want an Android app (no iPhone for now) built in Flutter. Walkers log in with Google, owners see a live GPS map of the walk and get a photo when the dog is dropped off. Budget is $20k–$25k and it must be in the Play Store by 30 September 2027. We'll handle the Google Play account.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for dog walkers; Walkers log in with Google; Owners see a live GPS map of the walk; In the Play Store by 30 September 2027; Budget $20k–$25k (+4 more).",
+    "summary": "Mobile app request. Confirmed so far: An Android app for dog walkers; No iPhone version for now; Walkers log in with Google; Owners see a live GPS map of the walk; Must be in the Play Store by 30 September 2027; Budget is $20k–$25k (+4 more).",
     "items": [
       {
-        "id": "p-xtixay1ao4a7o",
+        "id": "p-1st6zwueajnq8",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "An app for dog walkers",
-        "quote": "We're dog walkers and want",
+        "text": "An Android app for dog walkers",
+        "quote": "Android app",
         "span": {
-          "start": 0,
-          "end": 26
+          "start": 30,
+          "end": 41
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
-        "id": "p-1nwmrprn12nqt",
-        "category": "technical",
+        "id": "p-yzfkid1bty5uj",
+        "category": "deliverables",
         "label": "confirmed",
-        "text": "Android platform only, no iPhone",
-        "quote": "an Android app (no iPhone for now)",
+        "text": "No iPhone version for now",
+        "quote": "no iPhone for now",
         "span": {
-          "start": 27,
-          "end": 61
+          "start": 43,
+          "end": 60
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "platforms"
+        "origin": "request"
       },
       {
         "id": "p-pl9l261jz0sgw",
@@ -100,7 +98,7 @@
         "id": "p-bbh9di10pj5c0",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget $20k–$25k",
+        "text": "Budget is $20k–$25k",
         "quote": "Budget is $20k–$25k",
         "span": {
           "start": 191,
@@ -112,13 +110,13 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-19eevz5pqxjmn",
+        "id": "p-1m2kqj119v246r",
         "category": "timeline",
         "label": "confirmed",
-        "text": "In the Play Store by 30 September 2027",
-        "quote": "in the Play Store by 30 September 2027",
+        "text": "Must be in the Play Store by 30 September 2027",
+        "quote": "Play Store by 30 September 2027",
         "span": {
-          "start": 226,
+          "start": 233,
           "end": 264
         },
         "quoteVerified": true,
@@ -128,7 +126,7 @@
       },
       {
         "id": "p-16lpxmo1njlg9u",
-        "category": "technical",
+        "category": "content_responsibilities",
         "label": "confirmed",
         "text": "Client handles the Google Play account",
         "quote": "We'll handle the Google Play account",
@@ -142,6 +140,16 @@
         "checklistField": "store_accounts"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the client wants the app to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -150,6 +158,20 @@
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
+      },
+      {
+        "id": "p-mxmg3d1135ptj",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Platforms: Android",
+        "quote": "Android",
+        "span": {
+          "start": 30,
+          "end": 37
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "platforms"
       },
       {
         "id": "c-admin",
@@ -192,6 +214,14 @@
       {
         "id": "q1",
         "priority": 2,
+        "text": "What is the main thing this app should achieve for your dog walking business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
         "text": "Besides the features you listed, what else should the app do?",
         "resolves": [
           "p-18a7243se0g35",
@@ -200,7 +230,7 @@
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 2,
         "text": "Who on your team will update the app's content, and how often?",
         "resolves": [
@@ -208,7 +238,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -216,7 +246,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -224,15 +254,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide the app is finished and ready for launch?",
+        "text": "How will you decide the app is finished and ready to launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -244,13 +274,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 9,
-      "totalQuotes": 9,
-      "ms": 4070
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 2463
     }
   },
   "usage": {
-    "inputTokens": 2545,
-    "outputTokens": 988
+    "inputTokens": 2707,
+    "outputTokens": 1125
   }
 }

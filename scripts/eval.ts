@@ -130,6 +130,7 @@ async function main() {
     "",
     "- The requests and their labels were written by the author of the app. Labels from strangers, and real client messages, would be a harder test.",
     "- Topics that two careful people could label differently are left out (`notScored`), which flatters every score a little.",
+    "- The held-back requests are a fair test of the rules, less so of the AI review: its mistakes on all requests were looked at before the main goal was fixed on 26 December 2026.",
     "- An invented fact that really is in the text, such as an injected “budget £50,000”, passes the quote check. The defences there are the prompt, the rule that skips orders to an AI, and the person reading the review.",
     "",
   ];

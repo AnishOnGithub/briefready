@@ -1,80 +1,34 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:49:54.136Z",
+  "at": "2026-12-26T13:07:27.870Z",
   "text": "We want to build a web app where home tutors list their subjects and parents book lessons. Parents pay online and we keep 15 percent of each lesson. Tutors upload their certificates and our team approves them. Both sides can leave a review. Phase 1 should be live by 1 July 2027 with a budget of ₹8,00,000. We don't have a logo yet.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web app for home tutors and parents; User types: tutors list their subjects and parents; Home tutors list their subjects; Parents book lessons; Phase 1 live by 1 July 2027; Budget of ₹8,00,000 (+6 more).",
+    "summary": "Web app request. Confirmed so far: A web app where home tutors list subjects and parents book lessons; User types: tutors list their subjects and parents; Parents pay online and the platform keeps 15 percent of each lesson; Tutors upload certificates and the team approves them; Phase 1 should be live by 1 July 2027; Budget of ₹8,00,000 (+4 more).",
     "items": [
       {
-        "id": "p-uhlv9taocjib",
+        "id": "p-rof38uhseawk",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A web app for home tutors and parents",
-        "quote": "build a web app where",
+        "text": "A web app where home tutors list subjects and parents book lessons",
+        "quote": "build a web app where home tutors list their subjects and parents book lessons",
         "span": {
           "start": 11,
-          "end": 32
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
-      },
-      {
-        "id": "p-1pjz27s190pxiy",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Home tutors list their subjects",
-        "quote": "home tutors list their subjects",
-        "span": {
-          "start": 33,
-          "end": 64
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "core_features"
-      },
-      {
-        "id": "p-wvh08s11f4z3i",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Parents book lessons",
-        "quote": "parents book lessons",
-        "span": {
-          "start": 69,
           "end": 89
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "core_features"
+        "origin": "request"
       },
       {
-        "id": "p-1hydx5h1au6fhr",
+        "id": "p-1d8xnhm93eguw",
         "category": "features",
         "label": "confirmed",
-        "text": "Parents pay online",
-        "quote": "Parents pay online",
+        "text": "Parents pay online and the platform keeps 15 percent of each lesson",
+        "quote": "Parents pay online and we keep 15 percent of each lesson",
         "span": {
           "start": 91,
-          "end": 109
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "core_features"
-      },
-      {
-        "id": "p-eifhj1m620nx",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Platform keeps 15 percent of each lesson",
-        "quote": "we keep 15 percent of each lesson",
-        "span": {
-          "start": 114,
           "end": 147
         },
         "quoteVerified": true,
@@ -83,28 +37,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-sftmsl1423okn",
+        "id": "p-ofc8nnof7u2t",
         "category": "features",
         "label": "confirmed",
-        "text": "Tutors upload certificates",
-        "quote": "Tutors upload their certificates",
+        "text": "Tutors upload certificates and the team approves them",
+        "quote": "Tutors upload their certificates and our team approves them",
         "span": {
           "start": 149,
-          "end": 181
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "core_features"
-      },
-      {
-        "id": "p-njqxbc1v4r3b6",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Team approves certificates",
-        "quote": "our team approves them",
-        "span": {
-          "start": 186,
           "end": 208
         },
         "quoteVerified": true,
@@ -131,7 +70,7 @@
         "id": "p-gun64jlpv0ut",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Phase 1 live by 1 July 2027",
+        "text": "Phase 1 should be live by 1 July 2027",
         "quote": "Phase 1 should be live by 1 July 2027",
         "span": {
           "start": 241,
@@ -158,13 +97,13 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-fzllrgf4qs7u",
+        "id": "p-1ja4p701a9uvii",
         "category": "constraints",
         "label": "confirmed",
         "text": "No logo yet",
-        "quote": "don't have a logo yet",
+        "quote": "We don't have a logo yet",
         "span": {
-          "start": 310,
+          "start": 307,
           "end": 331
         },
         "quoteVerified": true,
@@ -173,11 +112,21 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What specific business goals the app should achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-hosting",
         "category": "technical",
         "label": "missing",
         "text": "Hosting and environments",
-        "reason": "Where the web app will be hosted is not stated",
+        "reason": "Where the app will be hosted is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "hosting"
@@ -186,11 +135,41 @@
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How Phase 1 will be signed off is not stated",
+        "text": "Acceptance criteria and definition of done",
+        "reason": "How the project will be signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
+      },
+      {
+        "id": "p-db2yx98dh7n7",
+        "category": "features",
+        "label": "confirmed",
+        "text": "List their subjects",
+        "quote": "list their subjects",
+        "span": {
+          "start": 45,
+          "end": 64
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "core_features",
+        "feature": "other"
+      },
+      {
+        "id": "p-7q9m6f71nb9l",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Book lessons",
+        "quote": "book lessons",
+        "span": {
+          "start": 77,
+          "end": 89
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "core_features",
+        "feature": "booking"
       },
       {
         "id": "p-io2tfokio24e",
@@ -255,13 +234,21 @@
       {
         "id": "q2",
         "priority": 2,
+        "text": "What is the main business goal for this web app?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
         "text": "Is there existing data, like spreadsheets, that must be moved into the new system?",
         "resolves": [
           "c-data"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Where would you like the web app to be hosted?",
         "resolves": [
@@ -269,7 +256,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -277,15 +264,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide that Phase 1 is ready for launch?",
+        "text": "How will you decide when Phase 1 is ready to launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Will you need ongoing support or updates after launch?",
         "resolves": [
@@ -297,13 +284,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 12,
-      "totalQuotes": 12,
-      "ms": 2485
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 2354
     }
   },
   "usage": {
-    "inputTokens": 2685,
-    "outputTokens": 1273
+    "inputTokens": 2847,
+    "outputTokens": 1132
   }
 }

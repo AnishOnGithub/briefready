@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T12:48:16.616Z",
+  "at": "2026-12-26T13:05:50.349Z",
   "text": "We need someone to handle Instagram for our skincare brand. 12 posts and 8 reels every month, captions included. Voice should be warm and a bit cheeky. I'll approve everything on Fridays and you schedule it. We can do 35k a month, starting January 2027.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: Instagram management for a skincare brand; 12 posts and 8 reels every month; Budget 35k a month (+3 more).",
+    "summary": "Content request. Confirmed so far: Manage Instagram for a skincare brand; Budget 35k a month (+3 more).",
     "items": [
       {
-        "id": "p-afi4vx1l1q7fj",
+        "id": "p-1ifl87e10i1onk",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Instagram management for a skincare brand",
+        "text": "Manage Instagram for a skincare brand",
         "quote": "handle Instagram for our skincare brand",
         "span": {
           "start": 19,
@@ -19,12 +19,11 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "content_types"
+        "origin": "request"
       },
       {
         "id": "p-psg8zet2c2pw",
-        "category": "deliverables",
+        "category": "content_responsibilities",
         "label": "confirmed",
         "text": "12 posts and 8 reels every month",
         "quote": "12 posts and 8 reels every month",
@@ -38,7 +37,7 @@
         "checklistField": "quantity"
       },
       {
-        "id": "p-1mrc7i1pscxfb",
+        "id": "p-1jmwqjg1e08t92",
         "category": "content_responsibilities",
         "label": "confirmed",
         "text": "Captions included",
@@ -50,19 +49,19 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "tone"
+        "checklistField": "content_types"
       },
       {
-        "id": "p-3yg2rd1f0s5mf",
+        "id": "p-14le8gz1kh7d9d",
         "category": "constraints",
         "label": "unclear",
-        "text": "Voice should be warm and a bit cheeky",
-        "quote": "warm and a bit cheeky",
+        "text": "Tone: warm and a bit cheeky",
+        "quote": "Voice should be warm and a bit cheeky",
         "span": {
-          "start": 129,
+          "start": 113,
           "end": 150
         },
-        "reason": "'warm and a bit cheeky' is a subjective tone",
+        "reason": "'warm and a bit cheeky' is a subjective tone, not a detailed style guide",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -73,28 +72,13 @@
         }
       },
       {
-        "id": "p-1ltfxxz15ar1dx",
+        "id": "p-42uyxrf90ilh",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client approves everything on Fridays",
-        "quote": "I'll approve everything on Fridays",
+        "text": "Approve everything on Fridays and schedule it",
+        "quote": "I'll approve everything on Fridays and you schedule it",
         "span": {
           "start": 152,
-          "end": 186
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "review_publish"
-      },
-      {
-        "id": "p-fyqsw11g1rl17",
-        "category": "content_responsibilities",
-        "label": "confirmed",
-        "text": "Provider schedules it",
-        "quote": "you schedule it",
-        "span": {
-          "start": 191,
           "end": 206
         },
         "quoteVerified": true,
@@ -134,23 +118,24 @@
         "checklistField": "deadline"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the content performance or deliverables will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
-      },
-      {
         "id": "c-audience_topics",
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Topics and audience",
-        "reason": "What to write about and for whom is not stated",
-        "source": "checklist",
+        "reason": "Specific target topics or audience details are not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "audience_topics"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How success or completion of the content is measured is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
       },
       {
         "id": "c-seo",
@@ -166,7 +151,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which exact day in January 2027 should work begin?",
+        "text": "Which exact date in January 2027 should the management start?",
         "resolves": [
           "p-h3bv6zrk8szh"
         ]
@@ -174,7 +159,7 @@
       {
         "id": "q2",
         "priority": 2,
-        "text": "Who are the readers, and which topics should we cover?",
+        "text": "What specific topics or target audience should the posts focus on?",
         "resolves": [
           "c-audience_topics"
         ]
@@ -182,7 +167,7 @@
       {
         "id": "q3",
         "priority": 2,
-        "text": "How will you measure success or sign off on the monthly deliverables?",
+        "text": "How will you decide that the monthly content tasks are successfully completed?",
         "resolves": [
           "c-acceptance"
         ]
@@ -190,9 +175,9 @@
       {
         "id": "q4",
         "priority": 2,
-        "text": "Can you share examples of accounts that match your warm and cheeky tone?",
+        "text": "Do you have any examples or brand guidelines for the warm and cheeky voice?",
         "resolves": [
-          "p-3yg2rd1f0s5mf"
+          "p-14le8gz1kh7d9d"
         ]
       },
       {
@@ -208,13 +193,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 2273
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 2487
     }
   },
   "usage": {
-    "inputTokens": 2661,
-    "outputTokens": 1005
+    "inputTokens": 2823,
+    "outputTokens": 1067
   }
 }
