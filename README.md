@@ -120,6 +120,7 @@ npm run eval
 | `npm run e2e` | Playwright: every main flow, every failure, and accessibility in both themes. Builds the app first. The AI is mocked |
 | `npm run eval` | Scores the rules and scope alerts on the labelled data and writes `docs/EVAL_RESULTS.md`. No network |
 | `npm run eval -- --record` | Asks the configured AI for every labelled request and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
+| `npx tsx scripts/record-served.ts <site>` | Asks a running copy of the app instead, so the key can stay on that copy. Saves the reviews it returns |
 
 ## How good is it?
 
@@ -128,7 +129,7 @@ From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
 - **Rules:** the right label for 97% of topics overall, 93% on requests held back from tuning.
 - **Scope alerts:** on six conversations written after the rules, the first run got 5 of 8 changes right, with one false alarm. Those misses have been fixed since.
-- **AI review: not measured yet.** That needs live answers from a Gemini key.
+- **AI review (Gemini 3.5 Flash-Lite, 47 live reviews):** it found every stated feature, 111 of 111, against 101 for the rules. It gave the right label for 90% of topics (89% on the held-back ones), fewer than the rules. Half of its wrong labels are one habit: calling the main goal Confirmed when the client only named what to build. About $0.003 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
 

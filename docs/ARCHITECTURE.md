@@ -100,4 +100,4 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 | `lib/api-client.ts`, `lib/use-briefready.ts` | Browser fetch with timeout and error kinds; app state |
 | `components/Workspace.tsx` | The three-column review; the other components are its parts. `components/ui/` holds the design system |
 | `tests/unit`, `tests/route`, `tests/e2e` | Vitest unit and route tests, Playwright test |
-| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/score-threads.ts`, `scripts/record.ts` | Labelled requests and conversations, 17 hand-written answers, the eval with its scoring rules, and the recorder for live answers |
+| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/score-threads.ts`, `scripts/record.ts`, `scripts/record-served.ts` | Labelled requests and conversations, 17 hand-written answers, 47 live reviews, the eval with its scoring rules, and the recorders for live answers and reviews |

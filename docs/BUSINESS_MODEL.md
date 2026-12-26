@@ -18,15 +18,15 @@ One change request that gets paid instead of absorbed should cover more than a y
 
 ## What an AI review costs
 
-**This is an estimate.** `npm run eval -- --record` saves the real token counts, and `docs/EVAL_RESULTS.md` will show the cost per request once it has been run with a key.
+Measured on 47 live reviews ([results](EVAL_RESULTS.md)), at Gemini's paid price for `gemini-3.5-flash-lite`.
 
-| | Assumed | At Gemini's paid price for `gemini-3.5-flash-lite` |
+| | Average | Price |
 |---|---|---|
-| Input | 3,000 tokens (the prompt is about 8,000 characters, plus the answer format) | $0.30 per million → $0.0009 |
-| Output, with thinking | 1,000 to 3,000 tokens (hand-written answers average 2,150 characters) | $2.50 per million → $0.0025 to $0.0075 |
-| **One review** | | **about $0.003 to $0.008, or ₹0.30 to ₹0.75 at ₹90 to the dollar** |
+| Input | 2,594 tokens | $0.30 per million → $0.0008 |
+| Output, with thinking | 1,006 tokens | $2.50 per million → $0.0025 |
+| **One review** | | **about $0.0033, or ₹0.30 at ₹90 to the dollar** |
 
-A Pro user who runs 200 AI reviews a month would cost ₹60 to ₹150. "Unlimited" would need a fair-use limit.
+A Pro user who runs 200 AI reviews a month would cost about ₹60. "Unlimited" would need a fair-use limit.
 
 The quick check, scope alerts, versions and notes run in the user's browser and cost nothing, however often they are used. That is what makes a useful free plan affordable.
 

@@ -2,7 +2,9 @@
 
 ## Quality
 
-- **The AI review has not been measured yet,** unless [EVAL_RESULTS.md](EVAL_RESULTS.md) has a live section. "Check this" flags have only been tested with hand-written answers.
+- **The AI review is better at finding features than at labelling gaps.** In 47 live reviews it found all 111 stated features, but gave the right label for 90% of topics, against 97% for the rules. Its commonest mistake is calling the main goal Confirmed when the client only named what to build.
+- **"Check this" catches few mistakes.** It marked 8 of the 49 wrong labels in those reviews. A point without the flag can still be wrong.
+- **One answer per request was measured.** The AI answers differently each time.
 - **All test data was written for this project,** and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
 - **The quick check misses unusual wording.** It says Missing or Unclear when it is not sure.
 - **Scope alerts come from rules alone.** They cover added and removed features and changes to the deadline, budget, page count and platforms. A change of tone, content or responsibility raises no alert. Read the message as well.

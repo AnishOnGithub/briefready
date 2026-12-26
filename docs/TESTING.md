@@ -2,17 +2,17 @@
 
 ## Last full run
 
-Run on **26 December 2026** on commit **`92199e5`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **26 December 2026** on commit **`b25b4a3`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **494 passed**, 0 failed |
+| Unit and route tests | `npm test` | **496 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **37 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
-**The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is: that has not been measured yet.
+**The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with 47 reviews from the live site: [results](EVAL_RESULTS.md).
 
 ## Lighthouse
 
@@ -58,4 +58,4 @@ Rules, dates, money, features, quote matching, checklists, questions, confidence
 - Firefox, Safari and real phones.
 - A screen reader used by a person. The checks above are automatic.
 - Real client messages, and real users: [USER_TESTING.md](USER_TESTING.md) is a script that has not been used yet.
-- Live Gemini answers.
+- Live Gemini answers in the automatic tests. They were measured once, on 26 December 2026.

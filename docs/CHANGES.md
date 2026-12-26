@@ -43,3 +43,7 @@ One real request, a gym app with two features, came back from the AI review with
 | **Dates had a reason about scope** | "Confirm whether 15 March 2027 is a firm deadline", and the question asks the same |
 | **Rule titles such as "Project: app"** | "Mobile app for a gym", with a quote that covers the whole title |
 | **The brief could not be edited in place** | Select a "To be confirmed" field to fill it in. It becomes a Confirmed point marked "Added by you" and settles what was open about that topic |
+
+The AI review was also measured for the first time, on 47 live reviews: see [EVAL_RESULTS.md](EVAL_RESULTS.md).
+
+**A larger model was tried and could not be measured.** A temporary copy of the app ran `gemini-3.8-flash` on the free tier the same day. None of its 10 reviews was completed: Google answered "overloaded" (503) or took longer than the app's 35-second limit. At the same token counts it would cost about $0.011 a review from January 2027, against $0.0033. The default stays `gemini-3.5-flash-lite`.

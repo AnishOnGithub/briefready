@@ -28,7 +28,7 @@ BriefReady reads other people's messages and influences what a freelancer promis
 ## Honest about money and quality
 
 - The plans say that payments are not switched on. There is no card form, countdown or fake discount, and reaching the daily limit never blocks a review.
-- Test data is labelled as written for the project. Hand-written answers are never counted as AI accuracy, and the AI review is described as not measured until it is.
+- Test data is labelled as written for the project. Hand-written answers are never counted as AI accuracy, and the two are reported on separate lines.
 
 ## Misuse and mistakes
 
