@@ -3,6 +3,7 @@ import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { flagItems } from "./confidence";
 import { assignStableIds } from "./ids";
+import { onlyNamesProject } from "./main-goal";
 import { mergeChecklist } from "./merge";
 import { applyTimeline } from "./timeline";
 import { resolveProjectType } from "./project-type";
@@ -35,6 +36,7 @@ export function fromModelOutput(
     refToId.set(m.ref, id);
     const text = m.text.trim().slice(0, 400) || (m.quote ?? "").slice(0, 400);
     if (!text) return;
+    const field = findField(type, m.checklistField ?? undefined)?.key;
     items.push({
       id,
       category: m.category,
@@ -44,7 +46,8 @@ export function fromModelOutput(
       reason: m.reason?.trim() ? m.reason.trim().slice(0, 300) : undefined,
       source: "model",
       origin: hasReply && m.from === "reply" ? "reply" : "request",
-      checklistField: findField(type, m.checklistField ?? undefined)?.key,
+      // What to build is still a point of its own; the main goal stays open.
+      checklistField: field === "purpose" && m.label !== "missing" && onlyNamesProject({ text, quote: m.quote }) ? undefined : field,
     });
   });
   const questions: ClientQuestion[] = out.questions.map((q, i) => ({
