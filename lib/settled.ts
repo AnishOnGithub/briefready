@@ -36,11 +36,21 @@ export function settledTopics(items: ReviewItem[]): Set<string> {
   return out;
 }
 
+/** The client spoke of their logo ("we already have a logo"), whatever else about the look is open. */
+export const logoSettled = (items: ReviewItem[]) => items.some((i) => i.label === "confirmed" && /\blogo\b/i.test(i.quote ?? i.text));
+
+/** A question of ours that asks for a logo, asking for the look alone. */
+export const withoutLogo = (question: string) =>
+  question
+    .replace(/\bdo you already have a logo and brand colours\?/i, "could you share designs you like the look of?")
+    .replace(/^Do you have a logo, brand colours, or examples of designs you like\?/i, "Could you share two or three designs whose look you like?");
+
 export const asksForFeatures = (question: string) => ASKS.features.test(question);
 
 /** Does this question ask for something the client already gave? */
 export function asksForSettled(question: string, items: ReviewItem[]): boolean {
   const settled = settledTopics(items);
+  if (logoSettled(items) && ASKS.brand_refs.test(question)) return true;
   if (Object.entries(ASKS).some(([topic, re]) => settled.has(topic) && re.test(question))) return true;
   // "Should members be able to book classes in the app?" when booking is Confirmed.
   const after = question.match(/^(?:should|do|does|will|would|can|could)\b.*?\b(?:able to|want to|need to|have|include)\s+(.+)$/i)?.[1];

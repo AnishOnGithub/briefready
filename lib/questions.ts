@@ -2,7 +2,7 @@ import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
 import { extractDates, longDate } from "./dates";
 import { extractMoney } from "./money";
-import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion } from "./settled";
+import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion, logoSettled, withoutLogo } from "./settled";
 import { detectVagueTerms } from "./vague-terms";
 import type { ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
@@ -220,10 +220,11 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
   // "What else?" is about points that are already Confirmed: an open point never makes way for it.
   if (blockingCount(best) > MAX_QUESTIONS) best = best.filter((q) => !scope.includes(q) || q.resolves.some((id) => byId.has(id)));
 
+  const hasLogo = logoSettled(items);
   const category = new Map(items.map((i) => [i.id, CATEGORY_ORDER.indexOf(i.category)]));
   const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => category.get(id)!));
   return best
     .sort((a, b) => a.priority - b.priority || catIndex(a) - catIndex(b))
     .slice(0, MAX_QUESTIONS)
-    .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text, resolves }));
+    .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text: hasLogo ? withoutLogo(text) : text, resolves }));
 }
