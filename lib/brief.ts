@@ -43,15 +43,11 @@ export const briefText = (i: ReviewItem) => (confirmedByUser(i) ? `${i.text.repl
 export function buildSummary(items: ReviewItem[], type: ProjectType): string {
   const c = confirmedOnly(items);
   if (c.length === 0) return `${PROJECT_TYPE_NAMES[type]} request with no confirmed details yet.`;
-  const pick = (cat: Category, n: number) =>
-    c
-      .filter((i) => i.category === cat)
-      .slice(0, n)
-      .map((i) => briefText(i).replace(/[.]+$/, ""));
-  const parts = [...pick("deliverables", 2), ...pick("features", 2), ...pick("timeline", 1), ...pick("budget", 1)];
-  const extra = c.length - parts.length;
-  const body = parts.length > 0 ? parts.join("; ") : c.slice(0, 2).map((i) => briefText(i).replace(/[.]+$/, "")).join("; ");
-  return `${PROJECT_TYPE_NAMES[type]} request. Confirmed so far: ${body}${extra > 0 ? ` (+${extra} more)` : ""}.`;
+  const pick = (cat: Category, n: number) => c.filter((i) => i.category === cat).slice(0, n);
+  const main = [...pick("deliverables", 2), ...pick("features", 2), ...pick("timeline", 1), ...pick("budget", 1)];
+  const shown = main.length > 0 ? main : c.slice(0, 2);
+  const rest = c.length - shown.length;
+  return `${PROJECT_TYPE_NAMES[type]} request. Confirmed so far: ${shown.map((i) => briefText(i).replace(/[.]+$/, "")).join("; ")}${rest > 0 ? ` (+${rest} more)` : ""}.`;
 }
 
 /**

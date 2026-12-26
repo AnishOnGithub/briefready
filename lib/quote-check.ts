@@ -226,13 +226,12 @@ export interface QuoteCheckResult {
   totalQuotes: number;
 }
 
-export const QUOTE_NOT_FOUND = "Quote not found in the text, please check";
-
 /**
  * Verify every Confirmed/Unclear item's quote against its source text.
  * - found        -> quoteVerified: true, span set
  * - nearly found -> the same, with the quote replaced by the client's real words. The label stays.
- * - not found    -> never Confirmed: downgraded to Unclear with a visible badge
+ * - not found    -> never Confirmed: downgraded to Unclear. The screen says so from quoteVerified, once,
+ *                   so checking the same points again changes nothing.
  * - no quote     -> dropped (an AI claim with no evidence is not shown)
  * User-written items are the user's own judgement: they are kept as they are and not counted.
  * Missing items carry no quote.
@@ -277,7 +276,6 @@ export function verifyQuotes(items: ReviewItem[], sources: Sources): QuoteCheckR
         span: undefined,
         quoteVerified: false,
         downgraded: item.label === "confirmed" ? true : item.downgraded,
-        reason: item.reason ? `${QUOTE_NOT_FOUND}. ${item.reason}` : QUOTE_NOT_FOUND,
       });
     }
   }

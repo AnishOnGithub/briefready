@@ -12,12 +12,16 @@ export interface DateHit {
   specific: boolean;
   /** True when the date is relative to today (e.g. "next week"), which drifts over time. */
   relative: boolean;
+  /** Day and month are stated, with or without a year. */
+  day?: boolean;
   /** Day and month are stated but not the year ("before March 15"). */
   noYear?: boolean;
   /** The date has already gone by: worth asking about, never a firm deadline. */
   past?: boolean;
   /** The deadline is counted from this date ("a week before that"), so this date is not the deadline. */
   anchor?: boolean;
+  /** "ideally", "if possible": the word that makes a stated day a wish rather than a deadline. */
+  hedge?: string;
   /** Festival name, for deadlines like "before Diwali". */
   holiday?: string;
 }
@@ -52,6 +56,7 @@ function monthFirst(text: string, reference: Date): DateHit[] {
       specific: Boolean(m[3]),
       relative: false,
       noYear: !m[3] || undefined,
+      day: true,
     });
   }
   return out;
@@ -61,6 +66,11 @@ function monthFirst(text: string, reference: Date): DateHit[] {
 const SEASON = /\b(?:(?:in|by|before|for|sometime|early|late|end of|this|next|the|coming)\s+)+(?:spring|summer|autumn|winter|monsoon|semester|(?:school |winter |summer )?term|(?:financial |fiscal |academic )year|quarter)\b/gi;
 
 const FUZZY = /\b(end|start|beginning|middle|mid|early|late|sometime|around|about|roughly|approximately|ideally|hopefully|maybe|probably)\b/i;
+
+const WISH = "ideally|hopefully|preferably|maybe|perhaps|possibly|probably";
+/** "ideally before March 15", "maybe live by 1 March": the wish word and the date share a clause. */
+const WISH_BEFORE = new RegExp(String.raw`\b(${WISH})\b[^.!?;,\n]{0,40}$`, "i");
+const WISH_AFTER = new RegExp(String.raw`^,?\s*(if possible|${WISH})\b`, "i");
 
 /**
  * Extract date expressions. Dates are facts only when the text states them; we never invent one.
@@ -100,6 +110,7 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
       specific: dayAndMonth && yearStated && !fuzzy && !relative,
       relative,
       noYear: (dayAndMonth && !yearStated && !relative) || undefined,
+      day: (dayAndMonth && !relative) || undefined,
     });
   }
   // "We reopen on 3 May 2027 and must be live a week before that": 3 May is not the deadline.
@@ -107,6 +118,10 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
     if (!/^(?:a |an |one |two |three |\d+ )?(?:days?|weeks?|months?) (?:before|after)\b/i.test(h.text)) continue;
     const from = hits.filter((x) => x !== h && x.span.end <= h.span.start && h.span.start - x.span.end < 100).sort((a, b) => b.span.end - a.span.end)[0];
     if (from) from.anchor = true;
+  }
+  for (const h of hits) {
+    const hedge = text.slice(Math.max(0, h.span.start - 60), h.span.start).match(WISH_BEFORE) ?? text.slice(h.span.end).match(WISH_AFTER);
+    if (hedge) Object.assign(h, { hedge: hedge[1].toLowerCase(), specific: false });
   }
   const today = isoOf(reference);
   return hits
@@ -124,7 +139,9 @@ export function dateReason(d: DateHit): string | undefined {
   if (d.anchor) return "The deadline is counted from this date: confirm the exact launch date";
   if (d.specific && !d.relative) return undefined;
   if (d.holiday) return d.iso ? `A festival, not a date: ${d.holiday} is next around ${longDate(d.iso)}. Confirm the exact date` : "A festival, not a date: confirm the exact date";
-  if (d.noYear) return "No year given: confirm the year, and whether this is launch or handover";
+  // Only when the day is known: "ideally by the end of January" names none.
+  if (d.iso && d.day && d.hedge) return `“${d.hedge}” leaves this open: confirm whether ${longDate(d.iso)} is a firm deadline`;
+  if (d.iso && d.noYear) return `No year is given: confirm whether ${longDate(d.iso)} is a firm deadline`;
   return "Relative or partial date: confirm the exact calendar date";
 }
 

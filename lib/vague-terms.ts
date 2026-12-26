@@ -142,6 +142,15 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+/** What follows "ideally" when it is about the deadline: "before March 15", "live by the end of June". */
+const DATE_AHEAD = new RegExp(
+  String.raw`^,?\s+(?:(?:live|ready|launch(?:ed|ing)?|done|finished|delivered|completed|up|and|running)\s+){0,3}(?:(?:before|by|until|on|in|for|around|early|mid|late|the|end|start|middle|beginning|of|sometime)\s+){0,4}(?:${MONTH}\b|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:${MONTH}|may)\b|may\s+\d|\d{1,2}[/.-]\d{1,2}\b|(?:next|this)\s+(?:week|month|quarter|year|spring|summer|autumn|winter)\b|(?:mon|tues|wednes|thurs|fri|satur|sun)day\b)`,
+  "i",
+);
+/** A hedge in front of a date leaves the date open, not the scope. */
+const DATE_HEDGE: VagueGroup = { id: "date_hedge", category: "timeline", terms: [], why: "'{t}' leaves it open whether the date is firm", ask: "Is the date you gave a firm deadline, or can it move?" };
+
 const fill = (tpl: string, term: string) => tpl.replaceAll("{t}", term);
 
 const COMPILED = VAGUE_GROUPS.flatMap((g) =>
@@ -171,12 +180,13 @@ export function detectVagueTerms(text: string): VagueHit[] {
   const hits: VagueHit[] = [];
   const overlaps = (s: number, e: number) => taken.some(([a, b]) => s < b && e > a);
 
-  for (const { group, term, re } of COMPILED) {
+  for (const { group: listed, term, re } of COMPILED) {
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(text)) !== null) {
       const start = m.index;
       const end = start + m[0].length;
+      const group = listed.id === "hedge" && DATE_AHEAD.test(text.slice(end, end + 80)) ? DATE_HEDGE : listed;
       if (NEEDS_NUMBER_AFTER.has(term) && !/^\s*[£$€]?\s?\d/.test(text.slice(end, end + 6))) continue;
       if (NEEDS_NUMBER_BEFORE.has(term) && !/\d\s*-?\s*$/.test(text.slice(Math.max(0, start - 6), start))) continue;
       if (overlaps(start, end)) continue;

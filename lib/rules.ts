@@ -56,6 +56,7 @@ const VAGUE_TEXT: Record<string, (t: string) => string> = {
   quality: (t) => `Quality described as "${t}"`,
   quantity: (t) => `Amount described as "${t}"`,
   hedge: (t) => `Scope hedged with "${t}"`,
+  date_hedge: (t) => `Deadline hedged with "${t}"`,
   money: (t) => `Budget described as "${t}"`,
   approx: (t) => `Figure given as "${t}…"`,
 };
@@ -68,7 +69,7 @@ const isQuotedLine = (text: string, at: number) => /^\s*>/.test(text.slice(text.
 type Origin = "request" | "reply";
 const fromOrigin = (origin: Origin) => (origin === "reply" ? { origin } : {});
 
-const VAGUE_FIELD: Record<string, string[]> = { speed: ["deadline"], money: ["budget"], style: ["style_refs", "brand_refs"] };
+const VAGUE_FIELD: Record<string, string[]> = { speed: ["deadline"], date_hedge: ["deadline"], money: ["budget"], style: ["style_refs", "brand_refs"] };
 
 /** Vague-term hits as Unclear items. Skips words an existing Unclear item already explains. */
 export function vagueItems(text: string, vague: VagueHit[], type: ProjectType, existing: ReviewItem[] = [], origin: Origin = "request"): ReviewItem[] {
@@ -77,7 +78,7 @@ export function vagueItems(text: string, vague: VagueHit[], type: ProjectType, e
     .filter((v) => v.groupId !== "approx") // approximate figures are handled with the budget
     .filter((v) => {
       // "maybe order cakes online" is already one Unclear feature: the "maybe" needs no point of its own.
-      const reach = v.groupId === "hedge" ? sentenceAround(text, v.span.start) : v.span;
+      const reach = v.groupId === "hedge" || v.groupId === "date_hedge" ? sentenceAround(text, v.span.start) : v.span;
       return !unclear.some((e) => overlaps(e.span!, reach));
     })
     .map((v) => ({
@@ -140,6 +141,19 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
   return items;
 }
 
+/**
+ * What is open about a date is always about the date: is it firm, which day. A model tends to repeat
+ * a general reason ("not decided whether this is in scope"), so the rules' reason replaces it.
+ */
+export function withDateReasons(items: ReviewItem[], dates: DateHit[], origin: Origin = "request"): ReviewItem[] {
+  return items.map((i) => {
+    if (i.label !== "unclear" || !i.span || (i.origin ?? "request") !== origin || (i.checklistField !== "deadline" && i.category !== "timeline")) return i;
+    const d = dates.find((x) => overlaps(x.span, i.span!));
+    const reason = d && dateReason(d);
+    return reason ? { ...i, reason } : i;
+  });
+}
+
 /** The checklist topic a feature belongs to, for this project type. */
 function featureField(key: FeatureKey, type: ProjectType): string | undefined {
   const own = key === "accounts" ? ["accounts"] : key === "admin" ? ["admin", "cms"] : [];
@@ -181,6 +195,48 @@ const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
   other: null,
 };
 
+/** Not what a project is for: "for the summer", "for a good price". */
+const NOT_WHO = /\b(?:launch|summer|winter|spring|autumn|season|moment|while|now|week|month|year|day|time|price|budget|cost|money|reason|start|web|first|next|same|following|purpose|work|job|project|this|that|it|us|me|you)\b|['’]s\b/i;
+const NAME_STOP = "(?:and|or|so|that|which|where|who|whose|with|to|in|on|at|by|from|for|of|near|because|but|before|after|this|using|is|are|was|will|should|can|we|i|it|they|please|based|called|named)";
+const NAME = String.raw`(?:(?!${NAME_STOP}\b)[\p{L}\p{N}][\p{L}\p{N}'’&-]*)(?: (?!${NAME_STOP}\b)[\p{L}\p{N}][\p{L}\p{N}'’&-]*){0,3}`;
+const FOR_WHOM = new RegExp(String.raw`^ for (my|our|a|an|the) (${NAME})`, "iu");
+/** "We run a small bakery and need a modern website": who it is for comes first, in the same sentence. */
+const WHO_FIRST = new RegExp(String.raw`\b(?:we|i)(?:['’](?:re|m)| are| am| run| own| have| manage) (an?) (${NAME})(?=[^.!?;\n]{0,40}$)`, "iu");
+
+const PROJECT_NAMES: Array<[RegExp, string]> = [[/landing page/i, "Landing page"], [/sites?$/i, "Website"], [/web ?apps?$/i, "Web app"], [/apps?$/i, "Mobile app"]];
+
+/**
+ * The point that says what is being made, named as a person would: "Mobile app for a gym".
+ * Its quote covers every word of the name. `taken` are spans other points already use.
+ */
+function deliverableItem(text: string, type: ProjectType, taken: Span[]): ReviewItem | null {
+  const m = DELIVERABLE_WORDS[type]?.exec(text);
+  if (!m) return null;
+  let span: Span = { start: m.index, end: m.index + m[0].length };
+  const name = PROJECT_NAMES.find(([re]) => re.test(m[0]))?.[1] ?? cap(m[0].toLowerCase());
+  let title = name;
+
+  const after = text.slice(span.end).match(FOR_WHOM);
+  const sentence = sentenceAround(text, span.start).start;
+  const before = after ? null : text.slice(sentence, span.start).match(WHO_FIRST);
+  if (after && !NOT_WHO.test(after[2])) {
+    const who = after[2];
+    const plural = /[^s]s$/i.test(who);
+    const article = /^the$/i.test(after[1]) ? "the " : plural ? "" : /^[aeiou]/i.test(who) ? "an " : "a ";
+    title = `${name} for ${article}${who}`;
+    span = { start: span.start, end: span.end + after[0].length };
+  } else if (before && !NOT_WHO.test(before[2])) {
+    const start = sentence + before.index! + before[0].length - before[2].length - before[1].length - 1;
+    const wide = { start, end: span.end };
+    // Only when the words in between are not another point's evidence.
+    if (!taken.some((t) => overlaps(t, wide))) {
+      title = `${name} for ${before[1].toLowerCase()} ${before[2]}`;
+      span = wide;
+    }
+  }
+  return { id: "r-deliverable", category: "deliverables", label: "confirmed", text: title, quote: text.slice(span.start, span.end), span, source: "rules" };
+}
+
 /** Topics with their own parser: a mere keyword is not evidence for them. */
 const PARSED_FIELDS = new Set(["deadline", "budget", "purpose", "features", "core_features", "accounts"]);
 
@@ -199,20 +255,6 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
   const text = maskAiOrders(original);
   const items: ReviewItem[] = [];
   const contactSpans = [...text.matchAll(/[^\s@]+@[^\s@]+|https?:\/\/\S+|www\.\S+/gi)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
-
-  const dw = origin === "request" ? DELIVERABLE_WORDS[type] : null;
-  const dm = dw ? dw.exec(text) : null;
-  if (dm) {
-    items.push({
-      id: "r-deliverable",
-      category: "deliverables",
-      label: "confirmed",
-      text: `Project: ${dm[0].toLowerCase()}`,
-      quote: dm[0],
-      span: { start: dm.index, end: dm.index + dm[0].length },
-      source: "rules",
-    });
-  }
 
   items.push(...factItems(text, rules, [], origin));
   items.push(...scopeItems(rules, type, origin));
@@ -236,9 +278,9 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
     });
   }
 
-  // "Project: logo" says nothing next to "List of design items: a logo and packaging".
-  const deliverable = items.find((i) => i.id === "r-deliverable");
-  if (deliverable && items.some((i) => i !== deliverable && i.category === "deliverables" && i.span && overlaps(i.span, deliverable.span!))) items.splice(items.indexOf(deliverable), 1);
+  // "Logo" says nothing next to "List of design items: a logo and packaging".
+  const deliverable = origin === "request" ? deliverableItem(text, type, items.flatMap((i) => i.span ?? [])) : null;
+  if (deliverable && !items.some((i) => i.category === "deliverables" && i.span && overlaps(i.span, deliverable.span!))) items.unshift(deliverable);
 
   items.push(...vagueItems(text, rules.vague, type, items, origin));
 

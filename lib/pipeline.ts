@@ -8,7 +8,7 @@ import { applyTimeline } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
-import { rulesOnlyItems, runRules, type RuleOutput } from "./rules";
+import { rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
 import { missedByModel } from "./safety-net";
 import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
@@ -96,7 +96,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     // holds less than the rule-based one. It also takes the place of a wrong "Missing".
     const extrasChecked = verifyQuotes(missedByModel(sources.request, rules, type, checked.items), sources);
     const found = new Set(extrasChecked.items.map((i) => i.checklistField));
-    items = [...checked.items.filter((i) => !(i.label === "missing" && i.checklistField && found.has(i.checklistField))), ...extrasChecked.items];
+    items = [...withDateReasons(checked.items, rules.dates).filter((i) => !(i.label === "missing" && i.checklistField && found.has(i.checklistField))), ...extrasChecked.items];
     verifiedQuotes = checked.verifiedQuotes + extrasChecked.verifiedQuotes;
     totalQuotes = checked.totalQuotes + extrasChecked.totalQuotes;
   } else {
@@ -112,6 +112,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
   // When the model read it too, the rules only add what it missed.
   if (sources.reply) {
     const replyRules = runRules(sources.reply, new Date(input.startedAt));
+    items = withDateReasons(items, replyRules.dates, "reply");
     const missingNow = new Set(items.filter((i) => i.label === "missing").map((i) => i.checklistField));
     const covered = new Set(items.filter((i) => i.label !== "missing").map((i) => i.checklistField));
     const said = (modelOutput ? missedByModel(sources.reply, replyRules, type, items, "reply") : rulesOnlyItems(sources.reply, replyRules, type, "reply")).filter(

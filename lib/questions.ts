@@ -1,6 +1,6 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
-import { extractDates } from "./dates";
+import { extractDates, longDate } from "./dates";
 import { extractMoney } from "./money";
 import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion } from "./settled";
 import { detectVagueTerms } from "./vague-terms";
@@ -94,8 +94,8 @@ function unclearQuestion(item: ReviewItem, type: ProjectType): string {
   }
   if (item.checklistField === "deadline") {
     const date = extractDates(quote)[0];
-    if (date?.noYear) return `Which year is ${quoteShort(quote)}, and is that the launch or the handover date?`;
     if (item.reason?.startsWith("The deadline is counted")) return `The deadline is counted from ${quoteShort(quote)}. Which exact date must the work be ready by?`;
+    if (date?.iso && date.day && !date.past) return `Is ${longDate(date.iso)} a firm deadline, ${date.noYear ? "and is that for launch or handover" : "or can it move"}?`;
     if (date) return `What exact calendar date do you mean by ${quoteShort(quote)}?`;
   }
   const vague = detectVagueTerms(quote)[0];
@@ -136,7 +136,10 @@ function groupOpen(open: ReviewItem[], type: ProjectType): Group[] {
     groups.set(key, [...(groups.get(key) ?? []), i]);
   }
   return [...groups.entries()].map(([key, items]) => {
-    const lead = items.find((i) => i.label === "unclear") ?? items[0];
+    const unclear = items.filter((i) => i.label === "unclear");
+    // "ASAP, ideally before March 15": ask about the date that was given.
+    const dated = unclear.find((i) => i.checklistField === "deadline" && extractDates(i.quote ?? "").length > 0);
+    const lead = dated ?? unclear[0] ?? items[0];
     return {
       priority: Math.min(...items.map((i) => priorityOf(i, type))) as Priority,
       text: questionForItem(lead, type),
