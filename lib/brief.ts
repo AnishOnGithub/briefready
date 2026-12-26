@@ -8,6 +8,8 @@ export const TBC = "To be confirmed";
 
 export interface BriefRow {
   label: string;
+  /** The checklist topic of the row, if it has one. */
+  field?: string;
   /** Confirmed values only. Empty = To be confirmed. */
   values: string[];
   itemIds: string[];
@@ -32,9 +34,10 @@ export const confirmedByUser = (i: ReviewItem) =>
   i.label === "confirmed" && (i.source === "user" || (i.changedFrom !== undefined && i.changedFrom.label !== "confirmed"));
 
 export const BY_YOU = "(confirmed by you)";
+export const ADDED_BY_YOU = "(added by you)";
 
 /** A confirmed point as it appears in outputs: marked when the user, not the client, confirmed it. */
-export const briefText = (i: ReviewItem) => (confirmedByUser(i) ? `${i.text.replace(/[.]+$/, "")} ${BY_YOU}` : i.text);
+export const briefText = (i: ReviewItem) => (confirmedByUser(i) ? `${i.text.replace(/[.]+$/, "")} ${i.source === "user" ? ADDED_BY_YOU : BY_YOU}` : i.text);
 
 /**
  * One neutral sentence built only from Confirmed items. Code, not the model, writes it,
@@ -64,7 +67,10 @@ export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
     for (const field of fields.filter((f) => f.category === category)) {
       const hits = confirmed.filter((i) => !used.has(i.id) && itemCoversField(i, field));
       hits.forEach((h) => used.add(h.id));
-      rows.push({ label: cap(field.name), values: hits.map(briefText), itemIds: hits.map((h) => h.id) });
+      const label = cap(field.name);
+      // "Platforms | iOS and Android", not "Platforms | Platforms: iOS and Android".
+      const value = (h: ReviewItem) => (briefText(h).startsWith(`${label}: `) ? cap(briefText(h).slice(label.length + 2)) : briefText(h));
+      rows.push({ label, field: field.key, values: hits.map(value), itemIds: hits.map((h) => h.id) });
     }
     const rest = confirmed.filter((i) => i.category === category && !used.has(i.id));
     rest.forEach((h) => used.add(h.id));

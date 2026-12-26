@@ -1,7 +1,7 @@
 "use client";
 
-import { CircleCheck, Copy, Mail } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { Check, CircleCheck, Copy, Mail, Pencil, X } from "lucide-react";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import {
   allToText,
   briefToText,
@@ -17,13 +17,13 @@ import {
 } from "@/lib/brief";
 import { PRIORITY_NAMES } from "@/lib/categories";
 import { copyText, downloadText } from "@/lib/clipboard";
-import type { ClientQuestion, ReviewItem } from "@/lib/types";
+import type { Category, ClientQuestion, ReviewItem } from "@/lib/types";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { AlertsView } from "./AlertsView";
 import { VersionsView } from "./VersionsView";
 import { Badge, EmptyState } from "./ui/bits";
-import { Button } from "./ui/button";
-import { Checkbox } from "./ui/field";
+import { Button, IconButton } from "./ui/button";
+import { Checkbox, Input } from "./ui/field";
 import { Segmented } from "./ui/segmented";
 import { Tab, TabList, TabPanel, Tabs } from "./ui/tabs";
 
@@ -89,7 +89,15 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
             {formats}
             <CopyButton onClick={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
           </Actions>
-          <BriefView brief={brief} onSelectItem={onSelectItem} />
+          <BriefView
+            brief={brief}
+            onSelectItem={onSelectItem}
+            onFill={(category, field, text) => {
+              const id = s.fillIn(category, field, text);
+              if (id) onToast("Added to the brief as Confirmed");
+              return id;
+            }}
+          />
         </TabPanel>
         <TabPanel value="checklist" className="p-4">
           <Actions>
@@ -151,13 +159,16 @@ function CopyButton({ label, ...props }: ComponentProps<typeof Button> & { label
   );
 }
 
-export function BriefView({ brief, onSelectItem }: { brief: DraftBrief; onSelectItem?: (id: string) => void }) {
+type Fill = (category: Category, field: string | undefined, text: string) => string | null;
+
+/** With `onFill`, every "To be confirmed" can be filled in where it stands. Print shows plain text. */
+export function BriefView({ brief, onSelectItem, onFill }: { brief: DraftBrief; onSelectItem?: (id: string) => void; onFill?: Fill }) {
   return (
     <article>
       <Badge className="mb-3">Draft for review</Badge>
       <h2 className="text-16 font-semibold">{brief.title}</h2>
       <p className="mt-2 text-14 text-muted">{brief.summary}</p>
-      <p className="mt-1 text-12 text-muted">Built only from confirmed points. Everything else is marked “{TBC}”.</p>
+      <p className="mt-1 text-12 text-muted">Built only from confirmed points. Everything else is marked “{TBC}”{onFill ? ": select one to fill it in" : ""}.</p>
       <div className="mt-5 grid gap-y-5">
         {brief.sections.map((s) => (
           <section key={s.category} className="break-inside-avoid">
@@ -166,15 +177,19 @@ export function BriefView({ brief, onSelectItem }: { brief: DraftBrief; onSelect
               {s.rows.map((r, i) => (
                 <div key={i} className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-3">
                   <dt className="text-muted">{r.label}</dt>
-                  <dd>
+                  <dd className="min-w-0">
                     {r.values.length === 0 ? (
-                      <span className="tbc">{TBC}</span>
+                      onFill ? (
+                        <FillIn label={r.label} onSave={(text) => onFill(s.category, r.field, text)} />
+                      ) : (
+                        <span className="tbc">{TBC}</span>
+                      )
                     ) : (
                       <ul>
                         {r.values.map((v, k) =>
                           onSelectItem ? (
                             <li key={k}>
-                              <button type="button" className="min-h-6 text-left hover:underline" onClick={() => onSelectItem(r.itemIds[k])}>
+                              <button type="button" id={`brief-${r.itemIds[k]}`} className="min-h-6 text-left hover:underline" onClick={() => onSelectItem(r.itemIds[k])}>
                                 {v}
                               </button>
                             </li>
@@ -192,6 +207,49 @@ export function BriefView({ brief, onSelectItem }: { brief: DraftBrief; onSelect
         ))}
       </div>
     </article>
+  );
+}
+
+/** "To be confirmed" that turns into a field. Enter saves, Escape leaves it as it was. */
+function FillIn({ label, onSave }: { label: string; onSave: (text: string) => string | null }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const button = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setOpen(false);
+    setText("");
+    requestAnimationFrame(() => button.current?.focus());
+  };
+
+  if (!open) {
+    return (
+      <button ref={button} type="button" onClick={() => setOpen(true)} aria-label={`${TBC}, fill in: ${label}`} title="Fill this in yourself" className="tbc inline-flex min-h-6 items-center gap-1.5 hover:border-accent hover:text-fg">
+        {TBC} <Pencil size={11} aria-hidden />
+      </button>
+    );
+  }
+  return (
+    <form
+      data-inline-edit
+      className="flex items-center gap-1"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const id = onSave(text);
+        // This field makes way for the answer: focus moves there, so the keyboard keeps its place.
+        if (id) requestAnimationFrame(() => document.getElementById(`brief-${id}`)?.focus());
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
+    >
+      <Input autoFocus aria-label={label} value={text} maxLength={300} onChange={(e) => setText(e.target.value)} placeholder="What was agreed" className="min-w-0 flex-1" />
+      <IconButton type="submit" small label={`Save: ${label}`} hint="Save" disabled={!text.trim()}>
+        <Check size={16} aria-hidden />
+      </IconButton>
+      <IconButton small label={`Cancel: ${label}`} hint="Cancel" onClick={close}>
+        <X size={16} aria-hidden />
+      </IconButton>
+    </form>
   );
 }
 

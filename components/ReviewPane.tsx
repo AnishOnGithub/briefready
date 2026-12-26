@@ -44,7 +44,7 @@ const SOURCE_TITLE: Record<ReviewItem["source"], string> = {
   user: "Added by you",
 };
 
-const SOURCE_TAG: Record<ReviewItem["source"], string> = { model: "AI", rules: "rule", checklist: "checklist", user: "added by you" };
+const SOURCE_TAG: Record<Exclude<ReviewItem["source"], "user">, string> = { model: "AI", rules: "rule", checklist: "checklist" };
 
 export function ReviewPane(props: Props) {
   const { items, projectType, checkFirst, setCheckFirst } = props;
@@ -166,7 +166,7 @@ function ItemRow({
 
   const details: string[] = [];
   if (view === "status") details.push(CATEGORY_NAMES[item.category]);
-  details.push(item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
+  if (item.source !== "user") details.push(item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
   const from = item.changedFrom;
   const changeNote = from
     ? from.label !== item.label
@@ -299,6 +299,7 @@ function ItemRow({
 
         <p className="mt-1 flex min-h-5 flex-wrap items-center gap-x-2 gap-y-1 text-12 text-muted">
           {needsCheck(item) && <CheckBadge item={item} onConfirm={() => confirmCheck(item.id)} />}
+          {item.source === "user" && <Badge>Added by you</Badge>}
           {details.join(" · ")}
         </p>
       </div>

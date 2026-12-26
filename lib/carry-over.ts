@@ -1,6 +1,7 @@
+import { findField } from "./checklists";
 import { mergeChecklist } from "./merge";
 import { normalise } from "./quote-check";
-import type { DeletedPoint, ProjectType, ReviewItem } from "./types";
+import type { Category, DeletedPoint, ProjectType, ReviewItem } from "./types";
 
 /**
  * Carry the user's work (edits, relabels, deletions, added points) from one analysis to the next.
@@ -28,6 +29,46 @@ export const toDeleted = (i: ReviewItem): DeletedPoint => ({ id: i.id, category:
 
 /** Checklist topics that must not come back as Missing, because the user deleted the point about them. */
 export const dismissedFields = (deleted: DeletedPoint[]) => new Set(deleted.map((d) => d.checklistField).filter((f): f is string => Boolean(f)));
+
+const FEATURE_LIST = new Set(["features", "core_features"]);
+
+/**
+ * The user's own answer to a topic settles it: nothing about it is Missing or Unclear any more.
+ * Hedged features are the exception, because each is a decision of its own.
+ */
+function settledByUser(items: ReviewItem[]): ReviewItem[] {
+  const mine = new Set(items.filter((i) => i.source === "user" && i.label === "confirmed" && i.checklistField).map((i) => i.checklistField));
+  return items.filter((i) => {
+    if (i.source === "user" || !i.checklistField || !mine.has(i.checklistField)) return true;
+    return i.label === "confirmed" || (i.label === "unclear" && FEATURE_LIST.has(i.checklistField));
+  });
+}
+
+/** The name of a topic as the brief shows it: "Budget range". */
+export const fieldLabel = (type: ProjectType, key: string | undefined) => {
+  const name = findField(type, key)?.name;
+  return name && name.charAt(0).toUpperCase() + name.slice(1);
+};
+
+/** Fill in a "To be confirmed" field of the brief: a Confirmed point that the user added. */
+export function fillField(items: ReviewItem[], answer: { id: string; category: Category; field?: string; text: string }, type: ProjectType): ReviewItem[] {
+  const value = answer.text.trim();
+  if (!value) return items;
+  // Outside its row "me" or "10 June" says little, so the point carries the name of the topic.
+  const label = fieldLabel(type, answer.field);
+  const point: ReviewItem = { id: answer.id, category: answer.category, label: "confirmed", text: (label ? `${label}: ${value}` : value).slice(0, 400), source: "user", checklistField: label ? answer.field : undefined };
+  return settledByUser([...items, point]);
+}
+
+/** Delete a point. One that the user had filled in gives way to what the analysis said about the topic. */
+export function removePoint(items: ReviewItem[], id: string, { original, deleted, type }: { original: ReviewItem[]; deleted: DeletedPoint[]; type: ProjectType }): ReviewItem[] {
+  const gone = items.find((i) => i.id === id);
+  const rest = items.filter((i) => i.id !== id);
+  const field = gone?.source === "user" ? gone.checklistField : undefined;
+  if (!field || rest.some((i) => i.source === "user" && i.checklistField === field)) return rest;
+  const back = original.filter((o) => o.checklistField === field && !rest.some((i) => i.id === o.id) && !deleted.some((d) => samePoint(d, o)));
+  return mergeChecklist([...rest, ...back], type, dismissedFields(deleted));
+}
 
 export interface CarryInput {
   /** The points on screen, with the user's changes. */
@@ -72,8 +113,10 @@ export function carryOver({ previous, next, deleted, type, request, reply }: Car
   const replaced = new Set(later.map((p) => p.checklistField).filter(isSingleAnswer));
   const current = [...kept, ...orphans.filter((o) => o.origin !== "later")].filter((i) => !replaced.has(i.checklistField));
 
-  const mine = previous.filter((p) => p.source === "user");
-  return mergeChecklist([...current, ...later, ...mine], type, dismissedFields(deleted));
+  // The user's own answer stays until the client gives a clear one.
+  const clearReply = new Set(items.filter((i) => i.origin === "reply" && i.label === "confirmed" && isSingleAnswer(i.checklistField)).map((i) => i.checklistField));
+  const mine = previous.filter((p) => p.source === "user" && !(p.checklistField && clearReply.has(p.checklistField)));
+  return mergeChecklist(settledByUser([...current, ...later, ...mine]), type, dismissedFields(deleted));
 }
 
 const shingles = (s: string) => {

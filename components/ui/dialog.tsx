@@ -25,6 +25,10 @@ export function Dialog({ open, onClose, title, description, children, wide, draw
         <D.Overlay className="fade no-print fixed inset-0 z-40 bg-overlay" />
         <D.Content
           {...(description ? {} : { "aria-describedby": undefined })}
+          onEscapeKeyDown={(e) => {
+            // Escape leaves the field being filled in first, not the whole drawer.
+            if (e.target instanceof Element && e.target.closest("[data-inline-edit]")) e.preventDefault();
+          }}
           onOpenAutoFocus={() => {
             before.current = document.activeElement;
           }}

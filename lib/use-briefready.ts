@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { postAnalyze, type UiError } from "./api-client";
 import { buildBrief, buildChecklist } from "./brief";
-import { carryOver, dismissedFields, isSameRequest, toDeleted } from "./carry-over";
+import { carryOver, fillField, dismissedFields, removePoint, isSameRequest, toDeleted } from "./carry-over";
 import { mergeChecklist } from "./merge";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
@@ -415,10 +415,10 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setItems((its) => {
       const it = its.find((i) => i.id === id);
       if (it && it.source !== "user") setDeleted((d) => (d.some((x) => x.id === it.id) ? d : [...d, toDeleted(it)].slice(-200)));
-      return its.filter((i) => i.id !== id);
+      return removePoint(its, id, { original: result?.items ?? [], deleted, type: projectType });
     });
     setActiveId((a) => (a === id ? null : a));
-  }, []);
+  }, [result, deleted, projectType]);
 
   const addItem = useCallback((category: Category, label: Label, itemText: string) => {
     const t = itemText.trim();
@@ -427,6 +427,17 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     setItems((its) => [...its, { id, category, label, text: t.slice(0, 400), source: "user" }]);
     return id;
   }, []);
+
+  /** Fill in a "To be confirmed" row of the brief. */
+  const fillIn = useCallback(
+    (category: Category, field: string | undefined, answer: string) => {
+      if (!answer.trim()) return null;
+      const id = `u-${Date.now().toString(36)}-${++userCounter}`;
+      setItems((its) => fillField(its, { id, category, field, text: answer }, projectType));
+      return id;
+    },
+    [projectType],
+  );
 
   const setProjectType = useCallback(
     (t: ProjectType) => {
@@ -470,7 +481,7 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     // analysis
     status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
-    items, projectType, setProjectType, updateItem, deleteItem, addItem, activeId, setActiveId,
+    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, activeId, setActiveId,
     // after the agreement
     versions, agree, agreedNow, later, alerts, checkLater, settleAlert,
     // outputs
