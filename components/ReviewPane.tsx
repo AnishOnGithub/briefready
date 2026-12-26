@@ -154,9 +154,9 @@ function ItemRow({
   const meta = LABEL_META[item.label];
   const active = activeId === item.id;
   const fromReply = item.origin === "reply";
-  // A one- or two-word quote that the point already says adds nothing; longer quotes show where it came from.
-  const showQuote =
-    item.quote && !item.history && item.label !== "missing" && !(item.quote.trim().split(/\s+/).length <= 2 && item.text.toLowerCase().includes(item.quote.toLowerCase()));
+  // Always shown, however short: without it a point looks like something the app made up.
+  const showQuote = item.quote && item.label !== "missing";
+  const quotedFrom = fromReply ? "the client reply" : item.messageId ? `message ${messageNumber(item.messageId)}` : item.origin === "later" ? "a later message" : "the request";
 
   const save = () => {
     const t = draft.trim();
@@ -166,8 +166,7 @@ function ItemRow({
 
   const details: string[] = [];
   if (view === "status") details.push(CATEGORY_NAMES[item.category]);
-  details.push(fromReply ? "from client reply" : item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
-  if (item.messageId) details.push(`message ${messageNumber(item.messageId)}`);
+  details.push(item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
   const from = item.changedFrom;
   const changeNote = from
     ? from.label !== item.label
@@ -255,7 +254,7 @@ function ItemRow({
           <p className="mt-1.5 flex items-start gap-1.5 font-mono text-12 text-muted">
             <CornerDownRight size={13} aria-hidden className="mt-px shrink-0" />
             <span>
-              <span className="sr-only">Quoted from the {fromReply ? "client reply" : "request"}: </span>“{item.quote}”
+              <span className="font-sans">{item.quoteVerified === false ? "The AI’s quote:" : `Quoted from ${quotedFrom}:`}</span> “{item.quote}”
             </span>
           </p>
         )}
