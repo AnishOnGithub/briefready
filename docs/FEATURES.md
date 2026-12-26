@@ -19,11 +19,12 @@ What BriefReady does and where to find it. Everything is open during the preview
 | Feature | How |
 |---|---|
 | **Labels** | *Confirmed*: stated clearly. *Unclear*: mentioned, but too vague to price. *Missing*: not mentioned |
-| **Quotes** | Hover a point to see its words in the source, or click a highlight to jump to its point. A Confirmed point always has a quote that was found in the text |
+| **Quotes** | Every Confirmed and Unclear point shows the client's words. Hover it to see them in the source, or click a highlight to jump to its point. A Confirmed point always has a quote that was found in the text |
 | **Readiness** | Whether you can quote yet, how many points block the quote, and how many are worth checking |
 | **Check this** (Pro) | On an AI review, points where the AI and the rules disagree, or where the label does not fit the words. Press it for the reason, then keep the label or change it |
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
 | **Your changes** | Edit, relabel, delete, add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
+| **Fill in the brief** | Select a "To be confirmed" field in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
 | **Project type** | Website, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
 | **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
 

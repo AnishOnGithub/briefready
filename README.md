@@ -178,7 +178,7 @@ All test data was written for this project, so real messages will score lower.
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 46 requests and 21 conversations in `tests/fixtures/`, their labels, and the 16 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
+**Hand-written test data.** The 47 requests and 21 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 

@@ -5,7 +5,7 @@
 | `requests/` | Client requests **written for this project**, each `"source": "written"` |
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
-| `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests. **No model produced them** |
+| `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
 
 Written requests are never described as real ones, and hand-written answers are never mixed with live ones in a result.

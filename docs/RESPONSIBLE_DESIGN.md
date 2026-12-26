@@ -6,7 +6,7 @@ BriefReady reads other people's messages and influences what a freelancer promis
 
 - A point is Confirmed only if its quote is found in the client's words. Code checks this, not the AI, and the eval fails if one slips through.
 - The brief contains Confirmed points only. Everything else says "To be confirmed".
-- What the user confirms is marked "(confirmed by you)", so it is not passed off as the client's words.
+- What the user confirms is marked "(confirmed by you)", and what the user fills in is marked "(added by you)", so it is not passed off as the client's words.
 - In a conversation the freelancer's own messages are never evidence.
 - When the AI and the rules disagree, the point says so. The app does not quietly pick a side.
 

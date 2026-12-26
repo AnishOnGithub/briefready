@@ -2,21 +2,21 @@
 
 ## Last full run
 
-Run on **25 December 2026** on commit **`3411fe7`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **26 December 2026** on commit **`92199e5`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **448 passed**, 0 failed |
-| Browser tests | `npm run e2e` | **32 passed**, 0 failed |
-| Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote. [Scores](EVAL_RESULTS.md) |
+| Unit and route tests | `npm test` | **494 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **37 passed**, 0 failed |
+| Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is: that has not been measured yet.
 
 ## Lighthouse
 
-Lighthouse 13.9.1 on a local production build, same day.
+Lighthouse 13.9.1 on a local production build of `3411fe7`, 25 December 2026. Not repeated since.
 
 | Screen | Accessibility | Best practices | Performance |
 |---|---|---|---|
@@ -29,6 +29,8 @@ Layout shift was 0 on the start screen. The phone score is held back by about 0.
 ## What the browser tests cover
 
 **Main flows** (`core-flow`, `conversation`, `plans`): paste, review, edit, relabel and copy; import a conversation, correct the split, agree, get an alert and copy the change note; settle a "Check this" point; keep edits through a new analysis and a merged reply; the plan choice, the daily count, the preview switch and the plans window.
+
+**The gym request** (`gym-request`): the request that lost its features on the live site, in both kinds of review; a quote line on every point; filling in the brief by keyboard, in the tablet drawer and at 320 px.
 
 **Failures** (`reliability`, `ai-fallback`):
 

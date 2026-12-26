@@ -7,7 +7,7 @@ The first version is the state of `main` at commit `c7f048d`. Newest last.
 | **AI provider** | Claude or Groq | Google Gemini by default, over plain REST; Claude is optional. An unknown setting means no AI |
 | **When the AI fails** | Rule-based review | The same, with the reason, a Retry that repeats exactly what failed, and an in-browser quick check |
 | **Rules** | Vague words, dates and amounts | Also features, people, platforms, page counts, budgets with limits and periods, festivals, some Hinglish, and evidence for every checklist topic |
-| **Test data** | 16 requests | 46 requests, 12 of them held back from tuning, and 21 conversations |
+| **Test data** | 16 requests | 47 requests, 12 of them held back from tuning, and 21 conversations |
 | **Eval** | Mixed hand-written answers with accuracy | Accuracy comes from the rules and from live answers only; hand-written answers test the guards. Real answers are recorded with provider, model and date |
 | **Confidence** | None | "Check this" on points where the AI and the rules disagree |
 | **Conversations** | None | WhatsApp, email and labelled messages, with a split you can correct and a timeline of changed answers |
@@ -26,3 +26,20 @@ The first version is the state of `main` at commit `c7f048d`. Newest last.
 - Two presses in the same instant sent two requests.
 - A very wordy conversation failed instead of stopping at its limits.
 - Type checking failed on a fresh clone.
+
+## Fixed after testing the live site (26 December 2026)
+
+One real request, a gym app with two features, came back from the AI review with neither. The AI had left one small word out of its quote, so the quote check threw the point away. That request is now test request 47.
+
+| Problem | Now |
+|---|---|
+| **A quote with a dropped word lost the whole point** | The quote is matched to the closest passage (at least 85% of the words, in the same order, inside one message) and replaced by the client's real words. The label stays and the point says "Check this". A different amount, date, "not", "maybe" or a word the client never used still fails the check |
+| **The AI review could find less than the free one** | Every point the rules find and the AI does not is added. "Core features" is never Missing next to a stated feature. The eval fails if an AI review loses a feature the rules find |
+| **Questions asked for things already given** | They are dropped, and the question about features names the confirmed ones: "Besides booking classes and tracking workouts, what else should the app do?" |
+| **The prompt allowed long quotes** | It asks for 2 to 8 words copied exactly and one item per feature, with an example |
+| **Some points had no quote line** | Every Confirmed and Unclear point shows "Quoted from the request" |
+| **"Quote not found" was said twice** | Once |
+| **The summary counted points it had already shown** | It counts only the ones left out |
+| **Dates had a reason about scope** | "Confirm whether 15 March 2027 is a firm deadline", and the question asks the same |
+| **Rule titles such as "Project: app"** | "Mobile app for a gym", with a quote that covers the whole title |
+| **The brief could not be edited in place** | Select a "To be confirmed" field to fill it in. It becomes a Confirmed point marked "Added by you" and settles what was open about that topic |
