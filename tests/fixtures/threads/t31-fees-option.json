@@ -1,0 +1,24 @@
+{
+  "id": "t31-fees-option",
+  "source": "written",
+  "description": "Hinglish: ek aur cheez",
+  "batch": "asked",
+  "projectType": "mobile_app",
+  "text": "Client: Namaste, coaching classes ke liye app chahiye jisme students attendance dekh sake. Budget 2 lakh.\nMe: Ok sir, brief bhej diya.\nClient: Sir ek aur cheez, fees online pay karne ka option bhi chahiye",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "fees online pay karne ka option"
+      }
+    ]
+  }
+}

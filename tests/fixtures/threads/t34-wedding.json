@@ -1,0 +1,39 @@
+{
+  "id": "t34-wedding",
+  "source": "written",
+  "description": "A wedding venue: two additions in one sentence, and a date",
+  "batch": "fresh",
+  "projectType": "website",
+  "me": "Niko",
+  "text": "[04/03/27, 11:00] Hollow Barn: Hi, we need a website for our wedding venue with a photo gallery and an enquiry form. £3,500, live by 30 June 2027\n[04/03/27, 11:12] Niko: Thanks! Brief coming today\n[09/03/27, 16:20] Hollow Barn: Hiya, would you be able to add a virtual tour and a seating planner? Also we have to be live by 31 May 2027 now, sorry!!",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "virtual tour"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "seating planner"
+      },
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 2,
+        "quote": "31 May 2027",
+        "before": "2027-06-30",
+        "after": "2027-05-31"
+      }
+    ]
+  }
+}

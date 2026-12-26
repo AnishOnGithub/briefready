@@ -1,0 +1,18 @@
+{
+  "id": "t36-choir",
+  "source": "written",
+  "description": "A choir: small wishes about the look, nothing new to build",
+  "batch": "fresh",
+  "projectType": "website",
+  "text": "Client: Our choir needs a simple website with a concert calendar and a members' login. Budget is €1,200 and we need it by 1 October 2027.\nMe: Great, I have everything I need.\nClient: Could we have a slightly warmer green? And the menu a little bigger.\nClient: What about the hosting, do you do that or do we?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": []
+  }
+}

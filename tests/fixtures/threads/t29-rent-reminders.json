@@ -1,0 +1,25 @@
+{
+  "id": "t29-rent-reminders",
+  "source": "written",
+  "description": "A tentative request: not decided",
+  "batch": "asked",
+  "projectType": "web_app",
+  "text": "Client: I manage 40 flats and need a tenant portal where tenants can report repairs and download their contracts. Budget £12,000.\nMe: Thanks, that is clear. I'll send version 1.\nClient: Could we possibly have rent reminders by SMS, if it's not too much work? No rush on that.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "rent reminders by SMS",
+        "hedged": true
+      }
+    ]
+  }
+}

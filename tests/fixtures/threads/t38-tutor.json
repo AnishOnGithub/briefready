@@ -1,0 +1,32 @@
+{
+  "id": "t38-tutor",
+  "source": "written",
+  "description": "A tutor: a later phase, not now",
+  "batch": "fresh",
+  "projectType": "mobile_app",
+  "text": "Client: I teach maths online and want an Android app where students can watch lessons and take quizzes. Budget ₹1,50,000.\nMe: Thanks, I'll send the brief.\nClient: Down the line we'd love to have live classes in it, but not in this version.\nClient: For now can you include a doubt box where students can post questions?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "live classes",
+        "hedged": true
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "doubt box"
+      }
+    ]
+  }
+}

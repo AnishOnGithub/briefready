@@ -1,0 +1,25 @@
+{
+  "id": "t24-leak-photo",
+  "source": "written",
+  "description": "We'd also like customers to do something",
+  "batch": "asked",
+  "projectType": "mobile_app",
+  "text": "Client: We're a plumbing company and want an Android app where customers can book a plumber and see the arrival time. Budget is £9,000.\nMe: Agreed, I'll start with the booking flow.\nClient: We'd also like customers to upload a photo of the leak when they book.\nClient: One more thing, my wife says thank you for being so patient with us.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "upload a photo of the leak"
+      }
+    ]
+  }
+}

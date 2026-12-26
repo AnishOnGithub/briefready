@@ -1,0 +1,26 @@
+{
+  "id": "t33-vet-app",
+  "source": "written",
+  "description": "A vet: a new part, said as a need",
+  "batch": "fresh",
+  "projectType": "mobile_app",
+  "text": "Client: We're a vet clinic and want an app for iPhone and Android where owners can book appointments and get vaccination reminders. Budget £14,000, live by 1 September 2027.\nMe: Lovely, brief sent.\nClient: All good, go ahead.\nClient: Quick one, owners keep asking for a symptom checker. Can that go in?\nClient: And could you send me the login for the staging site?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "symptom checker"
+      }
+    ]
+  }
+}

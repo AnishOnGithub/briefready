@@ -1,0 +1,32 @@
+{
+  "id": "t26-private-dining",
+  "source": "written",
+  "description": "Add X too, in chat style, two at once",
+  "batch": "asked",
+  "projectType": "website",
+  "me": "Dev Studio",
+  "text": "[03/02/27, 18:02] Marco Trattoria: ciao, we need a website for the restaurant with our menu and table booking\n[03/02/27, 18:10] Dev Studio: Ciao Marco! Budget and date?\n[03/02/27, 18:31] Marco Trattoria: €3,000 and before 1 June 2027\n[10/02/27, 12:44] Marco Trattoria: add a private dining page too pls, and gift vouchers",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "private dining page"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "gift vouchers"
+      }
+    ]
+  }
+}

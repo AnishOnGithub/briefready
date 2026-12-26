@@ -72,3 +72,19 @@ test("a single message can be agreed and watched too", async ({ page }) => {
   await page.getByRole("button", { name: "Check for scope changes" }).click();
   await expect(page.getByText("No changes to the agreed brief", { exact: true })).toBeVisible();
 });
+
+test("an addition asked as a question raises an alert next to a changed budget and a removal", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Quick check" }).click();
+  await page.getByRole("button", { name: "WhatsApp conversation" }).click();
+  await page.getByRole("button", { name: "Analyse conversation" }).click();
+  await page.getByRole("toolbar").getByRole("button", { name: "Mark brief as agreed" }).click();
+  await page.getByRole("textbox", { name: "New client message" }).fill("Could we also add online cake ordering? And our budget is now £2,200. We don't need the contact form anymore.");
+  await page.getByRole("button", { name: "Check for scope changes" }).click();
+  const alerts = page.getByRole("tabpanel", { name: /Alerts/ });
+  await expect(alerts.getByRole("listitem")).toHaveCount(3);
+  await expect(alerts.getByRole("listitem").nth(0)).toContainText("Added");
+  await expect(alerts.getByRole("listitem").nth(0)).toContainText("online cake ordering");
+  await expect(alerts.getByRole("listitem").nth(1)).toContainText("£1,800 → £2,200");
+  await expect(alerts.getByRole("listitem").nth(2)).toContainText("Removed");
+});

@@ -1,0 +1,24 @@
+{
+  "id": "t25-absences",
+  "source": "written",
+  "description": "One more thing, with a question about the price",
+  "batch": "asked",
+  "projectType": "web_app",
+  "text": "Client: Our school needs a web system where teachers can record attendance and parents can view reports. It must be ready by 1 August 2027.\nMe: Great, brief version 1 is on its way.\nClient: One more thing - parents need a way to report absences. Is that possible within the same price?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "report absences"
+      }
+    ]
+  }
+}

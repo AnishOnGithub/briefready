@@ -1,0 +1,31 @@
+{
+  "id": "t28-size-guide",
+  "source": "written",
+  "description": "What about X, and while you're at it Y",
+  "batch": "asked",
+  "projectType": "website",
+  "text": "Client: We sell handmade shoes and need an online shop with card payments. Budget: $6,000. Launch by 15 September 2027.\nMe: Perfect, here is the brief.\nClient: Approved, thanks.\nClient: What about a size guide on each product? And while you're at it, a wishlist.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "size guide"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "wishlist"
+      }
+    ]
+  }
+}

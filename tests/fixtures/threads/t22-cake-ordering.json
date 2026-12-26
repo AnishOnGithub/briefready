@@ -1,0 +1,42 @@
+{
+  "id": "t22-cake-ordering",
+  "source": "written",
+  "description": "The live-site miss: an addition asked as a question, next to a budget change and a removal",
+  "batch": "reported",
+  "projectType": "website",
+  "me": "You",
+  "text": "[12/01/2027, 10:15] Priya (Bakery): Hi! We need a new website for our bakery. It should show our menu and have a contact form. We need it ASAP.\n[12/01/2027, 10:32] You: Lovely. Which date do you need it live, and what is the budget?\n[12/01/2027, 11:05] Priya (Bakery): Budget is £1,800. Let's say live by 1 March 2027.\n[12/01/2027, 11:20] You: How many pages?\n[12/01/2027, 11:48] Priya (Bakery): 5 pages. Actually make it 15 March 2027, we're away the week before.\n[20/01/2027, 09:30] Priya (Bakery): Could we also add online cake ordering? And our budget is now £2,200. We don't need the contact form anymore.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 5,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 5,
+        "quote": "online cake ordering"
+      },
+      {
+        "type": "changed",
+        "what": "budget",
+        "message": 5,
+        "quote": "£2,200",
+        "before": "1800",
+        "after": "2200"
+      },
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 5,
+        "quote": "don't need the contact form"
+      }
+    ]
+  }
+}

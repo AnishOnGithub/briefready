@@ -1,0 +1,26 @@
+{
+  "id": "t23-yoga-waitlist",
+  "source": "written",
+  "description": "Can you add X, then a request that is not about the product",
+  "batch": "asked",
+  "projectType": "website",
+  "text": "Client: Hello, I run a yoga studio in Leeds and need a website with a class timetable and online booking. Budget £2,400, live by 1 May 2027.\nMe: Thanks Anita, that all makes sense. Brief attached.\nClient: Looks good to me!\nClient: Hi again! Can you add a waiting list for full classes as well?\nClient: Also can you add me to the invoice as Anita Rao please",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "waiting list"
+      }
+    ]
+  }
+}

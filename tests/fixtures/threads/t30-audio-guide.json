@@ -1,0 +1,25 @@
+{
+  "id": "t30-audio-guide",
+  "source": "written",
+  "description": "A comment on the mockup is not scope, the next message is",
+  "batch": "asked",
+  "projectType": "website",
+  "text": "Client: The museum needs a new website with opening hours and online tickets. Live by 1 April 2027, budget £8,000.\nMe: Thank you, I'll share a mockup on Monday.\nClient: Could you add a bit more spacing on the homepage mockup? Looks lovely otherwise.\nClient: We would love to have an audio guide in there as well.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "audio guide"
+      }
+    ]
+  }
+}

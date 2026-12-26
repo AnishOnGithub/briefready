@@ -1,0 +1,25 @@
+{
+  "id": "t35-warehouse",
+  "source": "written",
+  "description": "A warehouse system: scanning, and a call that is not scope",
+  "batch": "fresh",
+  "projectType": "web_app",
+  "text": "Client: We need a stock system for our warehouse. Staff should be able to search items and update quantities. Budget $20,000.\nMe: Understood. Version 1 of the brief is attached.\nClient: Can we get on a call tomorrow to go through it?\nClient: The team asked if they can scan barcodes with their phones too.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "scan barcodes"
+      }
+    ]
+  }
+}

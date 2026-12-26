@@ -1,3 +1,4 @@
+import { extractAdditions } from "./additions";
 import { findField } from "./checklists";
 import { extractDates, longDate, type DateHit } from "./dates";
 import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
@@ -160,11 +161,32 @@ export function detectChanges(agreed: ReviewItem[], message: { id: string; text:
 
   // New features.
   const rest = gone.reduce((t, g) => t.slice(0, g.start) + " ".repeat(g.end - g.start) + t.slice(g.end), text);
-  for (const f of extractFeatures(rest)) {
+  for (const f of additions(rest)) {
     if (matchFeature(kept, f.key, f.quote)) continue;
     add("added", "feature", f.span, f.hedged ? "feature_maybe" : "feature_added", { feature: f.key, ...(f.hedged ? { hedged: true } : {}) });
   }
   return out.sort((a, b) => a.span.start - b.span.start);
+}
+
+/** Known features, and whatever the client asks to add. Where both read the same words, the longer name wins. */
+function additions(text: string): Array<{ key: FeatureKey; quote: string; span: Span; hedged: boolean }> {
+  const known = extractFeatures(text);
+  const asked = extractAdditions(text);
+  const touches = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+  const named = asked.flatMap((a) => {
+    const same = known.filter((k) => touches(k.span, a.span));
+    // "add a virtual tour" and "virtual tour" are the same thing.
+    if (same.some((k) => k.span.end > a.span.end) || same.length > 1) return [];
+    return [{ ...a, key: same[0]?.key ?? ("other" as const), hedged: a.hedged || Boolean(same[0]?.hedged) }];
+  });
+  const all = [...known.filter((k) => !named.some((a) => touches(k.span, a.span))), ...named];
+  return all.filter((k) => {
+    const from = sentenceAround(text, k.span.start).start;
+    // "Could you send me the login for the staging site?" is about the work.
+    if (/\b(?:send|share|give|forward|email)\s+(?:me|us)\s+(?:the|your|our|my|a copy)\b/i.test(text.slice(from, k.span.start + 1))) return false;
+    // "A question box where students can post questions": the second half says what the first is for.
+    return !(["other", "search"].includes(k.key) && all.some((a) => a.span.start >= from && a.span.end < k.span.start && /^(?:\s\w+)?\s+(?:so|where)\b[^,]*$/i.test(text.slice(a.span.end, k.span.start)) && !/\band\b/i.test(text.slice(a.span.end, k.span.start))));
+  });
 }
 
 function deadlineStart(text: string, at: number): number {

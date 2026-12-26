@@ -1,0 +1,26 @@
+{
+  "id": "t27-strava",
+  "source": "written",
+  "description": "Is it possible to include X, then a request about the invoice",
+  "batch": "asked",
+  "projectType": "mobile_app",
+  "text": "Client: I organise a running club. We want an iPhone app where members can see the weekly runs and log their distance.\nMe: Sounds good. Shall we fix £7,500?\nClient: Yes, £7,500 is fine.\nClient: Is it possible to include Strava sync? My cousin's app has it.\nClient: Could you also send me the invoice by Friday?",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client",
+      "client",
+      "client"
+    ],
+    "agreeAfter": 3,
+    "changes": [
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 3,
+        "quote": "Strava sync"
+      }
+    ]
+  }
+}

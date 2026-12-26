@@ -1,0 +1,30 @@
+{
+  "id": "t37-food-truck",
+  "source": "written",
+  "description": "A food truck: swaps one part for another",
+  "batch": "fresh",
+  "projectType": "website",
+  "text": "Client: Hey, need a site for my food truck: menu, contact form and a blog. $1,500, before 1 May 2027.\nMe: Sounds good, sending the brief.\nClient: thinking about it, skip the blog. I'd rather have a live location map so people can find us",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "skip the blog"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "live location map"
+      }
+    ]
+  }
+}
