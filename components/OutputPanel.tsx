@@ -263,7 +263,7 @@ function QuestionsView({
                     P{q.priority} · {PRIORITY_NAMES[q.priority]}
                   </span>
                   <span aria-hidden>·</span>
-                  <span>resolves</span>
+                  <span>{q.resolves.some((id) => byId.get(id)?.label !== "confirmed") ? "resolves" : "about"}</span>
                   {q.resolves.map((id) => {
                     const it = byId.get(id);
                     return it ? (

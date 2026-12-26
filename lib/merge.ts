@@ -9,6 +9,11 @@ const norm = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const FEATURE_LIST = new Set(["features", "core_features"]);
+
+/** A stated feature, whatever topic it was filed under. A bare "maybe" is not one. */
+const isFeaturePoint = (i: ReviewItem) => i.label !== "missing" && !i.vague && (i.category === "features" || i.feature !== undefined);
+
 /** Does this Confirmed/Unclear item settle (or at least mention) the checklist field? */
 export function itemCoversField(item: ReviewItem, field: ChecklistField): boolean {
   if (item.checklistField) return item.checklistField === field.key;
@@ -35,7 +40,8 @@ export function dedupeItems(items: ReviewItem[]): ReviewItem[] {
 /**
  * Improvement 2: merge the project-type checklist into the review.
  * - Any checklist field not covered by a Confirmed/Unclear item becomes Missing.
- * - Model-found Missing items are kept; a checklist Missing item is not added if one already exists for that field.
+ * - "Core features" is never Missing next to a stated feature, whoever said so.
+ * - Other model-found Missing items are kept; a checklist Missing item is not added if one already exists for that field.
  * - A Missing item for a field that is now covered (e.g. after the user re-labels something) is removed,
  *   but only if it came from the checklist; model and user items stay until the user deletes them.
  */
@@ -48,20 +54,22 @@ export function mergeChecklist(
   const fields = getChecklist(type).filter((f) => !dismissed.has(f.key));
   const fieldKeys = new Set(fields.map((f) => f.key));
   const present = items.filter((i) => i.label !== "missing");
+  const hasFeature = present.some(isFeaturePoint);
+  const isCovered = (field: ChecklistField) => (FEATURE_LIST.has(field.key) && hasFeature) || present.some((p) => itemCoversField(p, field));
 
   // Drop checklist items that belong to another project type (after the user changes the type)
   // or whose field is now covered.
   const kept = items.filter((i) => {
+    if (i.label === "missing" && i.source === "model" && hasFeature && FEATURE_LIST.has(i.checklistField ?? "")) return false;
     if (i.source !== "checklist") return true;
     if (!i.checklistField || !fieldKeys.has(i.checklistField)) return false;
     const field = fields.find((f) => f.key === i.checklistField)!;
-    return !present.some((p) => itemCoversField(p, field));
+    return !isCovered(field);
   });
 
   const additions: ReviewItem[] = [];
   for (const field of fields) {
-    const covered = present.some((p) => itemCoversField(p, field));
-    if (covered) continue;
+    if (isCovered(field)) continue;
     const alreadyMissing = kept.some(
       (i) => i.label === "missing" && (i.checklistField === field.key || (!i.checklistField && i.category === field.category && field.match.test(i.text))),
     );

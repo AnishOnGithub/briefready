@@ -39,11 +39,11 @@ describe("test data", () => {
 
   it("hand-written answers fit the schema and quote the request, except the ones that are bad on purpose", () => {
     const ids = readdirSync("tests/fixtures/recorded").map((f) => f.replace(".json", ""));
-    expect(ids).toHaveLength(16);
+    expect(ids).toHaveLength(17);
     for (const id of ids) {
       const text = redact(fixtures.find((f) => f.id === id)!.text).text;
       const bad = recordedOutput(id).items.filter((i) => i.quote && findQuoteSpans(text, i.quote).length === 0);
-      if (id !== "13-hallucination-trap") expect(bad.map((i) => i.quote), id).toEqual([]);
+      if (!["13-hallucination-trap", "47-gym-app"].includes(id)) expect(bad.map((i) => i.quote), id).toEqual([]);
     }
   });
 

@@ -5,7 +5,8 @@
  *                             tests/fixtures/recorded-live/, slowly enough for a free tier. Run it again
  *                             to resume: answers already saved for the same model and text are skipped.
  *
- * Writes docs/EVAL_RESULTS.md. Fails when a Confirmed point has no matching quote or a question reads badly.
+ * Writes docs/EVAL_RESULTS.md. Fails when a Confirmed point has no matching quote, a question reads badly, or an AI review
+ * loses a feature the rules find.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -15,7 +16,8 @@ import type { ModelOutput } from "../lib/types";
 import { FIXTURES_DIR, loadFixtures, loadThreads, type Fixture } from "./fixtures";
 import { liveReport, loadLive } from "./live-report";
 import { recordAll } from "./record";
-import { metricsTable, pct, runFixture, type Run } from "./run";
+import { metricsTable, pct, recallProblems, runFixture, type Run } from "./run";
+import { total } from "./score";
 import { scoreThread, type ThreadScore } from "./score-threads";
 
 const DOC = path.resolve(import.meta.dirname, "../docs/EVAL_RESULTS.md");
@@ -75,6 +77,10 @@ async function main() {
   const scores = (rs: Run[], keep: (f: Fixture) => boolean = () => true) => rs.filter((r) => keep(r.fixture)).map((r) => r.score);
   const downgraded = hand.reduce((n, r) => n + r.result.items.filter((i) => i.downgraded).length, 0);
 
+  const aiRuns = [...hand, ...liveRuns];
+  const lostFeatures = recallProblems(aiRuns, rules);
+  const sameRequests = aiRuns.map((a) => rules.find((r) => r.fixture.id === a.fixture.id)!);
+
   const md = [
     "# Evaluation results",
     "",
@@ -86,6 +92,9 @@ async function main() {
     "|---|---|---|",
     `| Confirmed points whose quote is not in the text, over ${all.length} reviews | **${ungrounded}** | 0 |`,
     `| Questions that read badly, repeat, run past 20 words or come in the wrong order | **${faults.length}** | 0 |`,
+    `| Features the rules find that the AI review of the same request loses, over ${aiRuns.length} AI-mode reviews | **${lostFeatures.length}** | 0 |`,
+    "",
+    `Features found in those AI-mode reviews: ${pct(total(scores(aiRuns)).features)}. By the rules alone, on the same requests: ${pct(total(scores(sameRequests)).features)}.${liveRuns.length ? "" : " All of these are hand-written answers: this checks the safety net, not the AI."}`,
     "",
     "## Rule-based review",
     "",
@@ -111,7 +120,7 @@ async function main() {
     "",
     "## Guards, tested with hand-written answers",
     "",
-    `${hand.length} answers in \`tests/fixtures/recorded/\` were **written by hand** in the shape a model must return. No model produced them, so they say nothing about how good the AI is. They test the code around it: request 09 obeys a prompt injection and request 13 invents facts with false quotes. The quote check moved ${downgraded} invented or unsupported Confirmed points down to Unclear.`,
+    `${hand.length} answers in \`tests/fixtures/recorded/\` were **written by hand** in the shape a model must return. No model produced them, so they say nothing about how good the AI is. They test the code around it: request 09 obeys a prompt injection, request 13 invents facts with false quotes, and request 47 drops a word from a quote and calls two stated features Missing. The quote check moved ${downgraded} invented or unsupported Confirmed points down to Unclear.`,
     "",
     "## Limits of these numbers",
     "",
@@ -123,10 +132,10 @@ async function main() {
   writeFileSync(DOC, md.join("\n"));
 
   console.log(md.slice(md.indexOf("## Rule-based review"), md.indexOf("## Guards, tested with hand-written answers")).join("\n"));
-  console.log(`Confirmed without a matching quote: ${ungrounded}. Question faults: ${faults.length}.`);
-  for (const f of faults) console.log(`  ${f}`);
+  console.log(`Confirmed without a matching quote: ${ungrounded}. Question faults: ${faults.length}. Features lost by the AI review: ${lostFeatures.length}.`);
+  for (const f of [...faults, ...lostFeatures]) console.log(`  ${f}`);
   const wrongQuote = threads.flatMap((t) => t.alerts.filter((a) => !fixtureThreads.find((f) => f.id === t.id)!.text.replace(/\n>+ ?/g, "\n").includes(a.quote))).length;
-  if (ungrounded || faults.length || wrongQuote) process.exitCode = 1;
+  if (ungrounded || faults.length || lostFeatures.length || wrongQuote) process.exitCode = 1;
 }
 
 void main();

@@ -2,6 +2,7 @@ import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
 import { extractDates } from "./dates";
 import { extractMoney } from "./money";
+import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion } from "./settled";
 import { detectVagueTerms } from "./vague-terms";
 import type { ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
@@ -12,6 +13,9 @@ import type { ClientQuestion, Priority, ProjectType, ReviewItem } from "./types"
  *
  * Every topic has one hand-written question. Two topics share a question only when a hand-written
  * pair exists for them; field names are never joined into a list.
+ *
+ * Nothing the client already gave is asked again. When some features are Confirmed, the question
+ * about features names them and asks what else is needed.
  */
 export const MAX_QUESTIONS = 8;
 export const MAX_WORDS = 20;
@@ -143,10 +147,11 @@ function groupOpen(open: ReviewItem[], type: ProjectType): Group[] {
 }
 
 /** Join two topics with a hand-written pair, one pair at a time, until the questions fit. */
-function pairUp(groups: Group[], room: number): Group[] {
+function pairUp(groups: Group[], room: number, settled: ReadonlySet<string>): Group[] {
   let out = groups;
   for (const [a, b, text] of PAIRS) {
     if (out.length <= room) break;
+    if (settled.has("features") && a === "core_features") continue; // it would ask for them again
     const ga = out.find((g) => g.field === a);
     const gb = out.find((g) => g.field === b);
     if (!ga || !gb || ga.priority !== gb.priority) continue;
@@ -168,24 +173,38 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
   const byId = new Map(open.map((i) => [i.id, i]));
   const seen = new Set<string>();
   const fromModel: Draft[] = [];
+
+  const features = items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague).length;
+  const whatElse = open.length > 0 ? whatElseQuestion(items, type) : null;
+  // Open points about features in general ("features" mentioned, none named), covered by that question.
+  const generalFeature = (i: ReviewItem) => ["features", "core_features"].includes(i.checklistField ?? "") && (i.label === "missing" || (i.source === "rules" && !i.feature));
+  const scope: Draft[] =
+    whatElse && questionProblems(whatElse.text).length === 0 && (features <= SHORT_FEATURE_LIST || open.some(generalFeature) || modelQuestions.some((q) => asksForFeatures(q.text)))
+      ? [{ priority: 2, text: whatElse.text, resolves: [...open.filter(generalFeature).map((i) => i.id), ...whatElse.resolves].slice(0, 20) }]
+      : [];
+
   for (const q of modelQuestions) {
     const resolves = q.resolves.filter((id) => byId.has(id));
     const text = q.text.trim();
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
     if (resolves.length === 0 || questionProblems(text).length > 0 || seen.has(normQ(text))) continue;
+    if (asksForSettled(text, items)) continue;
+    if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features
     seen.add(normQ(text));
     fromModel.push({ priority: Math.min(...resolves.map((id) => priorityOf(byId.get(id)!, type))) as Priority, text, resolves });
   }
 
-  const build = (model: Draft[]): Draft[] => {
+  const settled = settledTopics(items);
+  const build = (own: Draft[]): Draft[] => {
+    const model = [...own, ...scope];
     const covered = new Set(model.flatMap((q) => q.resolves));
     const texts = new Set(model.map((q) => normQ(q.text)));
     const groups = groupOpen(open.filter((i) => !covered.has(i.id)), type).filter((g) => !texts.has(normQ(g.text)));
     // P3 questions are only used to fill the list, so they never force a pair among P1 and P2.
     const needed = groups.filter((g) => g.priority <= 2);
     const nice = groups.filter((g) => g.priority === 3);
-    const paired = pairUp(needed, MAX_QUESTIONS - model.length);
-    return [...model, ...paired, ...pairUp(nice, Math.max(1, MAX_QUESTIONS - model.length - paired.length))];
+    const paired = pairUp(needed, MAX_QUESTIONS - model.length, settled);
+    return [...model, ...paired, ...pairUp(nice, Math.max(1, MAX_QUESTIONS - model.length - paired.length), settled)];
   };
   const blockingCount = (qs: Draft[]) => qs.filter((q) => q.priority <= 2).length;
   let best = build(fromModel);
@@ -195,7 +214,11 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     if (blockingCount(own) < blockingCount(best)) best = own;
   }
 
-  const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => CATEGORY_ORDER.indexOf(byId.get(id)!.category)));
+  // "What else?" is about points that are already Confirmed: an open point never makes way for it.
+  if (blockingCount(best) > MAX_QUESTIONS) best = best.filter((q) => !scope.includes(q) || q.resolves.some((id) => byId.has(id)));
+
+  const category = new Map(items.map((i) => [i.id, CATEGORY_ORDER.indexOf(i.category)]));
+  const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => category.get(id)!));
   return best
     .sort((a, b) => a.priority - b.priority || catIndex(a) - catIndex(b))
     .slice(0, MAX_QUESTIONS)

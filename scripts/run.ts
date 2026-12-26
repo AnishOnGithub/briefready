@@ -53,3 +53,15 @@ export function metricsTable(columns: Array<[string, Score[]]>): string[] {
   const totals = columns.map(([, s]) => total(s));
   return [`| Measure | ${columns.map(([n, s]) => `${n} (${s.length})`).join(" | ")} |`, `|---|${columns.map(() => "---|").join("")}`, ...ROWS.map(([name, get]) => `| ${name} | ${totals.map(get).join(" | ")} |`)];
 }
+
+/**
+ * The AI review must find at least the features the rules find on the same request. Compared one
+ * feature at a time, so a gain on one request cannot hide a loss on another.
+ */
+export function recallProblems(ai: Run[], rules: Run[]): string[] {
+  const byId = new Map(rules.map((r) => [r.fixture.id, r]));
+  return ai.flatMap((run) => {
+    const own = byId.get(run.fixture.id)?.score.features ?? [];
+    return run.score.features.filter((f, n) => f.got === "missing" && own[n] && own[n].got !== "missing").map((f) => `${run.fixture.id}: ${f.what} is found by the rules but not in the AI review`);
+  });
+}

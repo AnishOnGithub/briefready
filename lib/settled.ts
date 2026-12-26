@@ -1,0 +1,95 @@
+import type { ProjectType, ReviewItem } from "./types";
+
+/**
+ * Keeps the question list from asking for what the client already said: which topics are settled,
+ * whether an AI-written question is about one of them, and the question that names the features
+ * already given ("Besides booking classes and tracking workouts, what else should the app do?").
+ */
+
+const FEATURE_LIST = new Set(["features", "core_features"]);
+
+/** How a question about each topic is usually worded. Narrow on purpose: a miss only keeps a question. */
+const ASKS: Record<string, RegExp> = {
+  features: /\b(?:which|what)\b(?!.*\b(?:besides|else|other)\b).*\b(?:features?|functions?|functionality)\b|\bmain things\b|\bwhat\b.*\b(?:should|must|will|do|can|need)\b.*\b(?:be able to do|(?:app|site|website|system|it) do)\b/i,
+  platforms: /\b(?:ios|android|iphones?|which platforms?|what platforms?)\b(?!.*\baccounts?\b)/i,
+  pages: /\b(?:which|what|how many)\b(?:\s\w+)?\s(?:web ?)?pages\b/i,
+  budget: /\b(?:what|do you have|is there|how much)\b.*\b(?:budget|to spend)\b/i,
+  deadline: /^(?:by )?(?:when|what date|which date)\b.*\b(?:live|launch\w*|finish\w*|ready|deliver\w*|complet\w*)\b|\b(?:do you have|is there|what is)\b.*\b(?:deadline|launch date)\b/i,
+  brand_refs: /\bdo you (?:already )?have\b.*\b(?:logo|brand)/i,
+};
+
+const words = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, " ").split(/\s+/).filter(Boolean);
+const SMALL = /^(?:a|an|the|their|our|my|your|his|her|its|any|some|all)$/;
+/** "Members can", "Should have a", "users should be able to": the part before what the product does. */
+const LEAD = /^(?:(?:and|also|please)\s+)*(?:(?:the |our |my )?(?:app|site|website|system|platform|portal|it|they|users?|members?|customers?|clients?|people|staff|patients?|students?|parents?|visitors?|guests?|we|i)\s+)?(?:(?:can|could|should|must|will|need(?:s)?(?: to)?|want(?:s)?(?: to)?|has to|have to|to)\s+)?(?:(?:be able to|have|include|get|with)\s+)?(?:(?:a|an|the|their|our|my)\s+)?/i;
+
+const featureItems = (items: ReviewItem[]) => items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague);
+const core = (i: ReviewItem) => (i.quote ?? i.text).trim().replace(/[.,;:!?]+$/, "").replace(LEAD, "");
+
+/** Topics with a Confirmed point and nothing left open. */
+export function settledTopics(items: ReviewItem[]): Set<string> {
+  const topic = (i: ReviewItem) => (i.checklistField && FEATURE_LIST.has(i.checklistField) ? "features" : i.checklistField);
+  const open = new Set(items.filter((i) => i.label !== "confirmed").map(topic));
+  const out = new Set(items.filter((i) => i.label === "confirmed").map(topic).filter((t): t is string => t !== undefined && !open.has(t)));
+  // One hedged feature does not reopen the question of what the stated ones are.
+  if (featureItems(items).length > 0) out.add("features");
+  return out;
+}
+
+export const asksForFeatures = (question: string) => ASKS.features.test(question);
+
+/** Does this question ask for something the client already gave? */
+export function asksForSettled(question: string, items: ReviewItem[]): boolean {
+  const settled = settledTopics(items);
+  if (Object.entries(ASKS).some(([topic, re]) => settled.has(topic) && re.test(question))) return true;
+  // "Should members be able to book classes in the app?" when booking is Confirmed.
+  const after = question.match(/^(?:should|do|does|will|would|can|could)\b.*?\b(?:able to|want to|need to|have|include)\s+(.+)$/i)?.[1];
+  if (!after) return false;
+  const asked = words(after).filter((w) => !SMALL.test(w));
+  return featureItems(items).some((i) => {
+    const known = words(core(i)).filter((w) => !SMALL.test(w));
+    return known.length > 0 && known.every((w, n) => asked[n] === w) && asked.length <= known.length + 3;
+  });
+}
+
+const VERBS =
+  /^(?:book|rebook|reserve|schedule|pay|check ?out|donate|subscribe|order|buy|purchase|sell|shop|log ?in|sign ?in|sign ?up|register|create|track|monitor|record|log|chat|message|talk|receive|send|notify|remind|upload|attach|submit|search|filter|find|browse|sort|rate|review|leave|manage|update|edit|approve|assign|add|delete|publish|export|download|print|show|display|calculate|pick|vote|reply|swap|invite|see|view|compare|share|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|generate|scan|redeem|apply|contact|collect|play|post)\b/i;
+/** "contact form", "search bar": the first word is also a verb, but here it names a part of the product. */
+const PART = /^\w+(?: \w+)? (?:forms?|page|bar|button|box|section|support|feature|function|history|filters?|tracking|panel|list|updates?|alerts?)$/i;
+const ALSO_NOUN = /^(?:contact|order|search|review|chat|download|share|print|post|sort|view|register|pay|message|record)\b/i;
+const DOUBLED = /^(?:log|swap|chat|submit|shop|plan|get|set|scan|cancel)$/;
+
+function gerund(verb: string): string {
+  const v = verb.toLowerCase();
+  if (v === "cancel") return "cancelling";
+  if (DOUBLED.test(v)) return `${v}${v.at(-1)}ing`;
+  if (/[^eoy]e$/.test(v)) return `${v.slice(0, -1)}ing`;
+  return `${v}ing`;
+}
+
+/** "Members can track their workouts" → "tracking workouts"; "Should have a contact form" → "the contact form". */
+function featurePhrase(i: ReviewItem): string | null {
+  // "push notifications before a class starts": the name of the feature is enough.
+  const text = core(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
+  const w = text.split(/\s+/);
+  if (!text || w.length > 6 || /^(?:pages?|forms?|buttons?|features?|sections?|lists?)$/i.test(text)) return null;
+  // "drivers find and pay": a sentence, not a name.
+  if (!VERBS.test(text) && (/\sand\s/i.test(text) || (w.length > 2 && VERBS.test(w.slice(1).join(" ")) && !PART.test(text)))) return null;
+  if (!VERBS.test(text) || (ALSO_NOUN.test(text) && PART.test(text))) return `the ${/^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text}`;
+  return [gerund(w[0]), ...w.slice(1).filter((x) => !/^(?:their|our|my|your|his|her|its)$/i.test(x))].join(" ");
+}
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+/** A list this short is rarely the whole product, so it is worth asking what else belongs in it. */
+export const SHORT_FEATURE_LIST = 3;
+
+/** The question that asks for the rest of the features, naming the ones already given. Null when there are none. */
+export function whatElseQuestion(items: ReviewItem[], type: ProjectType): { text: string; resolves: string[] } | null {
+  const given = featureItems(items);
+  if (given.length === 0) return null;
+  const phrases = [...new Set(given.map(featurePhrase))];
+  const thing = type === "website" ? "the site" : type === "other" ? "it" : "the app";
+  const named = given.length <= SHORT_FEATURE_LIST && phrases.every((p) => p !== null) ? list(phrases as string[]) : "the features you listed";
+  return { text: `Besides ${named}, what else should ${thing} do?`, resolves: given.slice(0, 20).map((i) => i.id) };
+}

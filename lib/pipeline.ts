@@ -8,7 +8,8 @@ import { applyTimeline } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
-import { factItems, rulesOnlyItems, runRules, vagueItems, type RuleOutput } from "./rules";
+import { rulesOnlyItems, runRules, type RuleOutput } from "./rules";
+import { missedByModel } from "./safety-net";
 import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
 
@@ -91,10 +92,11 @@ export function buildResult(input: BuildInput): AnalysisResult {
     modelQuestions = converted.questions;
     const checked = verifyQuotes(converted.items, sources);
     for (const i of converted.items) if (i.quote) modelQuotes.set(i.id, i.quote);
-    // Safety net: stated dates/amounts and vague words the model did not cover.
-    const extras = [...factItems(sources.request, rules, checked.items), ...vagueItems(sources.request, rules.vague, type, checked.items)];
-    const extrasChecked = verifyQuotes(extras, sources);
-    items = [...checked.items, ...extrasChecked.items];
+    // Safety net: everything the rules found that the model did not cover, so an AI review never
+    // holds less than the rule-based one. It also takes the place of a wrong "Missing".
+    const extrasChecked = verifyQuotes(missedByModel(sources.request, rules, type, checked.items), sources);
+    const found = new Set(extrasChecked.items.map((i) => i.checklistField));
+    items = [...checked.items.filter((i) => !(i.label === "missing" && i.checklistField && found.has(i.checklistField))), ...extrasChecked.items];
     verifiedQuotes = checked.verifiedQuotes + extrasChecked.verifiedQuotes;
     totalQuotes = checked.totalQuotes + extrasChecked.totalQuotes;
   } else {
@@ -106,20 +108,17 @@ export function buildResult(input: BuildInput): AnalysisResult {
 
   if (sources.ranges) items = applyTimeline(items, sources.ranges, sources.request);
 
-  // The client's reply. When the model read it, the rules only add stated dates and amounts it missed.
-  // Without the model, every parser reads the reply: amounts, dates, features, platforms and pages.
+  // The client's reply. Every parser reads it: amounts, dates, features, platforms and pages.
+  // When the model read it too, the rules only add what it missed.
   if (sources.reply) {
     const replyRules = runRules(sources.reply, new Date(input.startedAt));
-    const readByModel = Boolean(modelOutput);
     const missingNow = new Set(items.filter((i) => i.label === "missing").map((i) => i.checklistField));
     const covered = new Set(items.filter((i) => i.label !== "missing").map((i) => i.checklistField));
-    const found = readByModel
-      ? factItems(sources.reply, replyRules, items, "reply")
-      : rulesOnlyItems(sources.reply, replyRules, type, "reply").filter(
-          // A topic the reply only mentions in passing is news only if nothing else covers it.
-          (i) => i.label === "confirmed" || i.feature || isSingleAnswer(i.checklistField) || missingNow.has(i.checklistField) || !covered.has(i.checklistField),
-        );
-    const reply = verifyQuotes(found, sources);
+    const said = (modelOutput ? missedByModel(sources.reply, replyRules, type, items, "reply") : rulesOnlyItems(sources.reply, replyRules, type, "reply")).filter(
+      // A topic the reply only mentions in passing is news only if nothing else covers it.
+      (i) => i.label === "confirmed" || i.feature || isSingleAnswer(i.checklistField) || missingNow.has(i.checklistField) || !covered.has(i.checklistField),
+    );
+    const reply = verifyQuotes(said, sources);
     // A reply about a topic means it is no longer Missing, and a firm answer settles the
     // earlier Unclear point it answers.
     const answered = new Set(reply.items.map((i) => i.checklistField));
@@ -138,7 +137,8 @@ export function buildResult(input: BuildInput): AnalysisResult {
   const stable = assignStableIds(items);
   modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
   items = capItems(mergeChecklist(stable.items, type));
-  if (modelOutput) items = flagItems({ items, sources, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
+  const modelMissing = new Set(modelOutput?.items.flatMap((m) => (m.label === "missing" && m.checklistField ? [m.checklistField] : [])));
+  if (modelOutput) items = flagItems({ items, sources, modelMissing, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;
 

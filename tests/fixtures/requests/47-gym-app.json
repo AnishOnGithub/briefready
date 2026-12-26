@@ -1,0 +1,25 @@
+{
+  "id": "47-gym-app",
+  "source": "written",
+  "description": "Gym app: two features in one sentence. The AI once dropped a word from its quote and lost both",
+  "projectType": "mobile_app",
+  "text": "Hey, I need an app for my gym so members can book classes and track their workouts. It should work on iOS and Android. Should be simple and launch ASAP, ideally before March 15. We already have a logo. Budget around 3 lakh.",
+  "expected": [
+    { "fieldKey": "platforms", "label": "confirmed", "quote": "iOS and Android" },
+    { "fieldKey": "core_features", "label": "confirmed" },
+    { "fieldKey": "accounts", "label": "missing" },
+    { "fieldKey": "admin", "label": "missing" },
+    { "fieldKey": "integrations", "label": "missing" },
+    { "fieldKey": "brand_refs", "label": "confirmed", "quote": "already have a logo" },
+    { "fieldKey": "store_accounts", "label": "missing" },
+    { "fieldKey": "deadline", "label": "unclear", "quote": "before March 15", "date": "2027-03-15" },
+    { "fieldKey": "budget", "label": "unclear", "quote": "around 3 lakh", "budget": { "currency": null, "min": 300000, "max": 300000, "approx": true } },
+    { "fieldKey": "acceptance", "label": "missing" },
+    { "fieldKey": "maintenance", "label": "missing" }
+  ],
+  "features": [
+    { "quote": "book classes", "label": "confirmed" },
+    { "quote": "track their workouts", "label": "confirmed" }
+  ],
+  "notScored": ["purpose"]
+}

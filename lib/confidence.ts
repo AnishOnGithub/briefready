@@ -1,7 +1,7 @@
 import { isSingleAnswer } from "./carry-over";
 import { isHedged } from "./features";
 import { isFirmAmount } from "./money";
-import { cleanQuote } from "./quote-check";
+import { cleanQuote, normalise } from "./quote-check";
 import { rulesOnlyItems, type RuleOutput } from "./rules";
 import { detectVagueTerms } from "./vague-terms";
 import type { Check, ProjectType, ReviewItem, Sources } from "./types";
@@ -30,9 +30,11 @@ export interface FlagInput {
   type: ProjectType;
   /** The quotes exactly as the model wrote them, by item id, to see which needed forgiving to match. */
   modelQuotes?: Map<string, string>;
+  /** Checklist topics the model called Missing. */
+  modelMissing?: Set<string>;
 }
 
-export function flagItems({ items, sources, rules, type, modelQuotes }: FlagInput): ReviewItem[] {
+export function flagItems({ items, sources, rules, type, modelQuotes, modelMissing }: FlagInput): ReviewItem[] {
   const reading = ruleReading(sources, rules, type);
 
   const check = (item: ReviewItem): Check | undefined => {
@@ -47,6 +49,11 @@ export function flagItems({ items, sources, rules, type, modelQuotes }: FlagInpu
     if (item.origin === "reply" && item.label === "confirmed" && isSingleAnswer(field)) {
       const earlier = items.find((o) => o !== item && o.checklistField === field && o.label === "confirmed" && (o.origin ?? "request") === "request");
       if (earlier && earlier.quote?.toLowerCase() !== item.quote?.toLowerCase()) return { kind: "contradiction", why: `The reply says “${short(item.quote ?? item.text)}”, the request said “${short(earlier.quote ?? earlier.text)}”.` };
+    }
+
+    // The rules found what the AI called Missing: their point took its place (lib/safety-net.ts).
+    if (item.source === "rules" && !item.vague && field && modelMissing?.has(field) && !items.some((o) => o.source === "model" && o.checklistField === field)) {
+      return { kind: "missed", why: `The AI marked this Missing, but the rules found “${short(item.quote ?? item.text)}” in the text.` };
     }
 
     if (item.source !== "model") return undefined;
@@ -66,7 +73,10 @@ export function flagItems({ items, sources, rules, type, modelQuotes }: FlagInpu
     }
 
     const asWritten = modelQuotes?.get(item.id);
-    if (item.quoteVerified && asWritten && cleanQuote(asWritten) !== item.quote) return { kind: "loose_quote", why: "The AI’s quote matched only after ignoring capitals, spacing or punctuation." };
+    if (item.quoteVerified && asWritten && cleanQuote(asWritten) !== item.quote) {
+      const sameLetters = normalise(cleanQuote(asWritten)).text.replace(/[.,;:!?]+$/, "") === normalise(item.quote ?? "").text;
+      return { kind: "loose_quote", why: sameLetters ? "The AI’s quote matched only after ignoring capitals, spacing or punctuation." : "The AI quoted this slightly wrong. The words shown are the client’s own." };
+    }
     return undefined;
   };
 

@@ -1,0 +1,127 @@
+{
+  "_provenance": "hand-written, copying the mistake the live AI made on this request: the quote of i1 drops the word 'their' and no feature is listed",
+  "projectType": "mobile_app",
+  "summary": "An iOS and Android app for a gym.",
+  "items": [
+    {
+      "ref": "i1",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "An app for a gym so members can book classes and track workouts",
+      "quote": "an app for my gym so members can book classes and track workouts",
+      "reason": null,
+      "checklistField": "purpose",
+      "from": "request"
+    },
+    {
+      "ref": "i2",
+      "category": "deliverables",
+      "label": "confirmed",
+      "text": "Works on iOS and Android",
+      "quote": "work on iOS and Android",
+      "reason": null,
+      "checklistField": "platforms",
+      "from": "request"
+    },
+    {
+      "ref": "i3",
+      "category": "constraints",
+      "label": "unclear",
+      "text": "Complexity: simple",
+      "quote": "simple",
+      "reason": "'simple' has no measurable test",
+      "checklistField": null,
+      "from": "request"
+    },
+    {
+      "ref": "i4",
+      "category": "timeline",
+      "label": "unclear",
+      "text": "Launch ASAP",
+      "quote": "ASAP",
+      "reason": "'asap' has no date",
+      "checklistField": "deadline",
+      "from": "request"
+    },
+    {
+      "ref": "i5",
+      "category": "content_responsibilities",
+      "label": "confirmed",
+      "text": "Existing logo is available",
+      "quote": "already have a logo",
+      "reason": null,
+      "checklistField": "brand_refs",
+      "from": "request"
+    },
+    {
+      "ref": "i6",
+      "category": "budget",
+      "label": "unclear",
+      "text": "Budget around 3 lakh",
+      "quote": "around 3 lakh",
+      "reason": "'around' makes the figure approximate",
+      "checklistField": "budget",
+      "from": "request"
+    },
+    {
+      "ref": "i7",
+      "category": "features",
+      "label": "missing",
+      "text": "Core features and screens",
+      "quote": null,
+      "reason": "What users must be able to do is not listed",
+      "checklistField": "core_features",
+      "from": "request"
+    },
+    {
+      "ref": "i8",
+      "category": "features",
+      "label": "missing",
+      "text": "User accounts and login details",
+      "quote": null,
+      "reason": "How users log in or register is not stated",
+      "checklistField": "accounts",
+      "from": "request"
+    },
+    {
+      "ref": "i9",
+      "category": "acceptance",
+      "label": "missing",
+      "text": "Acceptance criteria",
+      "quote": null,
+      "reason": "How the app will be signed off is not stated",
+      "checklistField": "acceptance",
+      "from": "request"
+    }
+  ],
+  "questions": [
+    {
+      "priority": 1,
+      "text": "Do members need accounts and passwords to log in to the app?",
+      "resolves": [
+        "i8"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "What are the three to five main things users must be able to do in the app?",
+      "resolves": [
+        "i7"
+      ]
+    },
+    {
+      "priority": 1,
+      "text": "Can you confirm your exact budget limit for this project?",
+      "resolves": [
+        "i6"
+      ]
+    },
+    {
+      "priority": 2,
+      "text": "What criteria must be met for you to sign off the app?",
+      "resolves": [
+        "i9"
+      ]
+    }
+  ]
+}
