@@ -7,7 +7,7 @@ The first version is the state of `main` at commit `c7f048d`. Newest last.
 | **AI provider** | Claude or Groq | Google Gemini by default, over plain REST; Claude is optional. An unknown setting means no AI |
 | **When the AI fails** | Rule-based review | The same, with the reason, a Retry that repeats exactly what failed, and an in-browser quick check |
 | **Rules** | Vague words, dates and amounts | Also features, people, platforms, page counts, budgets with limits and periods, festivals, some Hinglish, and evidence for every checklist topic |
-| **Test data** | 16 requests | 47 requests, 12 of them held back from tuning, and 21 conversations |
+| **Test data** | 16 requests | 47 requests, 12 of them held back from tuning, and 38 conversations |
 | **Eval** | Mixed hand-written answers with accuracy | Accuracy comes from the rules and from live answers only; hand-written answers test the guards. Real answers are recorded with provider, model and date |
 | **Confidence** | None | "Check this" on points where the AI and the rules disagree |
 | **Conversations** | None | WhatsApp, email and labelled messages, with a split you can correct and a timeline of changed answers |
@@ -63,3 +63,12 @@ Half of the AI's wrong labels were one habit: "a website for my bakery" was file
 | Gaps not shown as Confirmed | 90% (304/338) | 97% (328/338) |
 | Stated features found | 111 of 111 | 111 of 111 |
 | Cost per review at the paid rate | $0.0033 | $0.0036 |
+
+## Additions asked as a question (26 December 2026)
+
+After an agreement, "Could we also add online cake ordering?" raised no alert, although the new budget and the dropped contact form in the same message did.
+
+- The rules now read the way clients ask: "could we also add", "can you add", "we'd also like", "add X too", "one more thing", "is it possible to include", "what about", and "X bhi chahiye".
+- Requests about the work raise no alert: an invoice, a call, a colleague in the chat, a slightly darker blue.
+- 17 conversations were added. First-run and current numbers stand side by side in [EVAL_RESULTS.md](EVAL_RESULTS.md).
+- The live AI results now show precision, recall and F1 per label and a confusion matrix, next to the rules on the same requests.

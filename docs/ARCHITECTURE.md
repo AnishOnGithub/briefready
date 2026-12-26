@@ -92,6 +92,7 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 | `lib/carry-over.ts` | Keeping the user's edits through a new analysis |
 | `lib/quote-check.ts` | Quote matching with offsets: exact, normalised, then the closest passage |
 | `lib/safety-net.ts` | The points the rules found and the AI did not |
+| `lib/additions.ts` | Additions asked for as a question or a request, after an agreement |
 | `lib/main-goal.ts` | Tells a project's name from its goal |
 | `lib/settled.ts` | Keeps questions from asking for what is already confirmed |
 | `lib/checklists.ts`, `lib/merge.ts` | Per-type checklists and the Missing merge |

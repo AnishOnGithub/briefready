@@ -8,6 +8,7 @@
 - **All test data was written for this project,** and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
 - **The quick check misses unusual wording.** It says Missing or Unclear when it is not sure.
 - **Scope alerts come from rules alone.** They cover added and removed features and changes to the deadline, budget, page count and platforms. A change of tone, content or responsibility raises no alert. Read the message as well.
+- **A scope alert can be missing or wrong.** The first time the current kind of rules met six new conversations, they found 8 of 9 changes and raised 6 false alarms. Those are fixed, but new wording will bring new ones. An addition that shares a word with an agreed feature can be taken for a repeat.
 - **A slightly wrong AI quote is matched to the closest passage.** The words shown are always the client's, but the title above them is the AI's. Such points say "Check this".
 - **An invented fact that is in the text passes the quote check.** The app cannot know that a client did not mean what they wrote.
 

@@ -36,6 +36,20 @@ export async function loadLive(dir: string, fixtures: Fixture[]): Promise<LiveSe
 }
 
 const quantile = (xs: number[], q: number) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.ceil(q * xs.length) - 1)];
+/** Precision, recall and F1 of every label, for several reviews of the same requests. */
+function labelTable(columns: Array<[string, Run[]]>): string[] {
+  const totals = columns.map(([, rs]) => total(rs.map((r) => r.score)).matrix);
+  const cell = (m: (typeof totals)[number], l: (typeof LABELS)[number]) => {
+    const x = prf(m, l);
+    return `${two(x.precision)} / ${two(x.recall)} / ${two(x.f1)}`;
+  };
+  return [`| Label (precision / recall / F1) | ${columns.map(([n]) => n).join(" | ")} |`, `|---|${columns.map(() => "---|").join("")}`, ...LABELS.map((l) => `| ${l} | ${totals.map((m) => cell(m, l)).join(" | ")} |`)];
+}
+/** Rows are the hand label, columns what the review said. */
+function confusion(name: string, rs: Run[]): string[] {
+  const m = total(rs.map((r) => r.score)).matrix;
+  return [`| ${name} | said ${LABELS.join(" | said ")} |`, "|---|---|---|---|", ...LABELS.map((e) => `| **should be ${e}** | ${LABELS.map((g) => m[e][g]).join(" | ")} |`), ""];
+}
 const two = (n: number) => n.toFixed(2);
 
 export function liveReport(sets: LiveSet[], rules: Run[]): string[] {
@@ -140,7 +154,7 @@ export function servedReport(sets: ServedSet[], rules: Run[]): string[] {
     row("Topic labelled wrongly most often", worst(own), (s) => worst(runs(s))),
     row("Confirmed points without a matching quote (must be 0)", String(own.reduce((n, r) => n + r.ungrounded, 0)), (s) => String(runs(s).reduce((n, r) => n + r.ungrounded, 0))),
     row("Features the rules find and this review loses (must be 0)", "n/a", (s) => String(recallProblems(runs(s), own).length)),
-    row("Confirmed points moved to Unclear by the quote check", "n/a", (s) => String(items(s).filter((i) => i.downgraded).length)),
+    row("Hallucinated Confirmed points: the AI confirmed it, no such words in the text. The quote check moved them to Unclear", "n/a", (s) => String(items(s).filter((i) => i.downgraded).length)),
     row("Points the safety net added from the rules", "n/a", (s) => String(items(s).filter((i) => i.source === "rules").length)),
     row("Wrong labels that say “Check this” (higher is better)", "n/a", (s) => pct(totals(s).flaggedWrong)),
     row("Right labels that say “Check this” (lower is better)", "n/a", (s) => pct(totals(s).flaggedRight)),
@@ -148,6 +162,14 @@ export function servedReport(sets: ServedSet[], rules: Run[]): string[] {
     row("Tokens per review, average", "n/a", (s) => (usage(s).length ? `${Math.round(mean(s, (u) => u.inputTokens))} in, ${Math.round(mean(s, (u) => u.outputTokens))} out` : "not known")),
     row("Cost per review at the paid rate", "$0", cost),
     "",
+    "Per label, over checklist topics and features together:",
+    "",
+    ...labelTable([["Rules only", own], ...sides.map((s): [string, Run[]] => [s.model, runs(s)])]),
+    "",
+    "Confusion matrices. Rows are the hand label, columns what the review said:",
+    "",
+    ...confusion("Rules only", own),
+    ...sides.flatMap((s) => confusion(s.model, runs(s))),
     `Prices: ${sides.map((s) => `${s.model}, ${PRICES[s.model]?.note ?? "not known"}`).join("; ")}. Within the free tier a review costs nothing.`,
     "",
   ];

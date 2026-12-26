@@ -128,7 +128,7 @@ From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
 - **Rules:** the right label for 97% of topics overall, 93% on requests held back from tuning.
-- **Scope alerts:** on six conversations written after the rules, the first run got 5 of 8 changes right, with one false alarm. Those misses have been fixed since.
+- **Scope alerts:** on 16 new conversations, the first run found 17 of 20 changes, with 8 false alarms. Those have been fixed since, except one miss, so the current rules have no blind score.
 - **AI review (Gemini 3.5 Flash-Lite, 47 live reviews):** it found every stated feature, 111 of 111, against 101 for the rules. It gave the right label for 95% of topics, against 97% for the rules. About $0.004 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
@@ -179,7 +179,7 @@ All test data was written for this project, so real messages will score lower.
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 47 requests and 21 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
+**Hand-written test data.** The 47 requests and 38 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 

@@ -72,6 +72,15 @@ async function main() {
   const threads = await Promise.all(fixtureThreads.map(scoreThread));
   const late = new Set(fixtureThreads.filter((t) => t.holdout).map((t) => t.id));
 
+  const batch = (id: string) => fixtureThreads.find((t) => t.id === id)?.batch;
+  const inBatch = (b: string) => threads.filter((t) => batch(t.id) === b);
+  const sizeOf = (b: string) => `${inBatch(b).length} conversations`;
+  const nowOf = (b: string) => {
+    const s = inBatch(b);
+    const n = (f: (t: ThreadScore) => number) => s.reduce((sum, t) => sum + f(t), 0);
+    return `${n((t) => t.matched.length)} of ${n((t) => t.expected.length)} / ${n((t) => t.alerts.length - t.matched.length)}`;
+  };
+
   const all = [...rules, ...hand, ...liveRuns];
   const ungrounded = all.reduce((n, r) => n + r.ungrounded, 0);
   const faults = all.flatMap((r) => r.questionFaults.map((f) => `${r.fixture.id}: ${f}`));
@@ -116,11 +125,21 @@ async function main() {
     `${threads.length} written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.`,
     "",
     ...scopeTable([
-      ["Written before the rules", threads.filter((t) => !late.has(t.id))],
+      ["Written before the rules", threads.filter((t) => !late.has(t.id) && !batch(t.id))],
       ["Written after", threads.filter((t) => late.has(t.id))],
+      ["Additions asked as requests", threads.filter((t) => batch(t.id))],
     ]),
     "",
     "The second group was written after the rules, to test them on conversations they were not made for. **On its first run, 5 of its 8 changes were right and there was one false alarm** (“I’ll sign by 3 March” read as a new deadline). Those misses were then fixed, so the table shows the rules after that. Expect a new conversation to do more like the first run than like the table.",
+    "",
+    "The third group came after a user reported that “Could we also add online cake ordering?” raised no alert. It is that message and two sets of new conversations. Set A was written before the rules were touched, set B after they were finished the first time. **The first run is the fair number.** The misses it showed were then fixed, so “now” is not a blind result, and there is none for the rules as they are now.",
+    "",
+    "| Changes found / false alarms | Old rules | First run of the new rules | Now |",
+    "|---|---|---|---|",
+    `| Set A: ${sizeOf("asked")} | 4 of 11 / 0 | **9 of 11 / 2** | ${nowOf("asked")} |`,
+    `| Set B: ${sizeOf("fresh")} | 6 of 9 / 3 | **8 of 9 / 6** | ${nowOf("fresh")} |`,
+    "",
+    "Still missed: “parents need a way to report absences”, because the agreed brief already has “view reports” and the two look alike to the rules.",
     "",
     "## Guards, tested with hand-written answers",
     "",

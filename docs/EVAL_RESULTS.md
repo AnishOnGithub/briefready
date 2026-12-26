@@ -45,7 +45,7 @@ Reviews of 47 requests as a running copy of the site returned them (2026-12-26),
 | Topic labelled wrongly most often | brand_refs, 3 of 15 | brand_refs, 4 of 24 |
 | Confirmed points without a matching quote (must be 0) | 0 | 0 |
 | Features the rules find and this review loses (must be 0) | n/a | 0 |
-| Confirmed points moved to Unclear by the quote check | n/a | 0 |
+| Hallucinated Confirmed points: the AI confirmed it, no such words in the text. The quote check moved them to Unclear | n/a | 0 |
 | Points the safety net added from the rules | n/a | 31 |
 | Wrong labels that say “Check this” (higher is better) | n/a | 38% (9/24) |
 | Right labels that say “Check this” (lower is better) | n/a | 2% (9/584) |
@@ -53,25 +53,56 @@ Reviews of 47 requests as a running copy of the site returned them (2026-12-26),
 | Tokens per review, average | n/a | 2756 in, 1099 out |
 | Cost per review at the paid rate | $0 | $0.0036 |
 
+Per label, over checklist topics and features together:
+
+| Label (precision / recall / F1) | Rules only | gemini-3.5-flash-lite |
+|---|---|---|
+| confirmed | 0.99 / 0.94 / 0.97 | 0.96 / 0.97 / 0.97 |
+| unclear | 0.88 / 0.91 / 0.89 | 0.81 / 0.78 / 0.79 |
+| missing | 0.95 / 0.98 / 0.97 | 0.99 / 0.98 / 0.98 |
+
+Confusion matrices. Rows are the hand label, columns what the review said:
+
+| Rules only | said confirmed | said unclear | said missing |
+|---|---|---|---|
+| **should be confirmed** | 249 | 3 | 12 |
+| **should be unclear** | 2 | 49 | 3 |
+| **should be missing** | 1 | 4 | 285 |
+
+| gemini-3.5-flash-lite | said confirmed | said unclear | said missing |
+|---|---|---|---|
+| **should be confirmed** | 257 | 5 | 2 |
+| **should be unclear** | 10 | 42 | 2 |
+| **should be missing** | 0 | 5 | 285 |
+
 Prices: gemini-3.5-flash-lite, $0.30 in and $2.50 out per million tokens. Within the free tier a review costs nothing.
 
 ## Scope alerts
 
-21 written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.
+38 written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.
 
-| Measure | Written before the rules (15) | Written after (6) |
-|---|---|---|
-| Conversations with every author right | 100% (15/15) | 100% (6/6) |
-| added: alerts that are real changes (precision) | 100% (7/7) | 100% (4/4) |
-| added: real changes that raise an alert (recall) | 100% (7/7) | 100% (4/4) |
-| changed: alerts that are real changes (precision) | 100% (7/7) | 100% (3/3) |
-| changed: real changes that raise an alert (recall) | 100% (7/7) | 100% (3/3) |
-| removed: alerts that are real changes (precision) | 100% (2/2) | 100% (1/1) |
-| removed: real changes that raise an alert (recall) | 100% (2/2) | 100% (1/1) |
-| Alerts with the right quote | 100% (16/16) | 100% (8/8) |
-| Alerts with the right before and after | 100% (16/16) | 100% (8/8) |
+| Measure | Written before the rules (15) | Written after (6) | Additions asked as requests (17) |
+|---|---|---|---|
+| Conversations with every author right | 100% (15/15) | 100% (6/6) | 100% (17/17) |
+| added: alerts that are real changes (precision) | 100% (7/7) | 100% (4/4) | 100% (18/18) |
+| added: real changes that raise an alert (recall) | 100% (7/7) | 100% (4/4) | 95% (18/19) |
+| changed: alerts that are real changes (precision) | 100% (7/7) | 100% (3/3) | 100% (2/2) |
+| changed: real changes that raise an alert (recall) | 100% (7/7) | 100% (3/3) | 100% (2/2) |
+| removed: alerts that are real changes (precision) | 100% (2/2) | 100% (1/1) | 100% (2/2) |
+| removed: real changes that raise an alert (recall) | 100% (2/2) | 100% (1/1) | 100% (2/2) |
+| Alerts with the right quote | 100% (16/16) | 100% (8/8) | 100% (22/22) |
+| Alerts with the right before and after | 100% (16/16) | 100% (8/8) | 100% (22/22) |
 
 The second group was written after the rules, to test them on conversations they were not made for. **On its first run, 5 of its 8 changes were right and there was one false alarm** (“I’ll sign by 3 March” read as a new deadline). Those misses were then fixed, so the table shows the rules after that. Expect a new conversation to do more like the first run than like the table.
+
+The third group came after a user reported that “Could we also add online cake ordering?” raised no alert. It is that message and two sets of new conversations. Set A was written before the rules were touched, set B after they were finished the first time. **The first run is the fair number.** The misses it showed were then fixed, so “now” is not a blind result, and there is none for the rules as they are now.
+
+| Changes found / false alarms | Old rules | First run of the new rules | Now |
+|---|---|---|---|
+| Set A: 10 conversations | 4 of 11 / 0 | **9 of 11 / 2** | 10 of 11 / 0 |
+| Set B: 6 conversations | 6 of 9 / 3 | **8 of 9 / 6** | 9 of 9 / 0 |
+
+Still missed: “parents need a way to report absences”, because the agreed brief already has “view reports” and the two look alike to the rules.
 
 ## Guards, tested with hand-written answers
 
