@@ -1,0 +1,380 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:45:24.072Z",
+  "text": "Dear team,\n\nI own Trattoria Lucia, a family Italian restaurant in York with 60 covers. Our current website is ten years old, does not work on mobiles and we can no longer update it ourselves, so we would like a complete rebuild.\n\nWhat we need:\n- A home page with photos of the restaurant and our story\n- Menus (lunch, dinner, wine) that we can update ourselves every season\n- Online table booking; we currently take bookings by phone and would like to use OpenTable\n- A gift voucher shop where customers can buy vouchers for £25, £50 or £100\n- A private dining page with an enquiry form for events of up to 30 guests\n- Opening hours, a map and parking information\n- Links to Instagram and TripAdvisor\n\nWe will provide the menus and the text about our history. We have some old photos but would like professional photography if you can arrange it.\n\nTiming: we are reopening after a refurbishment on 3 May 2027 and the website must be live a week before that.\n\nBudget: we have set aside between £6,000 and £8,000 for the website, plus whatever the photography costs.\n\nOur nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access.\n\nPlease let me know if you need anything else.\n\nKind regards,\nLucia Romano",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: Website rebuild for Trattoria Lucia; Home page with restaurant photos and story; Menus that can be updated seasonally; Website live by 26 April 2027; Budget between £6,000 and £8,000 plus photography (+8 more).",
+    "items": [
+      {
+        "id": "p-5ne5lo16ewkni",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Website rebuild for Trattoria Lucia",
+        "quote": "like a complete rebuild",
+        "span": {
+          "start": 204,
+          "end": 227
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-121zswt6njr13",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Home page with restaurant photos and story",
+        "quote": "A home page with photos of the restaurant and our story",
+        "span": {
+          "start": 246,
+          "end": 301
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-1k2op6s1plebki",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Menus that can be updated seasonally",
+        "quote": "Menus (lunch, dinner, wine) that we can update ourselves every season",
+        "span": {
+          "start": 304,
+          "end": 373
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-x7b761asxplz",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online table booking using OpenTable",
+        "quote": "Online table booking; we currently take bookings by phone and would like to use OpenTable",
+        "span": {
+          "start": 376,
+          "end": 465
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-1bvekiv1p9el2p",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Gift voucher shop for £25, £50, or £100 vouchers",
+        "quote": "A gift voucher shop where customers can buy vouchers for £25, £50 or £100",
+        "span": {
+          "start": 468,
+          "end": 541
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-16qofmt1f7b0iz",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Private dining page with enquiry form for up to 30 guests",
+        "quote": "A private dining page with an enquiry form for events of up to 30 guests",
+        "span": {
+          "start": 544,
+          "end": 616
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-4s778h10t8rjj",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Opening hours, map, and parking information",
+        "quote": "Opening hours, a map and parking information",
+        "span": {
+          "start": 619,
+          "end": 663
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-1oxqrhr18hk11l",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Links to Instagram and TripAdvisor",
+        "quote": "Links to Instagram and TripAdvisor",
+        "span": {
+          "start": 666,
+          "end": 700
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-19pvtrd18ddgon",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client provides menus and history text",
+        "quote": "We will provide the menus and the text about our history",
+        "span": {
+          "start": 702,
+          "end": 758
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1pj55sk1ddfeyq",
+        "category": "content_responsibilities",
+        "label": "unclear",
+        "text": "Professional photography needed",
+        "quote": "would like professional photography if you can arrange it",
+        "span": {
+          "start": 788,
+          "end": 845
+        },
+        "reason": "'if you can arrange it' makes photography optional depending on agency availability",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-10n1gpsrc67ju",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Website live by 26 April 2027",
+        "quote": "website must be live a week before that",
+        "span": {
+          "start": 917,
+          "end": 956
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “on 3 May 2027” as Unclear: the deadline is counted from this date: confirm the exact launch date."
+        }
+      },
+      {
+        "id": "p-3myiwdb884xf",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget between £6,000 and £8,000 plus photography",
+        "quote": "between £6,000 and £8,000 for the website, plus whatever the photography costs",
+        "span": {
+          "start": 985,
+          "end": 1063
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-ekn5zo10w86te",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Hosting and domain access available via nephew",
+        "quote": "nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access",
+        "span": {
+          "start": 1070,
+          "end": 1191
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-1o67gs21glew38",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Timing given as \"on 3 May 2027\"",
+        "quote": "on 3 May 2027",
+        "span": {
+          "start": 895,
+          "end": 908
+        },
+        "reason": "The deadline is counted from this date: confirm the exact launch date",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1i89xpb2ye93",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Editing needs: that we can update ourselves every season",
+        "quote": "that we can update ourselves every season",
+        "span": {
+          "start": 332,
+          "end": 373
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "cms"
+      },
+      {
+        "id": "p-19uffxm1mb7by4",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Amount described as \"some\"",
+        "quote": "some",
+        "span": {
+          "start": 768,
+          "end": 772
+        },
+        "reason": "'some' gives no number",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "The deadline is counted from “on 3 May 2027”. Which exact date must the work be ready by?",
+        "resolves": [
+          "p-1o67gs21glew38"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "You mentioned “some”: how many exactly, and which ones?",
+        "resolves": [
+          "p-19uffxm1mb7by4"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Would you like us to arrange the professional photography for the site?",
+        "resolves": [
+          "p-1pj55sk1ddfeyq"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the website is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "some",
+        "span": {
+          "start": 768,
+          "end": 772
+        },
+        "why": "'some' gives no number"
+      },
+      {
+        "term": "professional",
+        "span": {
+          "start": 799,
+          "end": 811
+        },
+        "why": "'professional' is a taste, not a spec: no reference given"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 16,
+      "totalQuotes": 16,
+      "ms": 3052
+    }
+  },
+  "usage": {
+    "inputTokens": 2798,
+    "outputTokens": 1503
+  }
+}

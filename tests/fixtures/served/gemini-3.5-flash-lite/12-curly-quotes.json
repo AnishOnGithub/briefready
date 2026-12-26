@@ -1,0 +1,256 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:45:39.074Z",
+  "text": "Hi – we’d like a “simple” landing page for our app launch. It’s a one-pager with a sign-up form that sends emails to Mailchimp. Launch date: 12 March 2027. Budget’s £800–£1,000.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A one-page landing page for an app launch; Sign-up form; Launch date 12 March 2027; Budget £800–£1,000 (+1 more).",
+    "items": [
+      {
+        "id": "p-65suu017ht8hm",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A one-page landing page for an app launch",
+        "quote": "one-pager",
+        "span": {
+          "start": 66,
+          "end": 75
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-cjqjc217m2duo",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Style: simple",
+        "quote": "simple” landing page",
+        "span": {
+          "start": 18,
+          "end": 38
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-16ckruglyl84e",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Sign-up form",
+        "quote": "sign-up form",
+        "span": {
+          "start": 83,
+          "end": 95
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1adjql0ujycga",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Sign-up form sends emails to Mailchimp",
+        "quote": "sends emails to Mailchimp",
+        "span": {
+          "start": 101,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-1kgouflep8khv",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch date 12 March 2027",
+        "quote": "12 March 2027",
+        "span": {
+          "start": 141,
+          "end": 154
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-ppvckrv3h9rl",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget £800–£1,000",
+        "quote": "£800–£1,000",
+        "span": {
+          "start": 165,
+          "end": 176
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner",
+        "reason": "Who provides text and images is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "What the project must achieve is not stated",
+        "source": "checklist",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "What is the main thing this project should achieve for your business?",
+        "resolves": [
+          "c-purpose"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the sign-up form, what else should the site do?",
+        "resolves": [
+          "p-16ckruglyl84e"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Will you supply all the text and images for the landing page?",
+        "resolves": [
+          "c-content_owner"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting set up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Could you share examples of other landing pages whose style you like?",
+        "resolves": [
+          "p-cjqjc217m2duo"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Does showing up in Google search matter to you, and will you want support after launch?",
+        "resolves": [
+          "c-seo",
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 18,
+          "end": 24
+        },
+        "why": "'simple' has no measurable test"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 2187
+    }
+  },
+  "usage": {
+    "inputTokens": 2540,
+    "outputTokens": 912
+  }
+}

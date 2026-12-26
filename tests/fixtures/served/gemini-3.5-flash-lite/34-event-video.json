@@ -1,0 +1,232 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:24.117Z",
+  "text": "We're holding our 25th anniversary dinner on 6 February 2027 and want a three-minute film to open the evening. We'll supply old photographs and a list of people to interview. You handle filming, editing and music. We have £2,000 set aside. My director signs off the final cut.",
+  "result": {
+    "projectType": "content",
+    "summary": "Content request. Confirmed so far: A three-minute film to open the 25th anniversary dinner; Builder handles filming, editing and music; Anniversary dinner on 6 February 2027; Budget £2,000 (+2 more).",
+    "items": [
+      {
+        "id": "p-peugdi154impw",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A three-minute film to open the 25th anniversary dinner",
+        "quote": "a three-minute film to open the evening",
+        "span": {
+          "start": 70,
+          "end": 109
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-16e3hno9tuozm",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Anniversary dinner on 6 February 2027",
+        "quote": "on 6 February 2027",
+        "span": {
+          "start": 42,
+          "end": 60
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1ovzre81o5su72",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client supplies old photographs and a list of people to interview",
+        "quote": "We'll supply old photographs and a list of people to interview",
+        "span": {
+          "start": 111,
+          "end": 173
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-9jkatv7lhonl",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Builder handles filming, editing and music",
+        "quote": "You handle filming, editing and music",
+        "span": {
+          "start": 175,
+          "end": 212
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1v2j0ey1glbl5w",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget £2,000",
+        "quote": "£2,000 set aside",
+        "span": {
+          "start": 222,
+          "end": 238
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1ubdeyt5g8jnn",
+        "category": "acceptance",
+        "label": "confirmed",
+        "text": "Director signs off the final cut",
+        "quote": "My director signs off the final cut",
+        "span": {
+          "start": 240,
+          "end": 275
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-1j279hdr6vti3",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Shooting location and logistics",
+        "reason": "Where filming takes place and logistics are not stated",
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "c-content_types",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Content types",
+        "reason": "What kind of content is needed is not fully stated",
+        "source": "checklist",
+        "checklistField": "content_types"
+      },
+      {
+        "id": "c-quantity",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Quantity and length",
+        "reason": "How many pieces, and how long, is not stated",
+        "source": "checklist",
+        "checklistField": "quantity"
+      },
+      {
+        "id": "c-audience_topics",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Topics and audience",
+        "reason": "What to write about and for whom is not stated",
+        "source": "checklist",
+        "checklistField": "audience_topics"
+      },
+      {
+        "id": "c-tone",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Tone of voice",
+        "reason": "How the writing should sound is not stated",
+        "source": "checklist",
+        "checklistField": "tone"
+      },
+      {
+        "id": "c-review_publish",
+        "category": "technical",
+        "label": "missing",
+        "text": "Review process and publishing",
+        "reason": "Who approves and who publishes is not stated",
+        "source": "checklist",
+        "checklistField": "review_publish"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO keywords",
+        "reason": "Whether content must target search keywords is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Where will the filming take place and do we need to travel?",
+        "resolves": [
+          "p-1j279hdr6vti3"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "What kind of content do you need, for example blog posts, web pages or social posts?",
+        "resolves": [
+          "c-content_types"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "How many pieces do you need, and roughly how long should each be?",
+        "resolves": [
+          "c-quantity"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Who are the readers, and which topics should we cover?",
+        "resolves": [
+          "c-audience_topics"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How should the writing sound, for example formal, warm, playful?",
+        "resolves": [
+          "c-tone"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Who will review the drafts, and who publishes them?",
+        "resolves": [
+          "c-review_publish"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Are there search keywords you want the content to target?",
+        "resolves": [
+          "c-seo"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 1816
+    }
+  },
+  "usage": {
+    "inputTokens": 2711,
+    "outputTokens": 760
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:45:54.076Z",
+  "text": "We're dog walkers and want an Android app (no iPhone for now) built in Flutter. Walkers log in with Google, owners see a live GPS map of the walk and get a photo when the dog is dropped off. Budget is $20k–$25k and it must be in the Play Store by 30 September 2027. We'll handle the Google Play account.",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: An app for dog walkers; Walkers log in with Google; Owners see a live GPS map of the walk; In the Play Store by 30 September 2027; Budget $20k–$25k (+4 more).",
+    "items": [
+      {
+        "id": "p-xtixay1ao4a7o",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An app for dog walkers",
+        "quote": "We're dog walkers and want",
+        "span": {
+          "start": 0,
+          "end": 26
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1nwmrprn12nqt",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Android platform only, no iPhone",
+        "quote": "an Android app (no iPhone for now)",
+        "span": {
+          "start": 27,
+          "end": 61
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-pl9l261jz0sgw",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built in Flutter",
+        "quote": "built in Flutter",
+        "span": {
+          "start": 62,
+          "end": 78
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-18a7243se0g35",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Walkers log in with Google",
+        "quote": "Walkers log in with Google",
+        "span": {
+          "start": 80,
+          "end": 106
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "p-1bo08w2mj6qzo",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Owners see a live GPS map of the walk",
+        "quote": "owners see a live GPS map of the walk",
+        "span": {
+          "start": 108,
+          "end": 145
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-kjir161ucoy1g",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Owners get a photo when the dog is dropped off",
+        "quote": "get a photo when the dog is dropped off",
+        "span": {
+          "start": 150,
+          "end": 189
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-bbh9di10pj5c0",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget $20k–$25k",
+        "quote": "Budget is $20k–$25k",
+        "span": {
+          "start": 191,
+          "end": 210
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-19eevz5pqxjmn",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "In the Play Store by 30 September 2027",
+        "quote": "in the Play Store by 30 September 2027",
+        "span": {
+          "start": 226,
+          "end": 264
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-16lpxmo1njlg9u",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Client handles the Google Play account",
+        "quote": "We'll handle the Google Play account",
+        "span": {
+          "start": 266,
+          "end": 302
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the app will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-admin",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Admin / who updates content",
+        "reason": "Who keeps the app's content up to date, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "admin"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-18a7243se0g35",
+          "p-1bo08w2mj6qzo",
+          "p-kjir161ucoy1g"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Who on your team will update the app's content, and how often?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the app is finished and ready for launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 4070
+    }
+  },
+  "usage": {
+    "inputTokens": 2545,
+    "outputTokens": 988
+  }
+}

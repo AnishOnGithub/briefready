@@ -1,6 +1,6 @@
 /**
- * npm run eval             -> rules on every fixture, hand-written answers on the first 16, and any
- *                             saved live answers. No network.
+ * npm run eval             -> rules on every fixture, the hand-written answers, and any saved live
+ *                             answers or reviews. No network.
  * npm run eval -- --record -> ask the configured AI provider for every fixture and save its answers in
  *                             tests/fixtures/recorded-live/, slowly enough for a free tier. Run it again
  *                             to resume: answers already saved for the same model and text are skipped.
@@ -14,8 +14,9 @@ import { getProvider } from "../lib/ai/provider";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { ModelOutput } from "../lib/types";
 import { FIXTURES_DIR, loadFixtures, loadThreads, type Fixture } from "./fixtures";
-import { liveReport, loadLive } from "./live-report";
+import { liveReport, loadLive, loadServed, servedReport } from "./live-report";
 import { recordAll } from "./record";
+import { SERVED_DIR } from "./record-served";
 import { metricsTable, pct, recallProblems, runFixture, type Run } from "./run";
 import { total } from "./score";
 import { scoreThread, type ThreadScore } from "./score-threads";
@@ -64,7 +65,8 @@ async function main() {
   const rules = await Promise.all(fixtures.map((f) => runFixture(f, null)));
   const hand = await Promise.all(fixtures.flatMap((f) => (handWritten(f.id) ? [runFixture(f, handWritten(f.id))] : [])));
   const live = existsSync(LIVE_DIR) ? await Promise.all(readdirSync(LIVE_DIR).sort().map((d) => loadLive(path.join(LIVE_DIR, d), fixtures))) : [];
-  const liveRuns = live.flatMap((l) => l.runs.map((r) => r.run));
+  const served = existsSync(SERVED_DIR) ? readdirSync(SERVED_DIR).sort().map((d) => loadServed(path.join(SERVED_DIR, d), fixtures)) : [];
+  const liveRuns = [...live.flatMap((l) => l.runs.map((r) => r.run)), ...served.flatMap((s) => s.reviews.map((r) => r.run))];
 
   const fixtureThreads = loadThreads();
   const threads = await Promise.all(fixtureThreads.map(scoreThread));
@@ -79,7 +81,7 @@ async function main() {
 
   const aiRuns = [...hand, ...liveRuns];
   const lostFeatures = recallProblems(aiRuns, rules);
-  const sameRequests = aiRuns.map((a) => rules.find((r) => r.fixture.id === a.fixture.id)!);
+  const sameRequests = (runs: Run[]) => runs.map((a) => rules.find((r) => r.fixture.id === a.fixture.id)!);
 
   const md = [
     "# Evaluation results",
@@ -94,7 +96,8 @@ async function main() {
     `| Questions that read badly, repeat, run past 20 words or come in the wrong order | **${faults.length}** | 0 |`,
     `| Features the rules find that the AI review of the same request loses, over ${aiRuns.length} AI-mode reviews | **${lostFeatures.length}** | 0 |`,
     "",
-    `Features found in those AI-mode reviews: ${pct(total(scores(aiRuns)).features)}. By the rules alone, on the same requests: ${pct(total(scores(sameRequests)).features)}.${liveRuns.length ? "" : " All of these are hand-written answers: this checks the safety net, not the AI."}`,
+    ...(liveRuns.length ? [`Features found in the ${liveRuns.length} live AI reviews: ${pct(total(scores(liveRuns)).features)}. By the rules alone, on the same requests: ${pct(total(scores(sameRequests(liveRuns))).features)}.`, ""] : []),
+    `Features found in the ${hand.length} hand-written answers: ${pct(total(scores(hand)).features)}. By the rules alone: ${pct(total(scores(sameRequests(hand))).features)}. This checks the safety net, not the AI.`,
     "",
     "## Rule-based review",
     "",
@@ -106,7 +109,8 @@ async function main() {
       ["All", scores(rules)],
     ]),
     "",
-    ...liveReport(live, rules),
+    ...(live.length || !served.length ? liveReport(live, rules) : ["## AI review, from live answers", ""]),
+    ...(served.length ? servedReport(served, rules) : []),
     "## Scope alerts",
     "",
     `${threads.length} written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.`,

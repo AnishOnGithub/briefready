@@ -7,6 +7,7 @@
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
+| `served/` | Finished AI reviews of the same requests, as a running copy of the site returned them, saved by `scripts/record-served.ts`. The token counts come from that site's own log |
 
 Written requests are never described as real ones, and hand-written answers are never mixed with live ones in a result.
 

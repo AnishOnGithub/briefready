@@ -1,0 +1,305 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:46.622Z",
+  "text": "My boss said \"money is no object\" and then \"keep it cheap\", so I honestly don't know the budget. We need a booking portal for our four meeting rooms. Staff pick a room, book a slot and invite colleagues. He also said \"yesterday would be ideal\" for the deadline, which is not helpful. It has to work with Outlook calendars.",
+  "result": {
+    "projectType": "web_app",
+    "summary": "Web app request. Confirmed so far: A booking portal for four meeting rooms; Staff pick a room; Staff book a slot (+2 more).",
+    "items": [
+      {
+        "id": "p-ghkqyz95qugp",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A booking portal for four meeting rooms",
+        "quote": "booking portal for our four meeting rooms",
+        "span": {
+          "start": 107,
+          "end": 148
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-av4hsy1wru03s",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Staff pick a room",
+        "quote": "Staff pick a room",
+        "span": {
+          "start": 150,
+          "end": 167
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1idfwib17b1i49",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Staff book a slot",
+        "quote": "book a slot",
+        "span": {
+          "start": 169,
+          "end": 180
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-16bc9p21nma5to",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Staff invite colleagues",
+        "quote": "invite colleagues",
+        "span": {
+          "start": 185,
+          "end": 202
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1y307u8xsbdfm",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Works with Outlook calendars",
+        "quote": "work with Outlook calendars",
+        "span": {
+          "start": 294,
+          "end": 321
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-jx6n458hcp7n",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget contradictions: money is no object versus keep it cheap",
+        "quote": "money is no object",
+        "span": {
+          "start": 14,
+          "end": 32
+        },
+        "reason": "'money is no object' gives no figure",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-s2bk771k1xd45",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted yesterday",
+        "quote": "yesterday would be ideal",
+        "span": {
+          "start": 218,
+          "end": 242
+        },
+        "reason": "'yesterday would be ideal' is not a real date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where the portal will be hosted is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the project will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-1apfwxacuicx4",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "User types: Staff",
+        "quote": "Staff",
+        "span": {
+          "start": 150,
+          "end": 155
+        },
+        "reason": "Not settled in the text: confirm it",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "users_roles"
+      },
+      {
+        "id": "p-o0yshqdl3e40",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget described as \"cheap\"",
+        "quote": "cheap",
+        "span": {
+          "start": 52,
+          "end": 57
+        },
+        "reason": "'cheap' gives no figure",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "budget",
+        "vague": true
+      },
+      {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Login and authentication",
+        "reason": "How people sign in is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-data",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Existing data and migration",
+        "reason": "Whether existing data must be moved in is not stated",
+        "source": "checklist",
+        "checklistField": "data"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Who will use the system, and do different people need different access?",
+        "resolves": [
+          "p-1apfwxacuicx4"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "How should people log in, for example email and password, or Google?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Is there a date you need this finished by, and is it fixed?",
+        "resolves": [
+          "p-s2bk771k1xd45"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Do you have a budget range in mind, rather than “money is no object”?",
+        "resolves": [
+          "p-jx6n458hcp7n",
+          "p-o0yshqdl3e40"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Besides picking a room, booking a slot and inviting colleagues, what else should the app do?",
+        "resolves": [
+          "p-av4hsy1wru03s",
+          "p-1idfwib17b1i49",
+          "p-16bc9p21nma5to"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Is there existing data to move across, and do you have a preferred place to host it?",
+        "resolves": [
+          "c-data",
+          "c-hosting"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "money is no object",
+        "span": {
+          "start": 14,
+          "end": 32
+        },
+        "why": "'money is no object' gives no figure"
+      },
+      {
+        "term": "cheap",
+        "span": {
+          "start": 52,
+          "end": 57
+        },
+        "why": "'cheap' gives no figure"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 2325
+    }
+  },
+  "usage": {
+    "inputTokens": 2732,
+    "outputTokens": 1048
+  }
+}

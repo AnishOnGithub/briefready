@@ -1,0 +1,316 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:31.619Z",
+  "text": "Our sales team lives in spreadsheets and we'd like a simple CRM instead. Reps need to add leads, log calls and set follow-up reminders. Managers want a weekly report by email. About 4,000 contacts have to be imported from Excel. Everyone signs in with their Google Workspace account. It should sync with Gmail.\n\nRange is $10,000 to $12,000. We'd want it running by the end of next month.",
+  "result": {
+    "projectType": "web_app",
+    "summary": "Web app request. Confirmed so far: A simple CRM instead of spreadsheets; User types: Reps need to add leads, log calls and set follow-up reminders. Managers; Reps need to add leads; Reps need to log calls; Budget range is $10,000 to $12,000 (+5 more).",
+    "items": [
+      {
+        "id": "p-1qwegihg6vj7r",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A simple CRM instead of spreadsheets",
+        "quote": "a simple CRM instead",
+        "span": {
+          "start": 51,
+          "end": 71
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “simple”."
+        }
+      },
+      {
+        "id": "p-iz13xptsghgv",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Reps need to add leads",
+        "quote": "add leads",
+        "span": {
+          "start": 86,
+          "end": 95
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-ynslpaejcjpg",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Reps need to log calls",
+        "quote": "log calls",
+        "span": {
+          "start": 97,
+          "end": 106
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1pdwy5r1p38ucp",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Reps need to set follow-up reminders",
+        "quote": "set follow-up reminders",
+        "span": {
+          "start": 111,
+          "end": 134
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-15nl4uvvr86gp",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Managers want a weekly report by email",
+        "quote": "weekly report by email",
+        "span": {
+          "start": 152,
+          "end": 174
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1eexekdea7j2z",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "About 4,000 contacts have to be imported from Excel",
+        "quote": "About 4,000 contacts have to be imported from Excel",
+        "span": {
+          "start": 176,
+          "end": 227
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "data",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “About”."
+        }
+      },
+      {
+        "id": "p-1vumgwg35av2i",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Everyone signs in with their Google Workspace account",
+        "quote": "signs in with their Google Workspace account",
+        "span": {
+          "start": 238,
+          "end": 282
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "p-x1fgq81g767p6",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "It should sync with Gmail",
+        "quote": "sync with Gmail",
+        "span": {
+          "start": 294,
+          "end": 309
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-1o8ng9h1l4x8ab",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget range is $10,000 to $12,000",
+        "quote": "Range is $10,000 to $12,000",
+        "span": {
+          "start": 312,
+          "end": 339
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1iru47lsk06yz",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Running by the end of next month",
+        "quote": "end of next month",
+        "span": {
+          "start": 369,
+          "end": 386
+        },
+        "reason": "Relative or partial date: confirm the exact calendar date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the project will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-kfess11lsrsdz",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "User types: Reps need to add leads, log calls and set follow-up reminders. Managers",
+        "quote": "Reps need to add leads, log calls and set follow-up reminders. Managers",
+        "span": {
+          "start": 73,
+          "end": 144
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "users_roles"
+      },
+      {
+        "id": "p-1lz8nrnpducmp",
+        "category": "acceptance",
+        "label": "unclear",
+        "text": "Quality described as \"simple\"",
+        "quote": "simple",
+        "span": {
+          "start": 53,
+          "end": 59
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where it runs and who pays for hosting is not stated",
+        "source": "checklist",
+        "checklistField": "hosting"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "What exact calendar date do you need the CRM running by?",
+        "resolves": [
+          "p-1iru47lsk06yz"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Do you have a preferred place to host it, or should we recommend one?",
+        "resolves": [
+          "c-hosting"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "How will you test and sign off the CRM before launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-1lz8nrnpducmp"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 53,
+          "end": 59
+        },
+        "why": "'simple' has no measurable test"
+      },
+      {
+        "term": "About",
+        "span": {
+          "start": 176,
+          "end": 181
+        },
+        "why": "'about' makes the figure approximate"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 12,
+      "totalQuotes": 12,
+      "ms": 2582
+    }
+  },
+  "usage": {
+    "inputTokens": 2754,
+    "outputTokens": 1150
+  }
+}

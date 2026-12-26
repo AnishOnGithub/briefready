@@ -9,7 +9,7 @@ import { needsCheck } from "@/lib/confidence";
 import { computeReadiness } from "@/lib/readiness";
 import type { ModelItem, ModelOutput, ReviewItem } from "@/lib/types";
 import { loadFixtures } from "@/scripts/fixtures";
-import { liveReport, loadLive } from "@/scripts/live-report";
+import { liveReport, loadLive, loadServed, servedReport } from "@/scripts/live-report";
 import { runFixture } from "@/scripts/run";
 import { fakeProvider, recordedOutput } from "../helpers/ai";
 
@@ -78,6 +78,29 @@ describe("the live section of the eval report", () => {
     expect(md).toContain("$0.30000 on average");
     expect(md).toContain("| **missing** |");
     expect(md).toContain("“Check this” flags");
+  });
+
+  it("compares models only on the requests that all of them reviewed", async () => {
+    const ids = ["02-mobile-app", "47-gym-app"];
+    const reviews = await Promise.all(ids.map((id) => rules(id)));
+    const save = (model: string, runs: typeof reviews) => {
+      const dir = mkdtempSync(path.join(tmpdir(), "served-"));
+      for (const { fixture, result } of runs) {
+        const served = { kind: "served", model, at: "2026-12-26T12:00:00Z", text: fixture.text, usage: { inputTokens: 1_000_000, outputTokens: 0 }, result: { ...result, meta: { ...result.meta, mode: "full", ms: 2000 } } };
+        writeFileSync(path.join(dir, `${fixture.id}.json`), JSON.stringify(served));
+      }
+      return loadServed(dir, fixtures);
+    };
+    const md = servedReport([save("gemini-3.5-flash-lite", reviews), save("gemini-3.8-flash", reviews.slice(1))], reviews).join("\n");
+    expect(md).toContain("| Measure | Rules only (1) | gemini-3.5-flash-lite (1) | gemini-3.8-flash (1) |");
+    expect(md).toContain("| Cost per review at the paid rate | $0 | $0.3000 | $1.5000 |");
+  });
+
+  it("refuses a rule-based review in the served folder", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "served-"));
+    const { fixture, result } = await rules("02-mobile-app");
+    writeFileSync(path.join(dir, `${fixture.id}.json`), JSON.stringify({ kind: "served", model: "m", at: "2026-12-26T12:00:00Z", text: fixture.text, result }));
+    expect(() => loadServed(dir, fixtures)).toThrow("not a served AI review");
   });
 
   it("refuses a hand-written answer in the live folder", async () => {

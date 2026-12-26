@@ -1,0 +1,256 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:46:16.583Z",
+  "text": "Hi,\n\nWe are an interior design studio in Pune and need a 6 page website: home, about, services, projects, press and contact. We prefer WordPress because Neha from our office will update the projects page.\n\nWe already have the domain and hosting with GoDaddy. All content and photos will come from us. Please add an enquiry form and a WhatsApp button.\n\nOur budget is ₹1.5 lakh and we want to launch by 10 March 2027.\n\nRegards,\nStudio team",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for an interior design studio; Six pages: home, about, services, projects, press and contact; Enquiry form; WhatsApp button; Launch by 10 March 2027; Budget of ₹1.5 lakh (+3 more).",
+    "items": [
+      {
+        "id": "p-131n1ng34iwyy",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for an interior design studio",
+        "quote": "interior design studio",
+        "span": {
+          "start": 15,
+          "end": 37
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1rcoxgw1n4no7u",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Six pages: home, about, services, projects, press and contact",
+        "quote": "6 page website: home, about, services, projects, press and contact",
+        "span": {
+          "start": 57,
+          "end": 123
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-s8rbvfryc0ll",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on WordPress so Neha can update the projects page",
+        "quote": "prefer WordPress because Neha from our office will update the projects page",
+        "span": {
+          "start": 128,
+          "end": 203
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "p-1bfyktd79gqh3",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Domain and hosting with GoDaddy are already set up",
+        "quote": "already have the domain and hosting with GoDaddy",
+        "span": {
+          "start": 209,
+          "end": 257
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "p-1btxgjxkywai3",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client supplies all content and photos",
+        "quote": "All content and photos will come from us",
+        "span": {
+          "start": 259,
+          "end": 299
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-14113dr6f6p5",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Enquiry form",
+        "quote": "an enquiry form",
+        "span": {
+          "start": 312,
+          "end": 327
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-7tjnqa15wgns8",
+        "category": "features",
+        "label": "confirmed",
+        "text": "WhatsApp button",
+        "quote": "a WhatsApp button",
+        "span": {
+          "start": 332,
+          "end": 349
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1urtlajozogvx",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget of ₹1.5 lakh",
+        "quote": "budget is ₹1.5 lakh",
+        "span": {
+          "start": 356,
+          "end": 375
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1cim66f1n9ar29",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch by 10 March 2027",
+        "quote": "launch by 10 March 2027",
+        "span": {
+          "start": 391,
+          "end": 414
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Besides the enquiry form and the whatsApp button, what else should the site do?",
+        "resolves": [
+          "p-14113dr6f6p5",
+          "p-7tjnqa15wgns8"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "How will you decide the site is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 5807
+    }
+  },
+  "usage": {
+    "inputTokens": 2572,
+    "outputTokens": 995
+  }
+}

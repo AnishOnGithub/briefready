@@ -1,0 +1,291 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:47:16.597Z",
+  "text": "App brief: meal planner\n\n- iOS first, Android later\n- users create a profile and log in with Apple\n- save recipes\n- build a weekly shopping list\n- share a list with family\n- push reminders at dinner time\n- subscription payments through the App Store\n- design: we have Figma files ready\n\nBudget: $30,000 - $35,000\nDeadline: May 14, 2027",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: Meal planner mobile app; Users create a profile and log in with Apple; Save recipes; Deadline May 14, 2027; Budget $30,000 - $35,000 (+6 more).",
+    "items": [
+      {
+        "id": "p-qgrp0q7ijo8s",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Meal planner mobile app",
+        "quote": "App brief: meal planner",
+        "span": {
+          "start": 0,
+          "end": 23
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1kljrfu13jkcl0",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "iOS first, Android later",
+        "quote": "iOS first, Android later",
+        "span": {
+          "start": 27,
+          "end": 51
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-1v6ikm41kbjqf2",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Users create a profile and log in with Apple",
+        "quote": "users create a profile and log in with Apple",
+        "span": {
+          "start": 54,
+          "end": 98
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "p-y1q5c55pp4n7",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Save recipes",
+        "quote": "save recipes",
+        "span": {
+          "start": 101,
+          "end": 113
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1wxnw7p1vc3g4n",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Build a weekly shopping list",
+        "quote": "build a weekly shopping list",
+        "span": {
+          "start": 116,
+          "end": 144
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-15nv02f17tjyet",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Share a list with family",
+        "quote": "share a list with family",
+        "span": {
+          "start": 147,
+          "end": 171
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-vzjju01g5353y",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Push reminders at dinner time",
+        "quote": "push reminders at dinner time",
+        "span": {
+          "start": 174,
+          "end": 203
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-xx316dpjq91j",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Subscription payments through the App Store",
+        "quote": "subscription payments through the App Store",
+        "span": {
+          "start": 206,
+          "end": 249
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-llaj4m1657wh8",
+        "category": "constraints",
+        "label": "confirmed",
+        "text": "Design: Figma files ready",
+        "quote": "design: we have Figma files ready",
+        "span": {
+          "start": 252,
+          "end": 285
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-rqjxtw1ivyvzi",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget $30,000 - $35,000",
+        "quote": "Budget: $30,000 - $35,000",
+        "span": {
+          "start": 287,
+          "end": 312
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1ulni1xq3qkj3",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Deadline May 14, 2027",
+        "quote": "Deadline: May 14, 2027",
+        "span": {
+          "start": 313,
+          "end": 335
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-admin",
+        "category": "technical",
+        "label": "missing",
+        "text": "Admin system",
+        "reason": "Who updates content or manages the app is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "admin"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the app will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-1v6ikm41kbjqf2",
+          "p-y1q5c55pp4n7",
+          "p-1wxnw7p1vc3g4n",
+          "p-15nv02f17tjyet",
+          "p-vzjju01g5353y",
+          "p-xx316dpjq91j"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Who on your team will update the app's content, and how often?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "resolves": [
+          "c-store_accounts"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the app is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 2590
+    }
+  },
+  "usage": {
+    "inputTokens": 2555,
+    "outputTokens": 1293
+  }
+}

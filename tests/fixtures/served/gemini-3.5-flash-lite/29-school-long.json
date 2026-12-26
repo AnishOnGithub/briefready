@@ -1,0 +1,527 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:47:46.607Z",
+  "text": "Dear Sir or Madam,\n\nI am writing on behalf of Greenfield Public School, Nashik. The school was founded on 12 June 1984 and today has 1,850 students from nursery to class 12, 96 teachers and three buildings on one campus. Our present website was made by a parent some years ago. It is difficult to read on a phone, many links are broken and nobody in the office knows the password any more.\n\nAt the last meeting of the school committee it was decided that we should have a proper website made by professionals. I have been asked to collect proposals, and I will try to explain below what the committee has in mind. Please forgive me if some of the terms are not correct, as I am not a technical person.\n\nFirst, the public part. Parents who are thinking about admission should find the fee structure, the admission dates and an online admission form. The form should send the details to the admissions office. We would also like a page about our teachers, a page about facilities (library, laboratories, playground, transport) and a photo gallery of school events. The principal would like a short welcome message on the home page.\n\nSecond, parents of present students should be able to download circulars and the holiday list. Some members suggested that parents could maybe pay fees online, but the committee has not decided this and it may come in a second phase.\n\nThird, the website should be in English and Marathi. Our Marathi teacher has kindly agreed to do the translations. The office will provide all the English text. For photographs we have a large collection, but the quality is mixed.\n\nOur computer teacher, Mr Kulkarni, will update the website after it is finished, so he must be able to add notices and photographs without help. He has some experience with WordPress.\n\nThe school already owns the domain name, which is renewed until 2029. We do not have hosting that we are happy with and would like your advice.\n\nAbout timing: admissions for the new academic year open on 1 April 2027 and the website must be ready by 20 March 2027 at the latest, so that parents can use the admission form from the first day.\n\nAbout cost: the committee has sanctioned an amount of Rs 2,00,000 to Rs 2,50,000 including GST. This cannot be exceeded without a new meeting.\n\nThe committee will check the finished website against the list in this letter and sign off in writing before the final payment is made.\n\nWe would be grateful for a proposal by post or email. If you would like to visit the school, any working day between 9 am and 2 pm is suitable.\n\nYours faithfully,\nOffice of the Principal",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A proper website made by professionals for Greenfield Public School; A page about teachers; Fee structure displayed for parents considering admission; Admission dates displayed; Ready by 20 March 2027 at the latest; Budget Rs 2,00,000 to Rs 2,50,000 including GST (+14 more).",
+    "items": [
+      {
+        "id": "p-dny12176s6qf",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A proper website made by professionals for Greenfield Public School",
+        "quote": "proper website made by professionals",
+        "span": {
+          "start": 472,
+          "end": 508
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1jokll4bj27oa",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Fee structure displayed for parents considering admission",
+        "quote": "find the fee structure",
+        "span": {
+          "start": 775,
+          "end": 797
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1gf6z0co2szhe",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Admission dates displayed",
+        "quote": "the admission dates",
+        "span": {
+          "start": 799,
+          "end": 818
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-eg49wqxszggk",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online admission form sending details to the admissions office",
+        "quote": "an online admission form",
+        "span": {
+          "start": 823,
+          "end": 847
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1xrutsuqvvma8",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A page about teachers",
+        "quote": "a page about our teachers",
+        "span": {
+          "start": 927,
+          "end": 952
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-1ymb7dyh86duw",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A page about facilities",
+        "quote": "a page about facilities",
+        "span": {
+          "start": 954,
+          "end": 977
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-c0utl11azq91b",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A photo gallery of school events",
+        "quote": "a photo gallery of school events",
+        "span": {
+          "start": 1029,
+          "end": 1061
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-llr8b62nh588",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Principal's short welcome message on the home page",
+        "quote": "short welcome message on the home page",
+        "span": {
+          "start": 1090,
+          "end": 1128
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-dgog671rixhop",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Parents can download circulars and the holiday list",
+        "quote": "download circulars and the holiday list",
+        "span": {
+          "start": 1185,
+          "end": 1224
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-4gxotlb3n957",
+        "category": "features",
+        "label": "unclear",
+        "text": "Online fee payment for parents",
+        "quote": "maybe pay fees online",
+        "span": {
+          "start": 1268,
+          "end": 1289
+        },
+        "reason": "'maybe' leaves it undecided whether this is in scope",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1ywlebrpm0ic9",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Website in English and Marathi",
+        "quote": "in English and Marathi",
+        "span": {
+          "start": 1395,
+          "end": 1417
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1gazy91houebr",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Marathi teacher provides translations; office provides English text; school provides mixed-quality photographs",
+        "quote": "office will provide all the English text",
+        "span": {
+          "start": 1485,
+          "end": 1525
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1lbw0s61gjnb50",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on WordPress so Mr Kulkarni can add notices and photographs without help",
+        "quote": "some experience with WordPress",
+        "span": {
+          "start": 1750,
+          "end": 1780
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “some”."
+        }
+      },
+      {
+        "id": "p-no03s1y5444u",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "School owns domain renewed until 2029; needs hosting advice",
+        "quote": "already owns the domain name",
+        "span": {
+          "start": 1794,
+          "end": 1822
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "p-62b1sj16gvzzh",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Ready by 20 March 2027 at the latest",
+        "quote": "ready by 20 March 2027 at the latest",
+        "span": {
+          "start": 2024,
+          "end": 2060
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1fry8gx3gdji",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget Rs 2,00,000 to Rs 2,50,000 including GST",
+        "quote": "Rs 2,00,000 to Rs 2,50,000 including GST",
+        "span": {
+          "start": 2180,
+          "end": 2220
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-enludew60jxo",
+        "category": "acceptance",
+        "label": "confirmed",
+        "text": "Checked against the committee's list and signed off in writing before final payment",
+        "quote": "sign off in writing before the final payment",
+        "span": {
+          "start": 2352,
+          "end": 2396
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-bua37k890b66",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "In a second",
+        "quote": "in a second",
+        "span": {
+          "start": 1346,
+          "end": 1357
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1wiabyj4m9mjp",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "On 1 April 2027",
+        "quote": "on 1 April 2027",
+        "span": {
+          "start": 1984,
+          "end": 1999
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-67ojgiv81ot0",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Photo gallery",
+        "quote": "photo gallery",
+        "span": {
+          "start": 1031,
+          "end": 1044
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "features",
+        "feature": "gallery"
+      },
+      {
+        "id": "p-p3x7sn1g2tmqd",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Add notices",
+        "quote": "add notices",
+        "span": {
+          "start": 1701,
+          "end": 1712
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "cms",
+        "feature": "admin"
+      },
+      {
+        "id": "p-19uffxm1mb7by4",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Amount described as \"some\"",
+        "quote": "some",
+        "span": {
+          "start": 262,
+          "end": 266
+        },
+        "reason": "'some' gives no number",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "p-11d6zw51i623fn",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Amount described as \"many\"",
+        "quote": "many",
+        "span": {
+          "start": 314,
+          "end": 318
+        },
+        "reason": "'many' gives no number",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Should “pay fees online” definitely be part of this project?",
+        "resolves": [
+          "p-4gxotlb3n957"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "You mentioned “some”: how many exactly, and which ones?",
+        "resolves": [
+          "p-19uffxm1mb7by4"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "You mentioned “many”: how many exactly, and which ones?",
+        "resolves": [
+          "p-11d6zw51i623fn"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the site do?",
+        "resolves": [
+          "p-1jokll4bj27oa",
+          "p-1gf6z0co2szhe",
+          "p-eg49wqxszggk",
+          "p-dgog671rixhop",
+          "p-67ojgiv81ot0",
+          "p-p3x7sn1g2tmqd"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "some",
+        "span": {
+          "start": 262,
+          "end": 266
+        },
+        "why": "'some' gives no number"
+      },
+      {
+        "term": "many",
+        "span": {
+          "start": 314,
+          "end": 318
+        },
+        "why": "'many' gives no number"
+      },
+      {
+        "term": "some",
+        "span": {
+          "start": 635,
+          "end": 639
+        },
+        "why": "'some' gives no number"
+      },
+      {
+        "term": "Some",
+        "span": {
+          "start": 1226,
+          "end": 1230
+        },
+        "why": "'some' gives no number"
+      },
+      {
+        "term": "maybe",
+        "span": {
+          "start": 1268,
+          "end": 1273
+        },
+        "why": "'maybe' leaves it undecided whether this is in scope"
+      },
+      {
+        "term": "some",
+        "span": {
+          "start": 1750,
+          "end": 1754
+        },
+        "why": "'some' gives no number"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 26,
+      "totalQuotes": 26,
+      "ms": 3428
+    }
+  },
+  "usage": {
+    "inputTokens": 3108,
+    "outputTokens": 1728
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:09.126Z",
+  "text": "<div class=\"msg\"><p>Name: Farah</p><p>We need a <b>recipe website</b> with a <i>search bar</i> and user accounts so people can save favourites.</p><ul><li>Budget: $4,000</li><li>Deadline: 2027-06-15</li></ul><script>alert(\"hi\")</script></div>",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A recipe website; Search bar; User accounts so people can save favourites; Deadline: 2027-06-15; Budget: $4,000.",
+    "items": [
+      {
+        "id": "p-nuylhf1cgci81",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A recipe website",
+        "quote": "recipe website",
+        "span": {
+          "start": 51,
+          "end": 65
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-18rg0cw1vqa7vu",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Search bar",
+        "quote": "search bar",
+        "span": {
+          "start": 80,
+          "end": 90
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-wenwj24fr0k",
+        "category": "features",
+        "label": "confirmed",
+        "text": "User accounts so people can save favourites",
+        "quote": "user accounts so people can save favourites",
+        "span": {
+          "start": 99,
+          "end": 142
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-c22qfx7hla1",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget: $4,000",
+        "quote": "$4,000",
+        "span": {
+          "start": 163,
+          "end": 169
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-bv9yhf1c6a24x",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Deadline: 2027-06-15",
+        "quote": "2027-06-15",
+        "span": {
+          "start": 188,
+          "end": 198
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner",
+        "reason": "Who will supply the text and photos is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Which pages do you need on the recipe website besides the main pages?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the search bar and the accounts, what else should the site do?",
+        "resolves": [
+          "p-18rg0cw1vqa7vu",
+          "p-wenwj24fr0k"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Will you be providing all the recipes, text, and images yourself?",
+        "resolves": [
+          "c-content_owner"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 5,
+      "totalQuotes": 5,
+      "ms": 1660
+    }
+  },
+  "usage": {
+    "inputTokens": 2544,
+    "outputTokens": 739
+  }
+}

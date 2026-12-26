@@ -1,0 +1,245 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:37.130Z",
+  "text": "Hello,\n\nWe're a dental clinic in Bristol and need a new 4-page website: Home, Treatments, About and Contact. It must be built on WordPress so our receptionist can edit opening hours.\n\nPatients should be able to book appointments through our existing Calendly account. We will supply all text and photos.\n\nWe already own the domain brightsmiles.co.uk and want the site live by 15 April 2027. Our budget is £4,500.\n\nThanks,\nDr Shah",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A 4-page website: Home, Treatments, About and Contact; A website for a dental clinic in Bristol; Patients can book appointments through Calendly account; Launch live by 15 April 2027; Budget is £4,500 (+3 more).",
+    "items": [
+      {
+        "id": "p-uk47m517euas7",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A 4-page website: Home, Treatments, About and Contact",
+        "quote": "4-page website: Home, Treatments, About and Contact",
+        "span": {
+          "start": 56,
+          "end": 107
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-1623s8c14khze",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a dental clinic in Bristol",
+        "quote": "dental clinic in Bristol",
+        "span": {
+          "start": 16,
+          "end": 40
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-dn6ont1kyjypz",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on WordPress for receptionist to edit opening hours",
+        "quote": "built on WordPress so our receptionist can edit opening hours",
+        "span": {
+          "start": 120,
+          "end": 181
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "p-jjn84vbxuhx",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Patients can book appointments through Calendly account",
+        "quote": "book appointments through our existing Calendly account",
+        "span": {
+          "start": 211,
+          "end": 266
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-3z45verqz0cw",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client will supply all text and photos",
+        "quote": "We will supply all text and photos",
+        "span": {
+          "start": 268,
+          "end": 302
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-16yn1kj109vpdd",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Already own the domain brightsmiles.co.uk",
+        "quote": "own the domain brightsmiles.co.uk",
+        "span": {
+          "start": 316,
+          "end": 349
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "p-1im3twcdte7e6",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch live by 15 April 2027",
+        "quote": "live by 15 April 2027",
+        "span": {
+          "start": 368,
+          "end": 389
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-qv4eaybe9cik",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget is £4,500",
+        "quote": "budget is £4,500",
+        "span": {
+          "start": 395,
+          "end": 411
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
+        }
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting provider",
+        "reason": "Where the website will be hosted is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Besides booking appointments, what else should the site do?",
+        "resolves": [
+          "p-jjn84vbxuhx"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Which web hosting provider do you use or prefer for the WordPress site?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "How will you decide the website is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2421
+    }
+  },
+  "usage": {
+    "inputTokens": 2575,
+    "outputTokens": 1060
+  }
+}

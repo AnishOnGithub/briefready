@@ -1,0 +1,265 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:01.624Z",
+  "text": "नमस्ते, हमें अपने कोचिंग सेंटर के लिए एक वेबसाइट चाहिए। Website में courses की जानकारी, contact form और online admission form होना चाहिए। Budget ₹75,000 है और हमें यह 5 April 2027 तक चाहिए। धन्यवाद",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for a coaching centre; Courses information on the website; Contact form; Deadline 5 April 2027; Budget ₹75,000 (+1 more).",
+    "items": [
+      {
+        "id": "p-1yj7t9cj5jpwa",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a coaching centre",
+        "quote": "अपने कोचिंग सेंटर के लिए एक वेबसाइट",
+        "span": {
+          "start": 13,
+          "end": 48
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1uk5omzdb1wgl",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Courses information on the website",
+        "quote": "courses की जानकारी",
+        "span": {
+          "start": 68,
+          "end": 86
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1nbexrjbc0ju9",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Contact form",
+        "quote": "contact form",
+        "span": {
+          "start": 88,
+          "end": 100
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-62hzyv1sf7ygp",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online admission form",
+        "quote": "online admission form",
+        "span": {
+          "start": 104,
+          "end": 125
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-18cro7d6ysksn",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget ₹75,000",
+        "quote": "Budget ₹75,000",
+        "span": {
+          "start": 138,
+          "end": 152
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-j7qrjv1wd3fj9",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Deadline 5 April 2027",
+        "quote": "5 April 2027 तक",
+        "span": {
+          "start": 167,
+          "end": 182
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content ownership",
+        "reason": "Who will supply text and images is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Besides courses information, contact form, and online admission form, what other pages or features do you need?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the courses की जानकारी, the contact form and the online admission form, what else should the site do?",
+        "resolves": [
+          "p-1uk5omzdb1wgl",
+          "p-1nbexrjbc0ju9",
+          "p-62hzyv1sf7ygp"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Will you be providing all the text and images, or do we need to create them?",
+        "resolves": [
+          "c-content_owner"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 2264
+    }
+  },
+  "usage": {
+    "inputTokens": 2515,
+    "outputTokens": 836
+  }
+}

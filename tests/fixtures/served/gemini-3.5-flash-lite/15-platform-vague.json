@@ -1,0 +1,287 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:46:01.579Z",
+  "text": "We want a platform like Airbnb but for parking spaces. Drivers find and pay for a space, owners list theirs. It needs to be scalable and launch ASAP. Budget is flexible.",
+  "result": {
+    "projectType": "web_app",
+    "summary": "Web app request. Confirmed so far: A platform like Airbnb but for parking spaces; User types: Drivers find and pay for a space, owners; Drivers find and pay for a space; Owners list their parking spaces.",
+    "items": [
+      {
+        "id": "p-zeyfoj9w6e3h",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A platform like Airbnb but for parking spaces",
+        "quote": "platform like Airbnb but for parking spaces",
+        "span": {
+          "start": 10,
+          "end": 53
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-xb3hx417w9mwi",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Drivers find and pay for a space",
+        "quote": "Drivers find and pay for a space",
+        "span": {
+          "start": 55,
+          "end": 87
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-duktbakhjreo",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Owners list their parking spaces",
+        "quote": "owners list theirs",
+        "span": {
+          "start": 89,
+          "end": 107
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1m0g3zf1wqhgx9",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Platform needs to be scalable",
+        "quote": "It needs to be scalable",
+        "span": {
+          "start": 109,
+          "end": 132
+        },
+        "reason": "'scalable' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-7szjy0ix1bza",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Launch ASAP",
+        "quote": "launch ASAP",
+        "span": {
+          "start": 137,
+          "end": 148
+        },
+        "reason": "'ASAP' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1ckkgh91jqe4gz",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget is flexible",
+        "quote": "Budget is flexible",
+        "span": {
+          "start": 150,
+          "end": 168
+        },
+        "reason": "'Budget is flexible' gives no figure",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where the app will be hosted is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting"
+      },
+      {
+        "id": "p-1hgou6v1gicxjh",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "User types: Drivers find and pay for a space, owners",
+        "quote": "Drivers find and pay for a space, owners",
+        "span": {
+          "start": 55,
+          "end": 95
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "users_roles"
+      },
+      {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Login and authentication",
+        "reason": "How people sign in is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-data",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Existing data and migration",
+        "reason": "Whether existing data must be moved in is not stated",
+        "source": "checklist",
+        "checklistField": "data"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "How should people log in, for example email and password, or Google?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "When you say ASAP, what exact date do you need the platform launched by?",
+        "resolves": [
+          "p-7szjy0ix1bza"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Do you have an approximate budget range in mind?",
+        "resolves": [
+          "p-1ckkgh91jqe4gz"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-xb3hx417w9mwi",
+          "p-duktbakhjreo"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Which existing tools should it connect to, and is there any data to move across?",
+        "resolves": [
+          "c-integrations",
+          "c-data"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Where do you plan to host the platform?",
+        "resolves": [
+          "c-hosting"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "scalable",
+        "span": {
+          "start": 124,
+          "end": 132
+        },
+        "why": "'scalable' has no measurable test"
+      },
+      {
+        "term": "ASAP",
+        "span": {
+          "start": 144,
+          "end": 148
+        },
+        "why": "'asap' has no date"
+      },
+      {
+        "term": "Budget is flexible",
+        "span": {
+          "start": 150,
+          "end": 168
+        },
+        "why": "'budget is flexible' gives no figure"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 1838
+    }
+  },
+  "usage": {
+    "inputTokens": 2703,
+    "outputTokens": 838
+  }
+}

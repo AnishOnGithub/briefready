@@ -1,0 +1,249 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:39.132Z",
+  "text": "We need a 5 page website for our plumbing business. Actually make that 7 pages, one for each area we cover plus home and contact. Customers must be able to request a callback. Budget 1,200 pounds. By Easter ideally.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: Seven pages: home, contact, and one for each of the five areas covered; Website for a plumbing business; Customers must be able to request a callback; Budget 1,200 pounds.",
+    "items": [
+      {
+        "id": "p-16nu6vi16tmmi4",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Seven pages: home, contact, and one for each of the five areas covered",
+        "quote": "make that 7 pages, one for each area we cover plus home and contact",
+        "span": {
+          "start": 61,
+          "end": 128
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-2o4cc71l1qe1t",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Website for a plumbing business",
+        "quote": "for our plumbing business",
+        "span": {
+          "start": 25,
+          "end": 50
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-dm9ebg13b4jhe",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Customers must be able to request a callback",
+        "quote": "request a callback",
+        "span": {
+          "start": 156,
+          "end": 174
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1k6snyyuhqoi0",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget 1,200 pounds",
+        "quote": "Budget 1,200 pounds",
+        "span": {
+          "start": 176,
+          "end": 195
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-bovalruvod8d",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Launch by Easter",
+        "quote": "By Easter ideally",
+        "span": {
+          "start": 197,
+          "end": 214
+        },
+        "reason": "A festival, not a date: Easter is next around 28 March 2027. Confirm the exact date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content ownership",
+        "reason": "Who provides text and images is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Do you need the site live by a specific date for Easter, and is that firm?",
+        "resolves": [
+          "p-bovalruvod8d"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides requesting a callback, what else should the site do?",
+        "resolves": [
+          "p-dm9ebg13b4jhe"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Will you supply all the text and photos, or do you need help with content?",
+        "resolves": [
+          "c-content_owner"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you already have hosting and a domain name set up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "ideally",
+        "span": {
+          "start": 207,
+          "end": 214
+        },
+        "why": "'ideally' leaves it undecided whether this is in scope"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 5,
+      "totalQuotes": 5,
+      "ms": 1929
+    }
+  },
+  "usage": {
+    "inputTokens": 2532,
+    "outputTokens": 828
+  }
+}

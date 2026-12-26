@@ -1,0 +1,188 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:39.120Z",
+  "text": "After 15 years our family hotel in Porto needs a rebrand: new logo, colour palette, room key cards and signage. Guests are mostly couples and small families from Germany and the UK. Please show us two directions and allow two rounds of changes. Signage is made by a local printer who needs vector PDFs. No more than €3,000 in total, final files by 28 May 2027.",
+  "result": {
+    "projectType": "design_branding",
+    "summary": "Design / branding request. Confirmed so far: Rebrand for a family hotel in Porto; New logo, colour palette, room key cards and signage; Final files by 28 May 2027; Budget no more than €3,000 in total (+3 more).",
+    "items": [
+      {
+        "id": "p-11opw1n1rl77g1",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Rebrand for a family hotel in Porto",
+        "quote": "family hotel in Porto needs a rebrand",
+        "span": {
+          "start": 19,
+          "end": 56
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-igljjztjt1a1",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "New logo, colour palette, room key cards and signage",
+        "quote": "new logo, colour palette, room key cards and signage",
+        "span": {
+          "start": 58,
+          "end": 110
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-hk54s5bz4agz",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Guests are mostly couples and small families from Germany and the UK",
+        "quote": "Guests are mostly couples and small families from Germany and the UK",
+        "span": {
+          "start": 112,
+          "end": 180
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "audience"
+      },
+      {
+        "id": "p-17ls74813d1cnm",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Show two directions and allow two rounds of changes",
+        "quote": "show us two directions and allow two rounds of changes",
+        "span": {
+          "start": 189,
+          "end": 243
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "p-3lj0ef1lw89hp",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Signage requires vector PDFs for a local printer",
+        "quote": "Signage is made by a local printer who needs vector PDFs",
+        "span": {
+          "start": 245,
+          "end": 301
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "formats_usage",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
+        }
+      },
+      {
+        "id": "p-nnfs5q1fcoweg",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget no more than €3,000 in total",
+        "quote": "No more than €3,000 in total",
+        "span": {
+          "start": 303,
+          "end": 331
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-tprvjs4qgdxe",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Final files by 28 May 2027",
+        "quote": "final files by 28 May 2027",
+        "span": {
+          "start": 333,
+          "end": 359
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-style_refs",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Style references",
+        "reason": "Examples of styles or brands the hotel likes are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "style_refs"
+      },
+      {
+        "id": "c-rights",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Ownership and usage rights",
+        "reason": "Copyright and ownership transfer terms are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "rights"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the final rebrand will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Do you have any style references or existing brand guidelines we should look at?",
+        "resolves": [
+          "c-style_refs"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the logo, palette, key cards and signage, how will you decide the project is complete?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 3,
+        "text": "Do you require full ownership rights and transfer of copyright for all final designs?",
+        "resolves": [
+          "c-rights"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 2286
+    }
+  },
+  "usage": {
+    "inputTokens": 2522,
+    "outputTokens": 1134
+  }
+}

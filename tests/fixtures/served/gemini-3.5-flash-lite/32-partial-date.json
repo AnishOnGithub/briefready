@@ -1,0 +1,287 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:09.113Z",
+  "text": "We're a two-person architecture practice and want a portfolio site with a project gallery and a short contact form. Launch before March 15. We can go to 80k max. Squarespace is fine if that keeps it simple to edit.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A portfolio site for a two-person architecture practice; Project gallery; Short contact form; Launch before March 15; Budget up to 80k max (+1 more).",
+    "items": [
+      {
+        "id": "p-1oz7thusropk4",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A portfolio site for a two-person architecture practice",
+        "quote": "a portfolio site",
+        "span": {
+          "start": 50,
+          "end": 66
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1ox05sb1l8k0ct",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Project gallery",
+        "quote": "a project gallery",
+        "span": {
+          "start": 72,
+          "end": 89
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-6uq7p85v5xwi",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Short contact form",
+        "quote": "a short contact form",
+        "span": {
+          "start": 94,
+          "end": 114
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1u2x4id1t1ec03",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch before March 15",
+        "quote": "Launch before March 15",
+        "span": {
+          "start": 116,
+          "end": 138
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “before March 15” as Unclear: no year is given: confirm whether 15 March 2027 is a firm deadline."
+        }
+      },
+      {
+        "id": "p-1d5z632zy9na8",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget up to 80k max",
+        "quote": "80k max",
+        "span": {
+          "start": 153,
+          "end": 160
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-zv4ing1lfyanm",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on Squarespace",
+        "quote": "Squarespace is fine",
+        "span": {
+          "start": 162,
+          "end": 181
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “Squarespace” as Unclear: not settled in the text: confirm it."
+        }
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages besides the portfolio are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner",
+        "reason": "Who will supply text and images is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1lz8nrnpducmp",
+        "category": "acceptance",
+        "label": "unclear",
+        "text": "Quality described as \"simple\"",
+        "quote": "simple",
+        "span": {
+          "start": 199,
+          "end": 205
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Besides the portfolio and contact form, what other pages do you need?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the project gallery and the short contact form, what else should the site do?",
+        "resolves": [
+          "p-1ox05sb1l8k0ct",
+          "p-6uq7p85v5xwi"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Will you supply all the text and project photos, or do you need help with content?",
+        "resolves": [
+          "c-content_owner"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-1lz8nrnpducmp"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 199,
+          "end": 205
+        },
+        "why": "'simple' has no measurable test"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 1938
+    }
+  },
+  "usage": {
+    "inputTokens": 2527,
+    "outputTokens": 823
+  }
+}

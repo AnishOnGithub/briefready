@@ -1,0 +1,289 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:29.629Z",
+  "text": "Hey!\n\nWe're launching a coffee roastery called Ember & Oak and need a logo, a colour palette and packaging design for 3 bag sizes.\n\nThe look should be premium but friendly. We'll print the bags ourselves.\n\nDeadline is ASAP. Could you send a few options to start?\n\nCheers,\nSam",
+  "result": {
+    "projectType": "design_branding",
+    "summary": "Design / branding request. Confirmed so far: Logo design for Ember & Oak; Colour palette (+1 more).",
+    "items": [
+      {
+        "id": "p-hp10j1ufcqxp",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Logo design for Ember & Oak",
+        "quote": "need a logo",
+        "span": {
+          "start": 63,
+          "end": 74
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-b7cp1x15ggsjv",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Colour palette",
+        "quote": "a colour palette",
+        "span": {
+          "start": 76,
+          "end": 92
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-1ciotqmmjbyo0",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Packaging design for 3 bag sizes",
+        "quote": "packaging design for 3 bag sizes",
+        "span": {
+          "start": 97,
+          "end": 129
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-rhuhnpe4pjs7",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: premium",
+        "quote": "should be premium",
+        "span": {
+          "start": 141,
+          "end": 158
+        },
+        "reason": "'premium' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "style_refs"
+      },
+      {
+        "id": "p-19ab1eu1x1orms",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: friendly",
+        "quote": "but friendly",
+        "span": {
+          "start": 159,
+          "end": 171
+        },
+        "reason": "'friendly' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "style_refs"
+      },
+      {
+        "id": "p-h5gznh1o79ky7",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted ASAP",
+        "quote": "Deadline is ASAP",
+        "span": {
+          "start": 206,
+          "end": 222
+        },
+        "reason": "'ASAP' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-4tbx1szetdla",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "A few options to start",
+        "quote": "a few options to start",
+        "span": {
+          "start": 239,
+          "end": 261
+        },
+        "reason": "'a few' gives no exact number",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-t1gxfh1tv7j5n",
+        "category": "technical",
+        "label": "unclear",
+        "text": "File formats and where the designs will be used",
+        "quote": "print",
+        "span": {
+          "start": 179,
+          "end": 184
+        },
+        "reason": "Mentioned, but not spelled out clearly enough to price",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "formats_usage",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “print” in the text."
+        }
+      },
+      {
+        "id": "c-audience",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Target audience",
+        "reason": "Who the brand must appeal to is not stated",
+        "source": "checklist",
+        "checklistField": "audience"
+      },
+      {
+        "id": "c-rights",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Ownership and usage rights",
+        "reason": "Who owns the final files and rights is not stated",
+        "source": "checklist",
+        "checklistField": "rights"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "How many initial design concepts would you like to see?",
+        "resolves": [
+          "p-4tbx1szetdla"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "When you say ASAP, what exact date do you need the final designs by?",
+        "resolves": [
+          "p-h5gznh1o79ky7"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Who are your ideal customers, and which competitors do they compare you with?",
+        "resolves": [
+          "c-audience"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Where will the designs be used, print, web or both, and which file types do you need?",
+        "resolves": [
+          "p-t1gxfh1tv7j5n"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Could you share examples of brands whose style you consider premium and friendly?",
+        "resolves": [
+          "p-rhuhnpe4pjs7",
+          "p-19ab1eu1x1orms"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Do you need full ownership of the final designs and source files?",
+        "resolves": [
+          "c-rights"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "premium",
+        "span": {
+          "start": 151,
+          "end": 158
+        },
+        "why": "'premium' is a taste, not a spec: no reference given"
+      },
+      {
+        "term": "friendly",
+        "span": {
+          "start": 163,
+          "end": 171
+        },
+        "why": "'friendly' is a taste, not a spec: no reference given"
+      },
+      {
+        "term": "ASAP",
+        "span": {
+          "start": 218,
+          "end": 222
+        },
+        "why": "'asap' has no date"
+      },
+      {
+        "term": "a few",
+        "span": {
+          "start": 239,
+          "end": 244
+        },
+        "why": "'a few' gives no number"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2909
+    }
+  },
+  "usage": {
+    "inputTokens": 2559,
+    "outputTokens": 1022
+  }
+}

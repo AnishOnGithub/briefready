@@ -1,0 +1,210 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:45:07.136Z",
+  "text": "Need an app. How much?",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: An app.",
+    "items": [
+      {
+        "id": "p-1auijgc1vejsgi",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An app",
+        "quote": "Need an app",
+        "span": {
+          "start": 0,
+          "end": 11
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "c-core_features",
+        "category": "features",
+        "label": "missing",
+        "text": "Core features and screens",
+        "reason": "What the app should do or contain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "c-platforms",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Platforms",
+        "reason": "Whether it runs on iOS, Android or both is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No target date or deadline given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "User accounts and login",
+        "reason": "Whether users sign in, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-admin",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Admin / who updates content",
+        "reason": "Who keeps the app's content up to date, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "admin"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Should the app run on iPhone, Android or both?",
+        "resolves": [
+          "c-platforms"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "What is the main purpose of the app and what core features should it have?",
+        "resolves": [
+          "c-core_features"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Will users need to create an account and log in?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Do you have a target launch date in mind?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 1,
+        "text": "Do you have a budget range in mind?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Who will update the app's content, and do you already have a logo and brand colours?",
+        "resolves": [
+          "c-admin",
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
+        "resolves": [
+          "c-integrations",
+          "c-store_accounts"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 1,
+      "totalQuotes": 1,
+      "ms": 9255
+    }
+  },
+  "usage": {
+    "inputTokens": 2647,
+    "outputTokens": 601
+  }
+}

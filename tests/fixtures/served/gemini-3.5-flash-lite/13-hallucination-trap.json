@@ -1,0 +1,249 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:45:46.575Z",
+  "text": "Can you build a website for our accountancy firm? It should look trustworthy and have a page for each of our services. We want it quickly.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for our accountancy firm.",
+    "items": [
+      {
+        "id": "p-36be1g1un921a",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for our accountancy firm",
+        "quote": "website for our accountancy firm",
+        "span": {
+          "start": 16,
+          "end": 48
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1agz78mzp7f64",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: trustworthy",
+        "quote": "look trustworthy",
+        "span": {
+          "start": 60,
+          "end": 76
+        },
+        "reason": "'trustworthy' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-nebdwqw05gf8",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Page for each service",
+        "quote": "page for each of our services",
+        "span": {
+          "start": 88,
+          "end": 117
+        },
+        "reason": "The exact number and names of the services are not stated",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-4l70vv15roqb1",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted quickly",
+        "quote": "want it quickly",
+        "span": {
+          "start": 122,
+          "end": 137
+        },
+        "reason": "'quickly' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner",
+        "reason": "Who will supply text and images is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS or editing needs",
+        "reason": "Whether a content management system is needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-features",
+        "category": "features",
+        "label": "missing",
+        "text": "Key features (forms, booking, shop, login, blog)",
+        "reason": "Which features the site needs is not stated",
+        "source": "checklist",
+        "checklistField": "features"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "resolves": [
+          "p-nebdwqw05gf8"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Which features do you need, such as a contact form, booking, online shop or blog?",
+        "resolves": [
+          "c-features"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "When you say “quickly”, what date do you need it finished by?",
+        "resolves": [
+          "p-4l70vv15roqb1"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
+        "resolves": [
+          "c-content_owner",
+          "p-1agz78mzp7f64"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "resolves": [
+          "c-cms",
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "quickly",
+        "span": {
+          "start": 130,
+          "end": 137
+        },
+        "why": "'quickly' has no date"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 4,
+      "totalQuotes": 4,
+      "ms": 2132
+    }
+  },
+  "usage": {
+    "inputTokens": 2503,
+    "outputTokens": 1064
+  }
+}

@@ -1,10 +1,11 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PRICES } from "../lib/ai/prices";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { Fixture } from "./fixtures";
 import type { Recording } from "./record";
-import { metricsTable, pct, runFixture, type Run } from "./run";
+import type { Served } from "./record-served";
+import { judge, metricsTable, pct, recallProblems, runFixture, type Run } from "./run";
 import { LABELS, prf, total } from "./score";
 
 export interface LiveSet {
@@ -82,4 +83,72 @@ export function liveReport(sets: LiveSet[], rules: Run[]): string[] {
     );
   }
   return out;
+}
+
+export interface ServedSet {
+  model: string;
+  dates: string[];
+  reviews: { run: Run; served: Served }[];
+}
+
+/** Reviews that a running copy of the site returned, saved by scripts/record-served.ts. */
+export function loadServed(dir: string, fixtures: Fixture[]): ServedSet {
+  const set: ServedSet = { model: "", dates: [], reviews: [] };
+  for (const f of fixtures) {
+    const file = path.join(dir, `${f.id}.json`);
+    if (!existsSync(file)) continue;
+    const served: Served = JSON.parse(readFileSync(file, "utf8"));
+    if (served.kind !== "served" || served.result.meta.mode !== "full") throw new Error(`${file} is not a served AI review`);
+    if (served.text !== f.text) continue;
+    set.model = served.model;
+    if (!set.dates.includes(served.at.slice(0, 10))) set.dates.push(served.at.slice(0, 10));
+    set.reviews.push({ run: judge(f, served.result), served });
+  }
+  return set;
+}
+
+/** The models side by side, on the requests that every one of them reviewed. */
+export function servedReport(sets: ServedSet[], rules: Run[]): string[] {
+  const full = sets.filter((s) => s.reviews.length > 0);
+  if (full.length === 0) return ["**Not measured yet.** No reviews from a running copy have been saved.", ""];
+  const shared = new Set(rules.map((r) => r.fixture.id).filter((id) => full.every((s) => s.reviews.some((r) => r.run.fixture.id === id))));
+  const own = rules.filter((r) => shared.has(r.fixture.id));
+  const sides = full.map((s) => ({ ...s, reviews: s.reviews.filter((r) => shared.has(r.run.fixture.id)) }));
+  const runs = (s: ServedSet) => s.reviews.map((r) => r.run);
+  const totals = (s: ServedSet) => total(runs(s).map((r) => r.score));
+  const items = (s: ServedSet) => runs(s).flatMap((r) => r.result.items);
+  const usage = (s: ServedSet) => s.reviews.flatMap((r) => r.served.usage ?? []);
+  const mean = (s: ServedSet, get: (u: NonNullable<Served["usage"]>) => number) => usage(s).reduce((n, u) => n + get(u), 0) / usage(s).length;
+  const row = (name: string, rule: string, get: (s: ServedSet) => string) => `| ${name} | ${rule} | ${sides.map(get).join(" | ")} |`;
+  const cost = (s: ServedSet) => {
+    const price = PRICES[s.model];
+    return price && usage(s).length ? `$${mean(s, (u) => (u.inputTokens * price.input + u.outputTokens * price.output) / 1e6).toFixed(4)}` : "not known";
+  };
+  const held = (rs: Run[]) => pct(total(rs.filter((r) => r.fixture.holdout).map((r) => r.score)).labels);
+  const worst = (rs: Run[]) => {
+    const wrong = new Map<string, number>();
+    for (const p of rs.flatMap((r) => r.score.pairs)) if (p.expected !== p.got) wrong.set(p.what, (wrong.get(p.what) ?? 0) + 1);
+    const [top] = [...wrong].sort((a, b) => b[1] - a[1]);
+    return top ? `${top[0]}, ${top[1]} of ${[...wrong.values()].reduce((a, b) => a + b, 0)}` : "none";
+  };
+  const seconds = (s: ServedSet) => [0.5, 0.95].map((q) => `${two(quantile(s.reviews.map((r) => r.served.result.meta.ms), q) / 1000)} s`).join(", ");
+  return [
+    `Reviews of ${shared.size} requests as a running copy of the site returned them (${[...new Set(sides.flatMap((s) => s.dates))].sort().join(", ")}), one answer each. They include the quote check and the rules' safety net, so this is what a user gets, not what the model said on its own. A model answers differently each time, so a gap of a few points may be chance.`,
+    "",
+    ...metricsTable([["Rules only", own.map((r) => r.score)], ...sides.map((s): [string, Run["score"][]] => [s.model, runs(s).map((r) => r.score)])]),
+    row("Label accuracy on the held-back requests only", held(own), (s) => held(runs(s))),
+    row("Topic labelled wrongly most often", worst(own), (s) => worst(runs(s))),
+    row("Confirmed points without a matching quote (must be 0)", String(own.reduce((n, r) => n + r.ungrounded, 0)), (s) => String(runs(s).reduce((n, r) => n + r.ungrounded, 0))),
+    row("Features the rules find and this review loses (must be 0)", "n/a", (s) => String(recallProblems(runs(s), own).length)),
+    row("Confirmed points moved to Unclear by the quote check", "n/a", (s) => String(items(s).filter((i) => i.downgraded).length)),
+    row("Points the safety net added from the rules", "n/a", (s) => String(items(s).filter((i) => i.source === "rules").length)),
+    row("Wrong labels that say “Check this” (higher is better)", "n/a", (s) => pct(totals(s).flaggedWrong)),
+    row("Right labels that say “Check this” (lower is better)", "n/a", (s) => pct(totals(s).flaggedRight)),
+    row("Time per review, median and 95th percentile", "n/a", seconds),
+    row("Tokens per review, average", "n/a", (s) => (usage(s).length ? `${Math.round(mean(s, (u) => u.inputTokens))} in, ${Math.round(mean(s, (u) => u.outputTokens))} out` : "not known")),
+    row("Cost per review at the paid rate", "$0", cost),
+    "",
+    `Prices: ${sides.map((s) => `${s.model}, ${PRICES[s.model]?.note ?? "not known"}`).join("; ")}. Within the free tier a review costs nothing.`,
+    "",
+  ];
 }

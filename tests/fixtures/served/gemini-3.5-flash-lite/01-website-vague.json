@@ -1,0 +1,346 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:14.020Z",
+  "text": "Hi there,\n\nWe run a small bakery and need a modern website built quickly. It should look clean and work well on phones.\n\nCustomers should be able to see our menu and maybe order cakes online. We also want a contact form.\n\nCan you let me know how much this would cost?\n\nThanks, Priya",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for a bakery; Customers can see the menu; Contact form.",
+    "items": [
+      {
+        "id": "p-18gjattnme8f",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a bakery",
+        "quote": "run a small bakery and need a modern website",
+        "span": {
+          "start": 14,
+          "end": 58
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “modern”."
+        }
+      },
+      {
+        "id": "p-xjy6s21gqvgtk",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: modern",
+        "quote": "modern website",
+        "span": {
+          "start": 44,
+          "end": 58
+        },
+        "reason": "'modern' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-oa28eo1o8jj9y",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted quickly",
+        "quote": "built quickly",
+        "span": {
+          "start": 59,
+          "end": 72
+        },
+        "reason": "'quickly' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-2h4sze9ocxq4",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: clean",
+        "quote": "look clean",
+        "span": {
+          "start": 84,
+          "end": 94
+        },
+        "reason": "'clean' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-110s2xu11gk8eg",
+        "category": "acceptance",
+        "label": "unclear",
+        "text": "Works well on phones",
+        "quote": "work well on phones",
+        "span": {
+          "start": 99,
+          "end": 118
+        },
+        "reason": "'work well' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1wrzfo1djwo2f",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Customers can see the menu",
+        "quote": "see our menu",
+        "span": {
+          "start": 149,
+          "end": 161
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-wv9jzd1t1vqs7",
+        "category": "features",
+        "label": "unclear",
+        "text": "Maybe order cakes online",
+        "quote": "maybe order cakes online",
+        "span": {
+          "start": 166,
+          "end": 190
+        },
+        "reason": "'maybe' leaves it undecided whether this is in scope",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1vaqzyym6tz50",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Contact form",
+        "quote": "a contact form",
+        "span": {
+          "start": 205,
+          "end": 219
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner (text and images)",
+        "reason": "Who writes the text and supplies the photos is not stated",
+        "source": "checklist",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Should “order cakes online” definitely be part of this project?",
+        "resolves": [
+          "p-wv9jzd1t1vqs7"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "resolves": [
+          "p-oa28eo1o8jj9y",
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
+        "resolves": [
+          "c-content_owner",
+          "p-xjy6s21gqvgtk",
+          "p-2h4sze9ocxq4"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "resolves": [
+          "c-cms",
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "When you say “work well”, what would you check before signing off?",
+        "resolves": [
+          "p-110s2xu11gk8eg"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "modern",
+        "span": {
+          "start": 44,
+          "end": 50
+        },
+        "why": "'modern' is a taste, not a spec: no reference given"
+      },
+      {
+        "term": "quickly",
+        "span": {
+          "start": 65,
+          "end": 72
+        },
+        "why": "'quickly' has no date"
+      },
+      {
+        "term": "clean",
+        "span": {
+          "start": 89,
+          "end": 94
+        },
+        "why": "'clean' is a taste, not a spec: no reference given"
+      },
+      {
+        "term": "work well",
+        "span": {
+          "start": 99,
+          "end": 108
+        },
+        "why": "'work well' has no measurable test"
+      },
+      {
+        "term": "maybe",
+        "span": {
+          "start": 166,
+          "end": 171
+        },
+        "why": "'maybe' leaves it undecided whether this is in scope"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 7807
+    }
+  },
+  "usage": {
+    "inputTokens": 2602,
+    "outputTokens": 1137
+  }
+}

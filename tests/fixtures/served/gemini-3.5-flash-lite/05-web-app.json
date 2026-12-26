@@ -1,0 +1,314 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:44.631Z",
+  "text": "We need a web app to track equipment loans in our school. Staff should log in, see which laptops and cameras are out, and check items back in. The office manager needs an admin dashboard and an export to CSV. It should be simple and secure. No rush, sometime next term.",
+  "result": {
+    "projectType": "web_app",
+    "summary": "Web app request. Confirmed so far: A web app to track equipment loans in our school; Staff can log in; See which laptops and cameras are out (+4 more).",
+    "items": [
+      {
+        "id": "p-ghp43k19aey0e",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A web app to track equipment loans in our school",
+        "quote": "a web app to track equipment loans in our school",
+        "span": {
+          "start": 8,
+          "end": 56
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-9cshxq14x1vns",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Staff can log in",
+        "quote": "Staff should log in",
+        "span": {
+          "start": 58,
+          "end": 77
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "p-19kg7v11th4lkv",
+        "category": "features",
+        "label": "confirmed",
+        "text": "See which laptops and cameras are out",
+        "quote": "see which laptops and cameras are out",
+        "span": {
+          "start": 79,
+          "end": 116
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1nip5b7tvjxh",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Check items back in",
+        "quote": "check items back in",
+        "span": {
+          "start": 122,
+          "end": 141
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1i2zut715zwdvh",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Office manager admin dashboard",
+        "quote": "admin dashboard",
+        "span": {
+          "start": 171,
+          "end": 186
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "users_roles"
+      },
+      {
+        "id": "p-1cu7ynidkx5n0",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Export to CSV",
+        "quote": "export to CSV",
+        "span": {
+          "start": 194,
+          "end": 207
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-163ofnm4u422k",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: simple",
+        "quote": "simple",
+        "span": {
+          "start": 222,
+          "end": 228
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-10j7bpm8q8ihk",
+        "category": "technical",
+        "label": "unclear",
+        "text": "Security requirements: secure",
+        "quote": "secure",
+        "span": {
+          "start": 233,
+          "end": 239
+        },
+        "reason": "'secure' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-as7xl01bpygey",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted sometime next term",
+        "quote": "sometime next term",
+        "span": {
+          "start": 250,
+          "end": 268
+        },
+        "reason": "Relative or partial date: confirm the exact calendar date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-zdep0h1yutdp3",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Track equipment loans",
+        "quote": "track equipment loans",
+        "span": {
+          "start": 21,
+          "end": 42
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "core_features",
+        "feature": "tracking"
+      },
+      {
+        "id": "c-data",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Existing data and migration",
+        "reason": "Whether existing data must be moved in is not stated",
+        "source": "checklist",
+        "checklistField": "data"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where it runs and who pays for hosting is not stated",
+        "source": "checklist",
+        "checklistField": "hosting"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "What exact date do you need the app ready by next term?",
+        "resolves": [
+          "p-as7xl01bpygey"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Is there existing data, like spreadsheets, that must be moved into the new system?",
+        "resolves": [
+          "c-data"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "What specific security standards or compliance does the app need to meet?",
+        "resolves": [
+          "p-10j7bpm8q8ihk"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you have a preferred place to host it, or should we recommend one?",
+        "resolves": [
+          "c-hosting"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-163ofnm4u422k"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 222,
+          "end": 228
+        },
+        "why": "'simple' has no measurable test"
+      },
+      {
+        "term": "secure",
+        "span": {
+          "start": 233,
+          "end": 239
+        },
+        "why": "'secure' has no measurable test"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 4474
+    }
+  },
+  "usage": {
+    "inputTokens": 2530,
+    "outputTokens": 1030
+  }
+}

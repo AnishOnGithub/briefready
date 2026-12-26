@@ -1,0 +1,282 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:24.129Z",
+  "text": "I make wedding cakes that sell for ₹8,000 to ₹25,000. Last year's turnover was 18 lakh. I want a simple website with a photo gallery, a price list and a form to request a tasting. For the website I can spend ₹60,000. I'll write the text and I have good photos.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for a wedding cake maker; Photo gallery; Price list; Budget ₹60,000 (+2 more).",
+    "items": [
+      {
+        "id": "p-1mrbyyk1o21fm6",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a wedding cake maker",
+        "quote": "website with a photo",
+        "span": {
+          "start": 104,
+          "end": 124
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-19iadze4dt0vo",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Photo gallery",
+        "quote": "a photo gallery",
+        "span": {
+          "start": 117,
+          "end": 132
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1l064yfmz0uc1",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Price list",
+        "quote": "a price list",
+        "span": {
+          "start": 134,
+          "end": 146
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-17fweu11v2ewlr",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Form to request a tasting",
+        "quote": "a form to request a tasting",
+        "span": {
+          "start": 151,
+          "end": 178
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-s3xbkw1eem0oa",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget ₹60,000",
+        "quote": "spend ₹60,000",
+        "span": {
+          "start": 202,
+          "end": 215
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-s30kiikw4628",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client writes the text and supplies good photos",
+        "quote": "I'll write the text and I have good photos",
+        "span": {
+          "start": 217,
+          "end": 259
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1q3xkfq1k6utis",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: simple",
+        "quote": "a simple website",
+        "span": {
+          "start": 95,
+          "end": 111
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No launch date or deadline is stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Which pages do you need on the website?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "When do you need the website to launch?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Besides the photo gallery, the price list and the form to request a tasting, what else should the site do?",
+        "resolves": [
+          "p-19iadze4dt0vo",
+          "p-1l064yfmz0uc1",
+          "p-17fweu11v2ewlr"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting arranged?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Could you share examples of website designs you like for your photo gallery and price list?",
+        "resolves": [
+          "p-1q3xkfq1k6utis"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 97,
+          "end": 103
+        },
+        "why": "'simple' has no measurable test"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 2330
+    }
+  },
+  "usage": {
+    "inputTokens": 2554,
+    "outputTokens": 1083
+  }
+}

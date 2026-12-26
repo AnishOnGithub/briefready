@@ -1,0 +1,304 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:50:01.636Z",
+  "text": "Hey, I need an app for my gym so members can book classes and track their workouts. It should work on iOS and Android. Should be simple and launch ASAP, ideally before March 15. We already have a logo. Budget around 3 lakh.",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: An app for a gym; App runs on iOS and Android; Members can book classes; Members can track their workouts (+1 more).",
+    "items": [
+      {
+        "id": "p-7uvqpw1si3l2e",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An app for a gym",
+        "quote": "an app for my gym",
+        "span": {
+          "start": 12,
+          "end": 29
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-wzwwx1t2pw9z",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Members can book classes",
+        "quote": "members can book classes",
+        "span": {
+          "start": 33,
+          "end": 57
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1qi8p6e1231j6w",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Members can track their workouts",
+        "quote": "track their workouts",
+        "span": {
+          "start": 62,
+          "end": 82
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-12cgzo7sz59wh",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "App runs on iOS and Android",
+        "quote": "work on iOS and Android",
+        "span": {
+          "start": 94,
+          "end": 117
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-j2wnyeqizos4",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Design style: simple",
+        "quote": "Should be simple",
+        "span": {
+          "start": 119,
+          "end": 135
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-1q4mzu8c2czs2",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Launch ASAP, ideally before March 15",
+        "quote": "launch ASAP, ideally before March 15",
+        "span": {
+          "start": 140,
+          "end": 176
+        },
+        "reason": "“ideally” leaves this open: confirm whether 15 March 2027 is a firm deadline",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1spff8w12rc66",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client already has a logo",
+        "quote": "already have a logo",
+        "span": {
+          "start": 181,
+          "end": 200
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-8feqxt1jb0rf7",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget around 3 lakh",
+        "quote": "around 3 lakh",
+        "span": {
+          "start": 209,
+          "end": 222
+        },
+        "reason": "'around' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "User accounts and login",
+        "reason": "How users log in and if accounts are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the app will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-admin",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Admin / who updates content",
+        "reason": "Who keeps the app's content up to date, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "admin"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "When you say ideally before March 15, is that date firm?",
+        "resolves": [
+          "p-1q4mzu8c2czs2"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Could you confirm your exact budget rather than around 3 lakh?",
+        "resolves": [
+          "p-8feqxt1jb0rf7"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Do members need user accounts and login screens to access their bookings?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides booking classes and tracking workouts, what else should the app do?",
+        "resolves": [
+          "p-wzwwx1t2pw9z",
+          "p-1qi8p6e1231j6w"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Who on your team will update the app's content, and how often?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
+        "resolves": [
+          "c-integrations",
+          "c-store_accounts"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will you decide the app is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-j2wnyeqizos4"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 129,
+          "end": 135
+        },
+        "why": "'simple' has no measurable test"
+      },
+      {
+        "term": "ASAP",
+        "span": {
+          "start": 147,
+          "end": 151
+        },
+        "why": "'asap' has no date"
+      },
+      {
+        "term": "ideally",
+        "span": {
+          "start": 153,
+          "end": 160
+        },
+        "why": "'ideally' leaves it open whether the date is firm"
+      },
+      {
+        "term": "around",
+        "span": {
+          "start": 209,
+          "end": 215
+        },
+        "why": "'around' makes the figure approximate"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2465
+    }
+  },
+  "usage": {
+    "inputTokens": 2562,
+    "outputTokens": 1168
+  }
+}

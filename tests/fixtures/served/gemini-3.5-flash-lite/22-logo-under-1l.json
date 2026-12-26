@@ -1,0 +1,209 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:46:54.093Z",
+  "text": "Hi! Starting a small clothing label called Neel and need a logo, hang tags and Instagram templates. Our buyers are women aged 25 to 40 in big cities. I love the look of Fabindia and Good Earth. Budget under 1L. Need it in 3 weeks. We need the source files too, full ownership please.",
+  "result": {
+    "projectType": "design_branding",
+    "summary": "Design / branding request. Confirmed so far: Logo for a clothing label; Hang tags; Budget under 1L (+4 more).",
+    "items": [
+      {
+        "id": "p-hp10j1ufcqxp",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Logo for a clothing label",
+        "quote": "need a logo",
+        "span": {
+          "start": 52,
+          "end": 63
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-qo47209pos8i",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Hang tags",
+        "quote": "hang tags",
+        "span": {
+          "start": 65,
+          "end": 74
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-lpw0veumpnj4",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Instagram templates",
+        "quote": "Instagram templates",
+        "span": {
+          "start": 79,
+          "end": 98
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "assets"
+      },
+      {
+        "id": "p-1wwrhjd1brjycj",
+        "category": "constraints",
+        "label": "confirmed",
+        "text": "Target audience: women aged 25 to 40 in big cities",
+        "quote": "women aged 25 to 40 in big cities",
+        "span": {
+          "start": 115,
+          "end": 148
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "audience"
+      },
+      {
+        "id": "p-heu2yq50bb6k",
+        "category": "constraints",
+        "label": "confirmed",
+        "text": "Style references: Fabindia and Good Earth",
+        "quote": "Fabindia and Good Earth",
+        "span": {
+          "start": 169,
+          "end": 192
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "style_refs"
+      },
+      {
+        "id": "p-6t9q9d150gx1z",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget under 1L",
+        "quote": "Budget under 1L",
+        "span": {
+          "start": 194,
+          "end": 209
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1m7c12z19238i5",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Deadline in 3 weeks",
+        "quote": "in 3 weeks",
+        "span": {
+          "start": 219,
+          "end": 229
+        },
+        "reason": "Relative or partial date: confirm the exact calendar date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-g1rdfl1enz4sn",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Source files and full ownership",
+        "quote": "source files too, full ownership please",
+        "span": {
+          "start": 243,
+          "end": 282
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "rights"
+      },
+      {
+        "id": "c-concepts_revisions",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Concepts and revision rounds",
+        "reason": "Number of initial design concepts and revision rounds is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "c-formats_usage",
+        "category": "technical",
+        "label": "missing",
+        "text": "File formats and where the designs will be used",
+        "reason": "Specific export formats and usage contexts are not fully stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "formats_usage"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the final designs will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "How many initial design concepts and revision rounds would you like included?",
+        "resolves": [
+          "c-concepts_revisions"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "What exact calendar date do you need the final designs delivered by?",
+        "resolves": [
+          "p-1m7c12z19238i5"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "What specific file formats do you need for print and digital use?",
+        "resolves": [
+          "c-formats_usage"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "How will you decide when the designs are finalized and approved?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2248
+    }
+  },
+  "usage": {
+    "inputTokens": 2503,
+    "outputTokens": 1189
+  }
+}

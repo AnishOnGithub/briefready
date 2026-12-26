@@ -1,0 +1,257 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:46:24.085Z",
+  "text": "Bhai ek website chahiye apni mithai ki dukaan ke liye. Online order ho jaye aur UPI payment bhi. Diwali se pehle live karna hai. Budget 40-50k ke around hai. Photos hum bhej denge.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A website for a sweet shop; Online ordering; UPI payment (+1 more).",
+    "items": [
+      {
+        "id": "p-w1qu1m76iceo",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A website for a sweet shop",
+        "quote": "website chahiye apni mithai ki dukaan",
+        "span": {
+          "start": 8,
+          "end": 45
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-yyzyyuo3z4vg",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online ordering",
+        "quote": "Online order ho jaye",
+        "span": {
+          "start": 55,
+          "end": 75
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-104lx7ky8rmfe",
+        "category": "features",
+        "label": "confirmed",
+        "text": "UPI payment",
+        "quote": "UPI payment bhi",
+        "span": {
+          "start": 80,
+          "end": 95
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-cg0alr6v4zhh",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Live before Diwali",
+        "quote": "Diwali se pehle live karna",
+        "span": {
+          "start": 97,
+          "end": 123
+        },
+        "reason": "A festival, not a date: Diwali is next around 29 October 2027. Confirm the exact date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-8l5lf415fimte",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget around 40-50k",
+        "quote": "Budget 40-50k ke around",
+        "span": {
+          "start": 129,
+          "end": 152
+        },
+        "reason": "'around' is an approximation, not a fixed budget",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-14qg2oofa24mq",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client supplies photos",
+        "quote": "Photos hum bhej denge",
+        "span": {
+          "start": 158,
+          "end": 179
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Besides online ordering and UPI payment, which pages do you need?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Which date do you need the site live by for Diwali?",
+        "resolves": [
+          "p-cg0alr6v4zhh"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Is your budget strictly between 40k and 50k?",
+        "resolves": [
+          "p-8l5lf415fimte"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the site do?",
+        "resolves": [
+          "p-yyzyyuo3z4vg",
+          "p-104lx7ky8rmfe"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "resolves": [
+          "c-cms",
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 4507
+    }
+  },
+  "usage": {
+    "inputTokens": 2514,
+    "outputTokens": 805
+  }
+}

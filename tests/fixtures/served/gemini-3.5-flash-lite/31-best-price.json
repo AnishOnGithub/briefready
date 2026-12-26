@@ -1,0 +1,328 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:48:01.612Z",
+  "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: An ecommerce website; Sell sarees, around 200 products; Product filters (+3 more).",
+    "items": [
+      {
+        "id": "p-1yf7s2q146u3nw",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An ecommerce website",
+        "quote": "an ecommerce website",
+        "span": {
+          "start": 35,
+          "end": 55
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-ei6ggj1433dix",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Sell sarees, around 200 products",
+        "quote": "sell sarees, around 200 products",
+        "span": {
+          "start": 60,
+          "end": 92
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “around”."
+        }
+      },
+      {
+        "id": "p-9s62bvmz3hm5",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Product filters",
+        "quote": "product filters",
+        "span": {
+          "start": 99,
+          "end": 114
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-3ftnogmskzqm",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Size chart",
+        "quote": "size chart",
+        "span": {
+          "start": 116,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-vz0qk0sfoy7q",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Order tracking",
+        "quote": "order tracking",
+        "span": {
+          "start": 128,
+          "end": 142
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-rwnsq16rvwif",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Cash on delivery",
+        "quote": "cash on delivery",
+        "span": {
+          "start": 147,
+          "end": 163
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1btkvgw14o1c1m",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Best price for the website",
+        "quote": "best price",
+        "span": {
+          "start": 20,
+          "end": 30
+        },
+        "reason": "'best' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1835kw6e6aktk",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Around 200 products",
+        "quote": "around 200 products",
+        "span": {
+          "start": 73,
+          "end": 92
+        },
+        "reason": "'around' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No launch date or deadline is stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner",
+        "reason": "Who will supply product descriptions, photos and other content is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed, and how many, is not stated",
+        "source": "checklist",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Is there a date you need this finished by, and is it fixed?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "p-1btkvgw14o1c1m"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Is the figure you gave a firm limit or a rough guide?",
+        "resolves": [
+          "p-1835kw6e6aktk"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
+        "resolves": [
+          "c-content_owner",
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "resolves": [
+          "c-cms",
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "best",
+        "span": {
+          "start": 20,
+          "end": 24
+        },
+        "why": "'best' has no measurable test"
+      },
+      {
+        "term": "around",
+        "span": {
+          "start": 73,
+          "end": 79
+        },
+        "why": "'around' makes the figure approximate"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 3234
+    }
+  },
+  "usage": {
+    "inputTokens": 2530,
+    "outputTokens": 1196
+  }
+}

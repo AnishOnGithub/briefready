@@ -1,0 +1,282 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:59.635Z",
+  "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: An online shop for handmade soy candles; Customers pay by card through Stripe; Online shop (+1 more).",
+    "items": [
+      {
+        "id": "p-12ubw4w1p9i8oq",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An online shop for handmade soy candles",
+        "quote": "online shop on Shopify",
+        "span": {
+          "start": 41,
+          "end": 63
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-9z3u96146e1b0",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on Shopify",
+        "quote": "on Shopify",
+        "span": {
+          "start": 53,
+          "end": 63
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "cms"
+      },
+      {
+        "id": "p-r5r7yt1kuhhkf",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Roughly 30 products",
+        "quote": "roughly 30 products",
+        "span": {
+          "start": 69,
+          "end": 88
+        },
+        "reason": "'roughly' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-ykjw4m4t48s8",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Customers pay by card through Stripe",
+        "quote": "pay by card through Stripe",
+        "span": {
+          "start": 100,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "p-1lw5gx2ixouus",
+        "category": "features",
+        "label": "unclear",
+        "text": "Instagram feed on the home page",
+        "quote": "Maybe an Instagram feed",
+        "span": {
+          "start": 128,
+          "end": 151
+        },
+        "reason": "'Maybe' leaves it undecided whether this is in scope",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1n32tl34299yl",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Needed before Christmas",
+        "quote": "before Christmas",
+        "span": {
+          "start": 181,
+          "end": 197
+        },
+        "reason": "A festival, not a date: Christmas is next around 25 December 2027. Confirm the exact date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content responsibilities",
+        "reason": "Who provides text and product photos is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1owoom11102cp3",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online shop",
+        "quote": "online shop",
+        "span": {
+          "start": 41,
+          "end": 52
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "features",
+        "feature": "ordering"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Is the figure you gave a firm limit or a rough guide?",
+        "resolves": [
+          "p-r5r7yt1kuhhkf"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Should “an Instagram feed” definitely be part of this project?",
+        "resolves": [
+          "p-1lw5gx2ixouus"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "What exact calendar date do you mean by “before Christmas”?",
+        "resolves": [
+          "p-1n32tl34299yl"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Besides paying and the online shop, what else should the site do?",
+        "resolves": [
+          "p-ykjw4m4t48s8",
+          "p-1owoom11102cp3"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
+        "resolves": [
+          "c-content_owner",
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "roughly",
+        "span": {
+          "start": 69,
+          "end": 76
+        },
+        "why": "'roughly' makes the figure approximate"
+      },
+      {
+        "term": "Maybe",
+        "span": {
+          "start": 128,
+          "end": 133
+        },
+        "why": "'maybe' leaves it undecided whether this is in scope"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 2177
+    }
+  },
+  "usage": {
+    "inputTokens": 2530,
+    "outputTokens": 955
+  }
+}

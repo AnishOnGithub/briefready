@@ -1,0 +1,279 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:47:24.099Z",
+  "text": "Hallo! We sell reusable coffee cups and need one landing page for our Black Friday campaign. It should have a countdown timer, a newsletter signup and a buy button that goes to our existing Shopify store. We send the texts and the product photos. Budget is max. €1.200. Can you also look after it until the campaign is over?",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A landing page for a Black Friday campaign; Campaign maintenance until the campaign is over; Countdown timer; Newsletter signup; Budget is max. €1.200 (+5 more).",
+    "items": [
+      {
+        "id": "p-uul7dz16nbc0l",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A landing page for a Black Friday campaign",
+        "quote": "one landing page for our Black Friday campaign",
+        "span": {
+          "start": 45,
+          "end": 91
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-vrsdh21hyfetw",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Countdown timer",
+        "quote": "a countdown timer",
+        "span": {
+          "start": 108,
+          "end": 125
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1mt78r11oojvrf",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Newsletter signup",
+        "quote": "a newsletter signup",
+        "span": {
+          "start": 127,
+          "end": 146
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-rx41eureijeg",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Buy button that goes to an existing Shopify store",
+        "quote": "a buy button that goes to our existing Shopify store",
+        "span": {
+          "start": 151,
+          "end": 203
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1oweu5c1pfhcj2",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client sends the texts and the product photos",
+        "quote": "We send the texts and the product photos",
+        "span": {
+          "start": 205,
+          "end": 245
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-pqb3xx7vo23",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget is max. €1.200",
+        "quote": "Budget is max. €1.200",
+        "span": {
+          "start": 247,
+          "end": 268
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-v4qyykgu7lom",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Campaign maintenance until the campaign is over",
+        "quote": "look after it until the campaign is over",
+        "span": {
+          "start": 283,
+          "end": 323
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "maintenance"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Launch deadline",
+        "reason": "The exact launch date for Black Friday is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline",
+        "check": {
+          "kind": "missed",
+          "why": "Marked Missing, but the rules found “Black Friday” in the text."
+        }
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Where the landing page will be hosted is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the landing page will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-1s55wxw1uo8i42",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "One landing page",
+        "quote": "one landing page",
+        "span": {
+          "start": 45,
+          "end": 61
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "pages",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “one landing page” in the text."
+        }
+      },
+      {
+        "id": "p-1lqmw5pfb1nzf",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Editing needs: Shopify",
+        "quote": "Shopify",
+        "span": {
+          "start": 190,
+          "end": 197
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "cms"
+      },
+      {
+        "id": "p-k8xj9icsxjyw",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Tools it must connect to: existing Shopify",
+        "quote": "existing Shopify",
+        "span": {
+          "start": 181,
+          "end": 197
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "What exact date do you need the landing page launched by for Black Friday?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the countdown timer, the newsletter signup and buying button, what else should the site do?",
+        "resolves": [
+          "p-vrsdh21hyfetw",
+          "p-1mt78r11oojvrf",
+          "p-rx41eureijeg"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Where should the landing page be hosted, and do you have a domain ready?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the landing page is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 1924
+    }
+  },
+  "usage": {
+    "inputTokens": 2536,
+    "outputTokens": 669
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:44:52.133Z",
+  "text": "Hi, we're an insurance broker looking for a copywriter. We'd like 8 blog posts per month about home insurance, around 1,200 words each, in a friendly but expert tone. Budget is £1,000 per month. We'd like to start in February 2027. Our marketing lead will review drafts.",
+  "result": {
+    "projectType": "content",
+    "summary": "Content request. Confirmed so far: Eight blog posts per month; Content types: blog posts; Budget £1,000 per month (+2 more).",
+    "items": [
+      {
+        "id": "p-1mj1zr936rcbr",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Eight blog posts per month",
+        "quote": "8 blog posts per month",
+        "span": {
+          "start": 66,
+          "end": 88
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "quantity"
+      },
+      {
+        "id": "p-4ohhzz1ash371",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Topics about home insurance",
+        "quote": "about home insurance",
+        "span": {
+          "start": 89,
+          "end": 109
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "audience_topics"
+      },
+      {
+        "id": "p-ju5icrx3x5pd",
+        "category": "content_responsibilities",
+        "label": "unclear",
+        "text": "Word count around 1,200 words each",
+        "quote": "around 1,200 words each",
+        "span": {
+          "start": 111,
+          "end": 134
+        },
+        "reason": "'around' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "quantity",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI quoted this slightly wrong. The words shown are the client’s own."
+        }
+      },
+      {
+        "id": "p-1ie02mg116xdd2",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Tone of voice: friendly but expert",
+        "quote": "friendly but expert tone",
+        "span": {
+          "start": 141,
+          "end": 165
+        },
+        "reason": "'friendly' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "tone",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “in a friendly but expert tone” as a clear answer."
+        }
+      },
+      {
+        "id": "p-8wrh3n1l7djap",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget £1,000 per month",
+        "quote": "Budget is £1,000 per month",
+        "span": {
+          "start": 167,
+          "end": 193
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-vt4e3c77c0zi",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Start in February 2027",
+        "quote": "start in February 2027",
+        "span": {
+          "start": 208,
+          "end": 230
+        },
+        "reason": "Relative or partial date: confirm the exact calendar date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-cbktrmibixh0",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Marketing lead reviews drafts",
+        "quote": "marketing lead will review drafts",
+        "span": {
+          "start": 236,
+          "end": 269
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "review_publish"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the posts will be signed off or approved is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO keywords and guidelines",
+        "reason": "Whether specific SEO keywords or guidelines must be followed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "seo"
+      },
+      {
+        "id": "p-1hum1r0qf42z6",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Content types: blog posts",
+        "quote": "blog posts",
+        "span": {
+          "start": 68,
+          "end": 78
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "content_types"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Do you need exactly 1,200 words per post, or is there a strict range?",
+        "resolves": [
+          "p-ju5icrx3x5pd"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Which specific date in February 2027 do you need work to begin?",
+        "resolves": [
+          "p-vt4e3c77c0zi"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "How many revision rounds are included before the posts are finally approved?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Could you share two or three examples that feel “friendly” to you?",
+        "resolves": [
+          "p-1ie02mg116xdd2"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 3,
+        "text": "Do you have specific SEO keywords or a style guide we should follow?",
+        "resolves": [
+          "c-seo"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "around",
+        "span": {
+          "start": 111,
+          "end": 117
+        },
+        "why": "'around' makes the figure approximate"
+      },
+      {
+        "term": "friendly",
+        "span": {
+          "start": 141,
+          "end": 149
+        },
+        "why": "'friendly' is a taste, not a spec: no reference given"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2353
+    }
+  },
+  "usage": {
+    "inputTokens": 2521,
+    "outputTokens": 1091
+  }
+}

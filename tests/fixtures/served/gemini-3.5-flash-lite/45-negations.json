@@ -1,0 +1,317 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:46.635Z",
+  "text": "We want a very simple Android app for our bird club. Members record a sighting, add a photo and see it on a map. No login needed, no payments, no ads. We don't need an iPhone version. The club has 150 pounds a month for running it but nothing fixed for the build yet. No deadline, it's a hobby.",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: An Android app for a bird club; No iPhone version needed; Members record a sighting; Members add a photo; No deadline; Monthly running budget of 150 pounds (+4 more).",
+    "items": [
+      {
+        "id": "p-yfsqgk7qwa7e",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An Android app for a bird club",
+        "quote": "Android app for our bird club",
+        "span": {
+          "start": 22,
+          "end": 51
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-gogibz1027tu9",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Members record a sighting",
+        "quote": "Members record a sighting",
+        "span": {
+          "start": 53,
+          "end": 78
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-tboqo9h4w94n",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Members add a photo",
+        "quote": "add a photo",
+        "span": {
+          "start": 80,
+          "end": 91
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-ht5t4h1mc363f",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Members see it on a map",
+        "quote": "see it on a map",
+        "span": {
+          "start": 96,
+          "end": 111
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-102805bioapsh",
+        "category": "features",
+        "label": "confirmed",
+        "text": "No login needed",
+        "quote": "No login needed",
+        "span": {
+          "start": 113,
+          "end": 128
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "p-zxc8axwp252j",
+        "category": "features",
+        "label": "confirmed",
+        "text": "No payments needed",
+        "quote": "no payments",
+        "span": {
+          "start": 130,
+          "end": 141
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-y726ys1rdc4jq",
+        "category": "features",
+        "label": "confirmed",
+        "text": "No ads",
+        "quote": "no ads",
+        "span": {
+          "start": 143,
+          "end": 149
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1cyw0hc68zl7a",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "No iPhone version needed",
+        "quote": "don't need an iPhone version",
+        "span": {
+          "start": 154,
+          "end": 182
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-ip23wf42x6kx",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Monthly running budget of 150 pounds",
+        "quote": "150 pounds a month for running",
+        "span": {
+          "start": 197,
+          "end": 227
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "maintenance"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Build budget",
+        "reason": "No budget for the build is stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget",
+        "check": {
+          "kind": "missed",
+          "why": "Marked Missing, but the rules found “150 pounds a month” in the text."
+        }
+      },
+      {
+        "id": "p-1x5c63pkhp7uj",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "No deadline",
+        "quote": "No deadline",
+        "span": {
+          "start": 268,
+          "end": 279
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-te6mf885gofe",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "App complexity: very simple",
+        "quote": "very simple Android app",
+        "span": {
+          "start": 10,
+          "end": 33
+        },
+        "reason": "'very simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "c-admin",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Admin / who updates content",
+        "reason": "Who keeps the app's content up to date, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "admin",
+        "check": {
+          "kind": "missed",
+          "why": "Marked Missing, but the rules found “add a photo” in the text."
+        }
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "What is your budget range for building the app?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Who on your team will update the app's content, and how often?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "resolves": [
+          "c-store_accounts"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-te6mf885gofe"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "simple",
+        "span": {
+          "start": 15,
+          "end": 21
+        },
+        "why": "'simple' has no measurable test"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 2208
+    }
+  },
+  "usage": {
+    "inputTokens": 2545,
+    "outputTokens": 1063
+  }
+}

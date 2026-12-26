@@ -1,0 +1,289 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:31.631Z",
+  "text": "Our museum opened on 2 February 2019 and still has no proper website. You will get all texts and images from us by 1 March 2027. Launch is 1 June 2027, on our summer opening. We need online tickets, opening hours and an events calendar, in Dutch and English. Hosting must be in the EU. Budget EUR 18,000 - 22,000, excluding yearly maintenance, which we would like a separate price for.",
+  "result": {
+    "projectType": "website",
+    "summary": "Website request. Confirmed so far: A proper website for a museum; Online tickets feature; Opening hours section; Launch on 1 June 2027; Budget EUR 18,000 - 22,000 (+5 more).",
+    "items": [
+      {
+        "id": "p-f59q1a1ys7x1o",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "A proper website for a museum",
+        "quote": "no proper website",
+        "span": {
+          "start": 51,
+          "end": 68
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "p-1nqo1ia1s8kmkc",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client provides all texts and images by 1 March 2027",
+        "quote": "texts and images from us by 1 March 2027",
+        "span": {
+          "start": 87,
+          "end": 127
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-n3las7zk1t1d",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch on 1 June 2027",
+        "quote": "Launch is 1 June 2027",
+        "span": {
+          "start": 129,
+          "end": 150
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-2eevov1wg0kdh",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online tickets feature",
+        "quote": "online tickets",
+        "span": {
+          "start": 183,
+          "end": 197
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1j2u4m01gou6hy",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Opening hours section",
+        "quote": "opening hours",
+        "span": {
+          "start": 199,
+          "end": 212
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1rr02j71vaaacd",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Events calendar",
+        "quote": "an events calendar",
+        "span": {
+          "start": 217,
+          "end": 235
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-39faiehc4oqo",
+        "category": "constraints",
+        "label": "confirmed",
+        "text": "Available in Dutch and English",
+        "quote": "in Dutch and English",
+        "span": {
+          "start": 237,
+          "end": 257
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-g6kf8h1iwe6yn",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Hosting must be in the EU",
+        "quote": "Hosting must be in the EU",
+        "span": {
+          "start": 259,
+          "end": 284
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "p-1vwaysg5sx0hy",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget EUR 18,000 - 22,000",
+        "quote": "Budget EUR 18,000 - 22,000",
+        "span": {
+          "start": 286,
+          "end": 312
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-7nqin01hgfkfy",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Separate price for yearly maintenance",
+        "quote": "separate price for",
+        "span": {
+          "start": 366,
+          "end": 384
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "maintenance"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS / editing needs",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
+      },
+      {
+        "id": "c-integrations",
+        "category": "technical",
+        "label": "missing",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO needs",
+        "reason": "Whether search engine visibility is part of the job is not stated",
+        "source": "checklist",
+        "checklistField": "seo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Besides online tickets, opening hours, and an events calendar, what other pages or sections does the website need?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides the online tickets, the opening hours and the events calendar, what else should the site do?",
+        "resolves": [
+          "p-2eevov1wg0kdh",
+          "p-1j2u4m01gou6hy",
+          "p-1rr02j71vaaacd"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Will your team need to update the site yourselves after launch?",
+        "resolves": [
+          "c-cms"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "resolves": [
+          "c-integrations"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you decide the website is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Is showing up well in Google search part of what you need from us?",
+        "resolves": [
+          "c-seo"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 2571
+    }
+  },
+  "usage": {
+    "inputTokens": 2573,
+    "outputTokens": 1201
+  }
+}

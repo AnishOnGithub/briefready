@@ -1,0 +1,270 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-26T12:49:16.627Z",
+  "text": "Our cricket scores site gets 3 lakh users a month and we have 10k followers on Instagram. We now want an app for iPhone and Android with live scores, match alerts and a fantasy league. There are 5,000 matches in our database. Tell us what it would cost.",
+  "result": {
+    "projectType": "mobile_app",
+    "summary": "Mobile app request. Confirmed so far: An app for iPhone and Android; Live scores; Match alerts (+3 more).",
+    "items": [
+      {
+        "id": "p-1cku1j1yfzrtj",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An app for iPhone and Android",
+        "quote": "app for iPhone and Android",
+        "span": {
+          "start": 105,
+          "end": 131
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-1d5pkew1qusbam",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Live scores",
+        "quote": "live scores",
+        "span": {
+          "start": 137,
+          "end": 148
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-18fozt31pb2z4l",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Match alerts",
+        "quote": "match alerts",
+        "span": {
+          "start": 150,
+          "end": 162
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-1gfao71j2cz53",
+        "category": "features",
+        "label": "confirmed",
+        "text": "A fantasy league",
+        "quote": "a fantasy league",
+        "span": {
+          "start": 167,
+          "end": 183
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
+      },
+      {
+        "id": "p-rk91n1jkisth",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Database with 5,000 matches",
+        "quote": "5,000 matches in our database",
+        "span": {
+          "start": 195,
+          "end": 224
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Purpose and goal of the project",
+        "reason": "The specific goals or audience needs for the app are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
+        "id": "c-accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "User accounts and login",
+        "reason": "Whether users need accounts or logins is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-admin",
+        "category": "technical",
+        "label": "missing",
+        "text": "Admin and content management",
+        "reason": "Who updates content or manages the admin is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "admin"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No launch date or timeframe given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-5okg8i1jvmcsk",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Cricket scores",
+        "quote": "cricket scores",
+        "span": {
+          "start": 4,
+          "end": 18
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "core_features",
+        "feature": "other"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "When do you need the app to launch?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Do you have a budget range in mind?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Will users need to create accounts to log in?",
+        "resolves": [
+          "c-accounts"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-1d5pkew1qusbam",
+          "p-18fozt31pb2z4l",
+          "p-1gfao71j2cz53",
+          "p-5okg8i1jvmcsk"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will your team manage the database and update content?",
+        "resolves": [
+          "c-admin"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "resolves": [
+          "c-store_accounts"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 2332
+    }
+  },
+  "usage": {
+    "inputTokens": 2521,
+    "outputTokens": 1078
+  }
+}
