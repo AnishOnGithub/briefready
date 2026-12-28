@@ -13,6 +13,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Correct the split** | Say which person you are, mark a message as Client or Me, split it, or merge it into the one above |
 | **Mask emails & phone numbers** | On by default. They are replaced before the text leaves the browser |
 | **Samples** | Three requests and one conversation |
+| **Example** | On wider screens, a short request is marked up beside the headline, from what the rules really return. **Replay** shows it again and **Try this example** puts it in the box |
 | **See what's new in Round 3** | A four-step tour that runs the real review on a sample conversation, agrees the brief and checks a new message. You press Next; Exit brings your own work back |
 | **Not a project request?** | Text with no sign of a project gets a notice instead of a page of Missing points. **Analyse anyway** goes ahead |
 
@@ -28,7 +29,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Assumed years** | "15 March" becomes "15 March 2027 (year assumed)" until the client confirms it |
 | **Check this** (Pro) | On an AI review, points where the AI and the rules disagree, or where the label does not fit the words. Hover, focus or press it for the reason, then keep the label or change it |
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
-| **Your changes** | Edit, relabel, delete, add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
+| **Your changes** | Edit, relabel, delete (with **Undo**), add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
 | **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
 | **Project type** | Website, online store, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
 | **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
