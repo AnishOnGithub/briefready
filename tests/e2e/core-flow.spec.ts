@@ -62,7 +62,8 @@ test("paste, analyse, edit, relabel and copy the brief", async ({ page }) => {
   expect(clipboard).toContain("To be confirmed");
   expect(clipboard).toContain(edited);
   expect(clipboard).not.toContain(original + "\n");
-  expect(clipboard).not.toContain("Contact form");
+  // No longer confirmed: listed with what is still to be settled.
+  expect(clipboard).toContain("Contact form · to confirm: whether it is in scope");
   expect(clipboard).toContain("Budget (confirmed by you)");
 
   // Reset puts the point back as the analysis had it.

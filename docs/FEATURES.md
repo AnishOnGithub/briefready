@@ -24,7 +24,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Check this** (Pro) | On an AI review, points where the AI and the rules disagree, or where the label does not fit the words. Press it for the reason, then keep the label or change it |
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
 | **Your changes** | Edit, relabel, delete, add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
-| **Fill in the brief** | Select a "To be confirmed" field in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
+| **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
 | **Project type** | Website, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
 | **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
 
@@ -32,7 +32,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 | Tab | What you get |
 |---|---|
-| **Brief** | Built only from Confirmed points. Everything else says "To be confirmed" |
+| **Brief** | Built from Confirmed points. Unclear points are shown with what to confirm ("50–60k · to confirm: currency and whether this is the ceiling"). Only what the client never mentioned says "To be confirmed" |
 | **Checklist** | Confirmed deliverables and features, to tick off |
 | **Questions** | At most eight, most urgent first, each linked to the points it settles. **Copy as message** adds a greeting and a sign-off, friendly or formal |
 | **Versions** | Every version you marked as agreed, with what was added, changed and removed |

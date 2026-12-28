@@ -442,6 +442,19 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     [projectType],
   );
 
+  /** Settle one Unclear point of the brief. A feature is its own decision; any other topic has one answer. */
+  const fillOpen = useCallback(
+    (id: string, answer: string) => {
+      const item = items.find((i) => i.id === id);
+      if (!item || !answer.trim()) return null;
+      const field = item.checklistField;
+      if (field && !["features", "core_features"].includes(field)) return fillIn(item.category, field, answer);
+      updateItem(id, { label: "confirmed", text: answer.trim().slice(0, 400) });
+      return id;
+    },
+    [items, fillIn, updateItem],
+  );
+
   const setProjectType = useCallback(
     (t: ProjectType) => {
       setProjectTypeState(t);
@@ -484,7 +497,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // analysis
     status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
-    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, activeId, setActiveId,
+    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, activeId, setActiveId,
     // after the agreement
     versions, agree, agreedNow, later, alerts, checkLater, settleAlert,
     // the whole state, and back to an earlier one

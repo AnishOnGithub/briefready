@@ -33,10 +33,10 @@ for (const kind of ["AI review", "quick check"] as const) {
   });
 }
 
-test("a “To be confirmed” field can be filled in from the brief", async ({ page }) => {
+test("an Unclear value can be settled from the brief", async ({ page }) => {
   const region = await review(page, "quick check");
   const brief = page.getByRole("tabpanel", { name: "Brief" });
-  const budget = brief.getByRole("button", { name: "To be confirmed, fill in: Budget range" });
+  const budget = brief.getByRole("button", { name: "Unclear, fill in: Budget range: around 3 lakh · to confirm: whether this is the ceiling" });
 
   // Escape and an empty answer change nothing.
   await budget.click();
@@ -45,7 +45,10 @@ test("a “To be confirmed” field can be filled in from the brief", async ({ p
   await expect(brief.getByRole("textbox")).toHaveCount(0);
   await expect(budget).toBeFocused();
 
+  // It starts with what the client said.
   await budget.click();
+  await expect(brief.getByRole("textbox", { name: "Budget range" })).toHaveValue("around 3 lakh");
+  await brief.getByRole("textbox", { name: "Budget range" }).fill("");
   await expect(brief.getByRole("button", { name: "Save: Budget range" })).toBeDisabled();
   await brief.getByRole("textbox", { name: "Budget range" }).fill("₹3 lakh, fixed");
   await page.keyboard.press("Enter");
@@ -56,6 +59,7 @@ test("a “To be confirmed” field can be filled in from the brief", async ({ p
   const point = region.getByRole("group", { name: /^Confirmed/ }).getByRole("listitem").filter({ hasText: "Budget range: ₹3 lakh, fixed" });
   await expect(point).toContainText("Added by you");
   await expect(region.getByText(/around 3 lakh/)).toHaveCount(0);
+  await expect(brief.getByText(/around 3 lakh/)).toHaveCount(0);
   await page.getByRole("tab", { name: /^Questions/ }).click();
   await expect(page.getByRole("tabpanel", { name: /^Questions/ })).not.toContainText("ceiling");
 
@@ -88,7 +92,7 @@ test("filling in a field fits a small phone", async ({ page }) => {
   await page.getByLabel("Client project request").fill(GYM.text);
   await page.getByRole("button", { name: "Analyse request" }).click();
   await page.getByRole("tab", { name: "Outputs" }).click();
-  await page.getByRole("button", { name: "To be confirmed, fill in: Budget range" }).click();
+  await page.getByRole("button", { name: /^Unclear, fill in: Budget range/ }).click();
   await expect(page.getByRole("button", { name: "Cancel: Budget range" })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

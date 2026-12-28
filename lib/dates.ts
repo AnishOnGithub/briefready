@@ -151,6 +151,9 @@ export const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDa
 export function deadlinePhrase(text: string, hit: DateHit): { quote: string; span: Span } {
   const before = text.slice(Math.max(0, hit.span.start - 20), hit.span.start);
   const m = before.match(/\b(?:(?:before|by|until|no later than|on|for|in time for)\s+)(?:the\s+)?$/i);
+  // Hinglish puts it after the date: "diwali se pehle", "15 march tak".
+  const after = text.slice(hit.span.end).match(/^\s+(?:se pehle|tak)\b/i);
+  if (!m && after) return { quote: text.slice(hit.span.start, hit.span.end + after[0].length), span: { start: hit.span.start, end: hit.span.end + after[0].length } };
   if (m) {
     const start = hit.span.start - m[0].length;
     return { quote: text.slice(start, hit.span.end), span: { start, end: hit.span.end } };

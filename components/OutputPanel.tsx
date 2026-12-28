@@ -4,6 +4,7 @@ import { Check, CircleCheck, Copy, Mail, Pencil, X } from "lucide-react";
 import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import {
   allToText,
+  BRIEF_NOTE,
   briefToText,
   checklistToText,
   questionsToMessage,
@@ -15,6 +16,7 @@ import {
   buildChecklist,
   briefText,
 } from "@/lib/brief";
+import { openText, type OpenPoint } from "@/lib/open-point";
 import { PRIORITY_NAMES } from "@/lib/categories";
 import { copyText, downloadText } from "@/lib/clipboard";
 import type { Category, ClientQuestion, ReviewItem } from "@/lib/types";
@@ -98,6 +100,11 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
               if (id) onToast("Added to the brief as Confirmed");
               return id;
             }}
+            onFillOpen={(itemId, text) => {
+              const id = s.fillOpen(itemId, text);
+              if (id) onToast("Added to the brief as Confirmed");
+              return id;
+            }}
           />
         </TabPanel>
         <TabPanel value="checklist" className="p-4">
@@ -167,14 +174,14 @@ function CopyButton({ label, ...props }: ComponentProps<typeof Button> & { label
 
 type Fill = (category: Category, field: string | undefined, text: string) => string | null;
 
-/** With `onFill`, every "To be confirmed" can be filled in where it stands. Print shows plain text. */
-export function BriefView({ brief, onSelectItem, onFill }: { brief: DraftBrief; onSelectItem?: (id: string) => void; onFill?: Fill }) {
+/** With `onFill`, every "To be confirmed" and every Unclear value can be filled in where it stands. Print shows plain text. */
+export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: DraftBrief; onSelectItem?: (id: string) => void; onFill?: Fill; onFillOpen?: (itemId: string, text: string) => string | null }) {
   return (
     <article>
       <Badge className="mb-3">Draft for review</Badge>
       <h2 className="text-16 font-semibold">{brief.title}</h2>
       <p className="mt-2 text-14 text-muted">{brief.summary}</p>
-      <p className="mt-1 text-12 text-muted">Built only from confirmed points. Everything else is marked “{TBC}”{onFill ? ": select one to fill it in" : ""}.</p>
+      <p className="mt-1 text-12 text-muted">{BRIEF_NOTE}</p>
       <div className="mt-5 grid gap-y-5">
         {brief.sections.map((s) => (
           <section key={s.category} className="break-inside-avoid">
@@ -184,7 +191,7 @@ export function BriefView({ brief, onSelectItem, onFill }: { brief: DraftBrief; 
                 <div key={i} className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-3">
                   <dt className="text-muted">{r.label}</dt>
                   <dd className="min-w-0">
-                    {r.values.length === 0 ? (
+                    {r.values.length === 0 && r.open.length === 0 ? (
                       onFill ? (
                         <FillIn label={r.label} onSave={(text) => onFill(s.category, r.field, text)} />
                       ) : (
@@ -203,6 +210,9 @@ export function BriefView({ brief, onSelectItem, onFill }: { brief: DraftBrief; 
                             <li key={k}>{v}</li>
                           ),
                         )}
+                        {r.open.map((o) => (
+                          <li key={o.itemId}>{onFillOpen ? <FillIn label={r.label} open={o} onSave={(text) => onFillOpen(o.itemId, text)} /> : <>{o.value}<span className="text-unclear italic"> · to confirm: {o.confirm}</span></>}</li>
+                        ))}
                       </ul>
                     )}
                   </dd>
@@ -216,17 +226,25 @@ export function BriefView({ brief, onSelectItem, onFill }: { brief: DraftBrief; 
   );
 }
 
-/** "To be confirmed" that turns into a field. Enter saves, Escape leaves it as it was. */
-function FillIn({ label, onSave }: { label: string; onSave: (text: string) => string | null }) {
+/** "To be confirmed", or an Unclear value, that turns into a field. Enter saves, Escape leaves it as it was. */
+function FillIn({ label, open: point, onSave }: { label: string; open?: OpenPoint; onSave: (text: string) => string | null }) {
+  const start = point?.edit ?? "";
   const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(start);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => {
     setOpen(false);
-    setText("");
+    setText(start);
     requestAnimationFrame(() => button.current?.focus());
   };
 
+  if (!open && point)
+    return (
+      <button ref={button} type="button" onClick={() => setOpen(true)} aria-label={`Unclear, fill in: ${label}: ${openText(point)}`} title="Not final. Fill in the answer" className="group min-h-6 text-left">
+        <span className="border-b border-dashed border-unclear-solid group-hover:border-accent">{point.value}</span>
+        <span className="text-unclear"> · to confirm: {point.confirm}</span> <Pencil size={11} aria-hidden className="inline text-muted" />
+      </button>
+    );
   if (!open) {
     return (
       <button ref={button} type="button" onClick={() => setOpen(true)} aria-label={`${TBC}, fill in: ${label}`} title="Fill this in yourself" className="tbc inline-flex min-h-6 items-center gap-1.5 hover:border-accent hover:text-fg">

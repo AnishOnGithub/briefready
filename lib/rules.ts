@@ -3,7 +3,7 @@ import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates"
 import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
 import { plainTitle } from "./hinglish";
-import { extractMoney, isFirmAmount, type MoneyHit } from "./money";
+import { extractMoney, isFirmAmount, moneyText, type MoneyHit } from "./money";
 import { detectProjectType, type ProjectTypeGuess } from "./project-type";
 import { detectVagueTerms, type VagueHit } from "./vague-terms";
 import type { Category, ProjectType, ReviewItem, Span } from "./types";
@@ -131,7 +131,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
       ...fromOrigin(origin),
       category: "budget",
       label: firm ? "confirmed" : "unclear",
-      text: firm ? `Budget: ${b.raw}` : `Budget given only as “${b.raw}”`,
+      text: firm ? `Budget: ${/\b(?:tak|ke)\b/i.test(b.raw) ? moneyText(b) : b.raw}` : `Budget given only as “${b.raw}”`,
       quote: b.raw,
       span: b.span,
       reason: firm ? undefined : old ? "From an older, quoted message: confirm which amount holds" : b.approx ? "Approximate figure: confirm the ceiling" : "Only a minimum is given: confirm the ceiling",

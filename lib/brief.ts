@@ -1,18 +1,24 @@
 import { CATEGORY_NAMES, CATEGORY_ORDER, PRIORITY_NAMES, PROJECT_TYPE_NAMES } from "./categories";
 import { getChecklist } from "./checklists";
 import { itemCoversField } from "./merge";
+import { openPoint, openText, saysNothing, type OpenPoint } from "./open-point";
 import type { Category, ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
-/** Shown wherever a field has no Confirmed value. Never replaced by a default. */
+/** Under the title, on screen and in every export. */
+export const BRIEF_NOTE = "Built from confirmed points. Unclear points are shown with what to confirm.";
+
+/** Shown wherever the client said nothing. Never replaced by a default. */
 export const TBC = "To be confirmed";
 
 export interface BriefRow {
   label: string;
   /** The checklist topic of the row, if it has one. */
   field?: string;
-  /** Confirmed values only. Empty = To be confirmed. */
+  /** Confirmed values only. */
   values: string[];
   itemIds: string[];
+  /** Unclear points: said, but not final. With no values either, the row is To be confirmed. */
+  open: OpenPoint[];
 }
 export interface BriefSection {
   category: Category;
@@ -54,11 +60,12 @@ export function buildSummary(items: ReviewItem[], type: ProjectType): string {
 }
 
 /**
- * Draft brief: built ONLY from Confirmed items. Every checklist field without a
- * confirmed value shows "To be confirmed".
+ * Draft brief: Confirmed items as they are, Unclear ones with what is still to be confirmed. A
+ * checklist topic the client said nothing about shows "To be confirmed".
  */
 export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
   const confirmed = confirmedOnly(items);
+  const unclear = items.filter((i) => i.label === "unclear" && !saysNothing(i));
   const fields = getChecklist(type);
   const used = new Set<string>();
 
@@ -66,16 +73,20 @@ export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
     const rows: BriefRow[] = [];
     for (const field of fields.filter((f) => f.category === category)) {
       const hits = confirmed.filter((i) => !used.has(i.id) && itemCoversField(i, field));
-      hits.forEach((h) => used.add(h.id));
+      const open = unclear.filter((i) => !used.has(i.id) && itemCoversField(i, field));
+      [...hits, ...open].forEach((h) => used.add(h.id));
       const label = cap(field.name);
       // "Platforms | iOS and Android", not "Platforms | Platforms: iOS and Android".
       const value = (h: ReviewItem) => (briefText(h).startsWith(`${label}: `) ? cap(briefText(h).slice(label.length + 2)) : briefText(h));
-      rows.push({ label, field: field.key, values: hits.map(value), itemIds: hits.map((h) => h.id) });
+      rows.push({ label, field: field.key, values: hits.map(value), itemIds: hits.map((h) => h.id), open: open.map(openPoint) });
     }
     const rest = confirmed.filter((i) => i.category === category && !used.has(i.id));
     rest.forEach((h) => used.add(h.id));
-    if (rest.length > 0) rows.push({ label: rows.length > 0 ? "Also confirmed" : "Confirmed", values: rest.map(briefText), itemIds: rest.map((r) => r.id) });
-    if (rows.length === 0) rows.push({ label: "Details", values: [], itemIds: [] });
+    if (rest.length > 0) rows.push({ label: rows.length > 0 ? "Also confirmed" : "Confirmed", values: rest.map(briefText), itemIds: rest.map((r) => r.id), open: [] });
+    const alsoOpen = unclear.filter((i) => i.category === category && !used.has(i.id));
+    alsoOpen.forEach((h) => used.add(h.id));
+    if (alsoOpen.length > 0) rows.push({ label: rows.length > 0 ? "Also mentioned" : "Mentioned", values: [], itemIds: [], open: alsoOpen.map(openPoint) });
+    if (rows.length === 0) rows.push({ label: "Details", values: [], itemIds: [], open: [] });
     return { category, title: CATEGORY_NAMES[category], rows };
   });
 
@@ -94,7 +105,7 @@ export function briefToText(brief: DraftBrief, format: TextFormat): string {
   const lines: string[] = [];
   lines.push(md ? `# ${brief.title}` : brief.title.toUpperCase());
   lines.push("");
-  lines.push(md ? `_Draft for review. Built only from confirmed points; anything else is marked "${TBC}"._` : `Draft for review. Built only from confirmed points; anything else is marked "${TBC}".`);
+  lines.push(md ? `_Draft for review. ${BRIEF_NOTE}_` : `Draft for review. ${BRIEF_NOTE}`);
   lines.push("");
   lines.push(brief.summary);
   for (const s of brief.sections) {
@@ -102,11 +113,12 @@ export function briefToText(brief: DraftBrief, format: TextFormat): string {
     lines.push(md ? `## ${s.title}` : s.title);
     if (!md) lines.push("-".repeat(s.title.length));
     for (const r of s.rows) {
-      if (r.values.length <= 1) {
-        lines.push(`- ${md ? `**${r.label}:**` : `${r.label}:`} ${r.values[0] ?? TBC}`);
+      const all = [...r.values, ...r.open.map((o) => (md ? `${o.value} · _to confirm: ${o.confirm}_` : openText(o)))];
+      if (all.length <= 1) {
+        lines.push(`- ${md ? `**${r.label}:**` : `${r.label}:`} ${all[0] ?? TBC}`);
       } else {
         lines.push(`- ${md ? `**${r.label}:**` : `${r.label}:`}`);
-        r.values.forEach((v) => lines.push(`  - ${v}`));
+        all.forEach((v) => lines.push(`  - ${v}`));
       }
     }
   }

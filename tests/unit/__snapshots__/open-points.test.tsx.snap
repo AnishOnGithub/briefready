@@ -1,0 +1,173 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Unclear points in the brief > .md download 1`] = `
+"# Draft project brief: website
+
+_Draft for review. Built from confirmed points. Unclear points are shown with what to confirm._
+
+Website request. Confirmed so far: Payment gateway.
+
+## Deliverables
+- **Main goal:** To be confirmed
+- **Page list:** To be confirmed
+
+## Features
+- **Key features:** Payment gateway
+
+## Content & responsibilities
+- **Who supplies text and images:** To be confirmed
+- **Brand and style references:** To be confirmed
+
+## Timeline
+- **Deadline date:** before Diwali (about 29 Oct 2027) · _to confirm: exact date_
+
+## Budget
+- **Budget range:** 50–60k · _to confirm: currency and whether this is the ceiling_
+
+## Technical / hosting
+- **Editing needs:** To be confirmed
+- **Hosting and domain:** To be confirmed
+- **Tools it must connect to:** To be confirmed
+- **Search visibility:** To be confirmed
+- **Support after launch:** To be confirmed
+
+## Acceptance criteria
+- **Sign-off criteria:** To be confirmed
+
+## Constraints
+- **Details:** To be confirmed
+
+# Deliverables checklist
+
+## Deliverables
+- [ ] To be confirmed
+
+## Features
+- [ ] Payment gateway
+
+# Questions for the client
+
+No open questions."
+`;
+
+exports[`Unclear points in the brief > Markdown 1`] = `
+"# Draft project brief: website
+
+_Draft for review. Built from confirmed points. Unclear points are shown with what to confirm._
+
+Website request. Confirmed so far: Payment gateway.
+
+## Deliverables
+- **Main goal:** To be confirmed
+- **Page list:** To be confirmed
+
+## Features
+- **Key features:** Payment gateway
+
+## Content & responsibilities
+- **Who supplies text and images:** To be confirmed
+- **Brand and style references:** To be confirmed
+
+## Timeline
+- **Deadline date:** before Diwali (about 29 Oct 2027) · _to confirm: exact date_
+
+## Budget
+- **Budget range:** 50–60k · _to confirm: currency and whether this is the ceiling_
+
+## Technical / hosting
+- **Editing needs:** To be confirmed
+- **Hosting and domain:** To be confirmed
+- **Tools it must connect to:** To be confirmed
+- **Search visibility:** To be confirmed
+- **Support after launch:** To be confirmed
+
+## Acceptance criteria
+- **Sign-off criteria:** To be confirmed
+
+## Constraints
+- **Details:** To be confirmed"
+`;
+
+exports[`Unclear points in the brief > plain text 1`] = `
+"DRAFT PROJECT BRIEF: WEBSITE
+
+Draft for review. Built from confirmed points. Unclear points are shown with what to confirm.
+
+Website request. Confirmed so far: Payment gateway.
+
+Deliverables
+------------
+- Main goal: To be confirmed
+- Page list: To be confirmed
+
+Features
+--------
+- Key features: Payment gateway
+
+Content & responsibilities
+--------------------------
+- Who supplies text and images: To be confirmed
+- Brand and style references: To be confirmed
+
+Timeline
+--------
+- Deadline date: before Diwali (about 29 Oct 2027) · to confirm: exact date
+
+Budget
+------
+- Budget range: 50–60k · to confirm: currency and whether this is the ceiling
+
+Technical / hosting
+-------------------
+- Editing needs: To be confirmed
+- Hosting and domain: To be confirmed
+- Tools it must connect to: To be confirmed
+- Search visibility: To be confirmed
+- Support after launch: To be confirmed
+
+Acceptance criteria
+-------------------
+- Sign-off criteria: To be confirmed
+
+Constraints
+-----------
+- Details: To be confirmed"
+`;
+
+exports[`Unclear points in the brief > print and PDF 1`] = `
+"<article><span>Draft for review</span><h2>Draft project brief: website</h2>
+<p>Website request. Confirmed so far: Payment gateway.</p>
+<p>Built from confirmed points. Unclear points are shown with what to confirm.</p>
+<div><section><h3>Deliverables</h3>
+<dl><div><dt>Main goal</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Page list</dt><dd><span>To be confirmed</span></dd></div>
+</dl></section>
+<section><h3>Features</h3>
+<dl><div><dt>Key features</dt><dd><ul><li>Payment gateway</li></ul></dd></div>
+</dl></section>
+<section><h3>Content &amp; responsibilities</h3>
+<dl><div><dt>Who supplies text and images</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Brand and style references</dt><dd><span>To be confirmed</span></dd></div>
+</dl></section>
+<section><h3>Timeline</h3>
+<dl><div><dt>Deadline date</dt><dd><ul><li>before Diwali (about 29 Oct 2027)<span> · to confirm: exact date</span></li></ul></dd></div>
+</dl></section>
+<section><h3>Budget</h3>
+<dl><div><dt>Budget range</dt><dd><ul><li>50–60k<span> · to confirm: currency and whether this is the ceiling</span></li></ul></dd></div>
+</dl></section>
+<section><h3>Technical / hosting</h3>
+<dl><div><dt>Editing needs</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Hosting and domain</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Tools it must connect to</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Search visibility</dt><dd><span>To be confirmed</span></dd></div>
+<div><dt>Support after launch</dt><dd><span>To be confirmed</span></dd></div>
+</dl></section>
+<section><h3>Acceptance criteria</h3>
+<dl><div><dt>Sign-off criteria</dt><dd><span>To be confirmed</span></dd></div>
+</dl></section>
+<section><h3>Constraints</h3>
+<dl><div><dt>Details</dt><dd><span>To be confirmed</span></dd></div>
+</dl></section>
+</div>
+</article>"
+`;

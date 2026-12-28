@@ -155,3 +155,20 @@ export function extractMoney(text: string): MoneyHit[] {
 
 /** A ceiling, a figure or a range can be priced against; an approximate or minimum-only one cannot. */
 export const isFirmAmount = (h: MoneyHit) => !h.approx && h.max !== undefined;
+
+/**
+ * An amount as it reads in an English brief: "50-60k tak" → "50–60k", "40-50k ke around" → "around 40–50k",
+ * "3 lakh tak" → "up to 3 lakh". The figures themselves are never changed.
+ */
+export function moneyText(h: MoneyHit): string {
+  const figures = h.raw.match(new RegExp(String.raw`${PRE}?\s?${NUM}.*$`, "i"))?.[0] ?? h.raw;
+  const amountOnly = figures
+    .replace(/\s*(?:\bke (?:around|aas ?paas|kareeb)|\btak|\bmax(?:imum)?|\btops|\bmin(?:imum)?|-?\s?\bish|\bor so|\bapprox(?:\.|imately)?|\broughly|\bgive or take|[,(]?\s*(?:but |and )?(?:it(?:'s| is) )?(?:flexible|negotiable|tbd|to be decided|not fixed|not final)\)?)\s*$/i, "")
+    .replace(/\s?(?:-|–|—|\bto\b|\band\b)\s?(?=[₹£$€]?\s?\d)/i, "–")
+    .trim();
+  const range = h.min !== undefined && h.max !== undefined && h.min !== h.max;
+  const lead = h.approx ? "around " : range ? "" : h.min === undefined ? "up to " : h.max === undefined ? "at least " : "";
+  return `${lead}${amountOnly}`;
+}
+/** The currency is stated or implied: lakh and crore are only used for rupees. */
+export const knowsCurrency = (h: MoneyHit) => h.currency !== null || /\b(?:lakhs?|lacs?|crores?|cr)\b|\dL\b/i.test(h.raw);
