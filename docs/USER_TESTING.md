@@ -1,51 +1,48 @@
 # User testing
 
-A short script for testing BriefReady with people who quote for client work (freelancers, agency leads, project managers). Aim for 3 to 5 sessions of about 20 minutes. Fill in one copy of the session table per person.
+A ready-to-use script for testing BriefReady with people who quote for client work: freelancers, agency leads, project managers. About 15 minutes each, 3 to 5 people.
+
+**No sessions have been run yet. The results table is empty on purpose.**
 
 ## Before the session
 
-- Use the live app, with an API key configured (check the footer says "AI ready").
-- Ask the participant to bring a real client request they have received (with names removed), or use one of the samples.
-- Tell them: "We're testing the tool, not you. Please think aloud."
-- Don't explain the labels or the layout first.
+- Open https://briefready-jet.vercel.app and check that the header says "AI ready".
+- Ask the person to bring a client request they have received, with names removed. Otherwise use the sample "Mobile app request".
+- Say: "We're testing the tool, not you. Please think aloud." Explain nothing else.
+- Do not write down their name. Ask before you record or quote them.
 
 ## Tasks
 
-| # | Task (say this) | Watch for |
+| # | Say this | Observe |
 |---|---|---|
-| 1 | "Here's a client's message. Find out what's still unclear before you could quote." | Do they find Analyse? Do they read the labels without help? |
-| 2 | "Which words in the request does this point come from?" (point at one) | Do they hover or click? Do the highlights make sense? |
-| 3 | "You disagree with this label. Fix it." | Do they find the label dropdown? |
-| 4 | "Add something you know from a phone call that isn't in the message." | Do they find Add point? |
-| 5 | "Send the client your questions." | Do they find the Questions tab and Copy as message? Do they change the tone? |
-| 6 | "The client replied with this." (give a short reply) "Update the brief." | Do they find the reply box? Do they understand what changed? |
-| 7 | "Get the brief into the document you'd send your team." | Copy, Markdown, .md or print? |
+| 1 | "A client sent you this. What would you still need to know before you quote?" | Do they press Analyse without help? Do they read Missing and "Blocks quote" as you would expect? How long until their first answer? |
+| 2 | "Why does the tool say this point is Confirmed?" (point at one) | Do they find the quote and the highlight in the request? Do they believe it? |
+| 3 | "You disagree with one of the labels. Change it." | Do they find the label menu? Do they notice what changes in the brief? |
+| 4 | "Send the client your questions." | Do they use the Questions card or look elsewhere? Do they edit the text before they would send it? |
+| 5 | "You agreed on the brief. The client now writes: *Could we also add online ordering? And we need it two weeks earlier.* What do you do?" | Do they find Mark brief as agreed, then New client message? Do they understand the alert and the change note? |
+
+Stay quiet for at least 20 seconds before you help. Note where you had to.
 
 ## Questions afterwards
 
-1. What, if anything, would you have missed in this request without the tool?
-2. Did you trust the Confirmed points? Why or why not?
-3. Was anything marked Missing that was really in the message (or the reverse)?
-4. Would you send these questions as they are? What would you change?
-5. What would stop you using this on a real job?
-6. On a scale of 1 to 5, how likely are you to use it for your next quote?
+1. What would you have missed in this request without the tool?
+2. Was any label wrong, or any question one you would not send? Which?
+3. What would stop you from using this on your next quote?
 
-## Session record
+## Results
 
-| Field | Notes |
-|---|---|
-| Participant (role, no name) | |
-| Date | |
-| Request used (sample or own) | |
-| Tasks completed without help | 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ 6 ☐ 7 ☐ |
-| Where they hesitated or got stuck | |
-| Labels they disagreed with (and why) | |
-| Questions they would rewrite | |
-| Quotes | |
-| Likelihood to use (1–5) | |
+One row per person. ✓ done alone, H done with help, ✗ not done.
 
-## Findings
+| # | Date | Role | Request (own or sample) | T1 | T2 | T3 | T4 | T5 | Where they got stuck | Missed without the tool | Wrong labels or questions | What would stop them |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | | | | | |
+| 2 | | | | | | | | | | | | |
+| 3 | | | | | | | | | | | | |
+| 4 | | | | | | | | | | | | |
+| 5 | | | | | | | | | | | | |
 
-| Finding | Seen in how many sessions | Severity (high / medium / low) | Change made |
-|---|---|---|---|
-| | | | |
+## What changed because of it
+
+| Finding | Seen by how many | Change made (commit) |
+|---|---|---|
+| | | |

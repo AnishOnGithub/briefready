@@ -13,6 +13,8 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Correct the split** | Say which person you are, mark a message as Client or Me, split it, or merge it into the one above |
 | **Mask emails & phone numbers** | On by default. They are replaced before the text leaves the browser |
 | **Samples** | Three requests and one conversation |
+| **See what's new in Round 3** | A four-step tour that runs the real review on a sample conversation, agrees the brief and checks a new message. You press Next; Exit brings your own work back |
+| **Not a project request?** | Text with no sign of a project gets a notice instead of a page of Missing points. **Analyse anyway** goes ahead |
 
 ## Review
 
@@ -20,8 +22,11 @@ What BriefReady does and where to find it. Everything is open during the preview
 |---|---|
 | **Labels** | *Confirmed*: stated clearly. *Unclear*: mentioned, but too vague to price. *Missing*: not mentioned |
 | **Quotes** | Every Confirmed and Unclear point shows the client's words. Hover it to see them in the source, or click a highlight to jump to its point. A Confirmed point always has a quote that was found in the text |
-| **Readiness** | Whether you can quote yet, how many points block the quote, and how many are worth checking |
-| **Check this** (Pro) | On an AI review, points where the AI and the rules disagree, or where the label does not fit the words. Press it for the reason, then keep the label or change it |
+| **Questions to send** | The three most urgent questions next to the request, with **Copy as message** and links to all questions and the draft brief |
+| **Readiness** | Whether you can quote yet and how many points block the quote. With nothing blocking but more than two details open it says "Enough for a rough quote" |
+| **How it was tested** | A line under the results with the numbers of the last eval, linked to the full results |
+| **Assumed years** | "15 March" becomes "15 March 2027 (year assumed)" until the client confirms it |
+| **Check this** (Pro) | On an AI review, points where the AI and the rules disagree, or where the label does not fit the words. Hover, focus or press it for the reason, then keep the label or change it |
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
 | **Your changes** | Edit, relabel, delete, add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
 | **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
@@ -42,7 +47,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 ## After the agreement
 
-1. **Mark brief as agreed** saves version 1 in this tab.
+1. **Mark brief as agreed** saves version 1 in this tab. It needs at least one Confirmed point.
 2. Paste each new client message under **New client message?**
 3. An alert shows the client's words, the value before and after, and what it means for your quote:
 

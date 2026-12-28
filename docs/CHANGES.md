@@ -72,3 +72,43 @@ After an agreement, "Could we also add online cake ordering?" raised no alert, a
 - Requests about the work raise no alert: an invoice, a call, a colleague in the chat, a slightly darker blue.
 - 17 conversations were added. First-run and current numbers stand side by side in [EVAL_RESULTS.md](EVAL_RESULTS.md).
 - The live AI results now show precision, recall and F1 per label and a confusion matrix, next to the rules on the same requests.
+
+## Round 3 window (26 Dec 23:59 IST – 29 Dec 23:59 IST)
+
+**Before the window, for context only.** Everything above this heading was built before the window opened. The last commit from that time is `b796904` (26 December 2026, 18:46 IST). That includes the Gemini review, conversations and their timeline, "Check this" flags, versions, scope alerts, the change-request note and the plans demo. None of it is claimed as work done inside the window.
+
+**Inside the window.** Everything below was committed after `b796904`, with AI assistance (Claude Code) as disclosed in the README. Times are IST.
+
+### Visibility
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 15:39 | `925fc4f` | "Questions to send" card next to the review, with copy, all questions and the draft brief |
+| 28 Dec, 15:40 | `ca1fd3d` | "Check this" explains itself on hover and focus, and in How it works |
+| 28 Dec, 15:42 | `6fd13f8` | A line under the results says how the app was tested, from numbers the eval writes |
+| 28 Dec, 15:46 | `f255b4e` | "See what's new in Round 3": a four-step tour on the real review |
+
+### Bug fixes
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 15:51 | `447820b` | Questions name a point by its title, never by a raw piece of the client's text |
+| 28 Dec, 15:53 | `708add2` | Examples in questions fit the project, and leave out what is already confirmed |
+| 28 Dec, 15:57 | `c706f8e` | Unclear points appear in the brief and every export, with what to confirm |
+| 28 Dec, 16:03 | `5ea83f8` | Text that is not a project request gets a notice, and a brief with nothing confirmed cannot be agreed |
+
+### Online store
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 16:04 | `31cad86` | Six requests for online stores, written and labelled before the feature existed |
+| 28 Dec, 16:08 | `6d19787` | The Online store project type, with its own detection, checklist and questions, and the first-run scores |
+| 28 Dec, 16:12 | `42da7e6` | The first-run misses fixed. [Both scores](EVAL_RESULTS.md#online-stores) are shown |
+
+### Wording
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 16:14 | `eb56a75` | "Enough for a rough quote" when nothing blocks but more than two details are open |
+| 28 Dec, 16:14 | `c678c4d` | "(year assumed)" next to a year the client did not give |
+| 28 Dec, 16:14 | `6f69a62` | One main goal point instead of two, and "CMS (editing tool)" |

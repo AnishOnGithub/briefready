@@ -2,10 +2,13 @@
 
 ## Quality
 
-- **The AI review finds more features than the rules, and labels slightly worse.** In 47 live reviews it found all 111 stated features and gave the right label for 95% of topics, against 97% for the rules. Its commonest mistake now is calling something Confirmed that is only partly settled, such as "live before March 15" with no year.
-- **"Check this" catches some mistakes, not most.** It marked 9 of the 24 wrong labels in those reviews. A point without the flag can still be wrong.
+- **The AI review finds more features than the rules, and labels slightly worse.** In 45 live reviews it found all 104 stated features and gave the right label for 95% of topics, against 97% for the rules. Its commonest mistake now is calling something Confirmed that is only partly settled, such as "live before March 15" with no year.
+- **Unclear is the AI's weakest label.** Of 52 points that should be Unclear, it said Confirmed for 10.
+- **"Check this" catches some mistakes, not most.** Over the 47 reviews first measured it marked 9 of the 24 wrong labels (38%). A point without the flag can still be wrong.
 - **One answer per request was measured.** The AI answers differently each time.
-- **All test data was written for this project,** and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
+- **No real client request has been tested yet.** All test data was written for this project, and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
+- **Online stores are new.** On the six requests written before the store rules, the first run labelled 85% of topics correctly and found 9 of 13 features. Those misses are fixed, but new wording will bring new ones. A marketplace with many sellers, or a mix of shop and app, may get the wrong type: change it under the results.
+- **The check for "not a project request" can be wrong.** It is a set of rules that looks for a project word, a feature, a budget or a date. A real request with none of them gets the notice, so **Analyse anyway** is always there. Junk that names a website gets a normal review.
 - **The quick check misses unusual wording.** It says Missing or Unclear when it is not sure.
 - **Scope alerts come from rules alone.** They cover added and removed features and changes to the deadline, budget, page count and platforms. A change of tone, content or responsibility raises no alert. Read the message as well.
 - **A scope alert can be missing or wrong.** The first time the current kind of rules met six new conversations, they found 8 of 9 changes and raised 6 false alarms. Those are fixed, but new wording will bring new ones. An addition that shares a word with an agreed feature can be taken for a repeat.
@@ -14,7 +17,7 @@
 
 ## Language
 
-- English, with day-first dates (`03/04/27` is 3 April). A few common Hinglish phrases are understood. Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
+- English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". A few common Hinglish phrases are understood. Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
 
 ## Conversations
 

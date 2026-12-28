@@ -6,7 +6,18 @@ BriefReady is for freelancers and small studios. It labels every point in a requ
 
 **Live app:** https://briefready-jet.vercel.app
 
-![The review: the conversation with highlights, the points it contains, and the draft brief](docs/screenshots/review.png)
+## What's new in Round 3
+
+Press **See what's new in Round 3 (30 s)** on the home screen. It runs the real review, not a recording.
+
+- **New in the window:** the guided tour itself, the questions to send next to the review, a checklist for online stores, and unclear points in the brief with what to confirm.
+- **Finished just before the window opened, and shown in the tour:** conversations with a deadline timeline, "Check this" flags, and scope alerts after an agreement.
+
+The dated list, with commits: [docs/CHANGES.md](docs/CHANGES.md#round-3-window-26-dec-2359-ist--29-dec-2359-ist).
+
+> **PLACEHOLDER, to be recorded by Anish:** a short demo of the Round 3 button, saved as `docs/screenshots/demo.gif`. Then replace this block with `![Demo](docs/screenshots/demo.gif)`.
+
+![The review: the questions to send, the points in the conversation, and the draft brief](docs/screenshots/review.png)
 
 | Scope alerts after an agreement | Phone |
 |---|---|
@@ -14,9 +25,13 @@ BriefReady is for freelancers and small studios. It labels every point in a requ
 
 ## Try it in 60 seconds
 
+1. Press **See what's new in Round 3** on the home screen and follow the four steps.
+
+Or do it by hand:
+
 1. Open the app and click the sample **WhatsApp conversation**. The messages are split for you: check who wrote what.
 2. Press **Analyse conversation**. Hover a point to see its words on the left. The deadline shows how it changed: "ASAP" → "1 March 2027" → "15 March 2027".
-3. Open **Questions** and press **Copy as message**.
+3. Under **Questions to send**, press **Copy as message**.
 4. Press **Mark brief as agreed**.
 5. Paste this under **New client message?** and press **Check for scope changes**:
 
@@ -127,9 +142,10 @@ npm run eval
 From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
-- **Rules:** the right label for 97% of topics overall, 93% on requests held back from tuning.
+- **Rules:** the right label for 98% of topics overall, 93% on requests held back from tuning.
+- **Online stores:** on six new requests, the rules' first run gave the right label for 85% of topics (73 of 86) and found 9 of 13 features. Its misses have been fixed since, so there is no blind score for the current rules.
 - **Scope alerts:** on 16 new conversations, the first run found 17 of 20 changes, with 8 false alarms. Those have been fixed since, except one miss, so the current rules have no blind score.
-- **AI review (Gemini 3.5 Flash-Lite, 47 live reviews):** it found every stated feature, 111 of 111, against 101 for the rules. It gave the right label for 95% of topics, against 97% for the rules. About $0.004 a review at the paid rate.
+- **AI review (Gemini 3.5 Flash-Lite, 45 live reviews):** it found every stated feature, 104 of 104, against 94 for the rules. It gave the right label for 95% of topics, against 97% for the rules. About $0.004 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
 
@@ -179,7 +195,7 @@ All test data was written for this project, so real messages will score lower.
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 47 requests and 38 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
+**Hand-written test data.** The 54 requests and 38 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 
