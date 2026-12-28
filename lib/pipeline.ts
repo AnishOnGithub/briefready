@@ -14,7 +14,7 @@ import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
 import { rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
-import { missedByModel } from "./safety-net";
+import { missedByModel, withFullerQuotes } from "./safety-net";
 import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS, ScopeSuggestionSchema } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, ScopeSuggestion, Sources } from "./types";
 
@@ -118,7 +118,8 @@ export function buildResult(input: BuildInput): AnalysisResult {
   if (modelOutput) {
     const converted = fromModelOutput(modelOutput, type, Boolean(sources.reply));
     modelQuestions = converted.questions;
-    const checked = verifyQuotes(converted.items, sources);
+    const verified = verifyQuotes(converted.items, sources);
+    const checked = { ...verified, items: withFullerQuotes(sources.request, rules, type, verified.items) };
     for (const i of converted.items) if (i.quote) modelQuotes.set(i.id, i.quote);
     // Safety net: everything the rules found that the model did not cover, so an AI review never
     // holds less than the rule-based one. It also takes the place of a wrong "Missing".

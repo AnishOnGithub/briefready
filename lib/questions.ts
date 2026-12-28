@@ -52,6 +52,8 @@ export function priorityOf(item: ReviewItem, type: ProjectType): Priority {
   return CATEGORY_PRIORITY[item.category];
 }
 
+/** The advance is paid by the client, not asked for by them. */
+const asksClientToCharge = (q: string) => /\bdo you (?:require|need|charge|ask for|take)\b[^?]*\b(?:advance|deposit|up ?front)\b/i.test(q);
 /** The app never names a price, and a placeholder is nobody's question. */
 const offersPrice = (q: string) => /\b(?:our|my) (?:estimate|price|quote|rate|fee)s?\b|\bwe(?:['’]d| would)? (?:charge|estimate)\b|\b(?:around|about|for|of) X\b|\[[^\]]*\]|\bX{2,}\b/i.test(q.replace(/\bx\b/g, ""));
 
@@ -250,7 +252,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     const text = q.text.trim();
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
     if (resolves.length === 0 || questionProblems(text).length > 0 || hasLooseHinglish(text) || seen.has(normQ(text))) continue;
-    if (asksForSettled(text, items) || offersPrice(text)) continue;
+    if (asksForSettled(text, items) || offersPrice(text) || asksClientToCharge(text)) continue;
     // One of our shared questions, and half of it is settled by now: the other half gets its own.
     if (PAIR_TEXTS.has(text) && resolves.length < q.resolves.length) continue;
     if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features

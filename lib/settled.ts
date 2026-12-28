@@ -98,6 +98,8 @@ function featurePhrase(i: ReviewItem): string | null {
   const text = titleOf(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
   if (/^(?:online )?payments?$/i.test(text)) return "taking payments";
   const w = text.split(/\s+/);
+  // "See before and after pics" cut at "before": a verb alone names nothing.
+  if (w.length === 1 && /^(?:see|view|show|share|add|get|leave|send|find|make|manage|update|choose|select)$/i.test(text)) return null;
   // "Payments: UPI, cards", "fees ka hisaab": not a name that fits in an English sentence.
   if (/[,;:/]/.test(text) || hasHinglish(text)) return null;
   if (!text || w.length > 6 || /^(?:pages?|forms?|buttons?|features?|sections?|lists?)$/i.test(text)) return null;

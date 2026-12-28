@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { decodeEntities } from "@/lib/ai/call";
 import { withoutKnownExamples } from "@/lib/examples";
 import { buildQuestions } from "@/lib/questions";
+import { runRules } from "@/lib/rules";
+import { withFullerQuotes } from "@/lib/safety-net";
 import type { ClientQuestion, ReviewItem } from "@/lib/types";
 
 /** Faults seen in 54 live AI reviews on 29 December 2026. */
@@ -30,6 +32,16 @@ describe("questions the AI writes", () => {
     expect(texts([f("a", "Shipping is UK only"), f("b", "Size guide"), point({ id: "p", label: "missing", category: "deliverables", checklistField: "pages", text: "Pages" })], [])).toContain("Besides the features you listed, what else should the site do?");
   });
 
+  it("a verb cut from its object is not named as a feature", () => {
+    const f = (id: string, text: string) => point({ id, category: "features", checklistField: "features", label: "confirmed", text, quote: text });
+    expect(texts([f("a", "See before and after pics"), f("b", "Leave reviews"), point({ id: "p", label: "missing", category: "deliverables", checklistField: "pages", text: "Pages" })], [])).toContain("Besides the features you listed, what else should the site do?");
+  });
+
+  it("does not ask the client whether they require an advance", () => {
+    const pay = point({ id: "p", label: "missing", text: "Payment", checklistField: "payment_terms" });
+    expect(texts([pay], [asked("Do you require any advance payment, and what is your preferred payment schedule?", "p")])).toEqual(["Are you happy to pay part in advance, and the rest in stages or on completion?"]);
+  });
+
   it("two amounts are one question", () => {
     const items = [point({ quote: "up to £7,500" }), point({ id: "b", quote: "£3,000", source: "rules" }), point({ id: "p", label: "missing", text: "Payment", checklistField: "payment_terms", quote: undefined })].map((i) => ({ ...i, checklistField: i.checklistField ?? "budget" }));
     const out = texts(items, [asked("What is the final approved budget, £7,500 or £3,000?", "a")]);
@@ -41,6 +53,22 @@ describe("questions the AI writes", () => {
     const made = point({ category: "deliverables", quote: "website for a dog groomers", quoteVerified: false });
     expect(texts([made], [])).toEqual([]);
     expect(texts([{ ...made, category: "budget", quote: "around £900 maybe", checklistField: "budget" }], [])).toEqual(["Do you have a budget range in mind for this project?"]);
+  });
+});
+
+describe("the client's fuller words", () => {
+  const read = (text: string, field: string, ...quotes: string[]) => {
+    const model = quotes.map((quote, n) => point({ id: `m${n}`, category: "technical", label: "confirmed", text: quote, quote, checklistField: field, span: { start: text.indexOf(quote), end: text.indexOf(quote) + quote.length } }));
+    return withFullerQuotes(text, runRules(text), field === "assets" ? "design_branding" : "online_store", model);
+  };
+  it("“card through Stripe” keeps “pay by” from the request", () => {
+    const text = "We want an online shop for candles. Customers pay by card through Stripe.";
+    const [p] = read(text, "payment_methods", "card through Stripe");
+    expect(p.quote).toBe("pay by card through Stripe");
+    expect(text.slice(p.span!.start, p.span!.end)).toBe(p.quote);
+  });
+  it("items of a list keep their own words", () => {
+    expect(read("We need a logo, a colour palette and packaging design.", "assets", "a colour palette", "packaging design").map((p) => p.quote)).toEqual(["a colour palette", "packaging design"]);
   });
 });
 

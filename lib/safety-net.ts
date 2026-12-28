@@ -16,6 +16,21 @@ const isWholeProject = (i: ReviewItem) => isDeliverable(i) && (!i.checklistField
 /** What kind of feature a point is about, so the same feature quoted from another sentence is recognised. */
 const featureKeys = (i: ReviewItem): string[] => (i.quote ? [...extractFeatures(i.quote), ...extractFeatures(`Users can ${i.quote}`)].map((f) => f.key).filter((k) => k !== "other") : []);
 
+/**
+ * The model quoted "card through Stripe" where the client wrote "pay by card through Stripe". When
+ * the rules read the same topic the same way, the point keeps the client's fuller words. Items of a
+ * list ("a logo, a colour palette") share a topic and keep their own words.
+ */
+export function withFullerQuotes(text: string, rules: RuleOutput, type: ProjectType, model: ReviewItem[]): ReviewItem[] {
+  const topics = rulesOnlyItems(text, rules, type).filter((r) => r.id.startsWith("r-topic-") && r.span);
+  return model.map((i) => {
+    if (!i.span || !i.quoteVerified || model.filter((m) => m.label !== "missing" && m.checklistField === i.checklistField).length > 1 || (i.origin ?? "request") !== "request") return i;
+    const { start, end } = i.span;
+    const fuller = topics.find((r) => r.checklistField === i.checklistField && r.label === i.label && r.span!.start <= start && end <= r.span!.end && r.span!.end - r.span!.start > end - start);
+    return fuller ? { ...i, span: fuller.span, quote: text.slice(fuller.span!.start, fuller.span!.end) } : i;
+  });
+}
+
 export function missedByModel(text: string, rules: RuleOutput, type: ProjectType, model: ReviewItem[], origin: "request" | "reply" = "request"): ReviewItem[] {
   const here = model.filter((i) => (i.origin ?? "request") === origin);
   // An AI point whose quote is not in the text is no evidence that the topic is covered.
