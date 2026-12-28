@@ -7,6 +7,7 @@ import type {
   CheckSchema,
   ClientQuestionSchema,
   DeletedPointSchema,
+  ExclusionDecisionSchema,
   FallbackSchema,
   LabelSchema,
   MessageSchema,
@@ -17,6 +18,7 @@ import type {
   ProjectTypeSchema,
   ReviewItemSchema,
   ScopeAlertSchema,
+  ScopeSuggestionSchema,
   SessionStateSchema,
   SpanSchema,
   VagueTermSchema,
@@ -42,6 +44,8 @@ export type ModelQuestion = z.infer<typeof ModelQuestionSchema>;
 export type ModelOutput = z.infer<typeof ModelOutputSchema>;
 export type SessionState = z.infer<typeof SessionStateSchema>;
 
+export type ScopeSuggestion = z.infer<typeof ScopeSuggestionSchema>;
+export type ExclusionDecision = z.infer<typeof ExclusionDecisionSchema>;
 export type Message = z.infer<typeof MessageSchema>;
 export type ScopeAlert = z.infer<typeof ScopeAlertSchema>;
 export type VersionItem = z.infer<typeof VersionItemSchema>;

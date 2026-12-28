@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { postAnalyze, type UiError } from "./api-client";
 import { buildBrief, buildChecklist } from "./brief";
 import { carryOver, fillField, dismissedFields, removePoint, isSameRequest, toDeleted } from "./carry-over";
+import { agreedOut, buildExclusions, includedPoint } from "./exclusions";
 import { isProjectRequest } from "./is-request";
 import { mergeChecklist } from "./merge";
 import { buildResult, runRules } from "./pipeline";
@@ -17,7 +18,7 @@ import { applyAlert, detectChanges, isRepeat } from "./scope";
 import { messageNumber, parseThread, threadProblem, threadSource, type ParsedMessage } from "./thread";
 import { newVersion, sameAsLast } from "./versions";
 import { detectVagueTerms } from "./vague-terms";
-import type { AnalysisResult, BriefVersion, Category, DeletedPoint, Label, Message, ProjectType, ReviewItem, ScopeAlert, SessionState } from "./types";
+import type { AnalysisResult, BriefVersion, Category, DeletedPoint, ExclusionDecision, Label, Message, ProjectType, ReviewItem, ScopeAlert, SessionState } from "./types";
 
 export const STEPS = ["Checking vague wording", "Extracting requirements", "Verifying quotes", "Building brief"] as const;
 
@@ -90,6 +91,8 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const [later, setLater] = useState<Message[]>([]);
   const [versions, setVersions] = useState<BriefVersion[]>([]);
   const [alerts, setAlerts] = useState<ScopeAlert[]>([]);
+  /** What the user decided about the things a client may assume are included. */
+  const [decisions, setDecisions] = useState<ExclusionDecision[]>([]);
   /** Masking is on unless the user turns it off. */
   const [redact, setRedact] = useState(true);
   const [reply, setReply] = useState("");
@@ -137,6 +140,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       setLater(saved.later ?? []);
       setVersions(saved.versions ?? []);
       setAlerts(saved.alerts ?? []);
+      setDecisions(saved.exclusions ?? []);
       if (saved.projectType) setProjectTypeState(saved.projectType);
       if (saved.result) setStatus({ kind: "done" });
     }
@@ -153,11 +157,11 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const saved = useMemo<SessionState>(
     () => ({
       v: 1, redact, analysedText, analysedReply, result, items, projectType, deleted,
-      inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts,
+      inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts, exclusions: decisions,
       // Far beyond what can be analysed anyway; without a cap one huge paste would make the whole session unreadable.
       text: text.slice(0, MAX_REQUEST_CHARS * 2), reply: reply.slice(0, MAX_REQUEST_CHARS * 2), threadRaw: threadRaw.slice(0, MAX_THREAD_CHARS * 3),
     }),
-    [text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts],
+    [text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts, decisions],
   );
   useEffect(() => {
     if (!restored || seed) return;
@@ -170,11 +174,16 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
 
   /* ---------- derived, live from the edited items ---------- */
   const questions = useMemo(() => buildQuestions(items, projectType, result?.questions ?? []), [items, projectType, result]);
-  const brief = useMemo(() => buildBrief(items, projectType), [items, projectType]);
+  const exclusions = useMemo(
+    () => buildExclusions({ type: projectType, text: `${analysedText}\n${analysedReply ?? ""}`, items, suggestions: result?.suggestions, decisions }),
+    [projectType, analysedText, analysedReply, items, result, decisions],
+  );
+  const agreedNot = useMemo(() => agreedOut(exclusions), [exclusions]);
+  const brief = useMemo(() => buildBrief(items, projectType, exclusions), [items, projectType, exclusions]);
   const checklist = useMemo(() => buildChecklist(items), [items]);
   const readiness = useMemo(() => computeReadiness(items, projectType), [items, projectType]);
   const liveVague = useMemo(() => detectVagueTerms(text), [text]);
-  const agreedNow = useMemo(() => sameAsLast(items, versions), [items, versions]);
+  const agreedNow = useMemo(() => sameAsLast(items, versions, agreedNot), [items, versions, agreedNot]);
 
   const announce = (its: ReviewItem[]) => {
     const c = its.filter((i) => i.label === "confirmed").length;
@@ -281,6 +290,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     const next = same ? carryOver({ previous: items, next: out.items, deleted, type: out.res.projectType, request: job.text }) : out.items;
     if (!same) {
       setDeleted([]);
+      setDecisions([]);
       forgetAgreement();
     }
     setAnalysedText(job.text);
@@ -376,12 +386,12 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   /* ---------- agreement and scope ---------- */
   const canAgree = readiness.confirmed > 0;
   const agree = useCallback(() => {
-    if (!canAgree || sameAsLast(items, versions)) return null;
-    const v = newVersion(items, versions, Date.now());
+    if (!canAgree || sameAsLast(items, versions, agreedNot)) return null;
+    const v = newVersion(items, versions, Date.now(), agreedNot);
     setVersions([...versions, v]);
     setJustAgreed(v.v);
     return v.v;
-  }, [items, versions, canAgree]);
+  }, [items, versions, canAgree, agreedNot]);
 
   /** Compare a message that came after the agreement with the agreed brief. Rules only, in this browser. */
   const checkLater = useCallback((): number | null => {
@@ -509,6 +519,16 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     [items, fillIn, updateItem],
   );
 
+  /** "in" makes it a deliverable, in the user's name. "open" takes a decision back. */
+  const decideExclusion = useCallback(
+    (id: string, what: "in" | "out" | "dismissed" | "open") => {
+      const e = exclusions.find((x) => x.id === id);
+      setDecisions((d) => [...d.filter((x) => x.id !== id), ...(what === "out" || what === "dismissed" ? [{ id, status: what }] : [])]);
+      if (what === "in" && e) setItems((its) => [...its, includedPoint(e)]);
+    },
+    [exclusions],
+  );
+
   const setProjectType = useCallback(
     (t: ProjectType) => {
       setProjectTypeState(t);
@@ -534,6 +554,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setThreadRawState("");
     setMessages([]);
     setAnalysedMessages(undefined);
+    setDecisions([]);
     forgetAgreement();
     setProjectTypeState("other");
     setStatus({ kind: "idle" });
@@ -552,7 +573,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     doubtful: doubted !== null && doubted === (inputMode === "conversation" ? threadRaw : text),
     status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
-    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, activeId, setActiveId,
+    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, agreedNot, decideExclusion, activeId, setActiveId,
     // after the agreement
     versions, agree, canAgree, agreedNow, later, alerts, checkLater, settleAlert,
     // the whole state, and back to an earlier one

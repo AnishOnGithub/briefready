@@ -14,6 +14,6 @@ test("a Hinglish shop request gets the online store checklist and questions", as
   for (const topic of ["Product catalogue size and variants", "Platform: Shopify, WooCommerce or custom", "Payment provider and methods"]) {
     await expect(page.getByRole("listitem").filter({ hasText: topic }).filter({ hasText: "Blocks quote" }).first()).toBeVisible();
   }
-  await expect(page.getByText("SEO", { exact: false })).toHaveCount(0);
+  await expect(page.locator("#area-review").getByText("SEO", { exact: false })).toHaveCount(0);
   await expectAccessible(page, "online store review");
 });

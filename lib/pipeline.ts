@@ -3,6 +3,8 @@ import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { flagItems } from "./confidence";
 import { markAssumedYear } from "./dates";
+import { MAX_SUGGESTIONS } from "./exclusions";
+import { hasLooseHinglish } from "./hinglish";
 import { assignStableIds } from "./ids";
 import { onlyNamesProject } from "./main-goal";
 import { mergeChecklist } from "./merge";
@@ -12,8 +14,8 @@ import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
 import { rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
 import { missedByModel } from "./safety-net";
-import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS } from "./schemas";
-import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, Sources } from "./types";
+import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS, ScopeSuggestionSchema } from "./schemas";
+import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, ScopeSuggestion, Sources } from "./types";
 
 /**
  * The analysis pipeline, shared by the API route and the eval script:
@@ -68,6 +70,15 @@ export function fromModelOutput(
     resolves: q.resolves.map((r) => refToId.get(r)).filter((x): x is string => Boolean(x)),
   }));
   return { items, questions };
+}
+
+/** What the AI thinks clients may assume. Anything malformed is dropped: the review does not depend on it. */
+function suggestionsOf(out: ModelOutput | null | undefined): ScopeSuggestion[] | undefined {
+  const good = (out?.notIncluded ?? []).flatMap((s) => {
+    const parsed = ScopeSuggestionSchema.safeParse({ text: s.text, reason: s.reason });
+    return parsed.success && !hasLooseHinglish(parsed.data.text) ? [parsed.data] : [];
+  });
+  return good.length > 0 ? good.slice(0, MAX_SUGGESTIONS) : undefined;
 }
 
 /** Keep the review readable and within its limit: what is missing always stays, the last extras go. */
@@ -164,6 +175,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     items,
     questions,
     vagueTerms: rules.vague.slice(0, MAX_VAGUE_TERMS).map((v) => ({ term: v.term, span: v.span, why: v.why })),
+    suggestions: suggestionsOf(modelOutput),
     meta: {
       mode: input.mode,
       model: input.model,

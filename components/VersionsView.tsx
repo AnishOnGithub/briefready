@@ -10,12 +10,14 @@ import { AgreeButton } from "./AgreeButton";
 interface Props {
   versions: BriefVersion[];
   items: ReviewItem[];
+  /** Agreed as not included, right now. */
+  out: VersionItem[];
   agreedNow: boolean;
   canAgree: boolean;
   onAgree: () => void;
 }
 
-export function VersionsView({ versions, items, agreedNow, canAgree, onAgree }: Props) {
+export function VersionsView({ versions, items, out, agreedNow, canAgree, onAgree }: Props) {
   const last = versions.at(-1);
   if (!last)
     return (
@@ -26,7 +28,7 @@ export function VersionsView({ versions, items, agreedNow, canAgree, onAgree }: 
         </AgreeButton>
       </EmptyState>
     );
-  const current = agreedNow ? null : diffVersions(last, newVersion(items, versions, 0));
+  const current = agreedNow ? null : diffVersions(last, newVersion(items, versions, 0, out));
 
   return (
     <ol className="space-y-5">
@@ -55,7 +57,7 @@ export function VersionsView({ versions, items, agreedNow, canAgree, onAgree }: 
             {before && <DiffView diff={diffVersions(before, v)} />}
             <details className="text-13">
               <summary className="cursor-pointer rounded-mark py-1 text-muted hover:text-fg">
-                {v.items.length === 1 ? "1 confirmed point" : `${v.items.length} confirmed points`}
+                {v.items.length === 1 ? "1 agreed point" : `${v.items.length} agreed points`}
               </summary>
               <ul className="mt-1 list-disc space-y-1 pl-5 marker:text-field">
                 {v.items.map((i) => (

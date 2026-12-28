@@ -1,7 +1,9 @@
 import { CATEGORY_NAMES, CATEGORY_ORDER, PRIORITY_NAMES, PROJECT_TYPE_NAMES } from "./categories";
 import { getChecklist } from "./checklists";
+import type { Exclusion } from "./exclusions";
 import { itemCoversField } from "./merge";
 import { openPoint, openText, saysNothing, type OpenPoint } from "./open-point";
+import { lowerFirst } from "./settled";
 import type { Category, ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
 /** Under the title, on screen and in every export. */
@@ -30,7 +32,13 @@ export interface DraftBrief {
   projectType: ProjectType;
   summary: string;
   sections: BriefSection[];
+  /** What clients often assume is included, in its own section after the others. */
+  exclusions: Exclusion[];
 }
+
+export const EXCLUSIONS_TITLE = "Out of scope (confirm with client)";
+/** Undecided ones are questions, never statements. */
+export const exclusionText = (e: Exclusion) => (e.status === "out" ? `Not included: ${e.text}` : `To confirm: is ${lowerFirst(e.text)} included?`);
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const confirmedOnly = (items: ReviewItem[]) => items.filter((i) => i.label === "confirmed");
@@ -63,7 +71,7 @@ export function buildSummary(items: ReviewItem[], type: ProjectType): string {
  * Draft brief: Confirmed items as they are, Unclear ones with what is still to be confirmed. A
  * checklist topic the client said nothing about shows "To be confirmed".
  */
-export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
+export function buildBrief(items: ReviewItem[], type: ProjectType, exclusions: Exclusion[] = []): DraftBrief {
   const confirmed = confirmedOnly(items);
   const unclear = items.filter((i) => i.label === "unclear" && !saysNothing(i));
   const fields = getChecklist(type);
@@ -100,6 +108,7 @@ export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
     projectType: type,
     summary: buildSummary(items, type),
     sections,
+    exclusions,
   };
 }
 
@@ -108,15 +117,14 @@ export type TextFormat = "markdown" | "plain";
 export function briefToText(brief: DraftBrief, format: TextFormat): string {
   const md = format === "markdown";
   const lines: string[] = [];
+  const heading = (title: string) => lines.push("", md ? `## ${title}` : title, ...(md ? [] : ["-".repeat(title.length)]));
   lines.push(md ? `# ${brief.title}` : brief.title.toUpperCase());
   lines.push("");
   lines.push(md ? `_Draft for review. ${BRIEF_NOTE}_` : `Draft for review. ${BRIEF_NOTE}`);
   lines.push("");
   lines.push(brief.summary);
   for (const s of brief.sections) {
-    lines.push("");
-    lines.push(md ? `## ${s.title}` : s.title);
-    if (!md) lines.push("-".repeat(s.title.length));
+    heading(s.title);
     for (const r of s.rows) {
       const all = [...r.values, ...r.open.map((o) => (md ? `${o.value} · _to confirm: ${o.confirm}_` : openText(o)))];
       if (all.length <= 1) {
@@ -126,6 +134,10 @@ export function briefToText(brief: DraftBrief, format: TextFormat): string {
         all.forEach((v) => lines.push(`  - ${v}`));
       }
     }
+  }
+  if (brief.exclusions.length > 0) {
+    heading(EXCLUSIONS_TITLE);
+    brief.exclusions.forEach((e) => lines.push(`- ${exclusionText(e)}`));
   }
   return lines.join("\n");
 }

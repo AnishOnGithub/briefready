@@ -31,6 +31,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
 | **Your changes** | Edit, relabel, delete (with **Undo**), add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
 | **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
+| **Contract basics** | Every checklist asks for the advance and payment schedule (it blocks the quote), the number of revision rounds, and who owns the final and source files |
 | **Project type** | Website, online store, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
 | **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
 
@@ -39,6 +40,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | Tab | What you get |
 |---|---|
 | **Brief** | Built from Confirmed points. Unclear points are shown with what to confirm ("50–60k · to confirm: currency and whether this is the ceiling"). Only what the client never mentioned says "To be confirmed" |
+| **Out of scope** (last section of the brief) | Things clients often assume are included, by project type, such as photography or domain renewal. What the client did mention is left out. The AI review can add up to three, tagged "AI suggestion". Mark each one **Not included**, **Included** (it becomes a deliverable "added by you") or take it off the list. Undecided ones are exported as a question: "To confirm: is SEO beyond the basic setup included?" |
 | **Checklist** | Confirmed deliverables and features, to tick off |
 | **Questions** | At most eight, most urgent first, each linked to the points it settles. **Copy as message** adds a greeting and a sign-off, friendly or formal |
 | **Versions** | Every version you marked as agreed, with what was added, changed and removed |

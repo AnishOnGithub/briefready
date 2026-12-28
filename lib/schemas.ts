@@ -95,6 +95,11 @@ export const ClientQuestionSchema = z.object({
   resolves: z.array(z.string()).max(20),
 });
 
+/** Something clients often assume is included, suggested by the AI. Never a fact about the project. */
+export const ScopeSuggestionSchema = z.object({ text: z.string().trim().min(1).max(120), reason: z.string().trim().min(1).max(200) });
+/** What the user decided about one of them. "Included" is a point of its own, so it is not kept here. */
+export const ExclusionDecisionSchema = z.object({ id: z.string().min(1).max(40), status: z.enum(["out", "dismissed"]) });
+
 export const VagueTermSchema = z.object({
   term: z.string().min(1),
   span: SpanSchema,
@@ -147,6 +152,7 @@ export const AnalysisResultSchema = z.object({
   items: z.array(ReviewItemSchema).max(MAX_ITEMS),
   questions: z.array(ClientQuestionSchema).max(8),
   vagueTerms: z.array(VagueTermSchema).max(MAX_VAGUE_TERMS),
+  suggestions: z.array(ScopeSuggestionSchema).max(3).optional(),
   meta: z.object({
     mode: ModeSchema,
     model: z.string().optional(),
@@ -229,6 +235,11 @@ export const ModelOutputSchema = z.object({
   summary: z.string().describe("One neutral sentence built only from confirmed facts"),
   items: z.array(ModelItemSchema),
   questions: z.array(ModelQuestionSchema),
+  // Optional, so that an answer without it is still a good review.
+  notIncluded: z
+    .array(z.object({ text: z.string().describe("Short singular noun phrase, at most 8 words"), reason: z.string().describe("Why it is worth settling, one line") }))
+    .optional()
+    .describe("Up to 3 things such clients often assume are included, that the text does not mention"),
 });
 
 /* Session state persisted in sessionStorage (validated on load). */
@@ -255,4 +266,5 @@ export const SessionStateSchema = z.object({
   projectType: ProjectTypeSchema.optional(),
   redact: z.boolean().optional(),
   deleted: z.array(DeletedPointSchema).max(200).optional(),
+  exclusions: z.array(ExclusionDecisionSchema).max(60).optional(),
 });

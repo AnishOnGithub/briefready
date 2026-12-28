@@ -24,6 +24,7 @@ import type { BriefVersion, Category, ClientQuestion, ReviewItem } from "@/lib/t
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { AlertsView } from "./AlertsView";
 import { PRIORITY_TONE } from "./QuestionsCard";
+import { ExclusionsSection, type Decide } from "./ExclusionsSection";
 import { VersionsView } from "./VersionsView";
 import { Badge, EmptyState } from "./ui/bits";
 import { IconButton } from "./ui/button";
@@ -42,7 +43,7 @@ interface Props {
   view: OutputView;
   setView: (v: OutputView) => void;
   onAgree: () => void;
-  onToast: (msg: string) => void;
+  onToast: (msg: string, undo?: () => void) => void;
   onSelectItem: (id: string) => void;
 }
 
@@ -110,6 +111,12 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
               if (id) onToast("Added to the brief as Confirmed");
               return id;
             }}
+            onDecide={(e, what) => {
+              s.decideExclusion(e.id, what);
+              if (what === "in") onToast("Added to Deliverables");
+              if (what === "out") onToast("Marked as not included");
+              if (what === "dismissed") onToast("Taken off the list", () => s.decideExclusion(e.id, "open"));
+            }}
           />
         </TabPanel>
         <TabPanel value="checklist" className="p-4">
@@ -136,7 +143,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
           <QuestionsView questions={questions} items={items} onSelectItem={onSelectItem} />
         </TabPanel>
         <TabPanel value="versions" className="p-4">
-          <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} canAgree={s.canAgree} onAgree={onAgree} />
+          <VersionsView versions={versions} items={items} out={s.agreedNot} agreedNow={s.agreedNow} canAgree={s.canAgree} onAgree={onAgree} />
         </TabPanel>
         <TabPanel value="alerts" className="p-4">
           <AlertsView alerts={alerts} agreed={versions.at(-1)} fresh={s.newMessages} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => copy("Note", t, "")} />
@@ -173,7 +180,7 @@ export function downloadAll(s: BriefReadyState, onToast: (m: string) => void) {
 type Fill = (category: Category, field: string | undefined, text: string) => string | null;
 
 /** With `onFill`, every "To be confirmed" and every Unclear value can be filled in where it stands. Print shows plain text. */
-export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOpen }: { brief: DraftBrief; /** The version that is exactly this. */ agreed?: BriefVersion; /** The version agreed just now: its stamp is pressed on, once. */ press?: number | null; onSelectItem?: (id: string) => void; onFill?: Fill; onFillOpen?: (itemId: string, text: string) => string | null }) {
+export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOpen, onDecide }: { brief: DraftBrief; /** The version that is exactly this. */ agreed?: BriefVersion; /** The version agreed just now: its stamp is pressed on, once. */ press?: number | null; onSelectItem?: (id: string) => void; onFill?: Fill; onFillOpen?: (itemId: string, text: string) => string | null; onDecide?: Decide }) {
   /** The point filled in last: its value fades in with a tick. */
   const [filled, setFilled] = useState<string | null>(null);
   const keep = (id: string | null) => {
@@ -227,6 +234,7 @@ export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOp
             </dl>
           </section>
         ))}
+        {brief.exclusions.length > 0 && <ExclusionsSection exclusions={brief.exclusions} onDecide={onDecide} />}
       </div>
     </article>
   );

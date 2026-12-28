@@ -5,8 +5,9 @@ import type { BriefVersion, ReviewItem, VersionItem } from "./types";
 
 const snapshot = (i: ReviewItem): VersionItem => ({ id: i.id, category: i.category, text: i.text, quote: i.quote, checklistField: i.checklistField });
 
-export function newVersion(items: ReviewItem[], earlier: BriefVersion[], at: number): BriefVersion {
-  return { v: (earlier.at(-1)?.v ?? 0) + 1, at, items: items.filter((i) => i.label === "confirmed").map(snapshot) };
+/** `out`: what was agreed not to be included (lib/exclusions.ts). */
+export function newVersion(items: ReviewItem[], earlier: BriefVersion[], at: number, out: VersionItem[] = []): BriefVersion {
+  return { v: (earlier.at(-1)?.v ?? 0) + 1, at, items: [...items.filter((i) => i.label === "confirmed").map(snapshot), ...out] };
 }
 
 export interface VersionDiff {
@@ -31,9 +32,9 @@ export function diffVersions(a: BriefVersion, b: BriefVersion): VersionDiff {
 }
 
 /** Has anything changed since the last agreement? Then there is something new to agree. */
-export function sameAsLast(items: ReviewItem[], versions: BriefVersion[]): boolean {
+export function sameAsLast(items: ReviewItem[], versions: BriefVersion[], out: VersionItem[] = []): boolean {
   const last = versions.at(-1);
   if (!last) return false;
-  const d = diffVersions(last, newVersion(items, versions, 0));
+  const d = diffVersions(last, newVersion(items, versions, 0, out));
   return d.added.length + d.changed.length + d.removed.length === 0;
 }
