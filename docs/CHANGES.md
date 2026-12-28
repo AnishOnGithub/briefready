@@ -183,5 +183,7 @@ Fixes from testing the live site by hand. No new features.
 | 28 Dec, 23:32 | `c7552e1` | Only related topics share a question. Guest checkout goes with ways to pay, no longer with sign-off; six other unrelated pairs are gone |
 | 28 Dec, 23:37 | `2c83283` | **Preview access** is on by default until 31 December 2026, so a new visitor is not stopped after three AI reviews. The switch stays |
 | 28 Dec, 23:45 | `daf8337` | Found while writing the smoke test: a second reply no longer wipes the first, a new deadline or budget in a reply replaces the old one (which stays as its history), and a short answer under our question or after its number (“1. Home, Shop and Contact”) settles that topic. Open answers and answers to a two-topic question stay Unclear |
+| 28 Dec, 23:54 | `08e946a` | Fresh screenshots for the submission, and new README images and recordings |
+| 28 Dec, 23:54 | `c4e5bee` | [SUBMISSION.md](SUBMISSION.md), current test numbers and limits, and a check that a fresh clone runs without a key |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
