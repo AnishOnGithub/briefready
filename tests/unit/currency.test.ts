@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { analyze } from "@/lib/analyze";
 import type { Provider } from "@/lib/ai/types";
 import { AnswerCache } from "@/lib/ai/cache";
-import { currencyNamed } from "@/lib/currency";
+import { currencyNamed, withCurrencyCheck } from "@/lib/currency";
 import { openPoint, openText } from "@/lib/open-point";
-import { questionProblems } from "@/lib/questions";
-import type { ModelOutput } from "@/lib/types";
+import { questionForItem, questionProblems } from "@/lib/questions";
+import type { ModelOutput, ReviewItem } from "@/lib/types";
 
 const NOW = Date.parse("2026-12-29T06:00:00Z");
 const review = (text: string, reply?: string) => analyze({ text, reply }, { provider: null, now: () => NOW });
@@ -74,6 +74,18 @@ describe("a budget without a currency", () => {
     expect(b).toMatchObject({ source: "model", label: "unclear", reason: "Currency not stated (probably ₹)", quote: "budget 50-60k tak" });
     expect(b.check).toBeUndefined();
     expect(r.questions.map((q) => q.text)).toContain("For the budget, is that ₹50,000–60,000, or another currency?");
+  });
+
+  it.each([
+    ["Currency is not specified", "Currency not stated (probably ₹)"],
+    ["Currency not stated", "Currency not stated (probably ₹)"],
+    ["Range given. No currency (INR or USD) is mentioned.", "Range given. Currency not stated (probably ₹)"],
+  ])("the AI saying “%s” itself gets our wording, and so our question", (reason, ours) => {
+    const point = { id: "b", category: "budget", checklistField: "budget", label: "unclear", text: "Budget 50-60k", quote: "budget 50-60k tak", reason, source: "model" } as ReviewItem;
+    const once = withCurrencyCheck([point], "ek site chahiye, budget 50-60k tak");
+    expect(once[0].reason).toBe(ours);
+    expect(withCurrencyCheck(once, "ek site chahiye, budget 50-60k tak")).toEqual(once);
+    expect(questionForItem(once[0], "website")).toContain("another currency");
   });
 
   it.each([["₹50 and £20", null], ["Rs 500", "INR"], ["we ship orders", null], ["US$ 40", "USD"], ["A$400", "AUD"]] as const)("the currency of %j is %s", (text, c) => expect(currencyNamed(text)).toBe(c));

@@ -55,11 +55,14 @@ const isBudget = (i: ReviewItem) => i.checklistField === "budget" || (i.category
 export function withCurrencyCheck(items: ReviewItem[], text: string): ReviewItem[] {
   if (currencyNamed(text)) return items;
   return items.map((i) => {
-    if (i.label === "missing" || i.source === "user" || !isBudget(i) || !i.quote || i.reason?.toLowerCase().includes("currency")) return i;
+    if (i.label === "missing" || i.source === "user" || !isBudget(i) || !i.quote) return i;
     const m = moneyIn(i.quote);
     if (!m || m.currency) return i;
     const why = `${NO_CURRENCY}${looksLikeRupees(m, text) ? LIKELY_RUPEES : ""}`;
-    return { ...i, label: "unclear", reason: i.label === "confirmed" || !i.reason ? why : `${i.reason.replace(/[.;]+$/, "")}. ${why}`.slice(0, 300) };
+    if (i.label === "unclear" && i.reason?.endsWith(why)) return i;
+    // The AI often says so in words of its own. One wording, ours: the question and the brief are built on it.
+    const other = i.label === "confirmed" ? "" : (i.reason ?? "").split(/(?<=[.;])\s+/).filter((s) => !/\b(?:currency|rupees?|inr|dollars?|pounds)\b|₹/i.test(s)).join(" ").replace(/[.;\s]+$/, "");
+    return { ...i, label: "unclear", reason: other ? `${other.slice(0, 240)}. ${why}` : why };
   });
 }
 
