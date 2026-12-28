@@ -1,3 +1,4 @@
+import { findField } from "./checklists";
 import { hash } from "./ids";
 import { sentenceCase } from "./settled";
 import type { ExclusionDecision, ProjectType, ReviewItem, ScopeSuggestion, VersionItem } from "./types";
@@ -78,6 +79,40 @@ export const ASSUMPTIONS: Record<ProjectType, Assumption[]> = {
 
 export const MAX_SUGGESTIONS = 3;
 
+/**
+ * Suggestions about a topic the checklist asks about anyway: "Shipping setup" next to a Missing
+ * "Shipping and delivery" is the same point twice. Only topics narrow enough to recognise are here;
+ * "Pages" is not, because "Privacy policy page" is worth settling on its own.
+ */
+const COVERED_BY: Record<string, RegExp> = {
+  shipping: /\b(?:ship\w*|deliver(?:y|ies)|couriers?|postage|dispatch\w*|fulfil\w*)\b/i,
+  returns: /\b(?:returns?|refunds?|exchanges?|replacements?)\b/i,
+  taxes: /\b(?:tax(?:es|ation)?|gst\w*|vat|invoic\w*|billing)\b/i,
+  payment_methods: /\b(?:payments?|upi|cash on delivery|cod|razorpay|stripe|paypal)\b/i,
+  payment_terms: /\b(?:advance payments?|deposits?|payment (?:terms|schedules?|plans?|stages))\b/i,
+  stock_orders: /\b(?:stock(?! (?:photo|image|footage)\w*)|inventory|order (?:manage|track|alert|notif)\w*)\b/i,
+  customer_accounts: /\b(?:log ?ins?|sign ?ups?|(?:customer|user|guest) (?:accounts?|checkouts?))\b/i,
+  accounts: /\b(?:log ?ins?|sign ?ups?|user accounts?|passwords?)\b/i,
+  product_content: /\b(?:photo\w*|images?|pictures?|descriptions?|copywriting)\b/i,
+  content_owner: /\b(?:photo\w*|images?|pictures?|copywriting|content writing|page text)\b/i,
+  brand_refs: /\b(?:logos?|brand(?:ing)?|brand identity|colou?r (?:palette|scheme)s?)\b/i,
+  seo: /\b(?:seo|search engines?|keywords?|google rank\w*)\b/i,
+  maintenance: /\b(?:maintenance|maintain\w*|support|after launch|ongoing updates?)\b/i,
+  revisions: /\b(?:revisions?|rounds? of (?:changes|edits|feedback))\b/i,
+  concepts_revisions: /\b(?:revisions?|rounds? of (?:changes|edits|feedback)|concepts?)\b/i,
+  ownership: /\b(?:ownership|copyright|source (?:files?|code))\b/i,
+  rights: /\b(?:ownership|copyright|source files?|trademarks?)\b/i,
+  hosting_domain: /\b(?:hosting|domains?|ssl)\b/i,
+  hosting: /\b(?:hosting|servers?|domains?|ssl)\b/i,
+  integrations: /\b(?:integrations?|crm|api)\b/i,
+  cms: /\b(?:cms|content management|self[- ]editing)\b/i,
+  admin: /\b(?:admin\w*|dashboards?|back ?office)\b/i,
+  store_accounts: /\b(?:developer accounts?|(?:app|play) store)\b/i,
+  data: /\b(?:data (?:entry|import|transfer|migration)|migrat\w*|imports?|spreadsheets?)\b/i,
+  review_publish: /\b(?:publish\w*|upload\w*|posting)\b/i,
+};
+const onChecklist = (type: ProjectType, s: string) => Object.entries(COVERED_BY).some(([key, re]) => findField(type, key) && re.test(s));
+
 export interface Exclusion {
   id: string;
   text: string;
@@ -117,12 +152,16 @@ export function buildExclusions({ type, text, items, suggestions = [], decisions
   const rules = ASSUMPTIONS[type].filter((a) => status.has(a.key) || !(a.said.test(all) || (a.field && settled.has(a.field))));
   const known = ASSUMPTIONS[type];
   const taken = new Set<string>();
+  const kept: string[] = [];
+  const repeats = (s: string) =>
+    // One of our own list, a topic of the checklist, the client's words, a point of this review or an earlier suggestion.
+    known.some((a) => a.said.test(s) || inside(s, a.text)) || onChecklist(type, s) || inside(s, all) || items.some((i) => inside(s, i.text)) || kept.some((k) => inside(s, k) || inside(k, s));
   const extra = suggestions
     .filter((s) => {
       const id = suggestionKey(s);
-      // Already listed, or already said by the client.
-      if (taken.has(id) || known.some((a) => a.said.test(s.text) || inside(s.text, a.text)) || inside(s.text, all)) return status.has(id);
+      if (taken.has(id) || repeats(s.text)) return status.has(id);
       taken.add(id);
+      kept.push(s.text);
       return true;
     })
     .slice(0, MAX_SUGGESTIONS);

@@ -104,6 +104,24 @@ describe("AI suggestions", () => {
     expect(review([{ text: "Email setup", reason: why }, { text: "Email  setup.", reason: why }]).ai).toHaveLength(1);
   });
 
+  const store = "We need an online store for our candle brand with a wishlist.";
+  const suggested = (request: string, texts: string[]) => {
+    const suggestions = texts.map((text) => ({ text, reason: "Often assumed" }));
+    const r = buildResult({ sources: { request }, rules: runRules(request), mode: "rules_only", startedAt: 0 });
+    return buildExclusions({ type: r.projectType, text: request, items: r.items, suggestions }).filter((e) => e.by === "ai").map((e) => e.text);
+  };
+
+  it.each(["Shipping partner integration", "Courier account setup", "GST invoicing setup", "Tax calculation", "Returns and refunds policy", "Payment gateway setup", "Logo design", "Inventory management training"])("a store: %s repeats a point of the checklist", (text) => {
+    expect(suggested(store, [text])).toEqual([]);
+  });
+
+  it("what the checklist does not ask about stays, and the same idea twice is one", () => {
+    expect(suggested(store, ["Privacy policy and terms pages", "Google Business Profile setup", "Email newsletter setup"])).toEqual(["Privacy policy and terms pages", "Google Business Profile setup", "Email newsletter setup"]);
+    expect(suggested(store, ["Email newsletter setup", "Setup of an email newsletter tool"])).toEqual(["Email newsletter setup"]);
+    // A website's checklist has no shipping topic.
+    expect(suggested("We need a website for our pottery studio.", ["Courier account setup"])).toEqual(["Courier account setup"]);
+  });
+
   it("an answer without them, or with a broken one, is still a good review", () => {
     expect(review(undefined).r.suggestions).toBeUndefined();
     expect(review([{ text: "", reason: "" }, { text: "x".repeat(300), reason: "too long" }]).r.suggestions).toBeUndefined();
