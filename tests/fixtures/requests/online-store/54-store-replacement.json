@@ -69,6 +69,18 @@
       "fieldKey": "maintenance",
       "label": "confirmed",
       "quote": "monthly support after that"
+    },
+    {
+      "fieldKey": "payment_terms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "ownership",
+      "label": "missing"
     }
   ],
   "features": [

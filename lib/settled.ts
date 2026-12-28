@@ -14,8 +14,10 @@ const ASKS: Record<string, RegExp> = {
   features: /\b(?:which|what)\b(?!.*\b(?:besides|else|other)\b).*\b(?:features?|functions?|functionality)\b|\bmain things\b|\bwhat\b.*\b(?:should|must|will|do|can|need)\b.*\b(?:be able to do|(?:app|site|website|system|it) do)\b/i,
   platforms: /\b(?:ios|android|iphones?|which platforms?|what platforms?)\b(?!.*\baccounts?\b)/i,
   pages: /\b(?:which|what|how many)\b(?:\s\w+)?\s(?:web ?)?pages\b/i,
-  budget: /\b(?:what|do you have|is there|how much)\b.*\b(?:budget|to spend)\b/i,
-  deadline: /^(?:by )?(?:when|what date|which date)\b.*\b(?:live|launch\w*|finish\w*|ready|deliver\w*|complet\w*)\b|\b(?:do you have|is there|what is)\b.*\b(?:deadline|launch date)\b/i,
+  budget: /\b(?:what|do you have|is there|how much)\b.*\b(?:budget|to spend)\b|\byour ceiling\b/i,
+  deadline: /^(?:by )?(?:when|what date|which date)\b.*\b(?:live|launch\w*|finish\w*|ready|deliver\w*|complet\w*)\b|\b(?:do you have|is there|what is)\b.*\b(?:deadline|launch date)\b|\ba firm deadline\b|\bexact (?:calendar )?date\b/i,
+  payment_terms: /\b(?:pay(?:ment)?s?\b.*\b(?:in advance|up ?front|instal?ments|stages)|advance payment|payment (?:schedule|terms))\b/i,
+  revisions: /\b(?:rounds? of (?:changes|revisions?|feedback)|revision rounds?|how many revisions?)\b/i,
   brand_refs: /\bdo you (?:already )?have\b.*\b(?:logo|brand)/i,
 };
 
@@ -82,7 +84,11 @@ const gerunds = new Set("book order pay track chat upload browse view manage upd
 
 /** Names that keep their capital inside a sentence. */
 const PROPER = /^(?:Instagram|Facebook|Google|WhatsApp|Whatsapp|Apple|Stripe|Razorpay|PayPal|Paypal|Paytm|Shopify|YouTube|LinkedIn|Hindi|English|Marathi|Tamil|Telugu|Bengali|Gujarati|Punjabi|Kannada|Urdu|French|German|Spanish|Italian|Arabic|Welsh)\b/;
-const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) && !PROPER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+export const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) && !PROPER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+export const sentenceCase = (s: string) => {
+  const t = s.trim().replace(/[.,;:]+$/, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 /** The title of a point, as it can stand in a sentence. The client's own words only ever appear in quotation marks. */
 const titleOf = (i: ReviewItem) => plainTitle(i.text.trim()).replace(/\s*\([^)]*\)/g, "").replace(/[.,;:!?]+$/, "").replace(LEAD, "");
 

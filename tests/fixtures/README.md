@@ -20,6 +20,8 @@ Written requests are never described as real ones, and hand-written answers are 
 - **unclear**: the text touches the topic, but the answer is vague, approximate, partial or hedged.
 - **missing**: the text says nothing about it. Asking "how much would it cost?" is not a budget.
 
+Payment terms, revision rounds and ownership were added to every request on 28 December 2026. Clients hardly ever mention them, so nearly all of those labels are **missing**. They are scored in a row of their own: counted with the rest they would lift every score without the app having improved.
+
 `features` lists the things the product must do, in the client's words. Hedged ones are `unclear`.
 `budget` and `date` hold the value a correct reading gives. For a festival, `date` is the next occurrence, which the app may only suggest.
 `notScored` names topics two careful people could label differently. They are left out of the scores rather than guessed.

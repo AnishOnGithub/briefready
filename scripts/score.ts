@@ -23,6 +23,8 @@ export interface Score {
   id: string;
   typeOk: boolean;
   pairs: Pair[];
+  /** Revisions, payment terms and ownership: nearly always Missing, so they are kept out of the main scores. */
+  contract: Pair[];
   /** Labelled features, and the label the review gave each (missing when it was not found). */
   features: Pair[];
   /** Feature points in the review that match no labelled feature. */
@@ -32,6 +34,8 @@ export interface Score {
   dateOk?: boolean;
 }
 
+/** Added to every project type on 28 December 2026. Counting them with the rest would lift every score. */
+const CONTRACT_FIELDS = new Set(["revisions", "payment_terms", "ownership"]);
 const FEATURE_FIELDS = new Set(["features", "core_features"]);
 const strongest = (items: ReviewItem[]): Label => LABELS.find((l) => items.some((i) => i.label === l)) ?? "missing";
 
@@ -56,7 +60,12 @@ export function dateOf(item: ReviewItem): string | undefined {
 
 export function scoreFixture(f: Fixture, r: AnalysisResult, text = f.text): Score {
   const byField = (k: string) => r.items.filter((i) => i.checklistField === k);
-  const pairs = f.expected.map((e) => ({ what: e.fieldKey, expected: e.label, got: strongest(byField(e.fieldKey)), flagged: byField(e.fieldKey).some((i) => i.check) }));
+  const topics = f.expected.map((e) => ({ what: e.fieldKey, expected: e.label, got: strongest(byField(e.fieldKey)), flagged: byField(e.fieldKey).some((i) => i.check) }));
+
+  const isContract = (p: Pair) => CONTRACT_FIELDS.has(p.what);
+  const pairs = topics.filter((p) => !isContract(p));
+  // A review saved before these topics existed says nothing about them.
+  const contract = topics.filter((p) => isContract(p) && byField(p.what).length > 0);
 
   const isFeature = (i: ReviewItem) => i.label !== "missing" && i.quote && (FEATURE_FIELDS.has(i.checklistField ?? "") || (i.category === "features" && !i.checklistField && !i.vague));
   const points = r.items.filter(isFeature);
@@ -66,7 +75,7 @@ export function scoreFixture(f: Fixture, r: AnalysisResult, text = f.text): Scor
   });
   const extraFeatures = points.filter((p) => !f.features.some((e) => covers(text, e.quote, p.span))).map((p) => p.quote!);
 
-  const score: Score = { id: f.id, typeOk: r.projectType === f.projectType, pairs, features, extraFeatures };
+  const score: Score = { id: f.id, typeOk: r.projectType === f.projectType, pairs, contract, features, extraFeatures };
   const budget = f.expected.find((e) => e.fieldKey === "budget");
   if (budget?.budget) {
     const want = budget.budget;
@@ -85,6 +94,7 @@ export interface Totals {
   typeOk: number;
   gaps: [number, number];
   labels: [number, number];
+  contract: [number, number];
   features: [number, number];
   featurePrecision: [number, number];
   budget: [number, number];
@@ -97,7 +107,7 @@ export interface Totals {
 
 export function total(scores: Score[]): Totals {
   const matrix = Object.fromEntries(LABELS.map((a) => [a, Object.fromEntries(LABELS.map((b) => [b, 0]))])) as Totals["matrix"];
-  const t: Totals = { n: scores.length, typeOk: 0, gaps: [0, 0], labels: [0, 0], features: [0, 0], featurePrecision: [0, 0], budget: [0, 0], date: [0, 0], matrix, flaggedWrong: [0, 0], flaggedRight: [0, 0] };
+  const t: Totals = { n: scores.length, typeOk: 0, gaps: [0, 0], labels: [0, 0], contract: [0, 0], features: [0, 0], featurePrecision: [0, 0], budget: [0, 0], date: [0, 0], matrix, flaggedWrong: [0, 0], flaggedRight: [0, 0] };
   const add = (x: [number, number], ok: boolean) => {
     x[0] += Number(ok);
     x[1]++;
@@ -110,6 +120,7 @@ export function total(scores: Score[]): Totals {
       add(t.labels, p.expected === p.got);
       if (p.expected !== "confirmed") add(t.gaps, p.got !== "confirmed");
     }
+    for (const p of s.contract) add(t.contract, p.expected === p.got);
     const found = s.features.filter((p) => p.got !== "missing").length;
     for (const p of s.features) {
       matrix[p.expected][p.got]++;

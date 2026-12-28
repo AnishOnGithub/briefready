@@ -45,6 +45,10 @@
     {
       "fieldKey": "acceptance",
       "label": "missing"
+    },
+    {
+      "fieldKey": "payment_terms",
+      "label": "missing"
     }
   ],
   "features": []

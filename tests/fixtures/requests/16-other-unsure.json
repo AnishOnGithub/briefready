@@ -22,6 +22,18 @@
     {
       "fieldKey": "acceptance",
       "label": "missing"
+    },
+    {
+      "fieldKey": "payment_terms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "ownership",
+      "label": "missing"
     }
   ],
   "features": [

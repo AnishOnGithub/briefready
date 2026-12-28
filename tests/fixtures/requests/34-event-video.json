@@ -37,6 +37,18 @@
       "fieldKey": "acceptance",
       "label": "confirmed",
       "quote": "My director signs off the final cut"
+    },
+    {
+      "fieldKey": "payment_terms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "ownership",
+      "label": "missing"
     }
   ],
   "features": [],

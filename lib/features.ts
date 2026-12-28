@@ -28,7 +28,7 @@ const PART_WORD = String.raw`(?!${NOT_A_PART}\b)[a-z][a-z-]+`;
 const LEXICON: Array<[FeatureKey, RegExp]> = [
   ["contact_form", /\b(?:online )?(?:contact|enquiry|inquiry|quote|lead|feedback|sign-?up|registration|admission|application|order|booking) forms?\b/gi],
   ["booking", /\b(?:(?:online|table|class|appointment|room|event|ticket) (?:booking|reservation|scheduling)s?|booking (?:system|form|page|calendar|engine|feature)|appointment scheduling|online appointments?)\b/gi],
-  ["payments", /\b(?:(?:online|card|upi|in-app|secure) payments?|payment gateway|pay(?:ment)? by card|checkout|razorpay|stripe|paypal|paytm|upi|payments?)\b/gi],
+  ["payments", /\b(?:(?:online|card|upi|in-app|secure) payments?|payment gateway|pay(?:ment)? by card|checkout|razorpay|stripe|paypal|paytm|upi|(?<!\b(?:advance|final|first|second|next|full) )payments?(?! (?:terms|schedule|stages|milestones|in advance)\b))\b/gi],
   ["ordering", /\b(?:online (?:orders?|(?:[a-z]+ ){0,2}ordering|shop|store)|shopping cart|gift voucher shop|cart)\b/gi],
   ["newsletter", /\b(?:newsletter(?: sign-?up)?|mailing list|email sign-?up)\b/gi],
   ["accounts", /\b(?:user accounts?|member accounts?|customer accounts?|(?:user |member |staff |customer |google |social )?log-?ins?|sign-?ups?|(?:user |online )?registration|otp)\b/gi],

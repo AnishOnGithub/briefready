@@ -23,10 +23,13 @@ The free review, with no AI. The rules were improved while looking at the first 
 | Project type | 100% (42/42) | 100% (12/12) | 100% (54/54) |
 | Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (335/336) | 97% (71/73) | 99% (406/409) |
 | Label accuracy (right one of the three) | 99% (473/480) | 93% (115/123) | 98% (588/603) |
+| Payment terms, revisions and ownership: right label (nearly always Missing, not in the scores above) | 99% (117/118) | 100% (34/34) | 99% (151/152) |
 | Features found | 98% (89/91) | 71% (24/34) | 90% (113/125) |
 | Feature points that are real features | 95% (89/94) | 77% (24/31) | 90% (113/125) |
 | Budget read correctly (currency, limits, approximate or not) | 100% (38/38) | 91% (10/11) | 98% (48/49) |
 | Date read correctly | 100% (19/19) | 100% (7/7) | 100% (26/26) |
+
+Payment terms, revision rounds and ownership joined every checklist on 28 December 2026. Clients hardly ever mention them, so the right answer is nearly always Missing. They have a row of their own, because counting them with the rest would lift every score. The saved AI reviews were made before these topics existed, so nothing is claimed about the AI here.
 
 ## AI review, from live answers
 
@@ -37,6 +40,7 @@ Reviews of 54 requests as a running copy of the site returned them (2026-12-26, 
 | Project type | 100% (54/54) | 96% (52/54) |
 | Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (406/409) | 97% (396/409) |
 | Label accuracy (right one of the three) | 98% (588/603) | 96% (576/603) |
+| Payment terms, revisions and ownership: right label (nearly always Missing, not in the scores above) | 99% (151/152) | n/a |
 | Features found | 90% (113/125) | 100% (125/125) |
 | Feature points that are real features | 90% (113/125) | 94% (125/133) |
 | Budget read correctly (currency, limits, approximate or not) | 98% (48/49) | 98% (48/49) |

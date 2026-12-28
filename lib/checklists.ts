@@ -75,6 +75,38 @@ const maintenance = F({
   priority: 3,
   match: /\b(maintain|maintenance|support|after launch|ongoing|updates? (after|and support)|retainer|look after)\b/i,
 });
+/** What a quote promises besides the work itself. Asked for every project type. */
+const revisions = F({
+  key: "revisions",
+  category: "acceptance",
+  name: "revision rounds",
+  missing: "Number of revision rounds included",
+  reason: "How many rounds of changes are included is not stated",
+  question: "How many rounds of changes would you expect to be included?",
+  // Never at the cost of a question that work cannot start without. Design work asks for it first.
+  priority: 3,
+  match: /\b(revisions?|rounds? of (?:changes|feedback|edits|corrections)|(?:review|feedback) rounds?)\b/i,
+});
+const paymentTerms = F({
+  key: "payment_terms",
+  category: "budget",
+  name: "advance and payment schedule",
+  missing: "Advance payment and payment schedule",
+  reason: "Whether an advance is paid, and when the rest is due, is not stated",
+  question: "Are you happy to pay part in advance, and the rest in stages or on completion?",
+  priority: 1,
+  match: /\b(advance (?:payment|amount|money)|payment in advance|payment (?:terms|schedule|stages|milestones)|final payment)\b/i,
+});
+const ownership = F({
+  key: "ownership",
+  category: "constraints",
+  name: "ownership of the files",
+  missing: "Who owns the final files and source files",
+  reason: "Who owns the final files and the source files is not stated",
+  question: "Do you need to own the final files and the source files?",
+  priority: 3,
+  match: /\b(ownership|copyright|source (?:files?|code)|usage rights|intellectual property)\b/i,
+});
 const contentOwner = F({
   key: "content_owner",
   category: "content_responsibilities",
@@ -93,7 +125,7 @@ const integrations = F({
   reason: "Which existing tools or services it must connect to is not stated",
   question: "Does it need to connect to any tools you already use, like payments or a booking system?",
   priority: 2,
-  match: /\b(integrat\w*|connect\w*|stripe|paypal|mailchimp|calendly|crm|api|zapier|hubspot|xero|quickbooks|google|square|payments?|sync)\b/i,
+  match: /\b(integrat\w*|connect\w*|stripe|paypal|mailchimp|calendly|crm|api|zapier|hubspot|xero|quickbooks|google|square|payments?(?! (?:terms|schedule|stages|milestones|in advance)\b)|sync)\b/i,
 });
 const brandRefs = F({
   key: "brand_refs",
@@ -164,8 +196,11 @@ const WEBSITE: ChecklistField[] = [
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
   maintenance,
+  ownership,
 ];
 
 /** What decides the price of a shop. The generic website topics (search, editing tool, hosting) are left out. */
@@ -273,8 +308,11 @@ const ONLINE_STORE: ChecklistField[] = [
   brandRefs,
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
   maintenance,
+  ownership,
 ];
 
 const MOBILE_APP: ChecklistField[] = [
@@ -333,8 +371,11 @@ const MOBILE_APP: ChecklistField[] = [
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
   maintenance,
+  ownership,
 ];
 
 const WEB_APP: ChecklistField[] = [
@@ -393,8 +434,11 @@ const WEB_APP: ChecklistField[] = [
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
   maintenance,
+  ownership,
 ];
 
 const DESIGN_BRANDING: ChecklistField[] = [
@@ -451,15 +495,16 @@ const DESIGN_BRANDING: ChecklistField[] = [
   F({
     key: "rights",
     category: "constraints",
-    name: "ownership of the designs",
-    missing: "Ownership and usage rights",
-    reason: "Who owns the final files and rights is not stated",
+    name: "ownership of the files",
+    missing: "Who owns the final files and source files",
+    reason: "Who owns the final designs and the source files is not stated",
     question: "Do you need full ownership of the final designs and source files?",
     priority: 3,
     match: /\b(own(ership)?|rights|licen[cs]e|copyright|source files|trademark)\b/i,
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
 ];
 
@@ -526,7 +571,10 @@ const CONTENT: ChecklistField[] = [
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
+  ownership,
 ];
 
 const OTHER: ChecklistField[] = [
@@ -553,7 +601,10 @@ const OTHER: ChecklistField[] = [
   }),
   deadline,
   budget,
+  paymentTerms,
   acceptance,
+  revisions,
+  ownership,
 ];
 
 export const CHECKLISTS: Record<ProjectType, ChecklistField[]> = {

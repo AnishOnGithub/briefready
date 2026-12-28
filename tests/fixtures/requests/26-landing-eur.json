@@ -60,6 +60,18 @@
       "fieldKey": "maintenance",
       "label": "confirmed",
       "quote": "look after it until the campaign is over"
+    },
+    {
+      "fieldKey": "payment_terms",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "revisions",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "ownership",
+      "label": "missing"
     }
   ],
   "features": [

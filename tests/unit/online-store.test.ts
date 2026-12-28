@@ -105,7 +105,7 @@ describe("how a store request is read", () => {
 describe("online store checklist", () => {
   it("has the topics that decide the price, and none of the generic website ones", () => {
     const fields = getChecklist("online_store");
-    expect(fields.filter((f) => f.priority === 1).map((f) => f.key)).toEqual(["products", "platform", "payment_methods", "deadline", "budget"]);
+    expect(fields.filter((f) => f.priority === 1).map((f) => f.key)).toEqual(["products", "platform", "payment_methods", "deadline", "budget", "payment_terms"]);
     for (const key of ["shipping", "returns", "taxes", "stock_orders", "customer_accounts", "product_content", "acceptance", "maintenance"]) expect(fields.map((f) => f.key)).toContain(key);
     for (const f of fields) expect(questionProblems(f.question), f.key).toEqual([]);
   });

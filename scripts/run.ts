@@ -48,6 +48,7 @@ const ROWS: Array<[string, (t: Totals) => string]> = [
   ["Project type", (t) => pct([t.typeOk, t.n])],
   ["Gaps found (labelled Missing or Unclear, not shown as Confirmed)", (t) => pct(t.gaps)],
   ["Label accuracy (right one of the three)", (t) => pct(t.labels)],
+  ["Payment terms, revisions and ownership: right label (nearly always Missing, not in the scores above)", (t) => pct(t.contract)],
   ["Features found", (t) => pct(t.features)],
   ["Feature points that are real features", (t) => pct(t.featurePrecision)],
   ["Budget read correctly (currency, limits, approximate or not)", (t) => pct(t.budget)],

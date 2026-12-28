@@ -107,6 +107,24 @@ const ANSWERS: Record<string, RegExp[]> = {
   audience: [re(String.raw`\b(?:our |the |my )?(?:ideal |target |typical |main )?(?:buyers?|customers?|guests?|clients?|audience|readers?|shoppers?|market) (?:is|are)\s${rest(80)}`), re(String.raw`\b(?:aimed at|targeting|appeals? to)\s${rest(60)}`)],
   style_refs: [re(String.raw`\b(?:love|like|similar to|inspired by|in the style of)(?: the)?(?: (?:look|style|feel|branding|design)s?)?(?: of)? (?<name>[a-z][\w&]+)(?: and [\w&]+(?: [\w&]+)?)?`)],
   formats_usage: [re(String.raw`\b(?:print-ready |vector |editable |layered |high-res )?(?:pdfs?|svgs?|eps|pngs?|ai files?|psds?|indesign files?)\b(?:(?:,| and| or) (?:pdfs?|svgs?|eps|pngs?|ai files?))*(?: at \d+ ?dpi)?`)],
+  // "Unlimited changes" is an answer nobody can price: it stays Unclear.
+  revisions: [
+    re(String.raw`\b(?:${NUMBER}|unlimited|multiple) (?:free )?(?:rounds? of (?:changes|revisions?|feedback|edits|corrections)|(?:revision|review|feedback) rounds?|revisions?)\b`),
+    re(String.raw`\b(?:unlimited|free) (?:changes|edits|corrections)\b`),
+  ],
+  payment_terms: [
+    re(String.raw`\b\d{1,3} ?(?:%|percent|per cent) (?:(?:in|as|as an|payment|will be|is) )?(?:advance|up ?-?front|deposit|(?:on|after|before) (?:start\w*|signing|completion|delivery|launch|handover|approval))\b${rest(50)}`),
+    re(String.raw`\b(?:half|full payment|full amount|the rest|balance|remaining (?:payment|amount)) (?:in advance|up ?-?front|advance|(?:on|after|upon) (?:completion|handover|launch|delivery|approval))\b${rest(40)}`),
+    re(String.raw`\b(?:we|i)(?:['’]ll| will| can| would)? (?:only )?pay (?:you )?(?:everything |the full amount |half )?(?:in advance|up ?-?front|(?:in|by) (?:${NUMBER} )?(?:equal |monthly )?(?:parts?|instal?ments?|stages?|milestones?|phases?)|(?:after|on|upon|once|when) (?:completion|handover|launch|delivery|approval|it['’]?s (?:done|live|ready|finished)|it is (?:done|live|ready|finished)|the (?:work|site|website|app|project)))\b${rest(40)}`),
+    re(String.raw`\b(?:payment|pay) (?:in|by) ${NUMBER} (?:equal )?(?:parts?|instal?ments?|stages?|milestones?|phases?)\b${rest(30)}`),
+    re(String.raw`\bnet[- ]?(?:7|14|15|30|45|60)\b(?: days| terms)?`),
+    re(String.raw`\b(?:no|zero) (?:advance|deposit|up ?-?front)\b(?: payment)?`),
+    re(String.raw`\b(?:\d{1,3} ?% )?advance (?:payment )?(?:de ?(?:dunga|dungi|denge|sakte)|mil ?jayega)\b`),
+  ],
+  ownership: [
+    re(String.raw`\b(?:full |complete )?(?:ownership|copyright|usage rights)\b(?: (?:of|to|transferred)\b${rest(30)})?`),
+    re(String.raw`\b(?:need|want|get|keep|own|give us|give me|send us|send me|hand over|include) (?:the |all |all the |all of the )?(?:final (?:files )?and )?source (?:files?|code)\b`),
+  ],
   rights: [re(String.raw`\b(?:full |complete )?(?:ownership|copyright|rights|usage rights)\b(?: (?:of|to|transferred|must)\b${rest(30)})?`), re(String.raw`\bown (?:the |all )?(?:final )?(?:files|designs?|rights|artwork)\b`)],
   content_types: [re(String.raw`\b${CONTENT_PIECE}(?:(?:,? and |, )(?:\d+ )?${CONTENT_PIECE})*\b`)],
   quantity: [re(String.raw`\b\d[\d,]* (?:[a-z-]+ )?${CONTENT_PIECE}(?:(?:,? and |, )(?:\d+ )?${CONTENT_PIECE})*(?: (?:per|a|each|every) (?:day|week|month|quarter|year))?(?:,? (?:(?:of|at|around|about) )*[\d,]+ words(?: each)?)?`)],
@@ -120,7 +138,7 @@ const ANSWERS: Record<string, RegExp[]> = {
 const NEGATED = /\b(?:no|not|don['’]?t|doesn['’]?t|haven['’]?t|do not|does not|without|never|instead of|unable to)\b(?:(?!\b(?:and|but)\b)[^,.;!?\n])*$/i;
 const isNegated = (text: string, span: Span) => NEGATED.test(text.slice(sentenceAround(text, span.start).start, span.start));
 /** "No login needed" is itself the answer. */
-const NEGATION_IS_ANSWER = new Set(["accounts", "customer_accounts", "returns"]);
+const NEGATION_IS_ANSWER = new Set(["accounts", "customer_accounts", "returns", "payment_terms"]);
 
 /** `rest(n)` stops after n characters, which can be in the middle of a word: that word is left out. */
 const wholeWords = (m: RegExpExecArray, text: string) => (/[\p{L}\p{N}]$/u.test(m[0]) && /^[\p{L}\p{N}]/u.test(text.slice(m.index + m[0].length)) ? m[0].replace(/\s+\S*$/, "") : m[0]);
@@ -143,7 +161,7 @@ export function findEvidence(text: string, fieldKey: string): Evidence[] {
       const start = m.index + m[0].indexOf(quote);
       const span = { start, end: start + quote.length };
       if (!quote || (!NEGATION_IS_ANSWER.has(fieldKey) && isNegated(text, span))) continue;
-      out.push({ quote, span, hedged: isHedged(text, span) || (fieldKey === "products" && /^(?:around|about|roughly|approx|nearly|almost|over|up ?to|kaafi|bahut)\b/i.test(quote)) || (fieldKey === "platform" && /\bor\b/i.test(quote)) || (fieldKey === "payment_methods" && cashOrOnline(text, quote, span)) });
+      out.push({ quote, span, hedged: isHedged(text, span) || (fieldKey === "products" && /^(?:around|about|roughly|approx|nearly|almost|over|up ?to|kaafi|bahut)\b/i.test(quote)) || (fieldKey === "platform" && /\bor\b/i.test(quote)) || (fieldKey === "payment_methods" && cashOrOnline(text, quote, span)) || (fieldKey === "revisions" && /^(?:unlimited|multiple|free)\b/i.test(quote)) });
     }
   }
   return out.sort((a, b) => a.span.start - b.span.start);

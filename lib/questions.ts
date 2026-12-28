@@ -60,6 +60,8 @@ const PAIRS: Array<[string, string, string]> = [
   ["seo", "maintenance", "Does showing up in Google search matter to you, and will you want support after launch?"],
   ["audience", "rights", "Who are your ideal customers, and do you need full ownership of the final files?"],
   ["pages", "maintenance", "Which pages does the store need, and will you want support after launch?"],
+  ["revisions", "ownership", "How many rounds of changes would you expect, and do you need to own the source files?"],
+  ["maintenance", "ownership", "Will you want support after launch, and do you need to own the source files?"],
   // Needed to start
   ["shipping", "returns", "Where will you deliver and what will it cost, and can customers return or exchange items?"],
   ["taxes", "stock_orders", "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?"],
@@ -77,6 +79,7 @@ const PAIRS: Array<[string, string, string]> = [
   ["review_publish", "acceptance", "Who will review and publish the drafts, and when do you count a piece as finished?"],
   ["responsibilities", "acceptance", "What will you provide yourselves, and how will you decide the work is finished?"],
   // Needed to quote: only when nothing else makes room
+  ["budget", "payment_terms", "What budget range do you have in mind, and can you pay part of it in advance?"],
   ["products", "platform", "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?"],
   ["core_features", "accounts", "What must people be able to do in it, and will they need to log in?"],
   ["core_features", "users_roles", "Who will use the system, and what must each of them be able to do?"],
@@ -84,6 +87,8 @@ const PAIRS: Array<[string, string, string]> = [
   ["assets", "concepts_revisions", "Which design items do you need, and how many rounds of changes would you expect?"],
   ["deadline", "budget", "When do you need this finished, and what budget range do you have in mind?"],
 ];
+
+const PAIR_TEXTS = new Set(PAIRS.map(([, , text]) => text));
 
 /** The client's words, short enough to quote inside a question. No ellipsis: cut at a word. */
 const quoteShort = (s: string, words = 8) => {
@@ -129,6 +134,8 @@ export function questionForItem(item: ReviewItem, type: ProjectType): string {
   return field?.question ?? `Could you say a little more about ${quoteShort(item.quote ?? item.text, 6)}?`;
 }
 
+const BUDGET_LEAD = /^(?:our |my |the )?budget(?: is)?:? /i;
+
 /**
  * A shared question about topics the client has already said something about: it asks about their
  * date, amount or number, never for it again. Null when they gave nothing to ask about.
@@ -142,7 +149,12 @@ function sharedQuestion(a: Group, b: Group, short = false): string | null {
     if (!date && !money) return null;
     const firm = date?.iso && date.day && !date.past && !a.lead?.reason?.startsWith("The deadline is counted");
     const when = firm ? `Is ${longDate(date.iso!)} a firm deadline` : date ? `What exact date do you mean by ${quoteShort(short ? date.text : said(a)!)}` : "When do you need this finished";
-    return `${when}, and ${money ? `is ${quoteShort(quote!.replace(/^(?:our |my |the )?budget(?: is)?:? /i, ""), 5)} your ceiling` : "what budget range do you have in mind"}?`;
+    return `${when}, and ${money ? `is ${quoteShort(quote!.replace(BUDGET_LEAD, ""), 5)} your ceiling` : "what budget range do you have in mind"}?`;
+  }
+  if (a.field === "budget" && b.field === "payment_terms") {
+    const quote = said(a);
+    if (!quote || !(extractMoney(quote)[0] ?? extractMoney(`Budget ${quote}`)[0])) return null;
+    return `Is ${quoteShort(quote.replace(BUDGET_LEAD, ""), 5)} your ceiling, and can you pay part of it in advance?`;
   }
   if (a.field === "products" && b.field === "platform" && /\d/.test(said(a) ?? "")) {
     return `How many exactly is ${quoteShort(said(a)!, 4)}, and should the store run on Shopify, WooCommerce or something custom?`;
@@ -227,6 +239,8 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
     if (resolves.length === 0 || questionProblems(text).length > 0 || hasLooseHinglish(text) || seen.has(normQ(text))) continue;
     if (asksForSettled(text, items)) continue;
+    // One of our shared questions, and half of it is settled by now: the other half gets its own.
+    if (PAIR_TEXTS.has(text) && resolves.length < q.resolves.length) continue;
     if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features
     seen.add(normQ(text));
     fromModel.push({ priority: Math.min(...resolves.map((id) => priorityOf(byId.get(id)!, type))) as Priority, text, resolves });

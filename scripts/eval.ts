@@ -141,6 +141,8 @@ async function main() {
       ["All", scores(rules)],
     ]),
     "",
+    "Payment terms, revision rounds and ownership joined every checklist on 28 December 2026. Clients hardly ever mention them, so the right answer is nearly always Missing. They have a row of their own, because counting them with the rest would lift every score. The saved AI reviews were made before these topics existed, so nothing is claimed about the AI here.",
+    "",
     ...(live.length || !served.length ? liveReport(live, rules) : ["## AI review, from live answers", ""]),
     ...(served.length ? servedReport(served, rules) : []),
     "## Online stores",

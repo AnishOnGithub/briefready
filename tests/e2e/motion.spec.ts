@@ -51,16 +51,16 @@ test("the example marks itself up once, waits under the pointer, replays, and lo
 
 test("a changed label moves the card to its group; delete can be undone; agreeing leaves a stamp", async ({ page }) => {
   await review(page);
-  await expect(group(page, /^Missing 9/)).toBeVisible();
+  await expect(group(page, /^Missing 12/)).toBeVisible();
   await expect(group(page, /^Unclear 3/)).toBeVisible();
 
   await page.getByLabel("Label for: Hosting and domain").selectOption("unclear");
   await settled(page);
-  await expect(group(page, /^Missing 8/)).toBeVisible();
+  await expect(group(page, /^Missing 11/)).toBeVisible();
   await expect(group(page, /^Unclear 4/).getByText("Hosting and domain")).toBeVisible();
   // The keyboard went with the card.
   await expect(page.getByLabel("Label for: Hosting and domain")).toBeFocused();
-  await expect(page.getByRole("img", { name: "2 confirmed, 4 unclear, 8 missing" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "2 confirmed, 4 unclear, 11 missing" })).toBeVisible();
 
   const names = () => group(page, /^Missing/).getByRole("listitem").allInnerTexts();
   const before = await names();
