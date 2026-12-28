@@ -137,6 +137,7 @@ const steps: Step[] = [
       expect(asked.length).toBeLessThanOrEqual(8);
       expect(message).toMatch(/₹50,000–60,000.*(?:another currency)/);
       expect(message).not.toContain("account, and how will you decide");
+      expect(message).not.toContain("details on this point");
       await expect(brief(p).getByRole("region", { name: /^Out of scope/ }).getByRole("listitem").first()).toBeVisible();
       const out = await brief(p).getByRole("region", { name: /^Out of scope/ }).getByRole("listitem").allInnerTexts();
       expect(out.join("\n")).not.toMatch(/\b(?:shipping|courier|GST|tax|returns?)\b/i);

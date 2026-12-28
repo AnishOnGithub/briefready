@@ -185,5 +185,9 @@ Fixes from testing the live site by hand. No new features.
 | 28 Dec, 23:45 | `daf8337` | Found while writing the smoke test: a second reply no longer wipes the first, a new deadline or budget in a reply replaces the old one (which stays as its history), and a short answer under our question or after its number (“1. Home, Shop and Contact”) settles that topic. Open answers and answers to a two-topic question stay Unclear |
 | 28 Dec, 23:54 | `08e946a` | Fresh screenshots for the submission, and new README images and recordings |
 | 28 Dec, 23:54 | `c4e5bee` | [SUBMISSION.md](SUBMISSION.md), current test numbers and limits, and a check that a fresh clone runs without a key |
+| 29 Dec, 00:09 | `2332419` | Found by the live smoke test: when the AI itself says that the currency is missing, the ₹ question is asked all the same. Before, nobody asked |
+| 29 Dec, 00:09 | `50d2553` | Found by the live smoke test: no “Could you share the details on this point: main goal?” for a store or a text |
+| 29 Dec, 00:17 | `ab137e2` | All 54 live AI reviews were read again by hand, and the odd questions fixed: one cut to “Where would you?”, “&#163;7,500” for £7,500, “our estimate is around X”, the budget asked about twice, and a question quoting words the client never wrote |
+| 29 Dec, 00:19 | `8aa5306` | “Besides paying, the shipping is UK only and the size guide…” now reads “Besides the features you listed, what else should the site do?” |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
