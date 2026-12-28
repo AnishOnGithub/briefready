@@ -128,7 +128,9 @@ export function SourceBox({ title, activeId, children }: { title: string; active
   }, [activeId]);
 
   return (
-    <section aria-label={title} data-source className="flex min-h-40 shrink flex-col">
+    // A long text gives way to what stands below it, down to 10rem. A short one keeps its own height:
+    // with a height of 10rem and an automatic minimum, a flex item never shrinks below the smaller of the two.
+    <section aria-label={title} data-source className="flex h-40 shrink basis-[max-content] flex-col">
       <h2 className="mb-2 text-13 font-medium text-muted">{title}</h2>
       {/* Focusable, so the keyboard can scroll it. */}
       <div ref={ref} tabIndex={0} role="group" aria-label={`${title}: text`} data-pulse-box className="relative min-h-0 overflow-auto rounded-card border border-line bg-surface py-3">
