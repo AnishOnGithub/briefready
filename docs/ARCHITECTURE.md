@@ -22,7 +22,8 @@ flowchart TD
     M -->|failed| QC
     M --> QC[Quote check<br/>exact, normalised, then closest passage,<br/>inside one client message]
     QC --> NET[Safety net and timeline<br/>facts the AI missed, latest answer wins]
-    NET --> CL[Checklist merge<br/>nothing said → Missing]
+    NET --> CUR[Currency check<br/>a budget without one → Unclear]
+    CUR --> CL[Checklist merge<br/>nothing said → Missing]
     CL --> CONF[Confidence layer<br/>AI and rules disagree → Check this]
     CONF --> Q[Questions and summary, by code]
   end
@@ -88,10 +89,18 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 | `lib/ai/`, `lib/config.ts` | AI providers, the shared model call, answer cache, regional rule, settings |
 | `lib/pipeline.ts` | Model output → quote check → safety net → checklist → questions → summary |
 | `lib/rules.ts`, `lib/evidence.ts`, `lib/features.ts`, `lib/money.ts`, `lib/dates.ts`, `lib/holidays.ts`, `lib/vague-terms.ts`, `lib/project-type.ts` | Rule engine |
+| `lib/currency.ts` | A budget without a currency is Unclear, from the rules and from the AI alike; amounts as shown in alerts and notes |
+| `lib/removals.ts` | What a Hinglish message takes out ("ki zarurat nahi", "hata do") |
+| `lib/exclusions.ts` | The Out of scope list, and which AI suggestions repeat something |
+| `lib/risk.ts`, `lib/risk-config.ts` | Scope risk and its thresholds |
 | `lib/confidence.ts` | "Check this" flags |
 | `lib/thread.ts`, `lib/timeline.ts` | Reading a conversation, and what changed inside it |
 | `lib/scope.ts`, `lib/versions.ts` | Changes after an agreement, the change-request note, agreed versions and their differences |
-| `lib/plans.ts`, `lib/use-plan.ts` | The plan demo and its local count |
+| `lib/plans.ts`, `lib/use-plan.ts` | The plan demo, its local count, and the open preview until 31 December 2026 |
+| `lib/saved-reviews.ts`, `lib/own-checklist.ts`, `lib/local-store.ts` | What is kept in this browser: recent reviews and your own checklist |
+| `lib/share.ts`, `app/brief/page.tsx` | The read-only link and its page |
+| `lib/read-file.ts` | Text out of .txt, .md, .docx and .pdf, in the browser |
+| `lib/answers.ts`, `lib/our-words.ts` | Short answers in a reply, matched to the question they stand under; our own questions are never read as the client's words |
 | `lib/carry-over.ts` | Keeping the user's edits through a new analysis |
 | `lib/quote-check.ts` | Quote matching with offsets: exact, normalised, then the closest passage |
 | `lib/safety-net.ts` | The points the rules found and the AI did not |
@@ -105,4 +114,5 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 | `lib/api-client.ts`, `lib/use-briefready.ts` | Browser fetch with timeout and error kinds; app state |
 | `components/Workspace.tsx` | The three-column review; the other components are its parts. `components/ui/` holds the design system |
 | `tests/unit`, `tests/route`, `tests/e2e` | Vitest unit and route tests, Playwright test |
-| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/score-threads.ts`, `scripts/record.ts`, `scripts/record-served.ts` | Labelled requests and conversations, 17 hand-written answers, 47 live reviews, the eval with its scoring rules, and the recorders for live answers and reviews |
+| `tests/fixtures`, `scripts/eval.ts`, `scripts/score.ts`, `scripts/score-threads.ts`, `scripts/record.ts`, `scripts/record-served.ts` | Labelled requests and conversations, 17 hand-written answers, 54 live reviews, the eval with its scoring rules, and the recorders for live answers and reviews |
+| `scripts/smoke-live.ts` | Every feature once on a running site, in a real browser |

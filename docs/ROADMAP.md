@@ -2,12 +2,13 @@
 
 In order of what would teach the most. None of this exists yet.
 
-## Next
+## Next 3 months (January to March 2027)
 
 1. **Make the AI better at "Unclear"**, its weakest label, and make "Check this" catch more than the 38% of wrong labels it caught when first measured. Compare `gemini-3.5-flash-lite` with a larger model.
 2. **Real messages.** Collect client requests with permission and names removed, and have someone else label them.
 3. **Watch five freelancers use it**, with the [user testing script](USER_TESTING.md).
-4. **Gemini's paid tier**, for privacy and for visitors in the EEA, the UK and Switzerland.
+4. **More Hinglish**, where most of the misses found by hand have been: features in Hinglish ("chat", "reels"), and other word orders. Then Hindi, then other languages.
+5. **Gemini's paid tier**, for privacy and for visitors in the EEA, the UK and Switzerland.
 
 ## Workspace
 
@@ -25,7 +26,6 @@ What needs accounts and a backend, and is therefore left out of the free checker
 ## Later
 
 - **AI help for scope alerts,** for wording the rules cannot read, with the same quote check.
-- **Reading more Hindi and Hinglish,** then other languages.
 - **More project types** where the generic checklist misses what sets the price, as online stores did: marketplaces, booking sites, video.
 - **List BriefReady as an agent on Fetch.ai Agentverse,** so other agents can ask it for a brief. An idea only.
 - **Payments,** once the above shows that people want it.

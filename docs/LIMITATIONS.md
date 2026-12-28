@@ -15,9 +15,11 @@
 - **A slightly wrong AI quote is matched to the closest passage.** The words shown are always the client's, but the title above them is the AI's. Such points say "Check this".
 - **An invented fact that is in the text passes the quote check.** The app cannot know that a client did not mean what they wrote.
 
+- **Short answers are matched by the question or its number.** "Yes" to a question about two topics leaves both Unclear, and so does a bare number once the list of questions has changed.
+
 ## Language
 
-- English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". A few common Hinglish phrases are understood. Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
+- English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". Common Hinglish phrases are understood: deadlines ("diwali se pehle"), budgets ("50-60k tak"), features ("chahiye", "add karna hai") and removals ("ki zarurat nahi", "nahi chahiye", "hata do", "mat daalo", "skip kar do"). Other wording is missed, for example a removal with the verb first ("nahi chahiye blog"). Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
 
 ## Conversations
 
@@ -28,7 +30,8 @@
 
 ## Limits of the app
 
-- **One project at a time, in one tab.** Closing the tab loses the review, the versions and the alerts. Copy or export what you want to keep.
+- **One project at a time, in one tab.** Closing the tab loses the review, the versions and the alerts, unless **Keep my reviews on this device** is on. It is off by default.
+- **Preview access ends as a default on 31 December 2026.** From 1 January 2027 a new visitor gets 3 AI reviews a day until they switch it on, which stays free.
 - "Agreed" is your own note. The client does not sign anything.
 - **Names are not masked,** only emails and phone numbers.
 - The plan limit is a count in the browser and is easy to reset. It is a demo.
@@ -38,4 +41,6 @@
 - Scope risk is a rule of thumb. Its thresholds are the author's judgement, tried on ten written requests, not measured on real projects.
 - A read-only link can't be taken back, and can be changed by whoever holds it: it is for reading, not proof of what was agreed.
 - Uploads: no text recognition for scans, and the columns of a PDF may come out in the wrong order. That is why the text is shown for checking first.
+- **A budget's currency is a guess when rupees are suggested**, so it is always asked. "3 lakh" in plain English gets no suggestion: it could be taka or Pakistani rupees.
+- **At most eight questions.** When more is open, the least important questions are left out. Their topics still say "To be confirmed" in the brief.
 - Print was checked in Chromium only, and the automated browser tests run in Chromium only.

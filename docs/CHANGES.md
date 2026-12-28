@@ -176,5 +176,12 @@ Fixes from testing the live site by hand. No new features.
 | 28 Dec, 23:03 | `a4db34d` | Six Hinglish conversations labelled for removals, before the rule was changed |
 | 28 Dec, 23:04 | `5d4197f` | Their first run, recorded: 0 of 6 removals found, 3 of 10 changes, 1 false alarm |
 | 28 Dec, 23:08 | `10a00d9` | Scope alerts read removals in Hinglish (“admin panel ki zarurat nahi hai”, “hata do”, “mat daalo”, “skip kar do”): 6 of 6 now. A first request that says no this way no longer confirms the feature |
+| 28 Dec, 23:17 | `5a999fa` | A budget without a currency is Unclear, “Currency not stated”, in the quick check and the AI review, and the question suggests ₹ among Hindi words: “Is your budget ₹50,000–60,000 or in another currency…?” Before: “Budget 50-60k” was Confirmed and never asked about. Eight hand labels follow the new definition, so scores move slightly |
+| 28 Dec, 23:27 | `8705076` | Alerts and change notes show amounts: “50–60k → 80k”, or “₹50,000–60,000 → ₹80,000” when a currency is known. Before: “50-60k tak → 80k” |
+| 28 Dec, 23:29 | `0351fa4` | AI suggestions under Out of scope that repeat a checklist point (shipping, GST, returns…), a listed item or each other are dropped |
+| 28 Dec, 23:31 | `b65195c` | No blank gap under a short request: 16 px at 1440, 1040 and 390 px, where the box was kept at 160 px high |
+| 28 Dec, 23:32 | `c7552e1` | Only related topics share a question. Guest checkout goes with ways to pay, no longer with sign-off; six other unrelated pairs are gone |
+| 28 Dec, 23:37 | `2c83283` | **Preview access** is on by default until 31 December 2026, so a new visitor is not stopped after three AI reviews. The switch stays |
+| 28 Dec, 23:45 | `daf8337` | Found while writing the smoke test: a second reply no longer wipes the first, a new deadline or budget in a reply replaces the old one (which stays as its history), and a short answer under our question or after its number (“1. Home, Shop and Contact”) settles that topic. Open answers and answers to a two-topic question stay Unclear |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.

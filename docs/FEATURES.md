@@ -6,6 +6,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 | Feature | How |
 |---|---|
+| **Preview access** | On by default until 31 December 2026, so a new visitor has no daily limit on AI reviews. The switch stays visible. Off, it shows the Free plan: 3 AI reviews a day, counted in this browser |
 | **Quick check** (Free) | Rules read the text in your browser. Nothing is sent. Works offline once the page is open |
 | **Full AI review** (Pro) | Gemini reads the text, and the rules check its work. Off, with the reason, when the server has no key or the AI is not offered in your country |
 | **Single message** | Up to 8,000 characters. Vague words are listed as you type |
@@ -23,6 +24,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | Feature | How |
 |---|---|
 | **Labels** | *Confirmed*: stated clearly. *Unclear*: mentioned, but too vague to price. *Missing*: not mentioned |
+| **Budget without a currency** | "Budget 60000" or "50-60k tak" is Unclear, "Currency not stated", in both kinds of review. Rupees are suggested where lakh, crore or k stands among Hindi or Hinglish words, and still asked about: "Is that ₹50,000–60,000, or another currency?" A currency named anywhere in the exchange settles it |
 | **Quotes** | Every Confirmed and Unclear point shows the client's words. Hover it to see them in the source, or click a highlight to jump to its point. A Confirmed point always has a quote that was found in the text |
 | **Questions to send** | The three most urgent questions next to the request, with **Copy as message** and links to all questions and the draft brief |
 | **Readiness** | Whether you can quote yet and how many points block the quote. With nothing blocking but more than two details open it says "Enough for a rough quote" |
@@ -35,16 +37,16 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
 | **Contract basics** | Every checklist asks for the advance and payment schedule (it blocks the quote), the number of revision rounds, and who owns the final and source files |
 | **Project type** | Website, online store, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
-| **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
+| **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply. Answers may stand under our questions or carry only their number ("1. Home, Shop and Contact"). A new deadline or budget replaces the old one, which stays visible. Another reply is added to the ones before it |
 
 ## Outputs
 
 | Tab | What you get |
 |---|---|
-| **Brief** | Built from Confirmed points. Unclear points are shown with what to confirm ("50–60k · to confirm: currency and whether this is the ceiling"). Only what the client never mentioned says "To be confirmed" |
-| **Out of scope** (last section of the brief) | Things clients often assume are included, by project type, such as photography or domain renewal. What the client did mention is left out. The AI review can add up to three, tagged "AI suggestion". Mark each one **Not included**, **Included** (it becomes a deliverable "added by you") or take it off the list. Undecided ones are exported as a question: "To confirm: is SEO beyond the basic setup included?" |
+| **Brief** | Built from Confirmed points. Unclear points are shown with what to confirm ("50–60k · to confirm: the currency"). Only what the client never mentioned says "To be confirmed" |
+| **Out of scope** (last section of the brief) | Things clients often assume are included, by project type, such as photography or domain renewal. What the client did mention is left out. The AI review can add up to three, tagged "AI suggestion". One that repeats a topic of the checklist, such as shipping or GST for a store, is left out. Mark each one **Not included**, **Included** (it becomes a deliverable "added by you") or take it off the list. Undecided ones are exported as a question: "To confirm: is SEO beyond the basic setup included?" |
 | **Checklist** | Confirmed deliverables and features, to tick off |
-| **Questions** | At most eight, most urgent first, each linked to the points it settles. **Copy as message** adds a greeting and a sign-off, friendly or formal |
+| **Questions** | At most eight, most urgent first, each linked to the points it settles. Two topics share a question only when they belong together, such as delivery and returns. What does not fit in eight stays in the brief as "To be confirmed". **Copy as message** adds a greeting and a sign-off, friendly or formal |
 | **Versions** | Every version you marked as agreed, with what was added, changed and removed |
 | **Alerts** (Pro) | What later messages change about the agreed brief |
 
@@ -69,8 +71,8 @@ What BriefReady does and where to find it. Everything is open during the preview
 |---|---|
 | Added | "Can you also add an online shop?" |
 | Added, not decided | "Maybe a photo gallery" |
-| Changed | Deadline 15 March 2027 → 1 March 2027. Also budget, pages and platforms |
-| Removed | "We don't need the contact form" |
+| Changed | Deadline 15 March 2027 → 1 March 2027. Budget ₹50,000–60,000 → ₹80,000, or 50–60k → 80k when nobody named a currency. Also pages and platforms |
+| Removed | "We don't need the contact form", "drop the blog", "admin panel ki zarurat nahi hai", "blog hata do" |
 
 4. Put each change into the brief or dismiss it. Repeating an agreed point raises no alert, and nor does anything you wrote yourself.
 5. **Copy change-request note** gives you a short, polite message that lists the changes.
