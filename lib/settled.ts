@@ -90,6 +90,7 @@ const titleOf = (i: ReviewItem) => plainTitle(i.text.trim()).replace(/\s*\([^)]*
 function featurePhrase(i: ReviewItem): string | null {
   // "push notifications before a class starts": the name of the feature is enough.
   const text = titleOf(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
+  if (/^(?:online )?payments?$/i.test(text)) return "taking payments";
   const w = text.split(/\s+/);
   // "Payments: UPI, cards", "fees ka hisaab": not a name that fits in an English sentence.
   if (/[,;:/]/.test(text) || hasHinglish(text)) return null;

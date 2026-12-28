@@ -145,7 +145,7 @@ async function main() {
     ...(served.length ? servedReport(served, rules) : []),
     "## Online stores",
     "",
-    "Six requests for online stores (49 to 54): two in Hinglish, one email and one WhatsApp thread among them. They were written and labelled before the Online store type was built, by the same person who then built it. **The first run is the fair number.** Its misses were then fixed, so “now” is not a blind result.",
+    "Six requests for online stores (49 to 54): two in Hinglish, one email and one WhatsApp thread among them. They were written and labelled before the Online store type was built, by the same person who then built it. **The first run is the fair number.** Its misses were then fixed, so “now” is not a blind result. Two of the budget labels were wrong at the first run: a single figure had no minimum, and “1.5 lakh” was given a currency the client never named. They are corrected, and the first-run column is left as it was recorded.",
     "",
     ...storeTable(rules.filter((r) => /^(?:49|5[0-4])-/.test(r.fixture.id)), liveRuns.filter((r) => /^(?:49|5[0-4])-/.test(r.fixture.id))),
     "",

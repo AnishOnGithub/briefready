@@ -62,6 +62,12 @@ function monthFirst(text: string, reference: Date): DateHit[] {
   return out;
 }
 
+/** "7 days", "4 weeks": how long something takes, not a day. */
+const DURATION = /^(?:(?:a|an|one|two|three|four|six|\d+)(?:\s?(?:-|–|to|or)\s?\d+)?|a few|few|a couple of)\s+(?:days?|weeks?|months?|years?)$/i;
+/** "Returned within 30 days", "every 2 or 4 weeks", "2 years warranty": not about when the work is due. */
+const NOT_THE_WORK_BEFORE = /\b(?:returns?|returned|exchanges?|exchanged|refunds?|refunded|warranty|guarantee|every|each|trial|subscri\w+|delivery takes|delivered)\b[^.!?\n]{0,24}$/i;
+const NOT_THE_WORK_AFTER = /^\s*(?:returns?|exchanges?|refunds?|warranty|guarantee|(?:free )?trial|money[- ]back)\b/i;
+
 /** Seasons and terms: a stretch of months, never a day. */
 const SEASON = /\b(?:(?:in|by|before|for|sometime|early|late|end of|this|next|the|coming)\s+)+(?:spring|summer|autumn|winter|monsoon|semester|(?:school |winter |summer )?term|(?:financial |fiscal |academic )year|quarter)\b/gi;
 
@@ -97,10 +103,11 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
     if (!(r.start.isCertain("month") || r.start.isCertain("weekday") || /\b(week|month|year|tomorrow|today)\b/i.test(r.text))) continue;
     const span = { start: r.index, end: r.index + r.text.length };
     if (!free(span)) continue;
+    if (/\b(?:days?|weeks?|months?|years?)$/i.test(r.text) && (NOT_THE_WORK_BEFORE.test(text.slice(Math.max(0, span.start - 60), span.start)) || NOT_THE_WORK_AFTER.test(text.slice(span.end)))) continue;
     // "end of January" or "early March" names a month, not a day: never a firm date.
     const fuzzy = FUZZY.test(text.slice(Math.max(0, r.index - 16), span.end));
     const dayAndMonth = r.start.isCertain("day") && r.start.isCertain("month");
-    const relative = !r.start.isCertain("month") || /\b(next|this|tomorrow|today|in \d+|within|before|after|later)\b/i.test(r.text);
+    const relative = !r.start.isCertain("month") || DURATION.test(r.text) || /\b(next|this|tomorrow|today|in \d+|within|before|after|later)\b/i.test(r.text);
     const yearStated = r.start.isCertain("year");
     hits.push({
       text: r.text,

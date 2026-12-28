@@ -21,11 +21,11 @@ The free review, with no AI. The rules were improved while looking at the first 
 | Measure | Tuning set (42) | Held back (12) | All (54) |
 |---|---|---|---|
 | Project type | 100% (42/42) | 100% (12/12) | 100% (54/54) |
-| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (332/336) | 97% (71/73) | 99% (403/409) |
-| Label accuracy (right one of the three) | 96% (460/480) | 93% (115/123) | 95% (575/603) |
-| Features found | 96% (87/91) | 71% (24/34) | 89% (111/125) |
-| Feature points that are real features | 91% (87/96) | 77% (24/31) | 87% (111/127) |
-| Budget read correctly (currency, limits, approximate or not) | 95% (36/38) | 91% (10/11) | 94% (46/49) |
+| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (335/336) | 97% (71/73) | 99% (406/409) |
+| Label accuracy (right one of the three) | 99% (473/480) | 93% (115/123) | 98% (588/603) |
+| Features found | 98% (89/91) | 71% (24/34) | 90% (113/125) |
+| Feature points that are real features | 95% (89/94) | 77% (24/31) | 90% (113/125) |
+| Budget read correctly (currency, limits, approximate or not) | 100% (38/38) | 91% (10/11) | 98% (48/49) |
 | Date read correctly | 100% (19/19) | 100% (7/7) | 100% (26/26) |
 
 ## AI review, from live answers
@@ -79,16 +79,16 @@ Prices: gemini-3.5-flash-lite, $0.30 in and $2.50 out per million tokens. Within
 
 ## Online stores
 
-Six requests for online stores (49 to 54): two in Hinglish, one email and one WhatsApp thread among them. They were written and labelled before the Online store type was built, by the same person who then built it. **The first run is the fair number.** Its misses were then fixed, so “now” is not a blind result.
+Six requests for online stores (49 to 54): two in Hinglish, one email and one WhatsApp thread among them. They were written and labelled before the Online store type was built, by the same person who then built it. **The first run is the fair number.** Its misses were then fixed, so “now” is not a blind result. Two of the budget labels were wrong at the first run: a single figure had no minimum, and “1.5 lakh” was given a currency the client never named. They are corrected, and the first-run column is left as it was recorded.
 
 | Measure | Rules, first run | Rules, now |
 |---|---|---|
 | Project type | **100% (6/6)** | 100% (6/6) |
-| Gaps found | **94% (48/51)** | 94% (48/51) |
-| Label accuracy | **85% (73/86)** | 85% (73/86) |
-| Features found | **69% (9/13)** | 69% (9/13) |
-| Feature points that are real features | **60% (9/15)** | 60% (9/15) |
-| Budget read correctly | **60% (3/5)** | 60% (3/5) |
+| Gaps found | **94% (48/51)** | 100% (51/51) |
+| Label accuracy | **85% (73/86)** | 100% (86/86) |
+| Features found | **69% (9/13)** | 85% (11/13) |
+| Feature points that are real features | **60% (9/15)** | 85% (11/13) |
+| Budget read correctly | **60% (3/5)** | 100% (5/5) |
 | Date read correctly | **100% (2/2)** | 100% (2/2) |
 
 The AI review has not been measured on these six yet: that needs the live site to run this version. Nothing here is an estimate.

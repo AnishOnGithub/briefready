@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyze } from "@/lib/analyze";
 import { getChecklist } from "@/lib/checklists";
+import { findEvidence } from "@/lib/evidence";
 import { mergeChecklist } from "@/lib/merge";
 import { detectProjectType } from "@/lib/project-type";
 import { buildQuestions, MAX_QUESTIONS, priorityOf, questionProblems } from "@/lib/questions";
@@ -60,6 +61,44 @@ describe("the reported request", () => {
       questions: [],
     });
     check(await analyze({ text: REPRO }, { provider, now: NOW }));
+  });
+});
+
+describe("how a store request is read", () => {
+  const read = async (text: string) => {
+    const r = await analyze({ text }, { provider: null, now: NOW });
+    return (key: string) => r.items.filter((i) => i.checklistField === key).map((i) => [i.label, i.quote ?? null]);
+  };
+  it("delivery charges and free-delivery limits are not the budget", async () => {
+    const get = await read("Online store for tea. Shipping is UK only, £3.95 flat rate, free over £40. Budget £2,500.");
+    expect(get("budget")).toEqual([["confirmed", "£2,500"]]);
+    expect(get("shipping")[0]).toEqual(["confirmed", "Shipping is UK only, £3.95 flat rate, free over £40"]);
+  });
+  it("return windows and repeat orders are not the deadline", async () => {
+    const get = await read("Online store for coffee. Returns within 30 days. Customers get a bag every 4 weeks.");
+    expect(get("deadline")).toEqual([["missing", null]]);
+  });
+  it("a working time still is", async () => {
+    const get = await read("Online store for coffee, needed within 4 weeks.");
+    expect(get("deadline")[0][0]).not.toBe("missing");
+  });
+  it("naming a provider answers how customers pay, once", async () => {
+    const r = await analyze({ text: "Online shop for candles. Customers pay by card through Stripe." }, { provider: null, now: NOW });
+    expect(r.items.filter((i) => /stripe/i.test(i.quote ?? "")).map((i) => [i.checklistField, i.quote])).toEqual([["payment_methods", "pay by card through Stripe"]]);
+  });
+  it("online or cash leaves the provider open", async () => {
+    const get = await read("Online shop chahiye, payment online ya cash dono chalega.");
+    expect(get("payment_methods")).toEqual([["unclear", "cash"]]);
+  });
+  it("“instagram jaisa look” is about the look, “clothing brand” is not", async () => {
+    expect((await read("Ecommerce site for my clothing brand, instagram jaisa look"))("brand_refs")).toEqual([["unclear", "instagram jaisa look"]]);
+    expect((await read("Ecommerce site for my clothing brand"))("brand_refs")).toEqual([["missing", null]]);
+  });
+  it("no quote stops in the middle of a word", () => {
+    for (const f of loadFixtures().filter((x) => x.projectType === "online_store" && !x.me)) {
+      for (const key of getChecklist("online_store").map((c) => c.key))
+        for (const e of findEvidence(f.text, key)) expect(/^[\p{L}\p{N}]/u.test(f.text.slice(e.span.end)) && /[\p{L}\p{N}]$/u.test(e.quote), `${f.id}: ${e.quote}`).toBe(false);
+    }
   });
 });
 

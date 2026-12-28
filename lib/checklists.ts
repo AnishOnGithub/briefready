@@ -103,7 +103,8 @@ const brandRefs = F({
   reason: "No logo, brand guide or examples of the wanted look are given",
   question: "Do you have a logo, brand colours, or examples of designs you like?",
   priority: 2,
-  match: /\b(logo|brand|colou?rs?|fonts?|style guide|look|feel|style|examples?|references?|inspiration|like (the|this))\b/i,
+  // "My clothing brand" is the business, not its look.
+  match: /\b(logo|\w+ (?:jaisa|jaisi|jaise)(?: (?:look|design|site|app|kuch))?|(?<!\b(?:my|our|mere|apni|apna|a|an|the|\w+ing|coffee|tea|food|fashion|skincare|beauty|d2c|jewell?ery)\s)brand|brand(?=(?:ing)? (?:colou?rs?|guide\w*|book|assets?|identity|kit|fonts?|logo))|colou?rs?|fonts?|style guide|look|feel|style|examples?|references?|inspiration|like (the|this))\b/i,
 });
 
 const WEBSITE: ChecklistField[] = [
@@ -257,7 +258,7 @@ const ONLINE_STORE: ChecklistField[] = [
     reason: "Whether customers sign in, or can buy as a guest, is not stated",
     question: "Should customers create an account, or can they also buy as a guest?",
     priority: 2,
-    match: /\b(guests?|accounts?|log ?in|sign ?(?:in|up)|otp)\b/i,
+    match: /\b(guests?|(?:customer|user|buyer|shopper|create|make an?|without an?) accounts?|log ?in|sign ?(?:in|up)|otp)\b/i,
   }),
   F({
     key: "product_content",

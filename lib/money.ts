@@ -76,6 +76,10 @@ const COUNTED =
 const NOT_BUDGET = /\b(paid|charged|sell(?:s|ing)?|sold|revenue|turnover|sales of|raised|tickets?|vouchers?|products? (?:from|at|cost)|priced (?:at|from)|donations?|salary|earn\w*)\b[^.!?\n]{0,40}$/i;
 
 const PERIOD = /^\s?(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)\b|^\s?monthly\b/i;
+/** Delivery charges and free-delivery limits: "UK only, £3.95 flat rate", "free over $50", "999 ke upar free". */
+const DELIVERY_BEFORE = /\b(?:shipping|delivery|postage|courier|free)\b[^.!?\n]{0,40}$/i;
+const DELIVERY_AFTER = /^\s*(?:flat(?: rate)?|(?:for )?(?:shipping|delivery|postage)|ke upar)\b/i;
+
 /** "website for cafe, 50k, asap": an amount that is a whole entry of its own. */
 const standsAlone = (before: string, after: string) => /(?:^|[,;\n(])\s*$/.test(before) && /^\s*(?:[,;.)\n]|$)/.test(after);
 
@@ -119,7 +123,7 @@ export function extractMoney(text: string): MoneyHit[] {
       } else if (!strongUnit(unit) && !context && !word && !AFTER_BOUND.test(after) && !PERIOD.test(after) && !standsAlone(before, after)) continue;
       if (/^m$/.test(unit ?? "") && !context) continue;
     }
-    if (NOT_BUDGET.test(before) && !/\bbudget\b/i.test(before)) continue;
+    if ((NOT_BUDGET.test(before) || DELIVERY_BEFORE.test(before) || DELIVERY_AFTER.test(after)) && !/\bbudget\b/i.test(before)) continue;
 
     let a = toNumber(g.numA);
     const b = hasB ? toNumber(g.numB) : a;
@@ -140,7 +144,7 @@ export function extractMoney(text: string): MoneyHit[] {
     const period = text.slice(end).match(PERIOD);
     if (period) end += period[0].length;
 
-    const raw = text.slice(start, end).trimEnd();
+    const raw = text.slice(start, end).replace(/[\s,]+$/, "");
     out.push({
       currency,
       ...(isMax ? {} : { min: Math.min(a, top) }),

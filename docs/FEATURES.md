@@ -25,7 +25,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Timeline** | In a conversation, the client's latest answer wins and the earlier ones stay visible: "ASAP" (message 1) → "15 March" (message 4) |
 | **Your changes** | Edit, relabel, delete, add, reset. They survive a new analysis, a merged reply and a refresh. What you confirm yourself appears in the brief as "(confirmed by you)" |
 | **Fill in the brief** | Select a "To be confirmed" field or an unclear value in the Brief tab and type what was agreed. It becomes a Confirmed point marked "Added by you", and nothing about that topic is asked any more. Delete the point to undo it |
-| **Project type** | Website, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
+| **Project type** | Website, online store, mobile app, web app, branding, content or other. It decides the checklist, and you can change it |
 | **Client replied?** | Paste the answer. Points it settles become Confirmed, quoted from the reply |
 
 ## Outputs

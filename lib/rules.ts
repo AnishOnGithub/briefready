@@ -112,7 +112,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
       ...fromOrigin(origin),
       category: "timeline",
       label: reason ? "unclear" : "confirmed",
-      text: reason ? `Timing given as "${quote}"` : cap(quote),
+      text: reason ? `Timing given as "${quote}"` : cap(quote.replace(/^(.*?)\s+(se pehle|tak)$/i, (_, day, word) => `${/tak/i.test(word) ? "By" : "Before"} ${day}`)),
       quote,
       span,
       reason,
@@ -283,6 +283,11 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
       checklistField: field.key,
     });
   }
+
+  // "Razorpay" and "pay by card" already stand under how customers pay. "Payment gateway" does not name a way.
+  const ways = items.find((i) => i.checklistField === "payment_methods" && i.span);
+  const twice = (i: ReviewItem) => i.id.startsWith("r-feature") && i.feature === "payments" && !/\b(?:gateway|checkout)\b/i.test(i.quote ?? "") && Boolean(ways && i.span && overlaps(i.span, ways.span!));
+  items.splice(0, items.length, ...items.filter((i) => !twice(i)));
 
   // "Logo" says nothing next to "List of design items: a logo and packaging".
   const deliverable = origin === "request" ? deliverableItem(text, type, items.flatMap((i) => i.span ?? [])) : null;

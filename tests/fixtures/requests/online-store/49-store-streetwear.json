@@ -61,6 +61,7 @@
       "quote": "Budget £2,500",
       "budget": {
         "currency": "GBP",
+        "min": 2500,
         "max": 2500,
         "approx": false
       }

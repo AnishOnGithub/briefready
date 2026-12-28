@@ -47,14 +47,14 @@ const LEXICON: Array<[FeatureKey, RegExp]> = [
   ["gallery", /\b(?:(?:photo|image|video|project) gallery|gallery|instagram feed)\b/gi],
   ["calendar", /\b(?:(?:class|weekly|events?) (?:timetable|calendar|schedule))\b/gi],
   // Any two or three word name that ends in a product part: "countdown timer", "online donations page".
-  ["other", new RegExp(String.raw`\b(?!${NOT_A_PART}\b)(?:${PART_WORD} ){1,2}(?:button|timer|calculator|widget|section|chart|wish ?list|directory|forum|quiz|library|generator|results page|donations? page|profiles?|feed|leaderboard|scores|alerts|price list|size guide|faq|cash on delivery)\b|\b(?:cash on delivery|size guide|gift cards?|loyalty (?:scheme|program(?:me)?|points)|results page|donations? page|price list|wishlist)\b`, "gi")],
+  ["other", new RegExp(String.raw`\b(?!${NOT_A_PART}\b)(?:${PART_WORD} ){1,2}(?:button|timer|calculator|widget|section|chart|wish ?list|directory|forum|quiz|library|generator|results page|donations? page|profiles?|feed|leaderboard|scores|alerts|price list|size guide|faq|cash on delivery)\b|\b(?:cash on delivery|size guide|gift cards?|loyalty (?:scheme|program(?:me)?|points)|results page|donations? page|price list|wishlist|subscriptions(?! (?:fees?|costs?|plans?)))\b`, "gi")],
 ];
 
 /** What a verb is about, so "track their workouts" and "progress tracking" share a key. */
 const VERBS: Array<[FeatureKey, RegExp]> = [
   ["booking", /^(?:re)?(?:book|reserve|schedule)\b/i],
   ["payments", /^(?:pay (?:by|with|via|through) (?:card|upi|cash|stripe|paypal|razorpay|paytm|invoice)|pay|checkout|check out|donate|subscribe)\b/i],
-  ["ordering", /^(?:order|buy|purchase|sell|shop)\b/i],
+  ["ordering", /^(?:(?:re)?order|buy|purchase|sell|shop)\b/i],
   ["accounts", /^(?:log ?in|sign ?in|sign ?up|register(?! (?!for|with|as|online)[a-z])|create (?:an? |their )?(?:account|profile))\b/i],
   ["tracking", /^(?:track|monitor|record|log)\b/i],
   ["chat", /^(?:chat|message|talk to)\b/i],
@@ -162,7 +162,9 @@ export function extractFeatures(text: string): FeatureHit[] {
       // "see" or "get" with nothing after it says nothing; "log in" and "pay" stand alone.
       // "customer reviews" is a noun: the -s forms count only with an object ("the team approves them").
       const alone = !["other", "admin", "tracking", "search"].includes(verb.key) && !/(?<!acces)(?:ws|ts|ks|ys|rs|es)$/i.test(verb.m[0]);
-      if (object || alone) add(verb.key, at + lead, end);
+      // "get it every week" names nothing; "approves them" still says what happens.
+      const named = !(/^get\b/i.test(verb.m[0]) && /^\s+(?:it|them|this|that|one)$/i.test(object));
+      if (named && (object || alone)) add(verb.key, at + lead, end);
       // Continue with the next entry of the same list, skipping the tail of this one.
       const tail = text.slice(end).match(/^[^,.;!?\n]*?(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)/i);
       if (!tail) break;

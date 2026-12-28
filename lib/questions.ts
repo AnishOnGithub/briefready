@@ -111,6 +111,8 @@ function unclearQuestion(item: ReviewItem, type: ProjectType): string {
     const plain = quote.replace(/^(maybe|perhaps|possibly|probably|ideally)\s+/i, "");
     return `Should ${quoteShort(plain)} definitely be part of this project?`;
   }
+  // "about 600 products": the number is open, not the budget.
+  if (vague?.groupId === "approx" && item.checklistField !== "budget") return `Do you have an exact number for ${quoteShort(quote)}?`;
   if (vague) return vague.ask;
   if (field) return field.question;
   return `Could you say more about what you mean by ${quoteShort(quote)}?`;

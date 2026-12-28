@@ -13,12 +13,14 @@ export interface Evidence {
   hedged: boolean;
 }
 
-/** The rest of the clause, at most n characters. */
-const rest = (n: number) => String.raw`[^.;!?\n]{0,${n}}`;
+/** The rest of the clause, at most n characters. The point in "£3.95" does not end it. */
+const rest = (n: number) => String.raw`(?:[^.;!?\n]|\.(?=\d)){0,${n}}`;
 const WE = String.raw`(?:we|i|he|she|they|(?:our|my|the|a) (?:[\w'’]+ ){1,3})`;
 const NUMBER = String.raw`(?:\d+|one|two|three|four|five|six|ten|twelve)`;
 const MATERIAL = String.raw`(?:texts?|copy|content|photos?|photographs?|photography|images?|pictures?|menus?|artwork|wording)`;
-const re = (s: string) => new RegExp(s, "gi");
+const re = (s: string, flags = "gi") => new RegExp(s, flags);
+/** Counted, but not for sale. */
+const NOT_GOODS = "days?|weeks?|months?|years?|hours?|minutes?|km|kms|miles?|pages?|people|customers?|users?|members?|orders?|stores?|shops?|branches|locations?|staff|employees|followers?|percent|times?|sizes?|colou?rs?|lakhs?|crores?|pounds|dollars|rupees";
 
 const TOOLS =
   "stripe|paypal|razorpay|paytm|calendly|opentable|mailchimp|hubspot|salesforce|zoho|xero|quickbooks|tally|zapier|slack|trello|asana|airtable|notion|klaviyo|brevo|shiprocket|eventbrite|acuity|zoom|whatsapp business|google (?:calendar|sheets|workspace|analytics|drive|classroom)|outlook(?: calendars?)?|gmail|microsoft teams|woocommerce|existing shopify";
@@ -52,7 +54,7 @@ const ANSWERS: Record<string, RegExp[]> = {
   ],
   seo: [re(String.raw`\b(?:target|rank for|optimi[sz]ed? for)\b${rest(30)}?\bkeywords?\b(?: ${WE}\s?(?:send|provide|give))?`), re(String.raw`\b(?:rank|show up|appear|be found)\b${rest(20)}?\b(?:on|in) google\b${rest(30)}`)],
   brand_refs: [
-    re(String.raw`\b(?:already )?(?:have|has|got) (?:our |a |the |an? existing )?(?:own )?(?:logo|brand(?:ing)?(?: guide\w*)?|figma files?|style guide|brand book|designs?)\b(?:(?:,| and) (?:the |our )?(?:brand )?(?:colou?rs?|fonts?|logo|guidelines?))*(?: ready)?`),
+    re(String.raw`\b(?:already )?(?:have|has|got) (?:our |a |the |an? existing )?(?:own |new )?(?:logo|brand(?:ing)?(?: guide\w*)?|figma files?|style guide|brand book|designs?)\b(?:(?:,| and) (?:the |our )?(?:brand )?(?:colou?rs?|fonts?|logo|guidelines?))*(?: ready)?`),
     re(String.raw`\b(?:logo|figma files?|designs?|brand(?:ing)?|colou?rs?)(?: and (?:the |our )?(?:brand )?(?:logo|colou?rs?|fonts?))? (?:is|are) (?:all |already )?(?:ready|done)\b`),
   ],
   acceptance: [re(String.raw`\b(?:${WE}\s?(?:['’]ll |will )?(?:check|test|approve|review)s?\b${rest(70)}?\b)?(?:signs?|will sign|to sign|sign) ?-?off\b${rest(40)}`), re(String.raw`\b(?:done|finished|complete|accepted) (?:when|once|if)\b${rest(80)}`)],
@@ -60,15 +62,21 @@ const ANSWERS: Record<string, RegExp[]> = {
   accounts: [re(String.raw`\bno (?:log-?in|sign-?up|accounts?|registration)s?\b(?: (?:is |are )?(?:needed|required|necessary))?`), re(String.raw`\b(?:log-?in|sign-?in) (?:is |should be |must be )?(?:with|by|via|through|using)\s${rest(40)}`)],
   admin: [re(String.raw`\b(?:our|the|my) (?:[\w'’]+ ){1,3}(?:will|can|must|needs? to) (?:be able to )?(?:update|manage|add|edit)\b${rest(50)}`)],
   products: [
-    re(String.raw`\b(?:(?:around|about|roughly|approx(?:imately)?|nearly|almost|over|upto|up to) )?\d[\d,]*\+? (?:[\w-]+ ){0,2}(?:products?|items?|designs?|styles?|skus?|pieces|variants?)\b(?:(?:,| in| with| each in| hain,?)${rest(50)}?\b(?:sizes?|colou?rs?|variants?|options?)\b)?(?: (?:and|&) \d+ (?:sizes?|colou?rs?))?`),
+    re(String.raw`\b(?:(?:around|about|roughly|approx(?:imately)?|nearly|almost|over|upto|up to) )?\d[\d,]*\+? (?:[\w-]+ ){0,2}(?:products?|items?|designs?|styles?|skus?|pieces|variants?)\b(?:(?:,| in| with| each in| hain,?)${rest(50)}?\b(?:sizes?|colou?rs?|variants?|options?)\b(?: options?)?)?(?: (?:and|&) \d+ (?:sizes?|colou?rs?))?`),
+    // "We have 18 coffees", "- 18 coffees, in 250 g and 1 kg bags": what they sell has its own name.
+    re(String.raw`(?:(?<=\b(?:have|sell|selling|got)\s)|(?<=^\s*[-*•]\s)|\b(?:around|about|roughly|nearly|almost|over)\s)\d[\d,]*\+?\s(?!(?:${NOT_GOODS})\b)(?:[\w-]+\s)?(?!(?:${NOT_GOODS})\b)[a-z]+s\b${rest(60)}`, "gim"),
+    re(String.raw`\b(?:kaafi|bahut) (?:saare|sare|saari|sari) (?:items?|products?|designs?)\b(?: hain?)?`),
   ],
   platform: [
     re(String.raw`\b(?:(?:on|with|using|keep|stay on|move to|prefer|use) )?(?:shopify|woo ?commerce|wordpress|magento|bigcommerce|squarespace|wix)\b(?: (?:or|and) (?:shopify|woo ?commerce|wordpress|magento|wix|custom))?`),
-    re(String.raw`\bcustom(?:[- ](?:built|coded|made|store|site|website))\b|\bbuilt from scratch\b`),
+    re(String.raw`\bcustom(?:[- ](?:built|coded|made|store|site|website))\b|\bbuilt from scratch\b|\bcustom(?= please\b| hi\b|[,.!]|\s*$)`, "gim"),
   ],
-  payment_methods: [re(String.raw`\b${PAY}(?:(?:,? (?:and|or|aur|&|plus|\+) |, |/)${PAY})*\b`)],
+  payment_methods: [re(String.raw`\b(?:pay (?:by|with|via|through|using) )?${PAY}(?:(?:,? (?:and|or|aur|&|plus|\+|through|via|with|using) |, |/)${PAY})*\b`)],
   shipping: [
     re(String.raw`\b(?:we |only |hum )*(?:ship|deliver|delivery|shipping)s?\b${rest(12)}?\b(?:across|all over|within|inside|only in|in|to|pure|pan)\b${rest(60)}`),
+    re(String.raw`\b(?:shipping|delivery|we (?:only )?(?:ship|deliver)) (?:is |to )?(?:the )?(?:only )?(?:uk|us|usa|eu|india|europe|worldwide|local(?:ly)?|national(?:ly|wide)?|international(?:ly)?)\b${rest(60)}`),
+    re(String.raw`\b\d+ ?(?:km|kms|miles?) (?:tak |radius |around )?(?:deliver|delivery|ke andar)\w*\b${rest(30)}`),
+    re(String.raw`\b(?:deliver|delivery)\w* (?:within|in|upto|up to) \d+ ?(?:km|miles?)\b${rest(30)}`),
     re(String.raw`\b(?:free|flat(?: rate)?) (?:shipping|delivery)\b${rest(40)}`),
     re(String.raw`\b(?:ship|deliver|courier|shipping|delivery)\w*\b${rest(20)}?\b(?:shiprocket|delhivery|dtdc|blue ?dart|royal mail|usps|ups|fedex|dhl|evri|dpd)\b`),
   ],
@@ -114,6 +122,16 @@ const isNegated = (text: string, span: Span) => NEGATED.test(text.slice(sentence
 /** "No login needed" is itself the answer. */
 const NEGATION_IS_ANSWER = new Set(["accounts", "customer_accounts", "returns"]);
 
+/** `rest(n)` stops after n characters, which can be in the middle of a word: that word is left out. */
+const wholeWords = (m: RegExpExecArray, text: string) => (/[\p{L}\p{N}]$/u.test(m[0]) && /^[\p{L}\p{N}]/u.test(text.slice(m.index + m[0].length)) ? m[0].replace(/\s+\S*$/, "") : m[0]);
+
+const clauseAt = (text: string, at: number) => {
+  const s = sentenceAround(text, at);
+  return text.slice(s.start, s.end);
+};
+/** "Online or cash, both fine" leaves open how people pay online. */
+const cashOrOnline = (text: string, quote: string, span: Span) => /^(?:cash|cod|cash on delivery)$/i.test(quote) && /\bonline\b/i.test(clauseAt(text, span.start));
+
 /** Every passage that answers the topic, in reading order. */
 export function findEvidence(text: string, fieldKey: string): Evidence[] {
   const out: Evidence[] = [];
@@ -121,11 +139,11 @@ export function findEvidence(text: string, fieldKey: string): Evidence[] {
     for (const m of text.matchAll(pattern)) {
       // Where a name is expected ("the look of Fabindia"), it must be written like one.
       if (m.groups?.name && !/^\p{Lu}/u.test(m.groups.name)) continue;
-      const quote = m[0].replace(/[\s,:–-]+$/, "").replace(/^[\s,]+/, "");
+      const quote = wholeWords(m, text).replace(/[\s,:–-]+$/, "").replace(/^[\s,]+/, "");
       const start = m.index + m[0].indexOf(quote);
       const span = { start, end: start + quote.length };
       if (!quote || (!NEGATION_IS_ANSWER.has(fieldKey) && isNegated(text, span))) continue;
-      out.push({ quote, span, hedged: isHedged(text, span) || (fieldKey === "products" && /^(?:around|about|roughly|approx|nearly|almost|over|up ?to)\b/i.test(quote)) || (fieldKey === "platform" && /\bor\b/i.test(quote)) });
+      out.push({ quote, span, hedged: isHedged(text, span) || (fieldKey === "products" && /^(?:around|about|roughly|approx|nearly|almost|over|up ?to|kaafi|bahut)\b/i.test(quote)) || (fieldKey === "platform" && /\bor\b/i.test(quote)) || (fieldKey === "payment_methods" && cashOrOnline(text, quote, span)) });
     }
   }
   return out.sort((a, b) => a.span.start - b.span.start);

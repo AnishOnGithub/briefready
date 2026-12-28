@@ -31,6 +31,7 @@ export const VAGUE_GROUPS: VagueGroup[] = [
       "in a few weeks",
       "shortly",
       "rush",
+      "jaldi",
     ],
     why: "'{t}' has no date",
     ask: "When you say “{t}”, what date do you need it finished by?",
