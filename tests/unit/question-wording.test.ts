@@ -3,6 +3,7 @@ import { analyze } from "@/lib/analyze";
 import { plainTitle } from "@/lib/hinglish";
 import { mergeChecklist } from "@/lib/merge";
 import { buildQuestions, questionProblems } from "@/lib/questions";
+import { PROJECT_TYPES } from "@/lib/schemas";
 import type { ClientQuestion, ProjectType, ReviewItem } from "@/lib/types";
 import { loadFixtures } from "@/scripts/fixtures";
 
@@ -48,6 +49,47 @@ describe("questions name points by their title, never by a raw quote", () => {
         for (const i of r.items) if (i.quote && i.quote.split(" ").length > 2 && !i.text.toLowerCase().includes(i.quote.toLowerCase())) expect(outsideQuotes(q.text), f.id).not.toContain(i.quote.toLowerCase());
       }
     }
+  });
+});
+
+describe("page examples come from the kind of project", () => {
+  const pageQuestion = (items: ReviewItem[], type: ProjectType) => ask(items, type).filter((q) => /\bpages\b.*\bexample\b/.test(q));
+  /** Words that belong to one kind of business or product. */
+  const SPECIFIC: Record<string, RegExp> = { food: /\bmenu\b/, shop: /\b(?:cart|checkout|catalogue|product page|shop)\b/, app: /\bscreens?\b/ };
+  const BAKERY = feature("Website for a bakery", "website for our bakery", { category: "deliverables" });
+  const CLOTHES = feature("Website for a clothing brand", "site for my clothing brand", { category: "deliverables" });
+
+  it("a clothing brand is not asked about a menu", () => {
+    expect(pageQuestion([CLOTHES], "website")).toEqual(["Which pages do you need, for example home, about, services, contact?"]);
+  });
+  it("a bakery is", () => {
+    expect(pageQuestion([BAKERY], "website")).toEqual(["Which pages do you need, for example home, about, menu, contact?"]);
+  });
+  it("no type borrows words from another", () => {
+    for (const type of PROJECT_TYPES) {
+      const own = type === ("online_store" as ProjectType) ? "shop" : "";
+      for (const q of pageQuestion([CLOTHES], type)) for (const [kind, re] of Object.entries(SPECIFIC)) if (kind !== own) expect(q, type).not.toMatch(re);
+    }
+  });
+});
+
+describe("examples leave out what the client confirmed", () => {
+  const PAY = feature("Payment gateway", "payment gateway chahiye");
+  const tools = (items: ReviewItem[]) => ask(items).find((q) => /tools/.test(q));
+  it("tools: payments", () => {
+    expect(tools([PAY])).toBe("Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?");
+    expect(tools([PAY, feature("Online booking")])).toBe("Does it need to connect to any other tools you already use, like a CRM or stock system?");
+    expect(tools([feature("Photo gallery")])).toBe("Does it need to connect to any tools you already use, like payments or a booking system?");
+  });
+  it("an AI-written question", () => {
+    const missing: ReviewItem = { id: "i", category: "technical", label: "missing", text: "Integrations", source: "model", checklistField: "integrations" };
+    const model = (text: string) => ask([PAY, missing], "website", [{ id: "a", priority: 2, text, resolves: ["i"] }]);
+    expect(model("Which tools must it work with, for example Razorpay, a CRM or Instagram?")).toContain("Which other tools must it work with, for example a CRM or Instagram?");
+    expect(model("Do you need any integrations, such as payments?")).toContain("Do you need any other integrations?");
+    expect(model("Which tools must it work with, for example a CRM or Instagram?")).toContain("Which tools must it work with, for example a CRM or Instagram?");
+  });
+  it("a point that is only Unclear stays an example", () => {
+    expect(tools([{ ...PAY, label: "unclear" }])).toContain("like payments or a booking system");
   });
 });
 

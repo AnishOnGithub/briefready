@@ -114,7 +114,7 @@ const WEBSITE: ChecklistField[] = [
     name: "page list",
     missing: "Page list and page count",
     reason: "Which pages are needed, and how many, is not stated",
-    question: "Which pages do you need, for example home, about, menu, contact?",
+    question: "Which pages do you need, for example home, about, services, contact?",
     priority: 1,
     match: /\b(pages?|home ?page|about( us)?|landing|sitemap|gallery|menu page|contact page|one[- ]pager|single[- ]page)\b/i,
   }),

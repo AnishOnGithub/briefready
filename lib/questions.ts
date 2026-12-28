@@ -1,6 +1,7 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
 import { extractDates, longDate } from "./dates";
+import { withoutKnownExamples, withPageExamples } from "./examples";
 import { hasLooseHinglish } from "./hinglish";
 import { extractMoney } from "./money";
 import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion, logoSettled, withoutLogo } from "./settled";
@@ -222,10 +223,16 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
   if (blockingCount(best) > MAX_QUESTIONS) best = best.filter((q) => !scope.includes(q) || q.resolves.some((id) => byId.has(id)));
 
   const hasLogo = logoSettled(items);
+  /** Last touches: examples that fit this project, and nothing in them that is already settled. */
+  const finish = (text: string) => {
+    const fitted = withPageExamples(hasLogo ? withoutLogo(text) : text, type, items);
+    const known = withoutKnownExamples(fitted, items);
+    return questionProblems(known).length === 0 ? known : fitted;
+  };
   const category = new Map(items.map((i) => [i.id, CATEGORY_ORDER.indexOf(i.category)]));
   const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => category.get(id)!));
   return best
     .sort((a, b) => a.priority - b.priority || catIndex(a) - catIndex(b))
     .slice(0, MAX_QUESTIONS)
-    .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text: hasLogo ? withoutLogo(text) : text, resolves }));
+    .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text: finish(text), resolves }));
 }
