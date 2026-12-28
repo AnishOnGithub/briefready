@@ -256,6 +256,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
           {nothingSaid && <NotARequest />}
           <ReadinessMeter
             readiness={s.readiness}
+            risk={s.risk}
             meta={s.result.meta}
             hasReply={Boolean(s.analysedReply)}
             thread={Boolean(s.analysedMessages)}

@@ -5,15 +5,18 @@ import { PROJECT_TYPE_NAMES } from "@/lib/categories";
 import { EVAL_URL } from "@/lib/links";
 import { PROJECT_TYPES } from "@/lib/schemas";
 import type { Readiness } from "@/lib/readiness";
+import type { Risk } from "@/lib/risk";
 import { useFirst } from "@/lib/motion";
 import type { AnalysisResult, Label, ProjectType } from "@/lib/types";
 import type { CSSProperties } from "react";
 import { LABEL_META } from "./LabelBadge";
+import { ScopeRisk } from "./ScopeRisk";
 import { Select } from "./ui/field";
 import { Num } from "./ui/num";
 
 interface Props {
   readiness: Readiness;
+  risk: Risk;
   meta: AnalysisResult["meta"];
   hasReply?: boolean;
   thread?: boolean;
@@ -32,7 +35,7 @@ export const LABEL_MEANING: Record<Label, { title: string; short: string; long: 
   confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client, or confirmed by you. These go into the draft brief." },
 };
 
-export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks, proof }: Props) {
+export function ReadinessMeter({ readiness: r, risk, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks, proof }: Props) {
   /** The numbers arrive once per analysis; after that they only move when a point does. */
   const first = useFirst(meta, "readiness");
   const share = (n: number) => (r.total === 0 ? 0 : n / r.total);
@@ -101,6 +104,8 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectTy
           )}
         </p>
       )}
+
+      <ScopeRisk risk={risk} />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-13 text-muted">
         <div>

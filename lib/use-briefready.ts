@@ -14,6 +14,7 @@ import type { ReviewPlan } from "./plans";
 import { computeReadiness } from "./readiness";
 import { redact as redactText } from "./redact";
 import { MAX_REQUEST_CHARS, MAX_THREAD_CHARS, SessionStateSchema } from "./schemas";
+import { scopeRisk } from "./risk";
 import { applyAlert, detectChanges, isRepeat } from "./scope";
 import { messageNumber, parseThread, threadProblem, threadSource, type ParsedMessage } from "./thread";
 import { newVersion, sameAsLast } from "./versions";
@@ -189,6 +190,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const brief = useMemo(() => buildBrief(items, projectType, exclusions), [items, projectType, exclusions]);
   const checklist = useMemo(() => buildChecklist(items), [items]);
   const readiness = useMemo(() => computeReadiness(items, projectType), [items, projectType]);
+  const risk = useMemo(() => scopeRisk(`${analysedText}\n${analysedReply ?? ""}`, items, projectType), [analysedText, analysedReply, items, projectType]);
   const liveVague = useMemo(() => detectVagueTerms(text), [text]);
   const agreedNow = useMemo(() => sameAsLast(items, versions, agreedNot), [items, versions, agreedNot]);
 
@@ -586,7 +588,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // the whole state, and back to an earlier one
     saved, load: hydrate,
     // outputs
-    preview, newMessages, arrived, justAgreed, questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
+    preview, newMessages, arrived, justAgreed, questions, brief, checklist, readiness, risk, replyDiff, announcement, resetItem, confirmCheck,
   };
 }
 

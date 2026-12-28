@@ -64,12 +64,12 @@ const VERBS: Array<[FeatureKey, RegExp]> = [
   ["reviews", /^(?:rate|review|leave (?:a )?(?:reviews?|ratings?|feedback))\b/i],
   ["admin", /^(?:manage|update|edit|approve|assign|add|delete|publish)\b/i],
   ["export", /^(?:export|download|print)\b/i],
-  ["other", /^(?:show|display|calculate|register|pick|vote|reply|swap|invite|see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|apply|contact|enquire|collect|play|post)\b/i],
+  ["other", /^(?:show|display|calculate|register|pick|vote|reply|swap|invite|see|view|check|compare|share|invite|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|get|receive|send|create|generate|scan|redeem|raise|report|apply|contact|enquire|collect|play|post)\b/i],
 ];
 
 /** Kinds of people: a list, plus the endings most job and role names share ("technicians", "tutors"). */
 const PERSON =
-  String.raw`users?|customers?|members?|clients?|patients?|students?|parents?|kids|children|visitors?|guests?|people|staff|admins?|team|reps?|coaches|they|sides|everyone|(?:receptionist|manager|rider|driver|teacher|owner|editor)|(?!orders|filters|numbers|letters|headers|flyers|posters|stickers|papers|folders|covers|offers|errors|colors|sensors|vouchers|computers|servers|vectors)[a-z]{3,}(?:ers|ors|ists|ians|yees)`;
+  String.raw`users?|customers?|members?|clients?|patients?|students?|parents?|kids|children|visitors?|guests?|people|residents?|tenants?|participants?|applicants?|staff|admins?|team|reps?|coaches|they|sides|everyone|(?:receptionist|manager|rider|driver|teacher|owner|editor)|(?!orders|filters|numbers|letters|headers|flyers|posters|stickers|papers|folders|covers|offers|errors|colors|sensors|vouchers|computers|servers|vectors)[a-z]{3,}(?:ers|ors|ists|ians|yees)`;
 
 /** The same verbs after "the team" or "the rider": approves, books. */
 const VERB_FORMS = VERBS.map(([key, re]) => ({ key, re: new RegExp(re.source.replace(/\\b$/, "(?:e?s)?\\b"), "i") }));

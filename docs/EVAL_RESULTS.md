@@ -124,6 +124,33 @@ The third group came after a user reported that “Could we also add online cake
 
 Still missed: “parents need a way to report absences”, because the agreed brief already has “view reports” and the two look alike to the rules.
 
+## Scope risk
+
+Ten requests, labelled with a level and their warning signs in commit `472c4bb`, before the rule existed. The same person wrote the labels and the rule, and ten is few: this shows that the rule does what it says, not that it predicts trouble.
+
+| Measure | First run | Now |
+|---|---|---|
+| Right level (low, medium or high) | **8 of 10** | 9 of 10 |
+| Labelled warning signs found | **18 of 20** | 21 of 22 |
+| Warning signs shown that were not labelled | **2** | 0 |
+
+| Request | Labelled | First run | Now |
+|---|---|---|---|
+| R01-quick-marketplace | high | high | high |
+| R02-hinglish-instagram | high | medium | medium |
+| R03-clinic-detailed | low | low | low |
+| R04-society-app | medium | low | medium |
+| R05-logo-diwali | medium | medium | medium |
+| R06-candles | low | low | low |
+| R07-accountants-urgent | low | low | low |
+| R08-exposure | high | high | high |
+| R09-tutoring-friend | medium | medium | medium |
+| R10-gift-shop | medium | medium | medium |
+
+What the first run got wrong: R04 lists what “residents” can do, a word the feature rules did not know (fixed for every review). R02 lists its features in Hinglish, where the rules still miss “chat” and “reels”, so the low budget is not noticed (not fixed). The two extra signs were right by the definition: R01 and R08 do have more Unclear points than Confirmed ones, and the labels had missed it. Those two labels are corrected, and the first-run column is left as it was.
+
+The amounts that count as a low budget (`lib/risk-config.ts`) are the author's own judgement, not taken from data.
+
 ## Guards, tested with hand-written answers
 
 17 answers in `tests/fixtures/recorded/` were **written by hand** in the shape a model must return. No model produced them, so they say nothing about how good the AI is. They test the code around it: request 09 obeys a prompt injection, request 13 invents facts with false quotes, and request 47 drops a word from a quote and calls two stated features Missing. The quote check moved 4 invented or unsupported Confirmed points down to Unclear.

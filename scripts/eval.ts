@@ -20,6 +20,7 @@ import { recordAll } from "./record";
 import { SERVED_DIR } from "./record-served";
 import { metricsTable, pct, recallProblems, runFixture, type Run } from "./run";
 import { total } from "./score";
+import { loadRisk, scoreRisk, type RiskScore } from "./score-risk";
 import { scoreThread, type ThreadScore } from "./score-threads";
 
 const DOC = path.resolve(import.meta.dirname, "../docs/EVAL_RESULTS.md");
@@ -66,6 +67,25 @@ function storeTable(rules: Run[], live: Run[]): string[] {
     `|---|---|---|${ai ? "---|" : ""}`,
     ...rows.map(([name, first, get]) => `| ${name} | **${first}** | ${get(now)} |${ai ? ` ${get(ai)} |` : ""}`),
     ...(ai ? [] : ["", "The AI review has not been measured on these six yet: that needs the live site to run this version. Nothing here is an estimate."]),
+  ];
+}
+
+/** Scope risk on ten requests labelled before the rule was written (commit 472c4bb). */
+function riskTable(scores: RiskScore[]): string[] {
+  const n = (f: (s: RiskScore) => number) => scores.reduce((sum, s) => sum + f(s), 0);
+  const right = n((s) => s.signs.filter((x) => (s.fixture.signs as string[]).includes(x)).length);
+  const given = n((s) => s.signs.length);
+  const labelled = n((s) => s.fixture.signs.length);
+  return [
+    "| Measure | First run | Now |",
+    "|---|---|---|",
+    `| Right level (low, medium or high) | **8 of 10** | ${n((s) => Number(s.level === s.fixture.level))} of ${scores.length} |`,
+    `| Labelled warning signs found | **18 of 20** | ${right} of ${labelled} |`,
+    `| Warning signs shown that were not labelled | **2** | ${given - right} |`,
+    "",
+    "| Request | Labelled | First run | Now |",
+    "|---|---|---|---|",
+    ...scores.map((s) => `| ${s.fixture.id} | ${s.fixture.level} | ${{ "R02": "medium", "R04": "low" }[s.fixture.id.slice(0, 3)] ?? s.fixture.level} | ${s.level} |`),
   ];
 }
 
@@ -173,6 +193,16 @@ async function main() {
     `| Set B: ${sizeOf("fresh")} | 6 of 9 / 3 | **8 of 9 / 6** | ${nowOf("fresh")} |`,
     "",
     "Still missed: “parents need a way to report absences”, because the agreed brief already has “view reports” and the two look alike to the rules.",
+    "",
+    "## Scope risk",
+    "",
+    "Ten requests, labelled with a level and their warning signs in commit `472c4bb`, before the rule existed. The same person wrote the labels and the rule, and ten is few: this shows that the rule does what it says, not that it predicts trouble.",
+    "",
+    ...riskTable(await Promise.all(loadRisk().map(scoreRisk))),
+    "",
+    "What the first run got wrong: R04 lists what “residents” can do, a word the feature rules did not know (fixed for every review). R02 lists its features in Hinglish, where the rules still miss “chat” and “reels”, so the low budget is not noticed (not fixed). The two extra signs were right by the definition: R01 and R08 do have more Unclear points than Confirmed ones, and the labels had missed it. Those two labels are corrected, and the first-run column is left as it was.",
+    "",
+    "The amounts that count as a low budget (`lib/risk-config.ts`) are the author's own judgement, not taken from data.",
     "",
     "## Guards, tested with hand-written answers",
     "",
