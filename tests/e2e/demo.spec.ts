@@ -73,6 +73,7 @@ test("the demo runs the real review with the AI, counts it once, and leaves the 
   const calls = await ai(page, ANSWER);
   await page.goto("/");
   await page.getByLabel("Client project request").fill("My own unfinished text");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("briefready:v1"))).toContain("My own unfinished text");
   const before = await page.evaluate(() => sessionStorage.getItem("briefready:v1"));
 
   await start(page).click();

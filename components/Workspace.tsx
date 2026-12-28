@@ -45,6 +45,8 @@ interface Props {
   aiReady: boolean;
   onToast: (m: string, undo?: () => void) => void;
   proof?: string;
+  /** Kept on this device, so clearing the tab does not delete it. */
+  kept?: boolean;
   /** In the guided demo: its own bar replaces the toolbar, and one thing is outlined (a point's id, or "reply"). */
   demo?: { start: Start; spotlight?: string; onCheck: () => void };
 }
@@ -53,7 +55,7 @@ interface Props {
  * The review: what the client wrote, what it means, and what to do with it. Three columns on a
  * desktop, two and a drawer on a tablet, one tab at a time on a phone.
  */
-export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
+export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
   const wide = useMedia("(min-width: 1280px)");
   const phone = useMedia("(max-width: 767px)");
   const [area, setArea] = useState<Area>(demo?.start.area ?? "review");
@@ -129,7 +131,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
   };
   const clear = () => {
     s.clearAll();
-    onToast("Everything cleared from this tab");
+    onToast(kept ? "Cleared from this tab. It stays in Recent reviews" : "Everything cleared from this tab");
   };
   const all = () => copyAll(s, view.format, onToast);
   const download = () => downloadAll(s, onToast);

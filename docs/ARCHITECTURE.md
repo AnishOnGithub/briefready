@@ -36,6 +36,7 @@ flowchart TD
   SC --> AL[Alerts: added, changed, removed<br/>and a change-request note]
   AL -->|accept| UI
   UI --> SS[(sessionStorage<br/>this tab only)]
+  UI -.->|only if switched on| LS[(localStorage<br/>recent reviews)]
 ```
 
 The quick check runs the same pipeline as the server, from the rule engine to the questions, without the provider and confidence steps.
@@ -54,7 +55,7 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 
 **The plan limit is not a lock.** It is a demo in `localStorage` that the server knows nothing about. Real limits would need accounts.
 
-**Every boundary is validated with Zod:** the request body, the model's output (structured output plus a second Zod parse), the API response in the browser, and the sessionStorage contents when restoring a tab.
+**Every boundary is validated with Zod:** the request body, the model's output (structured output plus a second Zod parse), the API response in the browser, the sessionStorage contents when restoring a tab, and everything read from localStorage.
 
 **The user's edits are the source of truth.** After analysis the browser holds the list of points. The brief, checklist, questions and readiness score are derived from that list on every change, so an edit or relabel is reflected everywhere at once.
 

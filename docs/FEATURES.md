@@ -66,6 +66,16 @@ What BriefReady does and where to find it. Everything is open during the preview
 5. **Copy change-request note** gives you a short, polite message that lists the changes.
 6. Agree again to save version 2.
 
+## Recent reviews
+
+Off by default. Switch on **Keep my reviews on this device** in the menu, and each review (request, points, edits, versions, alerts) is saved in this browser as you work.
+
+- **Recent reviews**, from the clock in the header or the menu, lists up to 20: title, date, share confirmed and open alerts. Open, rename, delete, or delete all. The 21st pushes out the oldest.
+- Another client's request is a review of its own. Editing the same request, or merging a reply, stays in the same one.
+- Masked emails and phone numbers are masked in storage too.
+- Switching it off asks whether to delete what is saved.
+- If the browser's storage is full or blocked, the app says so once and carries on without saving.
+
 ## Everywhere
 
 Light and dark themes, phone, tablet and desktop layouts, full keyboard use (press **?** for the shortcuts), and no motion if your system asks for less or you switch on **Reduce motion** in the shortcuts window.

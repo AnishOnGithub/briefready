@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowUpRight, Keyboard, Menu as MenuIcon, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, History, Keyboard, Menu as MenuIcon, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { GITHUB_URL } from "@/lib/links";
 import { crossfade, setReduceMotion, useReducedMotion } from "@/lib/motion";
 import { aiStatus, type HealthState } from "@/lib/use-health";
 import { Button, IconButton } from "./ui/button";
-import { Menu, MenuItem } from "./ui/menu";
+import { Menu, MenuCheck, MenuItem, MenuLine } from "./ui/menu";
 import { StatusDot } from "./StatusDot";
 
 type Theme = "light" | "dark";
@@ -25,9 +25,13 @@ interface Props {
   onShowShortcuts: () => void;
   onShowHowItWorks: () => void;
   onShowPlans: () => void;
+  onShowReviews: () => void;
+  /** Reviews are kept on this device. */
+  keep: boolean;
+  onKeep: (on: boolean) => void;
 }
 
-export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans }: Props) {
+export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans, onShowReviews, keep, onKeep }: Props) {
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -66,6 +70,11 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
             <StatusDot tone={status.tone} />
             <span className="max-[359px]:sr-only">{status.short}</span>
           </span>
+          <span className="hidden sm:block">
+            <IconButton label="Recent reviews" onClick={onShowReviews}>
+              <History size={16} aria-hidden />
+            </IconButton>
+          </span>
           <span className="hidden md:block">
             <IconButton label="Keyboard shortcuts" hint="Keyboard shortcuts (?)" onClick={onShowShortcuts}>
               <Keyboard size={16} aria-hidden />
@@ -74,7 +83,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
           <IconButton label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} onClick={toggle}>
             {theme === "dark" ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
           </IconButton>
-          <span className="sm:hidden">
+          <span>
             <Menu
               trigger={
                 <Button variant="ghost" size="icon" aria-label="Menu">
@@ -82,14 +91,25 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
                 </Button>
               }
             >
-              <MenuItem onSelect={onShowHowItWorks}>How it works</MenuItem>
-              <MenuItem onSelect={onShowPlans}>Plans</MenuItem>
-              <MenuItem asChild>
+              <MenuItem onSelect={onShowReviews}>Recent reviews</MenuItem>
+              <MenuCheck checked={keep} onCheckedChange={onKeep}>
+                Keep my reviews on this device
+              </MenuCheck>
+              <MenuLine />
+              <MenuItem className="sm:hidden" onSelect={onShowHowItWorks}>
+                How it works
+              </MenuItem>
+              <MenuItem className="sm:hidden" onSelect={onShowPlans}>
+                Plans
+              </MenuItem>
+              <MenuItem className="sm:hidden" asChild>
                 <a href={GITHUB_URL} target="_blank" rel="noreferrer">
                   GitHub <ArrowUpRight size={14} aria-hidden />
                 </a>
               </MenuItem>
-              {!byDevice && <MenuItem onSelect={() => setReduceMotion(!reduced)}>{reduced ? "Turn motion back on" : "Reduce motion"}</MenuItem>}
+              <MenuCheck checked={reduced} disabled={byDevice} onCheckedChange={setReduceMotion}>
+                Reduce motion
+              </MenuCheck>
             </Menu>
           </span>
         </div>

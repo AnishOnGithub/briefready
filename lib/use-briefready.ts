@@ -13,6 +13,7 @@ import { verifyQuotes } from "./quote-check";
 import type { ReviewPlan } from "./plans";
 import { computeReadiness } from "./readiness";
 import { redact as redactText } from "./redact";
+import { newReviewId } from "./saved-reviews";
 import { MAX_REQUEST_CHARS, MAX_THREAD_CHARS, SessionStateSchema } from "./schemas";
 import { scopeRisk } from "./risk";
 import { applyAlert, detectChanges, isRepeat } from "./scope";
@@ -122,6 +123,8 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   /** The text that did not look like a project request: the notice stays until it is changed or analysed anyway. */
   const [doubted, setDoubted] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
+  /** Which review this is, among those kept on this device. Another client's request gets a new one. */
+  const [reviewId, setReviewId] = useState<string | undefined>(undefined);
   const [early] = useState(typedEarly);
   const abortRef = useRef<AbortController | null>(null);
   /** Set at once, unlike state: a second press in the same instant finds it. */
@@ -146,6 +149,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       setVersions(saved.versions ?? []);
       setAlerts(saved.alerts ?? []);
       setDecisions(saved.exclusions ?? []);
+      setReviewId(saved.reviewId ?? (saved.result ? newReviewId() : undefined));
       if (saved.projectType) setProjectTypeState(saved.projectType);
       if (saved.result) setStatus({ kind: "done" });
     }
@@ -165,11 +169,11 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const saved = useMemo<SessionState>(
     () => ({
       v: 1, redact, analysedText, analysedReply, result, items, projectType, deleted,
-      inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts, exclusions: decisions,
+      inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts, exclusions: decisions, reviewId,
       // Far beyond what can be analysed anyway; without a cap one huge paste would make the whole session unreadable.
       text: text.slice(0, MAX_REQUEST_CHARS * 2), reply: reply.slice(0, MAX_REQUEST_CHARS * 2), threadRaw: threadRaw.slice(0, MAX_THREAD_CHARS * 3),
     }),
-    [text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts, decisions],
+    [text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts, decisions, reviewId],
   );
   useEffect(() => {
     if (!restored || seed) return;
@@ -302,6 +306,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       setDecisions([]);
       forgetAgreement();
     }
+    if (!same || !reviewId) setReviewId(newReviewId());
     setAnalysedText(job.text);
     setAnalysedMessages(job.messages);
     setAnalysedReply(undefined);
@@ -313,7 +318,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setArrived("analyse");
     setStatus({ kind: "done" });
     announce(next);
-  }, [text, inputMode, threadRaw, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview]);
+  }, [text, inputMode, threadRaw, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview, reviewId]);
 
   /** The same texts once more, keeping the user's changes and any merged reply. */
   const reanalyse = useCallback(async (forceQuick = false) => {
@@ -550,6 +555,23 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setStatus({ kind: "idle" });
   }, []);
 
+  /** Put another review, or an earlier draft, in the place of this one. */
+  const open = useCallback(
+    (state: SessionState) => {
+      abortRef.current?.abort();
+      setStatus({ kind: "idle" });
+      setReplyDiff(null);
+      setArrived(null);
+      setPreview(null);
+      setNewMessages(NONE);
+      setJustAgreed(null);
+      setActiveId(null);
+      setDoubted(null);
+      hydrate(state);
+    },
+    [hydrate],
+  );
+
   const clearAll = useCallback(() => {
     abortRef.current?.abort();
     setText("");
@@ -564,6 +586,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setMessages([]);
     setAnalysedMessages(undefined);
     setDecisions([]);
+    setReviewId(undefined);
     forgetAgreement();
     setProjectTypeState("other");
     setStatus({ kind: "idle" });
@@ -586,7 +609,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // after the agreement
     versions, agree, canAgree, agreedNow, later, alerts, checkLater, settleAlert,
     // the whole state, and back to an earlier one
-    saved, load: hydrate,
+    saved, load: hydrate, open, reviewId, setReviewId,
     // outputs
     preview, newMessages, arrived, justAgreed, questions, brief, checklist, readiness, risk, replyDiff, announcement, resetItem, confirmCheck,
   };

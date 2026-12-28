@@ -8,6 +8,7 @@ import { scrollBehavior } from "@/lib/motion";
 import { useBriefReady } from "@/lib/use-briefready";
 import { aiReady, useHealth } from "@/lib/use-health";
 import { usePlan } from "@/lib/use-plan";
+import { useReviews } from "@/lib/use-reviews";
 import { AnalysisProgress } from "./AnalysisProgress";
 import { DemoTour } from "./DemoTour";
 import { Footer } from "./Footer";
@@ -16,13 +17,14 @@ import { HowItWorks } from "./HowItWorks";
 import { ErrorPanel } from "./Notices";
 import { whyNoAi } from "./PlanChooser";
 import { PlansDialog } from "./PlansDialog";
+import { ReviewsDialog } from "./ReviewsDialog";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { StartScreen } from "./StartScreen";
 import { Toast, useToast } from "./Toast";
 import { Dialog } from "./ui/dialog";
 import { Workspace } from "./Workspace";
 
-type Open = "shortcuts" | "how" | "plans" | null;
+type Open = "shortcuts" | "how" | "plans" | "reviews" | null;
 
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
@@ -42,7 +44,14 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
   // Review shows when there is a result and we are not loading or back in edit mode.
   const showReview = !inDemo && s.result !== null && (s.status.kind === "done" || s.status.kind === "error");
   const editing = !inDemo && (s.status.kind === "idle" || (s.status.kind === "error" && s.result === null));
+  const reviews = useReviews(s, showReview, show);
   const agreed = s.versions.length > 0;
+
+  /** From the menu: the panel opens, because what it means to switch this is said there. */
+  const keep = (on: boolean) => {
+    reviews.keep(on);
+    setOpen("reviews");
+  };
 
   // On the start screen the steps are further down the page; elsewhere they open in a dialog.
   const showHowItWorks = () => {
@@ -84,7 +93,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
 
   return (
     <>
-      <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} />
+      <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} onShowReviews={() => setOpen("reviews")} keep={reviews.shelf.keep} onKeep={keep} />
       <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview || inDemo || s.status.kind === "loading" ? "pb-10" : "py-6 md:py-10"}`}>
         <p className="sr-only" aria-live="polite" role="status">
           {s.announcement}
@@ -126,13 +135,31 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
           />
         )}
 
-        {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} proof={proof} />}
+        {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} proof={proof} kept={reviews.shelf.list.some((r) => r.id === s.reviewId)} />}
       </main>
       <Footer health={health} />
       <Toast toast={toast} onClose={close} raised={inDemo} />
       <Dialog open={open === "how"} onClose={() => setOpen(null)} title="How it works" wide>
         <HowItWorks />
       </Dialog>
+      <ReviewsDialog
+        open={open === "reviews"}
+        onClose={() => setOpen(null)}
+        shelf={reviews.shelf}
+        blocked={reviews.blocked}
+        asking={reviews.asking}
+        onAnswered={reviews.answered}
+        onKeep={reviews.keep}
+        current={showReview ? s.reviewId : undefined}
+        busy={s.status.kind === "loading"}
+        onOpen={(id) => {
+          if (!reviews.open(id)) return;
+          setDemo("off");
+          setOpen(null);
+        }}
+        onDelete={reviews.remove}
+        onDeleteAll={reviews.removeAll}
+      />
       <PlansDialog open={open === "plans"} onClose={() => setOpen(null)} plan={plan} />
       <ShortcutsDialog open={open === "shortcuts"} onClose={() => setOpen(null)} />
     </>

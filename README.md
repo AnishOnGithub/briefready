@@ -176,6 +176,7 @@ All test data was written for this project, so real messages will score lower.
 - **On our server:** no database, accounts or analytics. Request text is never logged, only lengths, timings, modes and error codes. An AI answer stays in the server's memory for about ten minutes, keyed by a hash of the input, so repeating an analysis does not spend quota; that answer contains quotes from the text.
 - The daily count of AI reviews, the Preview access switch and the chosen kind of review are kept in this browser's `localStorage`. They hold no text.
 - Scope alerts, versions and change-request notes are made in the browser. Nothing about them is sent.
+- **Recent reviews are off by default.** If you switch on "Keep my reviews on this device", they are saved in this browser's `localStorage`, readable by anyone who uses the device, until you delete them.
 - Your work is kept in this browser tab's `sessionStorage` so a reload does not lose it. **Clear everything** removes it.
 - All request and model text is rendered as text, never as HTML.
 - The API key is read only on the server and is never sent to the browser.
