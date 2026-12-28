@@ -192,7 +192,7 @@ function ItemRow({
 
   const details: string[] = [];
   if (view === "status") details.push(CATEGORY_NAMES[item.category]);
-  if (item.source !== "user") details.push(item.origin === "later" ? "after the agreement" : SOURCE_TAG[item.source]);
+  if (item.source !== "user") details.push(item.origin === "later" ? "after the agreement" : item.own ? "Your checklist" : SOURCE_TAG[item.source]);
   const from = item.changedFrom;
   const changeNote = from
     ? from.label !== item.label
@@ -210,7 +210,7 @@ function ItemRow({
     <li
       id={`item-${item.id}`}
       tabIndex={-1}
-      title={SOURCE_TITLE[item.source]}
+      title={item.own && item.source === "checklist" ? "From your own checklist" : SOURCE_TITLE[item.source]}
       data-flip={flipKey}
       data-flip-card
       data-flip-tint={`var(--${item.label}-tint)`}

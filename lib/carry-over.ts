@@ -55,8 +55,9 @@ export function fillField(items: ReviewItem[], answer: { id: string; category: C
   const value = answer.text.trim();
   if (!value) return items;
   // Outside its row "me" or "10 June" says little, so the point carries the name of the topic.
-  const label = fieldLabel(type, answer.field);
-  const point: ReviewItem = { id: answer.id, category: answer.category, label: "confirmed", text: (label ? `${label}: ${value}` : value).slice(0, 400), source: "user", checklistField: label ? answer.field : undefined };
+  const own = items.find((i) => i.own && i.checklistField === answer.field)?.own;
+  const label = own?.name ?? fieldLabel(type, answer.field);
+  const point: ReviewItem = { id: answer.id, category: answer.category, label: "confirmed", text: (label ? `${label}: ${value}` : value).slice(0, 400), source: "user", checklistField: label ? answer.field : undefined, ...(own ? { own } : {}) };
   return settledByUser([...items, point]);
 }
 

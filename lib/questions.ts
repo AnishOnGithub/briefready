@@ -41,6 +41,7 @@ export function questionProblems(q: string): string[] {
 }
 
 export function priorityOf(item: ReviewItem, type: ProjectType): Priority {
+  if (item.own) return item.own.blocks ? 1 : 2;
   const field = findField(type, item.checklistField);
   if (field) return field.priority;
   // A vague word found by rule ("maybe", "nice to have") is worth asking about, but on its own
@@ -125,6 +126,7 @@ function unclearQuestion(item: ReviewItem, type: ProjectType): string {
 
 /** One specific question for one open point. Always passes questionProblems. */
 export function questionForItem(item: ReviewItem, type: ProjectType): string {
+  if (item.own) return item.own.question; // the user's own words
   const field = findField(type, item.checklistField);
   const specific =
     item.label === "unclear" && item.quote
@@ -175,7 +177,7 @@ function groupOpen(open: ReviewItem[], type: ProjectType): Group[] {
   const groups = new Map<string, ReviewItem[]>();
   for (const i of open) {
     const field = findField(type, i.checklistField);
-    const vague = !field && i.quote ? detectVagueTerms(i.quote)[0]?.groupId : undefined;
+    const vague = !field && !i.own && i.quote ? detectVagueTerms(i.quote)[0]?.groupId : undefined;
     // Hedged features are separate decisions; two taste words ("modern", "clean") are one.
     const key = i.feature && i.label === "unclear" ? i.id : field ? field.key : vague && vague !== "hedge" && vague !== "quantity" ? `vague:${vague}` : i.id;
     groups.set(key, [...(groups.get(key) ?? []), i]);
@@ -277,9 +279,12 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     return questionProblems(known).length === 0 ? known : fitted;
   };
   const category = new Map(items.map((i) => [i.id, CATEGORY_ORDER.indexOf(i.category)]));
+  /** What the user always wants to know comes first among questions of the same weight. */
+  const own = new Set(items.filter((i) => i.own).map((i) => i.id));
+  const ownFirst = (q: Draft) => (q.resolves.some((id) => own.has(id)) ? 0 : 1);
   const catIndex = (q: Draft) => Math.min(...q.resolves.map((id) => category.get(id)!));
   return best
-    .sort((a, b) => a.priority - b.priority || catIndex(a) - catIndex(b))
+    .sort((a, b) => a.priority - b.priority || ownFirst(a) - ownFirst(b) || catIndex(a) - catIndex(b))
     .slice(0, MAX_QUESTIONS)
     .map(({ priority, text, resolves }, i) => ({ id: `q${i + 1}`, priority, text: finish(text), resolves }));
 }

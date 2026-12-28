@@ -48,6 +48,9 @@ export const CheckSchema = z.object({
   why: z.string().max(300),
 });
 
+/** A point from the user's own checklist carries its name and question, so a saved review does not depend on the list. */
+export const OwnTopicSchema = z.object({ name: z.string().min(1).max(80), question: z.string().min(1).max(170), blocks: z.boolean() });
+
 export const ReviewItemSchema = z.object({
   id: z.string().min(1).max(64),
   category: CategorySchema,
@@ -70,6 +73,7 @@ export const ReviewItemSchema = z.object({
   changedFrom: z.object({ label: LabelSchema, text: z.string().max(400) }).optional(),
   /** The project-type checklist field this item covers, if any. */
   checklistField: z.string().max(64).optional(),
+  own: OwnTopicSchema.optional(),
   /** Feature found by rule ("booking", "payments"): part of the point's stable id. */
   feature: z.string().max(40).optional(),
   /** Set by code: the point only reports a vague word. Worth asking about, but it does not block pricing alone. */

@@ -70,6 +70,8 @@ export function mergeChecklist(
     // One point for the main goal: a stated one leaves no missing one.
     if (i.label === "missing" && i.source === "model" && i.checklistField === "purpose" && present.some((p) => p.checklistField === "purpose")) return false;
     if (i.source !== "checklist") return true;
+    // The user's own checklist: one answer, wherever it came from, leaves no open point.
+    if (i.own) return !(i.label === "missing" && present.some((p) => p.checklistField === i.checklistField));
     if (!i.checklistField || !fieldKeys.has(i.checklistField)) return false;
     const field = fields.find((f) => f.key === i.checklistField)!;
     return !isCovered(field);

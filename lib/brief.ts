@@ -93,6 +93,21 @@ export function buildBrief(items: ReviewItem[], type: ProjectType, exclusions: E
       };
       rows.push({ label, field: field.key, values: hits.map(value), itemIds: hits.map((h) => h.id), open: open.map(openPoint) });
     }
+    // The user's own checklist, one row for each of its topics.
+    const mine = items.filter((i) => i.own && i.category === category && !used.has(i.id));
+    for (const field of new Set(mine.map((i) => i.checklistField))) {
+      const about = mine.filter((i) => i.checklistField === field);
+      about.forEach((i) => used.add(i.id));
+      const name = cap(about[0].own!.name);
+      const hits = about.filter((i) => i.label === "confirmed");
+      rows.push({
+        label: name,
+        field,
+        values: hits.map(briefText).map((t) => (t.startsWith(`${name}: `) ? cap(t.slice(name.length + 2)) : t)),
+        itemIds: hits.map((i) => i.id),
+        open: about.filter((i) => i.label === "unclear").map(openPoint),
+      });
+    }
     const rest = confirmed.filter((i) => i.category === category && !used.has(i.id));
     rest.forEach((h) => used.add(h.id));
     if (rest.length > 0) rows.push({ label: rows.length > 0 ? "Also confirmed" : "Confirmed", values: rest.map(briefText), itemIds: rest.map((r) => r.id), open: [] });

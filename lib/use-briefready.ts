@@ -7,6 +7,7 @@ import { carryOver, fillField, dismissedFields, removePoint, isSameRequest, toDe
 import { agreedOut, buildExclusions, includedPoint } from "./exclusions";
 import { isProjectRequest } from "./is-request";
 import { mergeChecklist } from "./merge";
+import { mergeOwn, ownStore } from "./own-checklist";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
 import { verifyQuotes } from "./quote-check";
@@ -251,13 +252,15 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       setStatus({ kind: "loading", step: 2, purpose });
       await tick();
       const checked = verifyQuotes(res.items, sources);
+      // The guided demo shows the app as everyone gets it.
+      if (!seed) checked.items = mergeOwn(checked.items, res.projectType, ownStore.read(), sources);
 
       // Step 4: build the brief, checklist and questions (derived from items).
       setStatus({ kind: "loading", step: 3, purpose });
       await tick();
       return { res: { ...res, items: checked.items }, items: checked.items };
     },
-    [redact, result],
+    [redact, result, seed],
   );
   const run = useCallback(
     async (purpose: Purpose, job: Job, quick: boolean) => {
@@ -484,11 +487,19 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
 
   const confirmCheck = useCallback((id: string) => setItems((its) => its.map((i) => (i.id === id ? { ...i, checkDone: true } : i))), []);
 
+  /** The texts behind the review, for points added to it later. */
+  const ownSources = useMemo(
+    () => ({ request: analysedText, reply: analysedReply, ranges: analysedMessages && threadSource(analysedMessages).ranges }),
+    [analysedText, analysedReply, analysedMessages],
+  );
+
   const deleteItem = useCallback((id: string) => {
     const at = items.findIndex((i) => i.id === id);
     const gone = items[at];
     if (!gone) return () => {};
-    const rest = removePoint(items, id, { original: result?.items ?? [], deleted, type: projectType });
+    const left = removePoint(items, id, { original: result?.items ?? [], deleted, type: projectType });
+    // An answer to the user's own checklist: the open point comes back, also when it was added after the analysis.
+    const rest = gone.own && gone.source === "user" ? mergeOwn(left, projectType, ownStore.read(), ownSources, dismissedFields(deleted)) : left;
     if (gone.source !== "user") setDeleted((d) => (d.some((x) => x.id === id) ? d : [...d, toDeleted(gone)].slice(-200)));
     setItems(rest);
     setActiveId((a) => (a === id ? null : a));
@@ -503,7 +514,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
         return [...now.slice(0, at), gone, ...now.slice(at)];
       });
     };
-  }, [items, result, deleted, projectType]);
+  }, [items, result, deleted, projectType, ownSources]);
 
   const addItem = useCallback((category: Category, label: Label, itemText: string) => {
     const t = itemText.trim();
@@ -550,10 +561,19 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const setProjectType = useCallback(
     (t: ProjectType) => {
       setProjectTypeState(t);
-      setItems((its) => mergeChecklist(its, t, dismissedFields(deleted)));
+      setItems((its) => {
+        const merged = mergeChecklist(its, t, dismissedFields(deleted));
+        return seed ? merged : mergeOwn(merged, t, ownStore.read(), ownSources, dismissedFields(deleted));
+      });
     },
-    [deleted],
+    [deleted, seed, ownSources],
   );
+
+  /** The user's checklist changed: the review on screen follows. */
+  const applyOwn = useCallback(() => {
+    if (!result || seed) return;
+    setItems((its) => mergeOwn(its, projectType, ownStore.read(), ownSources, dismissedFields(deleted)));
+  }, [result, seed, projectType, ownSources, deleted]);
 
   const editRequest = useCallback(() => {
     setStatus({ kind: "idle" });
@@ -610,7 +630,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     doubtful: doubted !== null && doubted === (inputMode === "conversation" ? threadRaw : text),
     status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
-    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, agreedNot, decideExclusion, activeId, setActiveId,
+    items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, applyOwn, agreedNot, decideExclusion, activeId, setActiveId,
     // after the agreement
     versions, agree, canAgree, agreedNow, later, alerts, checkLater, settleAlert,
     // the whole state, and back to an earlier one

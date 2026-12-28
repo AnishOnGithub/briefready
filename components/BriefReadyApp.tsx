@@ -16,6 +16,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HowItWorks } from "./HowItWorks";
 import { ErrorPanel } from "./Notices";
+import { OwnChecklistDialog } from "./OwnChecklistDialog";
 import { whyNoAi } from "./PlanChooser";
 import { PlansDialog } from "./PlansDialog";
 import { ReviewsDialog } from "./ReviewsDialog";
@@ -25,7 +26,7 @@ import { Toast, useToast } from "./Toast";
 import { Dialog } from "./ui/dialog";
 import { Workspace } from "./Workspace";
 
-type Open = "shortcuts" | "how" | "plans" | "reviews" | "details" | null;
+type Open = "shortcuts" | "how" | "plans" | "reviews" | "details" | "own" | null;
 
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
@@ -94,7 +95,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
 
   return (
     <>
-      <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} onShowReviews={() => setOpen("reviews")} onShowDetails={() => setOpen("details")} keep={reviews.shelf.keep} onKeep={keep} />
+      <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} onShowReviews={() => setOpen("reviews")} onShowDetails={() => setOpen("details")} onShowOwn={() => setOpen("own")} keep={reviews.shelf.keep} onKeep={keep} />
       <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview || inDemo || s.status.kind === "loading" ? "pb-10" : "py-6 md:py-10"}`}>
         <p className="sr-only" aria-live="polite" role="status">
           {s.announcement}
@@ -160,6 +161,13 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
         }}
         onDelete={reviews.remove}
         onDeleteAll={reviews.removeAll}
+      />
+      <OwnChecklistDialog
+        open={open === "own"}
+        onClose={() => {
+          setOpen(null);
+          s.applyOwn();
+        }}
       />
       <DetailsDialog open={open === "details"} onClose={() => setOpen(null)} />
       <PlansDialog open={open === "plans"} onClose={() => setOpen(null)} plan={plan} />

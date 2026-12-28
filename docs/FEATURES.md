@@ -68,6 +68,16 @@ What BriefReady does and where to find it. Everything is open during the preview
 5. **Copy change-request note** gives you a short, polite message that lists the changes.
 6. Agree again to save version 2.
 
+## My checklist
+
+Your own standard points, in the menu: a title, a short question, the project types it applies to, the section of the brief and whether it blocks the quote.
+
+- Every matching review gets those that are switched on, tagged **Your checklist**, with their question and a row in the brief. They come first among questions of the same weight.
+- A title that a built-in topic already covers ("Budget", "Revision rounds") is not added twice.
+- If the client's text names the topic, the point is Unclear with their words. It is never Confirmed until you say so.
+- Three examples come with it, switched off, to switch on, edit or delete.
+- **Export** and **Import** move the list between devices as a small JSON file. Up to 30 points, kept in this browser.
+
 ## Recent reviews
 
 Off by default. Switch on **Keep my reviews on this device** in the menu, and each review (request, points, edits, versions, alerts) is saved in this browser as you work.
