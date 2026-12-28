@@ -40,6 +40,9 @@ describe("one main goal point", () => {
     for (const category of ["deliverables", "constraints", "acceptance"] as const) expect(goals([goal({ text, category })])).toHaveLength(1);
   });
   it("two from the AI become one", () => expect(goals([goal({ checklistField: "purpose" }), goal({ id: "h", text: "Project purpose" })])).toHaveLength(1));
+  it.each(["online_store", "content"] as const)("%s has no such topic, so the AI’s missing goal is dropped", (type) => {
+    for (const text of ["Main goal", "Main purpose"]) expect(mergeChecklist([goal({ text })], type).some((i) => i.source === "model")).toBe(false);
+  });
   it("a stated goal leaves no missing one", () => {
     const stated = goal({ id: "s", label: "confirmed", text: "Get more bookings", quote: "to get more bookings", checklistField: "purpose" });
     expect(goals([stated, goal({})]).map((i) => i.id)).toEqual(["s"]);

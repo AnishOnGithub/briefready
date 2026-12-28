@@ -25,7 +25,9 @@ export function itemCoversField(item: ReviewItem, field: ChecklistField): boolea
 /** "Main goal", "Goal of the website", "Project purpose": the AI's own name for the checklist's main goal. */
 const GOAL = String.raw`(?:goals?|purpose|aims?|objectives?)`;
 const GOAL_POINT = new RegExp(String.raw`^(?:the )?(?:(?:main|overall|primary|business|project|website|site|app) ){0,2}${GOAL}(?: (?:and|&|/) ${GOAL})?(?: (?:of|for|behind) (?:the |this )?(?:project|website|site|app|platform|work))?[.]?$`, "i");
-const nameGoal = (i: ReviewItem, hasGoal: boolean): ReviewItem => (hasGoal && i.label === "missing" && i.source === "model" && !i.checklistField && GOAL_POINT.test(i.text.trim()) ? { ...i, checklistField: "purpose" } : i);
+const missingGoal = (i: ReviewItem) => i.label === "missing" && i.source === "model" && !i.checklistField && GOAL_POINT.test(i.text.trim());
+/** It becomes the checklist's own point. A store or a text has no such topic: what it is for is plain, and asking would push out a real question. */
+const nameGoal = (i: ReviewItem, hasGoal: boolean): ReviewItem[] => (!missingGoal(i) ? [i] : hasGoal ? [{ ...i, checklistField: "purpose" }] : []);
 
 /** Remove exact duplicates (same label, category and wording, or same quote span). Keeps the first. */
 export function dedupeItems(items: ReviewItem[]): ReviewItem[] {
@@ -56,7 +58,7 @@ export function mergeChecklist(
   /** Checklist fields the user deleted: never re-added. */
   dismissed: ReadonlySet<string> = new Set(),
 ): ReviewItem[] {
-  const items = given.map((i) => nameGoal(i, getChecklist(type).some((f) => f.key === "purpose")));
+  const items = given.flatMap((i) => nameGoal(i, getChecklist(type).some((f) => f.key === "purpose")));
   const fields = getChecklist(type).filter((f) => !dismissed.has(f.key));
   const fieldKeys = new Set(fields.map((f) => f.key));
   const present = items.filter((i) => i.label !== "missing");
