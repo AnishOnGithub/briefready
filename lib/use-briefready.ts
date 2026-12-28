@@ -81,6 +81,9 @@ const NONE: string[] = [];
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let userCounter = 0;
 
+/** What is in the request box before React takes the page over. It would be wiped otherwise. */
+const typedEarly = () => (typeof document === "undefined" ? "" : ((document.getElementById("request") as HTMLTextAreaElement | null)?.value ?? ""));
+
 export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options) {
   const [text, setText] = useState("");
   const [inputMode, setInputMode] = useState<InputMode>("single");
@@ -118,6 +121,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   /** The text that did not look like a project request: the notice stays until it is changed or analysed anyway. */
   const [doubted, setDoubted] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
+  const [early] = useState(typedEarly);
   const abortRef = useRef<AbortController | null>(null);
   /** Set at once, unlike state: a second press in the same instant finds it. */
   const busyRef = useRef(false);
@@ -150,9 +154,12 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   useEffect(() => {
     // sessionStorage only exists in the browser, so it is read once after hydration
     // (reading it during render would mismatch the prerendered HTML).
+    const session = seed ?? readSession();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    hydrate(seed ?? readSession());
-  }, [hydrate, seed]);
+    hydrate(session);
+    // Pasted on a slow connection, before the scripts had arrived.
+    if (early && !seed && !session?.text && session?.inputMode !== "conversation") setText(early);
+  }, [hydrate, seed, early]);
 
   const saved = useMemo<SessionState>(
     () => ({

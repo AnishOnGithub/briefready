@@ -124,6 +124,18 @@ test("pressing Analyse twice quickly sends one request", async ({ page }) => {
   expect(calls.n).toBe(1);
 });
 
+test("text pasted before the page has finished loading is kept", async ({ page }) => {
+  await page.route(/\.js(\?|$)/, async (r) => {
+    await new Promise((done) => setTimeout(done, 800));
+    await r.continue().catch(() => {});
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByLabel("Client project request").fill(TEXT);
+  await expect(page.locator("#char-count")).toHaveText(`${TEXT.length} / 8,000`);
+  await expect(page.getByLabel("Client project request")).toHaveValue(TEXT);
+  await expect(page.getByRole("button", { name: "Analyse request" })).toBeEnabled();
+});
+
 test("a refresh keeps typed text, a refresh keeps the review, and Clear everything removes both", async ({ page }) => {
   await server(page, "ok");
   await open(page);
