@@ -146,4 +146,6 @@ Commit `2efe652` went live on 28 December 2026. Every fix above was tried there 
 | 28 Dec, 17:02 | `1d91acb` | The AI review measured on nine more requests, the six online stores among them |
 | 28 Dec, 17:02 | `c35dcb9` | A question that covers two topics asks about the date, amount or number the client gave, not for it again |
 
+The fix went live the same day with commit `fe6349e`, and the store request was tried there again: the AI review now asks about “diwali se pehle live chahiye” and “50-60k tak”.
+
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
