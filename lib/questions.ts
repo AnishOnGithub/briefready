@@ -59,7 +59,12 @@ const PAIRS: Array<[string, string, string]> = [
   // Nice to know
   ["seo", "maintenance", "Does showing up in Google search matter to you, and will you want support after launch?"],
   ["audience", "rights", "Who are your ideal customers, and do you need full ownership of the final files?"],
+  ["pages", "maintenance", "Which pages does the store need, and will you want support after launch?"],
   // Needed to start
+  ["shipping", "returns", "Where will you deliver and what will it cost, and can customers return or exchange items?"],
+  ["taxes", "stock_orders", "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?"],
+  ["product_content", "brand_refs", "Will you supply the product photos and descriptions, and do you have a logo and brand colours?"],
+  ["customer_accounts", "acceptance", "Can customers buy without an account, and how will you decide the store is finished?"],
   ["content_owner", "brand_refs", "Will you supply the text and photos, and do you already have a logo and brand colours?"],
   ["cms", "hosting_domain", "Will your team update the site themselves, and do you already have a domain and hosting?"],
   ["purpose", "acceptance", "What should this project achieve for you, and how will you judge that it is finished?"],
@@ -72,6 +77,7 @@ const PAIRS: Array<[string, string, string]> = [
   ["review_publish", "acceptance", "Who will review and publish the drafts, and when do you count a piece as finished?"],
   ["responsibilities", "acceptance", "What will you provide yourselves, and how will you decide the work is finished?"],
   // Needed to quote: only when nothing else makes room
+  ["products", "platform", "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?"],
   ["core_features", "accounts", "What must people be able to do in it, and will they need to log in?"],
   ["core_features", "users_roles", "Who will use the system, and what must each of them be able to do?"],
   ["content_types", "quantity", "What kind of content do you need, and roughly how many pieces?"],

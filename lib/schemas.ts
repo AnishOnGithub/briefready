@@ -19,7 +19,7 @@ export const CATEGORIES = [
 ] as const;
 export const CategorySchema = z.enum(CATEGORIES);
 
-export const PROJECT_TYPES = ["website", "mobile_app", "web_app", "design_branding", "content", "other"] as const;
+export const PROJECT_TYPES = ["website", "online_store", "mobile_app", "web_app", "design_branding", "content", "other"] as const;
 export const ProjectTypeSchema = z.enum(PROJECT_TYPES);
 
 export const ModeSchema = z.enum(["full", "rules_only"]);

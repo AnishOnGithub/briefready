@@ -112,7 +112,7 @@ export function whatElseQuestion(items: ReviewItem[], type: ProjectType): { text
   const given = featureItems(items);
   if (given.length === 0) return null;
   const phrases = [...new Set(given.map(featurePhrase))];
-  const thing = type === "website" ? "the site" : type === "other" ? "it" : "the app";
+  const thing = type === "website" || type === "online_store" ? "the site" : type === "other" ? "it" : "the app";
   const named = given.length <= SHORT_FEATURE_LIST && phrases.every((p) => p !== null) ? list(phrases as string[]) : "the features you listed";
   return { text: `Besides ${named}, what else should ${thing} do?`, resolves: given.slice(0, 20).map((i) => i.id) };
 }

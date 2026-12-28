@@ -157,7 +157,7 @@ export function withDateReasons(items: ReviewItem[], dates: DateHit[], origin: O
 
 /** The checklist topic a feature belongs to, for this project type. */
 function featureField(key: FeatureKey, type: ProjectType): string | undefined {
-  const own = key === "accounts" ? ["accounts"] : key === "admin" ? ["admin", "cms"] : [];
+  const own = key === "accounts" ? ["accounts", "customer_accounts"] : key === "admin" ? ["admin", "cms"] : [];
   return [...own, "features", "core_features"].find((k) => findField(type, k));
 }
 
@@ -182,13 +182,18 @@ export function scopeItems(rules: RuleOutput, type: ProjectType, origin: Origin 
   if (rules.platforms && findField(type, "platforms")) push({ id: "platforms", category: "deliverables", text: `Platforms: ${rules.platforms.quote}`, hit: rules.platforms, field: "platforms" });
   if (rules.pages && findField(type, "pages")) push({ id: "pages", category: "deliverables", text: cap(rules.pages.quote), hit: rules.pages, field: "pages" });
   if (hasFeatures(type)) {
-    for (const f of rules.features) push({ id: "feature", category: "features", text: cap(plainTitle(f.quote)), hit: f, field: featureField(f.key, type), feature: f.key });
+    for (const f of rules.features) {
+      // The store is the project itself, not one of its features.
+      if (type === "online_store" && /^online (?:shop|store)$/i.test(f.quote)) continue;
+      push({ id: "feature", category: "features", text: cap(plainTitle(f.quote)), hit: f, field: featureField(f.key, type), feature: f.key });
+    }
   }
   return items;
 }
 
 const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
   website: /\b(landing page|web ?sites?)\b/i,
+  online_store: /\b(online (?:stores?|shops?)|e-?commerce(?: (?:web ?site|site|store|shop))?|web ?(?:shop|store)|(?:shopify|woo ?commerce) (?:store|shop)|web ?sites?)\b/i,
   mobile_app: /\b(mobile apps?|apps?)\b/i,
   web_app: /\b(web ?apps?|portal|dashboard|platform|system)\b/i,
   design_branding: /\b(logo|branding|brand identity|packaging( design)?)\b/i,
@@ -214,7 +219,7 @@ function deliverableItem(text: string, type: ProjectType, taken: Span[]): Review
   const m = DELIVERABLE_WORDS[type]?.exec(text);
   if (!m) return null;
   let span: Span = { start: m.index, end: m.index + m[0].length };
-  const name = PROJECT_NAMES.find(([re]) => re.test(m[0]))?.[1] ?? cap(m[0].toLowerCase());
+  const name = type === "online_store" ? "Online store" : PROJECT_NAMES.find(([re]) => re.test(m[0]))?.[1] ?? cap(m[0].toLowerCase());
   let title = name;
 
   const after = text.slice(span.end).match(FOR_WHOM);

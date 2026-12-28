@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyze } from "@/lib/analyze";
+import { findField } from "@/lib/checklists";
 import { plainTitle } from "@/lib/hinglish";
 import { mergeChecklist } from "@/lib/merge";
 import { buildQuestions, questionProblems } from "@/lib/questions";
@@ -65,9 +66,13 @@ describe("page examples come from the kind of project", () => {
   it("a bakery is", () => {
     expect(pageQuestion([BAKERY], "website")).toEqual(["Which pages do you need, for example home, about, menu, contact?"]);
   });
+  it("a store is asked about a shop’s pages", () => {
+    expect(pageQuestion([CLOTHES], "online_store")).toEqual([]);
+    expect(findField("online_store", "pages")!.question).toBe("Which pages do you need, for example home, shop or catalogue, product page, cart, checkout?");
+  });
   it("no type borrows words from another", () => {
     for (const type of PROJECT_TYPES) {
-      const own = type === ("online_store" as ProjectType) ? "shop" : "";
+      const own = type === "online_store" ? "shop" : "";
       for (const q of pageQuestion([CLOTHES], type)) for (const [kind, re] of Object.entries(SPECIFIC)) if (kind !== own) expect(q, type).not.toMatch(re);
     }
   });

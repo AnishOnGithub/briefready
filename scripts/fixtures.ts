@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { parseThread, threadSource } from "../lib/thread";
+import type { Message } from "../lib/types";
 import { LabelSchema, ProjectTypeSchema } from "../lib/schemas";
 
 export const FIXTURES_DIR = path.resolve("tests/fixtures");
@@ -17,6 +19,8 @@ export const FixtureSchema = z.strictObject({
   redact: z.boolean().optional(),
   holdout: z.boolean().optional(),
   projectType: ProjectTypeSchema,
+  /** The text is a chat export, and this is the freelancer's name in it. It is read as a conversation, like in the app. */
+  me: z.string().optional(),
   text: z.string(),
   expected: z.array(z.strictObject({ fieldKey: z.string(), label: LabelSchema, quote: z.string().optional(), budget: BudgetSchema.optional(), date: z.string().optional() })),
   features: z.array(z.strictObject({ quote: z.string(), label: z.enum(["confirmed", "unclear"]) })),
@@ -55,6 +59,11 @@ export const ThreadFixtureSchema = z.strictObject({
 });
 export type ThreadFixture = z.infer<typeof ThreadFixtureSchema>;
 
+/** The messages of a request that is a conversation. */
+export const messagesOf = (f: Pick<Fixture, "text" | "me">): Message[] | undefined => (f.me ? parseThread(f.text, f.me).messages.map(({ id, author, timestamp, text }) => ({ id, author, timestamp, text })) : undefined);
+/** What the review reads and quotes from. */
+export const readText = (f: Pick<Fixture, "text" | "me">) => (f.me ? threadSource(messagesOf(f)!).text : f.text);
+
 function readAll<T>(dir: string, schema: z.ZodType<T>): T[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -67,5 +76,5 @@ function readAll<T>(dir: string, schema: z.ZodType<T>): T[] {
     });
 }
 
-export const loadFixtures = (): Fixture[] => [...readAll(path.join(FIXTURES_DIR, "requests"), FixtureSchema), ...readAll(path.join(FIXTURES_DIR, "requests/real"), FixtureSchema)];
+export const loadFixtures = (): Fixture[] => [...readAll(path.join(FIXTURES_DIR, "requests"), FixtureSchema), ...readAll(path.join(FIXTURES_DIR, "requests/online-store"), FixtureSchema), ...readAll(path.join(FIXTURES_DIR, "requests/real"), FixtureSchema)];
 export const loadThreads = (): ThreadFixture[] => readAll(path.join(FIXTURES_DIR, "threads"), ThreadFixtureSchema);

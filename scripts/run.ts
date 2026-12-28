@@ -4,7 +4,7 @@ import { analyze } from "../lib/analyze";
 import { MAX_QUESTIONS, priorityOf, questionProblems } from "../lib/questions";
 import { redact } from "../lib/redact";
 import type { AnalysisResult, ModelOutput } from "../lib/types";
-import { REF_TIME, type Fixture } from "./fixtures";
+import { messagesOf, readText, REF_TIME, type Fixture } from "./fixtures";
 import { scoreFixture, total, type Score, type Totals } from "./score";
 
 const log = () => {};
@@ -20,13 +20,13 @@ export interface Run {
 
 export async function runFixture(fixture: Fixture, output: ModelOutput | null): Promise<Run> {
   const provider: Provider | null = output && { name: "gemini", model: "saved-answer", generate: async () => ({ json: output }) };
-  const result = await analyze({ text: fixture.text, redact: fixture.redact }, { provider, now: () => REF_TIME, cache: new AnswerCache(), log });
+  const result = await analyze({ text: fixture.me ? "" : fixture.text, messages: messagesOf(fixture), redact: fixture.redact }, { provider, now: () => REF_TIME, cache: new AnswerCache(), log });
   return judge(fixture, result);
 }
 
 /** Score a finished review, wherever it was made. */
 export function judge(fixture: Fixture, result: AnalysisResult): Run {
-  const text = fixture.redact ? redact(fixture.text).text : fixture.text;
+  const text = fixture.redact ? redact(readText(fixture)).text : readText(fixture);
   const ungrounded = result.items.filter((i) => i.label === "confirmed" && !(i.quoteVerified && i.quote && i.span && text.slice(i.span.start, i.span.end) === i.quote)).length;
 
   const qs = result.questions;

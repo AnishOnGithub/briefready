@@ -26,6 +26,8 @@ const DESIGN_ITEM =
   String.raw`(?:(?:a|an|the|new|full|illustrated|interior|social media|instagram|facebook|room|front|back|email|product|${NUMBER}) )*(?:logos?|colou?r palettes?|palettes?|packaging(?: design)?(?: for [\w ]{1,20}?(?:sizes|products|items))?|labels?|hang ?tags?|business cards?|letterheads?|stationery|signage|menus?|flyers?|brochures?|posters?|banners?|templates?|key cards?|icons?|illustrations?|(?:book |front )?covers?|brand (?:guide|book|guidelines)|style guide|typography|uniforms?|stickers?|t-?shirts?)`;
 const CONTENT_PIECE = String.raw`(?:blog posts?|posts?|articles?|reels?|newsletters?|captions?|(?:video )?scripts?|case stud(?:y|ies)|product descriptions?|web pages?|emails?|e-?books?|white ?papers?|press releases?)`;
 
+const PAY = "(?:upi|cod|cash on delivery|cash|(?:credit |debit )?cards?|net ?banking|emi|razorpay|stripe|paypal|paytm|phonepe|payu|cashfree|klarna|apple pay|google pay|gpay|bank transfer)";
+
 const ANSWERS: Record<string, RegExp[]> = {
   purpose: [re(String.raw`\b(?:so that|in order to)\s${rest(110)}`), re(String.raw`\b(?:the|our|my) (?:main )?(?:goal|aim|purpose|objective)s? (?:is|are|of)\b${rest(110)}`)],
   content_owner: [
@@ -57,6 +59,36 @@ const ANSWERS: Record<string, RegExp[]> = {
   maintenance: [re(String.raw`\b(?:look after|maintain|support) (?:it|the (?:site|app|website|system))\b${rest(20)}?\b(?:after|until|every|for)\b${rest(40)}`), re(String.raw`\b(?:monthly|yearly|ongoing) (?:support|maintenance)(?: (?:plan|contract|retainer))?\b`)],
   accounts: [re(String.raw`\bno (?:log-?in|sign-?up|accounts?|registration)s?\b(?: (?:is |are )?(?:needed|required|necessary))?`), re(String.raw`\b(?:log-?in|sign-?in) (?:is |should be |must be )?(?:with|by|via|through|using)\s${rest(40)}`)],
   admin: [re(String.raw`\b(?:our|the|my) (?:[\w'’]+ ){1,3}(?:will|can|must|needs? to) (?:be able to )?(?:update|manage|add|edit)\b${rest(50)}`)],
+  products: [
+    re(String.raw`\b(?:(?:around|about|roughly|approx(?:imately)?|nearly|almost|over|upto|up to) )?\d[\d,]*\+? (?:[\w-]+ ){0,2}(?:products?|items?|designs?|styles?|skus?|pieces|variants?)\b(?:(?:,| in| with| each in| hain,?)${rest(50)}?\b(?:sizes?|colou?rs?|variants?|options?)\b)?(?: (?:and|&) \d+ (?:sizes?|colou?rs?))?`),
+  ],
+  platform: [
+    re(String.raw`\b(?:(?:on|with|using|keep|stay on|move to|prefer|use) )?(?:shopify|woo ?commerce|wordpress|magento|bigcommerce|squarespace|wix)\b(?: (?:or|and) (?:shopify|woo ?commerce|wordpress|magento|wix|custom))?`),
+    re(String.raw`\bcustom(?:[- ](?:built|coded|made|store|site|website))\b|\bbuilt from scratch\b`),
+  ],
+  payment_methods: [re(String.raw`\b${PAY}(?:(?:,? (?:and|or|aur|&|plus|\+) |, |/)${PAY})*\b`)],
+  shipping: [
+    re(String.raw`\b(?:we |only |hum )*(?:ship|deliver|delivery|shipping)s?\b${rest(12)}?\b(?:across|all over|within|inside|only in|in|to|pure|pan)\b${rest(60)}`),
+    re(String.raw`\b(?:free|flat(?: rate)?) (?:shipping|delivery)\b${rest(40)}`),
+    re(String.raw`\b(?:ship|deliver|courier|shipping|delivery)\w*\b${rest(20)}?\b(?:shiprocket|delhivery|dtdc|blue ?dart|royal mail|usps|ups|fedex|dhl|evri|dpd)\b`),
+  ],
+  returns: [re(String.raw`\b(?:returns?|returned|exchanges?|refunds?)\b${rest(40)}?\b(?:\d+|seven|ten|fourteen|thirty|no)[ -]?days?\b${rest(40)}`), re(String.raw`\bno (?:returns?|exchanges?|refunds?)\b(?: or (?:returns?|exchanges?|refunds?))?`)],
+  taxes: [re(String.raw`\b(?:gst|vat|sales tax|tax)\b${rest(12)}?\b(?:invoices?|bills?|included|inclusive|extra|calculated|added|registered|number)\b${rest(30)}`), re(String.raw`\b(?:invoices?|bills?) (?:with|for) ${rest(30)}`)],
+  stock_orders: [
+    re(String.raw`\b${WE}\s?(?:['’]ll |will |can )?(?:update|manage|handle|track|add)s? (?:the |our |all )?(?:stock|inventory|orders?)\b${rest(40)}`),
+    re(String.raw`\b(?:order (?:alerts?|notifications?)|(?:alerts?|notifications?|email|sms|whatsapp(?: message)?) (?:for|on|when) (?:each |every |a )?(?:new )?orders?)\b`),
+  ],
+  customer_accounts: [
+    re(String.raw`\bguests? (?:check ?out|can|should)\b${rest(50)}`),
+    re(String.raw`\b(?:customers?|buyers?|shoppers?|users?) (?:need|can|should|must|will)\b${rest(20)}?\b(?:accounts?|log ?in|sign ?(?:in|up))\b${rest(30)}`),
+    re(String.raw`\b(?:no|without(?: an?)?) (?:accounts?|log-?in|sign-?up|registration)\b`),
+  ],
+  product_content: [
+    re(String.raw`\b${WE}\s?(?:['’]ll |will )?(?:have|provide|supply|send|take|write|give)s?\b${rest(30)}?\b(?:photos?|images?|pictures?|descriptions?)\b(?: and (?:the )?(?:photos?|images?|descriptions?|text))?`),
+    re(String.raw`\b(?:all )?(?:product )?(?:photos?|images?|pictures?|descriptions?) (?:are|is) (?:all |already )?ready\b`),
+    re(String.raw`\bphotos? (?:hum|main|mai|hai|hain|ready|bhej|de)\b${rest(30)}`),
+    re(String.raw`\b(?:need|want) (?:a |the )?(?:product )?(?:photo ?shoot|photography)\b${rest(30)}`),
+  ],
   store_accounts: [re(String.raw`\b(?:have|handle|own|manage|set up)\b${rest(20)}?\b(?:google play|app store|play store|apple|developer) (?:developer )?accounts?\b`)],
   data: [
     re(String.raw`\b\d[\d,.]*\+? ?(?:[a-z]+ ){1,4}(?:has|have|must|need|needs|will|should|to)\b${rest(20)}?\b(?:import|migrat|moved?|transfer)\w*\b(?: (?:from|in)\b${rest(30)})?`),
@@ -80,7 +112,7 @@ const ANSWERS: Record<string, RegExp[]> = {
 const NEGATED = /\b(?:no|not|don['’]?t|doesn['’]?t|haven['’]?t|do not|does not|without|never|instead of|unable to)\b(?:(?!\b(?:and|but)\b)[^,.;!?\n])*$/i;
 const isNegated = (text: string, span: Span) => NEGATED.test(text.slice(sentenceAround(text, span.start).start, span.start));
 /** "No login needed" is itself the answer. */
-const NEGATION_IS_ANSWER = new Set(["accounts"]);
+const NEGATION_IS_ANSWER = new Set(["accounts", "customer_accounts", "returns"]);
 
 /** Every passage that answers the topic, in reading order. */
 export function findEvidence(text: string, fieldKey: string): Evidence[] {
@@ -93,7 +125,7 @@ export function findEvidence(text: string, fieldKey: string): Evidence[] {
       const start = m.index + m[0].indexOf(quote);
       const span = { start, end: start + quote.length };
       if (!quote || (!NEGATION_IS_ANSWER.has(fieldKey) && isNegated(text, span))) continue;
-      out.push({ quote, span, hedged: isHedged(text, span) });
+      out.push({ quote, span, hedged: isHedged(text, span) || (fieldKey === "products" && /^(?:around|about|roughly|approx|nearly|almost|over|up ?to)\b/i.test(quote)) || (fieldKey === "platform" && /\bor\b/i.test(quote)) });
     }
   }
   return out.sort((a, b) => a.span.start - b.span.start);

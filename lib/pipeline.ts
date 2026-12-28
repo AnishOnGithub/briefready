@@ -22,6 +22,16 @@ import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, Proje
 
 const safeId = (ref: string) => ref.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "x";
 
+/**
+ * "Payment gateway" says that customers pay online, not how: it stays a feature, and the provider stays
+ * open. The same goes for a shop's products and platform, which decide its price.
+ */
+const PRICED_BY_NAME = new Set(["products", "platform", "payment_methods"]);
+function answersTopic(type: ProjectType, field: string | undefined, m: { label: string; quote: string | null }): boolean {
+  if (m.label === "missing" || !field || type !== "online_store" || !PRICED_BY_NAME.has(field)) return true;
+  return findField(type, field)!.match.test(m.quote ?? "");
+}
+
 /** Turn validated model output into review items and questions with our own ids. */
 export function fromModelOutput(
   out: ModelOutput,
@@ -47,7 +57,7 @@ export function fromModelOutput(
       source: "model",
       origin: hasReply && m.from === "reply" ? "reply" : "request",
       // What to build is still a point of its own; the main goal stays open.
-      checklistField: field === "purpose" && m.label !== "missing" && onlyNamesProject({ text, quote: m.quote }) ? undefined : field,
+      checklistField: !answersTopic(type, field, m) ? undefined : field === "purpose" && m.label !== "missing" && onlyNamesProject({ text, quote: m.quote }) ? undefined : field,
     });
   });
   const questions: ClientQuestion[] = out.questions.map((q, i) => ({

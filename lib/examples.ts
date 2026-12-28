@@ -6,7 +6,7 @@ import type { ProjectType, ReviewItem } from "./types";
  */
 
 /** Page examples by project type. Only types with a page question are listed. */
-const PAGES: Partial<Record<ProjectType, string>> = { website: "home, about, services, contact" };
+const PAGES: Partial<Record<ProjectType, string>> = { website: "home, about, services, contact", online_store: "home, shop or catalogue, product page, cart, checkout" };
 const FOOD_PAGES = "home, about, menu, contact";
 const FOOD = /\b(?:bakery|bakers?|restaurants?|caf[eé]s?|coffee (?:shop|house|roastery)|bistro|pizzeria|pizza|diner|dhaba|tiffin|catering|caterers?|food|sweet shop|mithai|menus?|takeaways?|pubs?|patisserie|ice cream|cakes?)\b/i;
 
@@ -69,7 +69,8 @@ export function withoutKnownExamples(question: string, items: ReviewItem[]): str
     return known.length === 1 ? `Apart from ${known[0].name}, does it need to connect to any tools you already use${like}?` : `Does it need to connect to any other tools you already use${like}?`;
   }
   const tail = question.match(TAIL);
-  if (!tail) return question;
+  // A page called "checkout" is still a page to agree on when payments are settled.
+  if (!tail || /\bpages\b/i.test(question)) return question;
   const examples = tail[2].split(/,\s*(?:or\s+|and\s+)?|\s+or\s+/).map((x) => x.trim()).filter(Boolean);
   const left = examples.filter((e) => !isSettled(e, said));
   if (left.length === examples.length) return question;

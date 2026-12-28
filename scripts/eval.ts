@@ -48,6 +48,27 @@ function scopeTable(sets: Array<[string, ThreadScore[]]>): string[] {
   ];
 }
 
+/** The six online store requests. The first run was on 28 December 2026, before any rule was tuned on them. */
+function storeTable(rules: Run[], live: Run[]): string[] {
+  const now = total(rules.map((r) => r.score));
+  const ai = live.length ? total(live.map((r) => r.score)) : null;
+  const rows: Array<[string, string, (t: typeof now) => string]> = [
+    ["Project type", "100% (6/6)", (t) => pct([t.typeOk, t.n])],
+    ["Gaps found", "94% (48/51)", (t) => pct(t.gaps)],
+    ["Label accuracy", "85% (73/86)", (t) => pct(t.labels)],
+    ["Features found", "69% (9/13)", (t) => pct(t.features)],
+    ["Feature points that are real features", "60% (9/15)", (t) => pct(t.featurePrecision)],
+    ["Budget read correctly", "60% (3/5)", (t) => pct(t.budget)],
+    ["Date read correctly", "100% (2/2)", (t) => pct(t.date)],
+  ];
+  return [
+    `| Measure | Rules, first run | Rules, now |${ai ? ` AI review (${live.length}), live |` : ""}`,
+    `|---|---|---|${ai ? "---|" : ""}`,
+    ...rows.map(([name, first, get]) => `| ${name} | **${first}** | ${get(now)} |${ai ? ` ${get(ai)} |` : ""}`),
+    ...(ai ? [] : ["", "The AI review has not been measured on these six yet: that needs the live site to run this version. Nothing here is an estimate."]),
+  ];
+}
+
 async function main() {
   const fixtures = loadFixtures();
   if (process.argv.includes("--record")) {
@@ -57,7 +78,7 @@ async function main() {
       process.exitCode = 1;
       return;
     }
-    const done = await recordAll({ provider, fixtures, dir: LIVE_DIR, rpm: Number(process.env.EVAL_RPM) || undefined, log: console.log });
+    const done = await recordAll({ provider, fixtures: fixtures.filter((f) => !f.me), dir: LIVE_DIR, rpm: Number(process.env.EVAL_RPM) || undefined, log: console.log });
     console.log(`Saved ${done.saved}, already there ${done.skipped}, failed ${done.failed.length}, still to do ${done.remaining}.`);
     if (done.stopped) console.log(`Stopped: ${done.stopped} Run the same command later to resume.`);
     if (done.stopped || done.failed.length) process.exitCode = 1;
@@ -122,6 +143,14 @@ async function main() {
     "",
     ...(live.length || !served.length ? liveReport(live, rules) : ["## AI review, from live answers", ""]),
     ...(served.length ? servedReport(served, rules) : []),
+    "## Online stores",
+    "",
+    "Six requests for online stores (49 to 54): two in Hinglish, one email and one WhatsApp thread among them. They were written and labelled before the Online store type was built, by the same person who then built it. **The first run is the fair number.** Its misses were then fixed, so “now” is not a blind result.",
+    "",
+    ...storeTable(rules.filter((r) => /^(?:49|5[0-4])-/.test(r.fixture.id)), liveRuns.filter((r) => /^(?:49|5[0-4])-/.test(r.fixture.id))),
+    "",
+    "Three older requests that ask for a shop (07, 31 and 48) were labelled “website” until this type existed. They now have the store’s topics.",
+    "",
     "## Scope alerts",
     "",
     `${threads.length} written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.`,

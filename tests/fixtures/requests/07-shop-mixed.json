@@ -2,11 +2,46 @@
   "id": "07-shop-mixed",
   "source": "written",
   "description": "Mixed: Shopify shop",
-  "projectType": "website",
+  "projectType": "online_store",
   "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
   "expected": [
     {
-      "fieldKey": "purpose",
+      "fieldKey": "products",
+      "label": "unclear",
+      "quote": "roughly 30 products"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "confirmed",
+      "quote": "on Shopify"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "by card through Stripe"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
       "label": "missing"
     },
     {
@@ -14,24 +49,7 @@
       "label": "missing"
     },
     {
-      "fieldKey": "features",
-      "label": "confirmed"
-    },
-    {
-      "fieldKey": "content_owner",
-      "label": "missing"
-    },
-    {
       "fieldKey": "brand_refs",
-      "label": "missing"
-    },
-    {
-      "fieldKey": "integrations",
-      "label": "confirmed",
-      "quote": "Stripe"
-    },
-    {
-      "fieldKey": "seo",
       "label": "missing"
     },
     {
@@ -54,10 +72,6 @@
   ],
   "features": [
     {
-      "quote": "online shop",
-      "label": "confirmed"
-    },
-    {
       "quote": "pay by card",
       "label": "confirmed"
     },
@@ -66,8 +80,5 @@
       "label": "unclear"
     }
   ],
-  "notScored": [
-    "cms",
-    "hosting_domain"
-  ]
+  "notScored": []
 }

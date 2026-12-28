@@ -3,6 +3,7 @@
 | Folder | What it holds |
 |---|---|
 | `requests/` | Client requests **written for this project**, each `"source": "written"` |
+| `requests/online-store/` | Six written requests for online stores, labelled before that project type was built |
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
@@ -22,6 +23,8 @@ Written requests are never described as real ones, and hand-written answers are 
 `features` lists the things the product must do, in the client's words. Hedged ones are `unclear`.
 `budget` and `date` hold the value a correct reading gives. For a festival, `date` is the next occurrence, which the app may only suggest.
 `notScored` names topics two careful people could label differently. They are left out of the scores rather than guessed.
+
+A request with `me` is a chat export, and `me` is the freelancer's name in it. It is read as a conversation, so only the client's messages count.
 
 Conversations list who wrote each message (media placeholders such as `<Media omitted>` are not messages), after how many messages the brief is agreed, and each change that follows: its type, the message, the client's words, and the value before and after.
 

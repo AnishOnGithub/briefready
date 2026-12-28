@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { AnalysisResult } from "../lib/types";
-import { FIXTURES_DIR, loadFixtures } from "./fixtures";
+import { FIXTURES_DIR, loadFixtures, messagesOf } from "./fixtures";
 
 /** One review as the site returned it. */
 export interface Served {
@@ -45,7 +45,7 @@ async function main() {
     for (let n = 0; n < TRIES && !saved; n++) {
       const started = Date.now();
       asked++;
-      const res = await fetch(new URL("/api/analyze", site), { method: "POST", headers: { "Content-Type": "application/json", ...cookie }, body: JSON.stringify({ text: f.text, redact: f.redact }) });
+      const res = await fetch(new URL("/api/analyze", site), { method: "POST", headers: { "Content-Type": "application/json", ...cookie }, body: JSON.stringify({ text: f.me ? "" : f.text, messages: messagesOf(f), redact: f.redact }) });
       const result: AnalysisResult | null = res.ok ? await res.json() : null;
       if (result?.meta.mode === "full") {
         const served: Served = { kind: "served", model, at: new Date(started).toISOString(), text: f.text, result };

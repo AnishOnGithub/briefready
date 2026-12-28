@@ -49,6 +49,7 @@ export const PRIORITY_NAMES: Record<Priority, string> = {
 export const PROJECT_TYPE_NAMES: Record<ProjectType, string> = {
   website: "Website",
   mobile_app: "Mobile app",
+  online_store: "Online store",
   web_app: "Web app",
   design_branding: "Design / branding",
   content: "Content",

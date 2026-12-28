@@ -2,11 +2,45 @@
   "id": "31-best-price",
   "source": "written",
   "description": "Asks for a price, gives no figure",
-  "projectType": "website",
+  "projectType": "online_store",
   "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
   "expected": [
     {
-      "fieldKey": "purpose",
+      "fieldKey": "products",
+      "label": "unclear",
+      "quote": "around 200 products"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "cash on delivery"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
       "label": "missing"
     },
     {
@@ -14,31 +48,7 @@
       "label": "missing"
     },
     {
-      "fieldKey": "features",
-      "label": "confirmed"
-    },
-    {
-      "fieldKey": "content_owner",
-      "label": "missing"
-    },
-    {
       "fieldKey": "brand_refs",
-      "label": "missing"
-    },
-    {
-      "fieldKey": "cms",
-      "label": "missing"
-    },
-    {
-      "fieldKey": "hosting_domain",
-      "label": "missing"
-    },
-    {
-      "fieldKey": "integrations",
-      "label": "missing"
-    },
-    {
-      "fieldKey": "seo",
       "label": "missing"
     },
     {
@@ -75,5 +85,6 @@
       "quote": "cash on delivery",
       "label": "confirmed"
     }
-  ]
+  ],
+  "notScored": []
 }
