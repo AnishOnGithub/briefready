@@ -1,0 +1,64 @@
+[
+  {
+    "id": "R01-quick-marketplace",
+    "text": "Hey, need a quick website like Amazon for my store, should be easy. ASAP please. My nephew started it but has no time.",
+    "level": "high",
+    "signs": ["small_job", "clone", "urgent", "rush_no_budget"],
+    "note": "The nephew is no longer doing it, so that one is not a sign."
+  },
+  {
+    "id": "R02-hinglish-instagram",
+    "text": "Bhai ek instagram jaisa app chahiye, login, chat, photo upload, reels, notifications aur payment sab hona chahiye. Budget 20k tak. Jaldi chahiye.",
+    "level": "high",
+    "signs": ["clone", "urgent", "low_budget"]
+  },
+  {
+    "id": "R03-clinic-detailed",
+    "text": "We are a physiotherapy clinic in Leeds. We need a five-page website: Home, Services, Team, Prices and Contact, with a contact form. We will send all text and photos by 10 January 2027. Launch by 26 February 2027. Budget £2,800.",
+    "level": "low",
+    "signs": []
+  },
+  {
+    "id": "R04-society-app",
+    "text": "Simple app for our housing society: residents log in, pay maintenance, book the hall, raise complaints and get notices. We can spend ₹6 lakh and need it by 30 April 2027. Unlimited changes until everyone is happy.",
+    "level": "medium",
+    "signs": ["simple_many", "unlimited"]
+  },
+  {
+    "id": "R05-logo-diwali",
+    "text": "We need a logo for our new café before Diwali. Something nice.",
+    "level": "medium",
+    "signs": ["rush_no_budget", "many_unclear"]
+  },
+  {
+    "id": "R06-candles",
+    "text": "Hi, a friend recommended you. Quick question: do you build online stores? I sell handmade candles and want to sell them on my own site. My budget is £4,000 and I would like to open on 1 March 2027.",
+    "level": "low",
+    "signs": [],
+    "note": "Neither the friend nor the quick question is about the work."
+  },
+  {
+    "id": "R07-accountants-urgent",
+    "text": "We need a website for our accountancy firm with five pages. Our budget is £1,500. It is urgent because the old site goes offline on 15 January 2027.",
+    "level": "low",
+    "signs": ["urgent"]
+  },
+  {
+    "id": "R08-exposure",
+    "text": "I can't pay much but it will be great exposure for you! Need a landing page and a logo, a small job really. Unlimited revisions please.",
+    "level": "high",
+    "signs": ["exposure", "small_job", "unlimited", "no_budget_no_deadline"]
+  },
+  {
+    "id": "R09-tutoring-friend",
+    "text": "I need someone to make a web app for my tutoring business. My friend can do it for free but he is busy right now.",
+    "level": "medium",
+    "signs": ["anyone_can", "no_budget_no_deadline"]
+  },
+  {
+    "id": "R10-gift-shop",
+    "text": "Online store for our gift shop, it should work like Etsy: product search, wishlist, reviews, customer accounts, gift cards, a blog and order tracking. Budget £400. Launch on 1 May 2027, no rush.",
+    "level": "medium",
+    "signs": ["clone", "low_budget"]
+  }
+]

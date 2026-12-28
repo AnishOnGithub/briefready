@@ -6,6 +6,7 @@
 | `requests/online-store/` | Six written requests for online stores, labelled before that project type was built |
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
+| `risk/` | Ten written requests with the scope risk level and warning signs a careful reader would give them, labelled before the rule existed |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
 | `served/` | Finished AI reviews of the same requests, as a running copy of the site returned them, saved by `scripts/record-served.ts`. The token counts come from that site's own log |
@@ -35,6 +36,10 @@ All dates are read as if today were 21 December 2026.
 `"holdout": true` marks a third of the newer requests. The rules were not tuned on them: only their totals are looked at, and they are reported separately.
 
 The labels were written by the same author as the code, by reading each text before running anything on it. That still favours the app compared with labels from strangers.
+
+## How scope risk is labelled
+
+`signs` lists the warning signs in the request: `small_job` ("quick", "small job", "should be easy"), `simple_many` ("simple" with four or more features), `exposure`, `unlimited`, `clone` ("like Amazon"), `anyone_can` ("my nephew can do it"), `urgent`, `rush_no_budget` (a festival or ASAP deadline and no budget), `low_budget` (five or more features for very little money), `no_budget_no_deadline` and `many_unclear` (more Unclear points than Confirmed ones). `level` follows from their number: low (0 or 1), medium (2), high (3 or more).
 
 ## Adding a real message
 
