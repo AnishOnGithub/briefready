@@ -89,7 +89,7 @@ const PAIRS: Array<[string, string, string]> = [
   ["deadline", "budget", "When do you need this finished, and what budget range do you have in mind?"],
 ];
 
-const PAIR_TEXTS = new Set(PAIRS.map(([, , text]) => text));
+export const PAIR_TEXTS = new Set(PAIRS.map(([, , text]) => text));
 
 /** The client's words, short enough to quote inside a question. No ellipsis: cut at a word. */
 const quoteShort = (s: string, words = 8) => {

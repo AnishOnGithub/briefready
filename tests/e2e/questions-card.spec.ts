@@ -79,3 +79,24 @@ test("with nothing left to ask, the card says so in one line", async ({ page }) 
   await expect(card(page).getByRole("button", { name: "Copy as message" })).toHaveCount(0);
   await expect(card(page).getByRole("button", { name: "Open draft brief" })).toBeVisible();
 });
+
+test("a reply written underneath our questions confirms only what the client wrote", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Quick check" }).click();
+  await page.getByLabel("Client project request").fill("We need a website for our pottery studio with a contact form.");
+  await page.getByRole("button", { name: "Analyse request" }).click();
+  await page.getByRole("button", { name: "Copy as message" }).first().click();
+  await expect(page.getByText("Message copied", { exact: true })).toBeVisible();
+  const message = await page.evaluate(() => navigator.clipboard.readText());
+
+  const reply = page.getByRole("textbox", { name: "Client reply" });
+  await reply.fill(message.split("\n").filter((l) => /^\d\./.test(l)).join("\n"));
+  await page.getByRole("button", { name: "Merge reply" }).click();
+  await expect(page.getByText("Only your own questions")).toBeVisible();
+
+  await reply.fill(message.replace(/^1\. .*$/m, "$&\nHome, Shop and Contact. We can spend £3,000."));
+  await page.getByRole("button", { name: "Merge reply" }).click();
+  const confirmed = page.getByRole("region", { name: "Review", exact: true }).getByRole("group", { name: /^Confirmed/ });
+  await expect(confirmed).toContainText("£3,000");
+  await expect(confirmed).not.toContainText(/booking|payments|hosting|logo/i);
+});

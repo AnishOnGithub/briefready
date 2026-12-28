@@ -7,6 +7,7 @@ import { carryOver, fillField, dismissedFields, removePoint, isSameRequest, toDe
 import { agreedOut, buildExclusions, includedPoint } from "./exclusions";
 import { isProjectRequest } from "./is-request";
 import { mergeChecklist } from "./merge";
+import { withoutOurQuestions } from "./our-words";
 import { mergeOwn, ownStore } from "./own-checklist";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
@@ -352,9 +353,14 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   );
 
   const mergeReply = useCallback(async (forceQuick = false) => {
-    if (!reply.trim() || reply.length > MAX_REQUEST_CHARS || !analysedText || busyRef.current) return;
+    const said = withoutOurQuestions(reply, questions.map((q) => q.text));
+    if (reply.trim() && !said && !busyRef.current) {
+      setStatus({ kind: "error", purpose: "merge", error: { kind: "validation", title: "Only your own questions", message: "This text holds the questions you sent, but no answers. Paste what the client wrote.", retryable: false } });
+      return;
+    }
+    if (!said.trim() || reply.length > MAX_REQUEST_CHARS || !analysedText || busyRef.current) return;
     const prev = items;
-    const added = analysedMessages && readMore(reply, analysedMessages);
+    const added = analysedMessages && readMore(said, analysedMessages);
     const all = added && [...analysedMessages, ...added.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: t }))];
     if (all) {
       const problem = threadProblem(all);
@@ -363,7 +369,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
         return;
       }
     }
-    const sentReply = all ? undefined : mask(reply);
+    const sentReply = all ? undefined : mask(said);
     const sentText = all ? threadSource(all).text : analysedText;
     const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, forceQuick || plan === "quick");
     if (!out) return;
@@ -396,7 +402,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, plan]);
+  }, [reply, questions, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, plan]);
 
   /* ---------- conversation input ---------- */
   const setThreadRaw = useCallback((raw: string, me?: string) => {
@@ -416,9 +422,10 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
 
   /** Compare a message that came after the agreement with the agreed brief. Rules only, in this browser. */
   const checkLater = useCallback((): number | null => {
+    const said = withoutOurQuestions(reply, questions.map((q) => q.text));
     if (!reply.trim() || versions.length === 0) return null;
     const before = [...(analysedMessages ?? [{ id: "m1", author: "client" as const, text: analysedText }]), ...later];
-    const added = readMore(reply, before);
+    const added = readMore(said, before);
     const found: ScopeAlert[] = [];
     added.forEach((m, n) => {
       if (m.author !== "client") return;
@@ -431,7 +438,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setReply("");
     setAnnouncement(found.length === 0 ? "No changes to the agreed brief in this message." : `${found.length} scope ${found.length === 1 ? "alert" : "alerts"}.`);
     return found.length;
-  }, [reply, versions.length, analysedMessages, analysedText, later, readMore, items, alerts]);
+  }, [reply, questions, versions.length, analysedMessages, analysedText, later, readMore, items, alerts]);
 
   const settleAlert = useCallback(
     (id: string, status: "accepted" | "dismissed" | "open") => {
