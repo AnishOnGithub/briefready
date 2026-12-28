@@ -20,6 +20,7 @@ import { copyText, downloadText } from "@/lib/clipboard";
 import type { Category, ClientQuestion, ReviewItem } from "@/lib/types";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { AlertsView } from "./AlertsView";
+import { PRIORITY_TONE } from "./QuestionsCard";
 import { VersionsView } from "./VersionsView";
 import { Badge, EmptyState } from "./ui/bits";
 import { Button, IconButton } from "./ui/button";
@@ -118,7 +119,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
               ]}
             />
             <CopyButton onClick={() => copy("Questions", questionsToText(questions, format))} label="Copy list" disabled={questions.length === 0} />
-            <Button size="sm" variant="primary" onClick={() => copy("Message", questionsToMessage(questions, tone), "")} disabled={questions.length === 0}>
+            <Button size="sm" variant="primary" onClick={() => void copyMessage(s, tone, onToast)} disabled={questions.length === 0}>
               <Mail size={14} aria-hidden /> Copy as message
             </Button>
           </Actions>
@@ -141,6 +142,11 @@ function Count({ n, strong }: { n: number; strong?: boolean }) {
 }
 
 const Actions = ({ children }: { children: ReactNode }) => <div className="no-print mb-4 flex flex-wrap items-center gap-2 border-b border-line pb-4">{children}</div>;
+
+/** The questions as one message, for the client. */
+export async function copyMessage(s: BriefReadyState, tone: Tone, onToast: (m: string) => void) {
+  onToast((await copyText(questionsToMessage(s.questions, tone))) ? "Message copied" : FAILED);
+}
 
 /** Everything at once, for the toolbar. */
 export async function copyAll(s: BriefReadyState, format: TextFormat, onToast: (m: string) => void) {
@@ -317,7 +323,7 @@ function QuestionsView({
               <div>
                 <p className="text-14">{q.text}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-12 text-muted">
-                  <span className={`font-mono font-medium ${q.priority === 1 ? "text-missing" : q.priority === 2 ? "text-unclear" : "text-muted"}`}>
+                  <span className={`font-mono font-medium ${PRIORITY_TONE[q.priority]}`}>
                     P{q.priority} · {PRIORITY_NAMES[q.priority]}
                   </span>
                   <span aria-hidden>·</span>

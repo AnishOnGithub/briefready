@@ -7,7 +7,8 @@ import { threadSource } from "@/lib/thread";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
 import { ModeBanner } from "./Notices";
-import { BriefView, copyAll, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
+import { BriefView, copyAll, copyMessage, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
+import { QuestionsCard } from "./QuestionsCard";
 import { ReadinessMeter } from "./ReadinessMeter";
 import { ReplyBox } from "./ReplyBox";
 import { ReviewPane } from "./ReviewPane";
@@ -68,6 +69,11 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
     openArea("outputs");
     if (!wide && !phone) setDrawer(true);
   };
+  /** From the questions card. On a wide screen the outputs are already there, so the keyboard goes to the tab. */
+  const goToOutput = (t: OutputTab) => {
+    showOutput(t);
+    if (wide) requestAnimationFrame(() => document.querySelector<HTMLElement>("#area-outputs [role=tab][data-state=active]")?.focus());
+  };
   const selectAlert = (id: string) => {
     showOutput("alerts");
     setTimeout(() => focus(`alert-${id}`), wide || phone ? 0 : 200);
@@ -99,6 +105,7 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
   const print = () => setTimeout(() => window.print(), 200);
 
   const outputs = <OutputPanel s={s} tab={tab} setTab={setTab} view={view} setView={setView} onAgree={agree} onToast={onToast} onSelectItem={selectItem} />;
+  const questionsCard = <QuestionsCard questions={s.questions} onCopy={() => void copyMessage(s, view.tone, onToast)} onSeeAll={() => goToOutput("questions")} onOpenBrief={() => goToOutput("brief")} />;
   const pane = { activeId: s.activeId, setActiveId: s.setActiveId };
 
   return (
@@ -197,6 +204,7 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
           )}
           {s.analysedReply && <SourcePane title="Client reply" text={s.analysedReply} items={s.items} origin="reply" vague={[]} {...pane} onSelectItem={selectItem} />}
           {s.later.length > 0 && <ThreadPane title="After the agreement" messages={s.later} alerts={s.alerts} {...pane} onSelect={selectAlert} />}
+          {!phone && questionsCard}
           <ReplyBox
             reply={s.reply}
             setReply={s.setReply}
@@ -219,6 +227,7 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
             onProjectTypeChange={s.setProjectType}
             onShowChecks={showChecks}
           />
+          {phone && questionsCard}
           <ReviewPane
             items={s.items}
             projectType={s.projectType}
