@@ -2,29 +2,36 @@
 
 ## Last full run
 
-Run on **28 December 2026** on commit **`4e0397c`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **28 December 2026** on commit **`212a751`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **703 passed**, 0 failed |
-| Browser tests | `npm run e2e` | **54 passed**, 0 failed |
+| Unit and route tests | `npm test` | **707 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **61 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
 ## Lighthouse
 
-Lighthouse 13.9.1 on a local production build of `3411fe7`, 25 December 2026. Not repeated since.
+Lighthouse 13.9.1 on local production builds, 28 December 2026. Before is `6077b69`, after is `212a751` (the motion pass). Phone figures are three runs each, on a simulated slow phone.
 
-| Screen | Accessibility | Best practices | Performance |
-|---|---|---|---|
-| Start, phone (simulated slow phone) | 100 | 100 | 87 |
-| Start, desktop | 100 | 100 | 100 |
-| Review, light and dark, at 1440 and 390 px | 100 | 100 | Not scored: Lighthouse cannot time a screen reached by clicking |
+| Start screen | Before | After |
+|---|---|---|
+| Performance, phone | 93, 94, 95 | 93, 94, 95 |
+| Performance, desktop | 100 | 100 |
+| Accessibility, best practices, SEO | 100 | 100 |
+| Layout shift, phone | 0.01 | 0 |
+| Largest paint, phone | 0.8 s | 0.8 s |
+| Blocking time, phone | 270–310 ms | 270–310 ms |
+| Script, compressed | 314 KB | 320 KB |
+| Fonts | 85 KB | 108 KB |
 
-Layout shift was 0 on the start screen. The phone score is held back by about 0.5 s of script work while the page starts.
+The blocking time is the page starting up, not the animations. With the processor slowed four times, replaying the example causes no long task. Pressing Analyse still does: 240 ms and 160 ms, while the review is worked out and drawn. Relabelling, deleting, agreeing, switching tabs and changing theme each cause tasks of 54 to 90 ms at that speed. None of them shifts the layout.
+
+The review screen was last scored on 25 December 2026 (`3411fe7`): 100 for accessibility and best practices, in both themes, at 1440 and 390 px. Lighthouse cannot time a screen reached by clicking.
 
 ## What the browser tests cover
 
@@ -33,6 +40,8 @@ Layout shift was 0 on the start screen. The phone score is held back by about 0.
 **The gym request** (`gym-request`): the request that lost its features on the live site, in both kinds of review; a quote line on every point; filling in the brief by keyboard, in the tablet drawer and at 320 px.
 
 **Round 3** (`questions-card`, `demo`, `not-a-request`, `online-store`): the questions card copies the same message as the Questions tab; the whole tour, with the AI and without it; the notice for text that is not a project request, and Analyse anyway; no agreement on a brief with nothing confirmed; the online store checklist for a Hinglish request.
+
+**Motion** (`motion`): the only tests that run with animations on. They check where things end up: the example replays, a relabelled card is in its new group with the right counts, a delete can be undone, the agreed stamp is there, alerts show the old value crossed out, and the loading screen ticks only finished steps. All other tests ask for reduced motion.
 
 **Failures** (`reliability`, `ai-fallback`):
 

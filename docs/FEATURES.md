@@ -64,4 +64,4 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 ## Everywhere
 
-Light and dark themes, phone, tablet and desktop layouts, full keyboard use (press **?** for the shortcuts), and no motion if your system asks for less.
+Light and dark themes, phone, tablet and desktop layouts, full keyboard use (press **?** for the shortcuts), and no motion if your system asks for less or you switch on **Reduce motion** in the shortcuts window.

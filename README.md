@@ -15,7 +15,11 @@ Press **See what's new in Round 3 (30 s)** on the home screen. It runs the real 
 
 The dated list, with commits: [docs/CHANGES.md](docs/CHANGES.md#round-3-window-26-dec-2359-ist--29-dec-2359-ist).
 
-> **PLACEHOLDER, to be recorded by Anish:** a short demo of the Round 3 button, saved as `docs/screenshots/demo.gif`. Then replace this block with `![Demo](docs/screenshots/demo.gif)`.
+![The start screen marks up an example request: two confirmed phrases, three unclear ones, what is missing and one question to ask](docs/screenshots/hero.gif)
+
+![A brief is agreed as version 1, the client writes again, and three scope alerts appear with the old values crossed out](docs/screenshots/agreed-to-alerts.gif)
+
+Both are screen recordings of the running app, using the quick check (rules, no AI).
 
 ![The review: the questions to send, the points in the conversation, and the draft brief](docs/screenshots/review.png)
 
@@ -217,7 +221,7 @@ All test data was written for this project, so real messages will score lower.
 | Vitest, Playwright, @axe-core/playwright, tsx | Tests, end-to-end tests, accessibility checks, eval script |
 | ESLint with eslint-config-next | Lint |
 
-**Fonts** (Google Fonts, served through `next/font`): Geist and Geist Mono.
+**Fonts** (Google Fonts, served through `next/font`): Geist and Geist Mono for the app, Newsreader for the client's words.
 
 No other templates, UI kits or copied code were used.
 

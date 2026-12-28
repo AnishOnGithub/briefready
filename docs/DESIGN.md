@@ -26,10 +26,10 @@ All values are tokens in `app/globals.css`. Tailwind's own colours, sizes and ra
 
 | | |
 |---|---|
-| Type | Geist Sans for the interface; Geist Mono for quotes, line numbers and counts. Sizes 12, 13, 14, 16, 20, 28, 40 |
+| Type | Newsreader (serif) for the client's words, Geist Sans for everything BriefReady says, Geist Mono for line numbers and counts. Sizes 12, 13, 14, 16, 20, 28, 40 |
 | Shape | 8 px cards, 6 px buttons and inputs, round chips, 1 px borders. Shadows only on things that float |
 | Spacing | A 4 px grid |
-| Motion | 150–200 ms, CSS only, and off when the system asks for reduced motion |
+| Motion | 120, 220 and 420 ms, plus one spring for things that change place. It shows what just changed: a card moves to its new group, an old value is crossed out. Off when the system asks for reduced motion, or with **Reduce motion** in the shortcuts window. No animation library: `lib/motion.ts` and `components/ui/flip.tsx` use the browser's own |
 | Components | `components/ui/`: button, field, switch, segmented control, tabs, badge, card, dialog and drawer, popover, tooltip, menu, skeleton, empty state, key hint |
 
 Deliberately absent: gradients, glass effects, emoji as icons, stock pictures, marketing sections, and a second accent colour.

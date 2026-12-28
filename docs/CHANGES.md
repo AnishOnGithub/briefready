@@ -121,4 +121,20 @@ After an agreement, "Could we also add online cake ordering?" raised no alert, a
 | 28 Dec, 16:16 | `96c45d3` | New screenshots |
 | 28 Dec, 16:16 | `4e0397c` | README, features, limitations, roadmap, this section, and a user test script with an empty results table |
 
+### Motion and polish
+
+Motion here shows what just changed. No animation library was added: the pass costs about 6 KB of compressed script and one font.
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 16:33 | `2637a47` | "Online cake ordering" is read as a feature |
+| 28 Dec, 16:33 | `e2d0a1a` | The client's words in a serif, motion tokens, and a "Reduce motion" switch |
+| 28 Dec, 16:33 | `81cc7b1` | An example request is marked up beside the headline, from what the rules really return |
+| 28 Dec, 16:39 | `9724fe6` | The readiness bar grows, numbers count up, and a point rings its phrase |
+| 28 Dec, 16:39 | `d593704` | Cards travel to their new group, deletes can be undone, agreeing leaves a stamp, copy buttons confirm |
+| 28 Dec, 16:44 | `91c7616` | The loading screen shows what the rules found and ticks only finished steps; alerts cross out the old value |
+| 28 Dec, 16:44 | `4ae79a2` | Tabs, options, themes and popovers move from where they were |
+| 28 Dec, 16:48 | `212a751` | Layout shift on a phone from 0.01 to 0. [Lighthouse before and after](TESTING.md#lighthouse) |
+| 28 Dec, 16:48 | `566cd21` | New screenshots and two screen recordings |
+
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
