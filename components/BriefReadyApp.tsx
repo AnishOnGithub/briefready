@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { briefToText } from "@/lib/brief";
 import { copyText } from "@/lib/clipboard";
+import type { Example } from "@/lib/example";
+import { scrollBehavior } from "@/lib/motion";
 import { useBriefReady } from "@/lib/use-briefready";
 import { aiReady, useHealth } from "@/lib/use-health";
 import { usePlan } from "@/lib/use-plan";
@@ -25,8 +27,8 @@ type Open = "shortcuts" | "how" | "plans" | null;
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
 
-/** `proof`: how the app was tested, read from the last evaluation when the page was built. */
-export function BriefReadyApp({ proof }: { proof?: string }) {
+/** `proof`: how the app was tested, read from the last evaluation when the page was built. `example`: the request beside the headline, marked up by the rules at the same moment. */
+export function BriefReadyApp({ proof, example }: { proof?: string; example: Example }) {
   const health = useHealth();
   const plan = usePlan();
   // The AI review is the default wherever it works.
@@ -46,7 +48,7 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
   const showHowItWorks = () => {
     const title = document.getElementById("how-title");
     if (!title) return setOpen("how");
-    title.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    title.scrollIntoView({ behavior: scrollBehavior() });
     title.focus({ preventScroll: true });
   };
 
@@ -117,6 +119,7 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
             vague={s.liveVague}
             doubtful={s.doubtful}
             onAnyway={() => void s.analyse(false, true)}
+            example={example}
             onDemo={() => setDemo("on")}
             focusDemo={demo === "left"}
             onBack={s.result ? s.dismissError : undefined}

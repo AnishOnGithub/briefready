@@ -75,7 +75,7 @@ export function RequestInput(p: Props) {
           aria-describedby="privacy-note char-count"
           aria-invalid={wrong}
           spellCheck={false}
-          className="block min-h-52 w-full resize-y bg-transparent p-4 text-16 outline-none"
+          className="block min-h-52 w-full lg:min-h-48 resize-y bg-transparent p-4 font-serif text-16 outline-none placeholder:font-sans"
         />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line p-3">
           <label className="flex cursor-pointer items-center gap-2 text-13">

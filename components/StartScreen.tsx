@@ -1,7 +1,9 @@
 import { ArrowLeft, Play } from "lucide-react";
 import type { ComponentProps } from "react";
+import type { Example } from "@/lib/example";
 import type { HealthState } from "@/lib/use-health";
 import { SAMPLE_THREAD } from "@/lib/samples";
+import { HeroDemo } from "./HeroDemo";
 import { HowItWorks } from "./HowItWorks";
 import { NotARequest } from "./Notices";
 import { PlanChooser } from "./PlanChooser";
@@ -19,12 +21,17 @@ interface Props extends ComponentProps<typeof RequestInput> {
   /** The text does not look like a project request. */
   doubtful: boolean;
   onAnyway: () => void;
+  example: Example;
   onDemo: () => void;
   /** Back from the demo: the keyboard returns to its button. */
   focusDemo?: boolean;
 }
 
-export function StartScreen({ onBack, onDemo, doubtful, onAnyway, focusDemo, chooser, health, quick, ...input }: Props) {
+export function StartScreen({ example, onBack, onDemo, doubtful, onAnyway, focusDemo, chooser, health, quick, ...input }: Props) {
+  const pick = (text: string) => {
+    input.setMode("single");
+    input.onChange(text);
+  };
   return (
     <div className="mx-auto max-w-4xl">
       {onBack && (
@@ -32,10 +39,18 @@ export function StartScreen({ onBack, onDemo, doubtful, onAnyway, focusDemo, cho
           <ArrowLeft size={14} aria-hidden /> Back to the last review
         </Button>
       )}
-      <h1 className="text-28 font-semibold text-balance md:text-40">Find the gaps before you quote</h1>
-      <p className="mb-6 mt-2 max-w-2xl text-16 text-muted md:mt-3">
-        Paste a client’s request. See what it confirms, what is unclear and what is missing, with the questions to send back.
-      </p>
+      <div className="mb-6 grid items-center gap-x-8 lg:grid-cols-[minmax(0,1fr)_28rem]">
+        <div>
+          <h1 className="text-28 font-semibold text-balance md:text-40">Find the gaps before you quote</h1>
+          <p className="mt-2 max-w-2xl text-16 text-muted md:mt-3">
+            Paste a client’s request. See what it confirms, what is unclear and what is missing, with the questions to send back.
+          </p>
+        </div>
+        {/* Only where there is room beside the headline: on a phone it would push the input away. */}
+        <div className="hidden lg:block">
+          <HeroDemo example={example} onTry={() => pick(example.text)} />
+        </div>
+      </div>
       <PlanChooser {...chooser} health={health} />
       <div className="mt-4">
         <RequestInput {...input} />
@@ -47,10 +62,7 @@ export function StartScreen({ onBack, onDemo, doubtful, onAnyway, focusDemo, cho
       )}
       <div className="mt-4">
         <SampleChips
-          onPick={(s) => {
-            input.setMode("single");
-            input.onChange(s.text);
-          }}
+          onPick={(s) => pick(s.text)}
           onPickThread={() => {
             input.setMode("conversation");
             input.setThreadRaw(SAMPLE_THREAD);
