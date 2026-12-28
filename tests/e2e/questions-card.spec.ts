@@ -22,7 +22,7 @@ test("the questions card is on screen after the analysis and copies the same mes
   await expect(card(page).getByRole("listitem").first()).toContainText("P1 · Needed to quote");
 
   await card(page).getByRole("button", { name: "Copy as message" }).click();
-  await expect(page.getByText("Message copied")).toBeVisible();
+  await expect(page.getByText("Message copied", { exact: true })).toBeVisible();
   const fromCard = await clipboard(page);
   expect(fromCard).toContain("Hi there,");
 

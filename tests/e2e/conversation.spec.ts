@@ -37,7 +37,7 @@ test("conversation: import, correct the split, review, agree, alert, change note
   await expect(alerts).toContainText("message 7");
 
   await alerts.getByRole("button", { name: "Copy change-request note" }).click();
-  await expect(page.getByText("Note copied")).toBeVisible();
+  await expect(page.getByText("Note copied", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("- Deadline: 15 March 2027 → 1 March 2027");
 
   // Accepting a change updates the brief, which can then be agreed again.
