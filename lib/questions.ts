@@ -1,6 +1,7 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
 import { extractDates, longDate } from "./dates";
+import { hasLooseHinglish } from "./hinglish";
 import { extractMoney } from "./money";
 import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion, logoSettled, withoutLogo } from "./settled";
 import { detectVagueTerms } from "./vague-terms";
@@ -190,7 +191,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     const resolves = q.resolves.filter((id) => byId.has(id));
     const text = q.text.trim();
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
-    if (resolves.length === 0 || questionProblems(text).length > 0 || seen.has(normQ(text))) continue;
+    if (resolves.length === 0 || questionProblems(text).length > 0 || hasLooseHinglish(text) || seen.has(normQ(text))) continue;
     if (asksForSettled(text, items)) continue;
     if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features
     seen.add(normQ(text));

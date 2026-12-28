@@ -1,0 +1,24 @@
+{
+  "id": "48-hinglish-clothing",
+  "source": "written",
+  "description": "Hinglish: clothing shop, from the hands-on review of the live site",
+  "projectType": "website",
+  "text": "bhai ek ecommerce site banana hai mere clothing brand ke liye, payment gateway chahiye aur admin panel bhi. diwali se pehle live chahiye. budget 50-60k tak. instagram jaisa look hona chahiye",
+  "expected": [
+    { "fieldKey": "purpose", "label": "missing" },
+    { "fieldKey": "pages", "label": "missing" },
+    { "fieldKey": "features", "label": "confirmed" },
+    { "fieldKey": "content_owner", "label": "missing" },
+    { "fieldKey": "brand_refs", "label": "unclear", "quote": "instagram jaisa look" },
+    { "fieldKey": "hosting_domain", "label": "missing" },
+    { "fieldKey": "seo", "label": "missing" },
+    { "fieldKey": "deadline", "label": "unclear", "quote": "diwali", "date": "2027-10-29" },
+    { "fieldKey": "acceptance", "label": "missing" },
+    { "fieldKey": "maintenance", "label": "missing" }
+  ],
+  "features": [
+    { "quote": "payment gateway", "label": "confirmed" },
+    { "quote": "admin panel", "label": "confirmed" }
+  ],
+  "notScored": ["budget", "cms", "integrations"]
+}

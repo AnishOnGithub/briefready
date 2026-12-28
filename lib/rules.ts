@@ -2,6 +2,7 @@ import { findField, getChecklist } from "./checklists";
 import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
 import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
+import { plainTitle } from "./hinglish";
 import { extractMoney, isFirmAmount, type MoneyHit } from "./money";
 import { detectProjectType, type ProjectTypeGuess } from "./project-type";
 import { detectVagueTerms, type VagueHit } from "./vague-terms";
@@ -181,7 +182,7 @@ export function scopeItems(rules: RuleOutput, type: ProjectType, origin: Origin 
   if (rules.platforms && findField(type, "platforms")) push({ id: "platforms", category: "deliverables", text: `Platforms: ${rules.platforms.quote}`, hit: rules.platforms, field: "platforms" });
   if (rules.pages && findField(type, "pages")) push({ id: "pages", category: "deliverables", text: cap(rules.pages.quote), hit: rules.pages, field: "pages" });
   if (hasFeatures(type)) {
-    for (const f of rules.features) push({ id: "feature", category: "features", text: cap(f.quote), hit: f, field: featureField(f.key, type), feature: f.key });
+    for (const f of rules.features) push({ id: "feature", category: "features", text: cap(plainTitle(f.quote)), hit: f, field: featureField(f.key, type), feature: f.key });
   }
   return items;
 }

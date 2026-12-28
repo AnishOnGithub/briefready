@@ -1,3 +1,4 @@
+import { hasHinglish, plainTitle } from "./hinglish";
 import type { ProjectType, ReviewItem } from "./types";
 
 /**
@@ -77,16 +78,28 @@ function gerund(verb: string): string {
   return `${v}ing`;
 }
 
+const gerunds = new Set("book order pay track chat upload browse view manage update share buy sell see send receive rate search download create schedule reserve".split(" ").map(gerund));
+
+/** Names that keep their capital inside a sentence. */
+const PROPER = /^(?:Instagram|Facebook|Google|WhatsApp|Whatsapp|Apple|Stripe|Razorpay|PayPal|Paypal|Paytm|Shopify|YouTube|LinkedIn|Hindi|English|Marathi|Tamil|Telugu|Bengali|Gujarati|Punjabi|Kannada|Urdu|French|German|Spanish|Italian|Arabic|Welsh)\b/;
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) && !PROPER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+/** The title of a point, as it can stand in a sentence. The client's own words only ever appear in quotation marks. */
+const titleOf = (i: ReviewItem) => plainTitle(i.text.trim()).replace(/\s*\([^)]*\)/g, "").replace(/[.,;:!?]+$/, "").replace(LEAD, "");
+
 /** "Members can track their workouts" → "tracking workouts"; "Should have a contact form" → "the contact form". */
 function featurePhrase(i: ReviewItem): string | null {
   // "push notifications before a class starts": the name of the feature is enough.
-  const text = core(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
+  const text = titleOf(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
   const w = text.split(/\s+/);
+  // "Payments: UPI, cards", "fees ka hisaab": not a name that fits in an English sentence.
+  if (/[,;:/]/.test(text) || hasHinglish(text)) return null;
   if (!text || w.length > 6 || /^(?:pages?|forms?|buttons?|features?|sections?|lists?)$/i.test(text)) return null;
   // "drivers find and pay": a sentence, not a name.
   if (!VERBS.test(text) && (/\sand\s/i.test(text) || (w.length > 2 && VERBS.test(w.slice(1).join(" ")) && !PART.test(text)))) return null;
-  if (!VERBS.test(text) || (ALSO_NOUN.test(text) && PART.test(text))) return `the ${/^[A-Z][a-z]/.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text}`;
-  return [gerund(w[0]), ...w.slice(1).filter((x) => !/^(?:their|our|my|your|his|her|its)$/i.test(x))].join(" ");
+  // "Booking classes": already in the form we need.
+  if (/^[a-z]+ing\s/i.test(text) && !PART.test(text) && gerunds.has(w[0].toLowerCase())) return lowerFirst(text);
+  if (!VERBS.test(text) || (ALSO_NOUN.test(text) && PART.test(text))) return `the ${lowerFirst(text)}`;
+  return [gerund(w[0]), ...w.slice(1).flatMap((x) => (/^(?:our|my|your)$/i.test(x) ? ["the"] : /^(?:their|his|her|its)$/i.test(x) ? [] : [x]))].join(" ");
 }
 
 const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
