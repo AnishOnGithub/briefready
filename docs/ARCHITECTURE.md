@@ -55,7 +55,9 @@ The quick check runs the same pipeline as the server, from the rule engine to th
 
 **The plan limit is not a lock.** It is a demo in `localStorage` that the server knows nothing about. Real limits would need accounts.
 
-**Every boundary is validated with Zod:** the request body, the model's output (structured output plus a second Zod parse), the API response in the browser, the sessionStorage contents when restoring a tab, and everything read from localStorage.
+**A shared brief lives in its link.** `lib/share.ts` packs the brief as JSON, compresses it with the browser's `CompressionStream` and puts it after `/brief#b=`. The page at `/brief` is static and the same for everyone. What a link holds is untrusted: it is checked with Zod, limited in size before and while it is unpacked, and shown only as text.
+
+**Every boundary is validated with Zod:** the contents of a shared link, the request body, the model's output (structured output plus a second Zod parse), the API response in the browser, the sessionStorage contents when restoring a tab, and everything read from localStorage.
 
 **The user's edits are the source of truth.** After analysis the browser holds the list of points. The brief, checklist, questions and readiness score are derived from that list on every change, so an edit or relabel is reflected everywhere at once.
 

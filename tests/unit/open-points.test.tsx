@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { BriefView } from "@/components/OutputPanel";
+import { BriefView } from "@/components/BriefView";
 import { allToText, briefToText, buildBrief } from "@/lib/brief";
 import { mergeChecklist } from "@/lib/merge";
 import { openPoint, openText } from "@/lib/open-point";

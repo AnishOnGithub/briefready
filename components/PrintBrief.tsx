@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import type { DraftBrief } from "@/lib/brief";
-import { letterhead, useDetails } from "@/lib/details";
-import { BriefView } from "./OutputPanel";
+import { briefFor, letterhead, useDetails } from "@/lib/details";
+import { BriefView } from "./BriefView";
 
 /**
  * The brief on paper. It stands beside the app, not in it, so that print can leave the whole app out
@@ -40,7 +40,7 @@ export function PrintBrief({ brief, clientName }: { brief: DraftBrief; clientNam
               </div>
             </header>
           )}
-          <BriefView brief={brief} />
+          <BriefView brief={h?.title ? briefFor(brief, h.title) : brief} />
         </div>
       </div>
       {h?.footer && (

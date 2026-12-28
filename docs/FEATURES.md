@@ -49,7 +49,14 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 **Copy all**, **Download .md** and **Print or save as PDF** are in the toolbar.
 
-**Your details** (in the menu) puts your name, business, email or phone, website and logo (PNG or SVG, up to 200 KB) in the header and footer of the printed brief and the .md download. **Client name**, above the brief, adds "Prepared for …" and the date. Print is A4 with the footer on every page, and holds nothing of the app itself. With no details set, both stay as plain as before. What you copy is always the brief alone.
+**Your details** (in the menu) puts your name, business, email or phone, website and logo (PNG or SVG, up to 200 KB) in the header and footer of the printed brief and the .md download. **Client name**, above the brief, adds "Prepared for …" and the date. Print is A4 with the footer on every page, and holds nothing of the app itself. With no details set, both stay as plain as before. What you copy is always the brief alone. With a business or your name set, "(added by you)" reads "(added by Rao Studio)" there, because the reader is your client.
+
+**Share read-only brief** (in Export) makes a link that carries the brief itself after the `#`, compressed. Browsers never send that part, so it reaches no server and is stored nowhere. A sent link can't be taken back.
+
+- You are told first that anyone with the link can read it. The original request and the quotes are left out unless you tick them. An unclear value still shows the client's own word, as in the brief.
+- The client sees the brief, answers the open questions and presses **Copy my answers**, then pastes them into an email or chat. Nothing typed there is saved or sent.
+- Paste the answers into **Client replied?** as they are: our questions are taken out before the reply is read.
+- Over about 2,000 characters the app says so and offers **Copy brief** instead.
 
 ## After the agreement
 

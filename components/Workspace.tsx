@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2, PanelRight, PencilLine, Printer, RefreshCw } from "lucide-react";
+import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2, Link2, PanelRight, PencilLine, Printer, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { needsCheck } from "@/lib/confidence";
 import { isProjectRequest } from "@/lib/is-request";
@@ -16,6 +16,7 @@ import { QuestionsCard } from "./QuestionsCard";
 import { ReadinessMeter } from "./ReadinessMeter";
 import { ReplyBox } from "./ReplyBox";
 import { ReviewPane } from "./ReviewPane";
+import { ShareDialog } from "./ShareDialog";
 import { SourcePane } from "./SourcePane";
 import { ThreadPane } from "./ThreadPane";
 import { Button } from "./ui/button";
@@ -63,6 +64,7 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
   const [drawer, setDrawer] = useState(false);
   const [tab, setTab] = useState<OutputTab>(demo?.start.tab ?? "brief");
   const [view, setView] = useState(DEFAULT_VIEW);
+  const [sharing, setSharing] = useState(false);
   const [checkFirst, setCheckFirst] = useState(false);
   /** The review arrives in place of its grey shapes. */
   const arriving = useFirst(s.result, "workspace") && s.arrived !== null ? "arrive" : "";
@@ -71,6 +73,12 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
   // On a tablet the outputs are a drawer, which would cover the demo's bar: there they take the review's place.
   const inline = demo?.start.area === "outputs" && !wide && !phone;
   if (!s.result) return null;
+
+  const shareItem = (
+    <MenuItem onSelect={() => setSharing(true)}>
+      <Link2 size={14} aria-hidden /> Share read-only brief
+    </MenuItem>
+  );
 
   /** The AI found nothing the client said, or the user had junk analysed anyway. */
   const nothingSaid = s.result.items.every((i) => i.label === "missing") && (s.result.meta.mode === "full" || !isProjectRequest(s.analysedText));
@@ -182,6 +190,7 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
                 <MenuItem onSelect={print}>
                   <Printer size={14} aria-hidden /> Print or save as PDF
                 </MenuItem>
+                {shareItem}
               </Menu>
             </span>
             <Button size="sm" variant="destructive" onClick={clear} className="max-md:hidden" aria-label="Clear everything">
@@ -210,6 +219,7 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
                 <MenuItem onSelect={print}>
                   <Printer size={14} aria-hidden /> Print or save as PDF
                 </MenuItem>
+                {shareItem}
                 <MenuItem onSelect={clear}>
                   <Eraser size={14} aria-hidden /> Clear everything
                 </MenuItem>
@@ -301,6 +311,7 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
         </Dialog>
       )}
 
+      <ShareDialog s={s} open={sharing} onClose={() => setSharing(false)} onToast={onToast} />
       <PrintBrief brief={s.brief} clientName={s.clientName} />
     </div>
   );

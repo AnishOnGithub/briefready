@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { ADDED_BY_YOU, BY_YOU, type DraftBrief } from "./brief";
 import { localStore } from "./local-store";
 
 /** The user's own details, for the header and footer of a printed or downloaded brief. In this browser only. */
@@ -48,6 +49,14 @@ export function letterhead(d: Details, clientName: string | undefined, today: Da
   };
 }
 
+/** "Added by you" is right on the user's screen. On paper or in a link the reader is the client, so it names the sender. */
+export const nameSender = (text: string, who: string) => text.replaceAll(ADDED_BY_YOU, `(added by ${who})`).replaceAll(BY_YOU, `(confirmed by ${who})`);
+export const briefFor = (brief: DraftBrief, who: string): DraftBrief => ({
+  ...brief,
+  summary: nameSender(brief.summary, who),
+  sections: brief.sections.map((s) => ({ ...s, rows: s.rows.map((r) => ({ ...r, values: r.values.map((v) => nameSender(v, who)) })) })),
+});
+
 /** What the user typed is text, also where Markdown would read it as something else. */
 const plain = (s: string) => s.replace(/[\\`*_[\]<>#|]/g, "\\$&");
 
@@ -59,7 +68,7 @@ export function withLetterhead(markdown: string, h: Letterhead | null): string {
     ...(h.title ? [[`**${plain(h.title)}**`, ...(h.subtitle ? [plain(h.subtitle)] : [])].join(" · ")] : []),
     `${h.client ? `Prepared for **${plain(h.client)}** · ` : ""}${h.date}`,
   ];
-  return [head.join("\n\n"), "---", markdown, ...(h.footer ? ["---", plain(h.footer)] : []), ...(h.logo ? [`[logo]: ${h.logo}`] : [])].join("\n\n");
+  return [head.join("\n\n"), "---", h.title ? nameSender(markdown, plain(h.title)) : markdown, ...(h.footer ? ["---", plain(h.footer)] : []), ...(h.logo ? [`[logo]: ${h.logo}`] : [])].join("\n\n");
 }
 
 /** Read a logo file. Says what is wrong with it, if anything is. */
