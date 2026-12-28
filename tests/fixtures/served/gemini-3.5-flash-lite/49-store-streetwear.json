@@ -1,0 +1,320 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:08.765Z",
+  "text": "Hi! I run a small streetwear label and I want to sell online instead of through DMs. We have 45 designs, each in 5 sizes and 3 colours. I'd like it on Shopify. People should be able to pay by card and Apple Pay. Shipping is UK only for now, £3.95 flat rate. It needs a size guide and maybe a wishlist. Budget £2,500, and we drop the new collection on 20 March 2027 so it has to be up by then.",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An online store for a streetwear label; 45 designs, each in 5 sizes and 3 colours; Pay by card and Apple Pay; UK only shipping for £3.95 flat rate; Launch by 20 March 2027; Budget £2,500 (+3 more).",
+    "items": [
+      {
+        "id": "p-ctmx4p10knq0z",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An online store for a streetwear label",
+        "quote": "sell online instead of through DMs",
+        "span": {
+          "start": 49,
+          "end": 83
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-is62gq1gyb2pk",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "45 designs, each in 5 sizes and 3 colours",
+        "quote": "We have 45 designs, each in 5 sizes and 3 colours",
+        "span": {
+          "start": 85,
+          "end": 134
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "p-1p626qq1kxmij8",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on Shopify",
+        "quote": "I'd like it on Shopify",
+        "span": {
+          "start": 136,
+          "end": 158
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "p-31cplx57sah7",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Pay by card and Apple Pay",
+        "quote": "People should be able to pay by card and Apple Pay",
+        "span": {
+          "start": 160,
+          "end": 210
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "p-kuxq9ywz35o4",
+        "category": "features",
+        "label": "confirmed",
+        "text": "UK only shipping for £3.95 flat rate",
+        "quote": "Shipping is UK only for now, £3.95 flat rate",
+        "span": {
+          "start": 212,
+          "end": 256
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "p-fcbq2m11tfux8",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Size guide",
+        "quote": "It needs a size guide",
+        "span": {
+          "start": 258,
+          "end": 279
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-nju6u3l4kjbt",
+        "category": "features",
+        "label": "unclear",
+        "text": "Wishlist feature",
+        "quote": "maybe a wishlist",
+        "span": {
+          "start": 284,
+          "end": 300
+        },
+        "reason": "'maybe' leaves it undecided whether this is in scope",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-14q5qu01pyqf32",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget £2,500",
+        "quote": "Budget £2,500",
+        "span": {
+          "start": 302,
+          "end": 315
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-16vabjb13jy4xt",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch by 20 March 2027",
+        "quote": "has to be up by then",
+        "span": {
+          "start": 371,
+          "end": 391
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-product_content",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Product content",
+        "reason": "Who provides product photos and descriptions is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the store will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-b5jlyv1jji5zx",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "On 20 March 2027",
+        "quote": "on 20 March 2027",
+        "span": {
+          "start": 348,
+          "end": 364
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-returns",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Returns and exchanges policy",
+        "reason": "Whether customers can return or exchange, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "technical",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Which taxes apply, and whether customers need invoices, is not stated",
+        "source": "checklist",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "c-stock_orders",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Stock and order management",
+        "reason": "Who updates stock, and how you hear about new orders, is not stated",
+        "source": "checklist",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "c-customer_accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Customer accounts and guest checkout",
+        "reason": "Whether customers sign in, or can buy as a guest, is not stated",
+        "source": "checklist",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Would you like to include the wishlist feature alongside the size guide?",
+        "resolves": [
+          "p-nju6u3l4kjbt"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Besides paying, the UK only shipping and the size guide, what else should the site do?",
+        "resolves": [
+          "p-31cplx57sah7",
+          "p-kuxq9ywz35o4",
+          "p-fcbq2m11tfux8"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Should customers create an account, or can they also buy as a guest?",
+        "resolves": [
+          "c-customer_accounts"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Will you supply all product photos and descriptions, or do you need help with those?",
+        "resolves": [
+          "c-product_content"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+        "resolves": [
+          "c-taxes",
+          "c-stock_orders"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will you decide the store is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Can customers return or exchange items, and within how many days?",
+        "resolves": [
+          "c-returns"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "maybe",
+        "span": {
+          "start": 284,
+          "end": 289
+        },
+        "why": "'maybe' leaves it undecided whether this is in scope"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 10,
+      "totalQuotes": 10,
+      "ms": 7829
+    }
+  }
+}

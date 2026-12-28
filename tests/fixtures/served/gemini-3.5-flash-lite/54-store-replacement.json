@@ -1,0 +1,309 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:54.225Z",
+  "text": "Our WooCommerce store is slow and we need it rebuilt. We sell kitchenware, about 600 SKUs, and we will keep WooCommerce. It must create GST invoices for every order. Customers need accounts so they can see old orders and reorder. Returns: 7 days, buyer pays the courier. We ship with Shiprocket. Product filters and a search bar are a must. Our designer has the new logo and colours. Not sure about the budget yet, what would you suggest? We will sign off after we place ten test orders without errors, and we want monthly support after that.",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: Rebuild of an existing WooCommerce kitchenware store; Create GST invoices for every order; Customer accounts to view old orders and reorder (+7 more).",
+    "items": [
+      {
+        "id": "p-17xjqyx9q26lr",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Rebuild of an existing WooCommerce kitchenware store",
+        "quote": "Our WooCommerce store is slow and we need it rebuilt",
+        "span": {
+          "start": 0,
+          "end": 52
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-g5bn936b2g29",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Product catalogue size of about 600 SKUs",
+        "quote": "about 600 SKUs",
+        "span": {
+          "start": 75,
+          "end": 89
+        },
+        "reason": "'about' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "p-e865msp47pgi",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Platform kept as WooCommerce",
+        "quote": "we will keep WooCommerce",
+        "span": {
+          "start": 95,
+          "end": 119
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "p-uhnty915056dn",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Create GST invoices for every order",
+        "quote": "create GST invoices for every order",
+        "span": {
+          "start": 129,
+          "end": 164
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "p-11qfz8pc6gk8v",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Customer accounts to view old orders and reorder",
+        "quote": "Customers need accounts so they can see old orders and reorder",
+        "span": {
+          "start": 166,
+          "end": 228
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "p-3bl2bul8rd4s",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Returns policy of 7 days with buyer paying the courier",
+        "quote": "Returns: 7 days, buyer pays the courier",
+        "span": {
+          "start": 230,
+          "end": 269
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "returns"
+      },
+      {
+        "id": "p-6p6taasjdbek",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Shipping integrated with Shiprocket",
+        "quote": "We ship with Shiprocket",
+        "span": {
+          "start": 271,
+          "end": 294
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "p-4sun8s1w227vy",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Product filters and search bar",
+        "quote": "Product filters and a search bar are a must",
+        "span": {
+          "start": 296,
+          "end": 339
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1l0x51mdc3f7",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Designer provides the new logo and colours",
+        "quote": "Our designer has the new logo and colours",
+        "span": {
+          "start": 341,
+          "end": 382
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-8ppnx711pz5w9",
+        "category": "acceptance",
+        "label": "confirmed",
+        "text": "Sign off after ten error-free test orders",
+        "quote": "We will sign off after we place ten test orders without errors",
+        "span": {
+          "start": 439,
+          "end": 501
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-1fx00101w5clnu",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Monthly support after launch",
+        "quote": "we want monthly support after that",
+        "span": {
+          "start": 507,
+          "end": 541
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "maintenance"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-payment_methods",
+        "category": "features",
+        "label": "missing",
+        "text": "Payment methods",
+        "reason": "Payment gateways and methods are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No launch date or timeline given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-stock_orders",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Stock and order management",
+        "reason": "Who updates stock, and how you hear about new orders, is not stated",
+        "source": "checklist",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "c-product_content",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Product photos and descriptions",
+        "reason": "Who supplies the photos and writes the descriptions is not stated",
+        "source": "checklist",
+        "checklistField": "product_content"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Is the SKU count exactly 600, or is there any variation?",
+        "resolves": [
+          "p-g5bn936b2g29"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Which payment gateways and methods should be set up?",
+        "resolves": [
+          "c-payment_methods"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "By what date do you need the rebuilt store launched?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "What is your exact budget or range for this rebuild?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Who will keep stock up to date, and how do you want to hear about new orders?",
+        "resolves": [
+          "c-stock_orders"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will you supply the product photos and descriptions, or should we make them?",
+        "resolves": [
+          "c-product_content"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Which pages do you need besides the shop and product pages?",
+        "resolves": [
+          "c-pages"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "about",
+        "span": {
+          "start": 75,
+          "end": 80
+        },
+        "why": "'about' makes the figure approximate"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 5639
+    }
+  }
+}

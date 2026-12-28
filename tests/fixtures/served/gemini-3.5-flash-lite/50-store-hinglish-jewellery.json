@@ -1,0 +1,281 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:16.717Z",
+  "text": "Namaste, mujhe apni handmade jewellery ka online store banwana hai. Abhi sirf Instagram pe bechti hu. 120 products hain, colour options ke saath. Shopify pe banana hai. UPI aur COD dono chahiye. Delivery pure India mein, 999 ke upar free shipping. Photos main de dungi, descriptions aap likh dena. 15 March 2027 tak live karna hai. Budget 80k max.",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An online store for handmade jewellery; Product catalogue of 120 products with colour options; UPI and COD payment methods; Launch by 15 March 2027; Maximum budget 80k (+3 more).",
+    "items": [
+      {
+        "id": "p-cc693l15xdqw7",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An online store for handmade jewellery",
+        "quote": "handmade jewellery ka online store",
+        "span": {
+          "start": 20,
+          "end": 54
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-2vw66211w4o9g",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Product catalogue of 120 products with colour options",
+        "quote": "120 products hain, colour options ke saath",
+        "span": {
+          "start": 102,
+          "end": 144
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "p-klovpfysijjx",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built on Shopify",
+        "quote": "Shopify pe banana hai",
+        "span": {
+          "start": 146,
+          "end": 167
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "p-a7trkk1xdh9km",
+        "category": "features",
+        "label": "confirmed",
+        "text": "UPI and COD payment methods",
+        "quote": "UPI aur COD dono chahiye",
+        "span": {
+          "start": 169,
+          "end": 193
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "p-1s8m7zfy4vpxx",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Delivery across all India with free shipping above 999",
+        "quote": "Delivery pure India mein, 999 ke upar free shipping",
+        "span": {
+          "start": 195,
+          "end": 246
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "p-1qadt981gf332a",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client supplies photos and builder writes descriptions",
+        "quote": "Photos main de dungi, descriptions aap likh dena",
+        "span": {
+          "start": 248,
+          "end": 296
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "p-qnriat1bkprgr",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "Launch by 15 March 2027",
+        "quote": "15 March 2027 tak live karna hai",
+        "span": {
+          "start": 298,
+          "end": 330
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-1uzs2l91e0k04r",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Maximum budget 80k",
+        "quote": "Budget 80k max",
+        "span": {
+          "start": 332,
+          "end": 346
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages are needed besides the store is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the store will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-returns",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Returns and exchanges policy",
+        "reason": "Whether customers can return or exchange, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "technical",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Which taxes apply, and whether customers need invoices, is not stated",
+        "source": "checklist",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "c-stock_orders",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Stock and order management",
+        "reason": "Who updates stock, and how you hear about new orders, is not stated",
+        "source": "checklist",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "c-customer_accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Customer accounts and guest checkout",
+        "reason": "Whether customers sign in, or can buy as a guest, is not stated",
+        "source": "checklist",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the site do?",
+        "resolves": [
+          "p-2vw66211w4o9g",
+          "p-a7trkk1xdh9km",
+          "p-1s8m7zfy4vpxx"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 2,
+        "text": "Should customers create an account, or can they also buy as a guest?",
+        "resolves": [
+          "c-customer_accounts"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Who will keep stock up to date, and how do you want to hear about new orders?",
+        "resolves": [
+          "c-stock_orders"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do prices include tax, and should each order get an invoice, for example with GST?",
+        "resolves": [
+          "c-taxes"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you decide the store is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Can customers return or exchange items, and within how many days?",
+        "resolves": [
+          "c-returns"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Which additional pages do you need, such as About Us, Contact, or FAQ?",
+        "resolves": [
+          "c-pages"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2240
+    }
+  }
+}

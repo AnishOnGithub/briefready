@@ -1,0 +1,350 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:27:53.758Z",
+  "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An ecommerce website; Sarees as products; Product filters; Size chart (+2 more).",
+    "items": [
+      {
+        "id": "p-5191nv27ahsl",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An ecommerce website",
+        "quote": "ecommerce website",
+        "span": {
+          "start": 38,
+          "end": 55
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-21u0o7vnjcpx",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Sarees as products",
+        "quote": "We sell sarees",
+        "span": {
+          "start": 57,
+          "end": 71
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-guxeapub71vb",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Around 200 products",
+        "quote": "around 200 products",
+        "span": {
+          "start": 73,
+          "end": 92
+        },
+        "reason": "'around' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "p-9s62bvmz3hm5",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Product filters",
+        "quote": "product filters",
+        "span": {
+          "start": 99,
+          "end": 114
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-3ftnogmskzqm",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Size chart",
+        "quote": "size chart",
+        "span": {
+          "start": 116,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-vz0qk0sfoy7q",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Order tracking",
+        "quote": "order tracking",
+        "span": {
+          "start": 128,
+          "end": 142
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-ejmqf1mtxcod",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Cash on delivery",
+        "quote": "cash on delivery",
+        "span": {
+          "start": 147,
+          "end": 163
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "c-platform",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Platform choice",
+        "reason": "Which platform to build the store on is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-shipping",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Shipping and delivery",
+        "reason": "Shipping areas and charges are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "c-returns",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Returns policy",
+        "reason": "Returns and exchanges policy is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Tax handling and invoice requirements are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "c-product_content",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Product content",
+        "reason": "Who provides product photos and descriptions is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No deadline or launch date given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the store will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "p-43sn6b1odwyxh",
+        "category": "acceptance",
+        "label": "unclear",
+        "text": "Quality described as \"best\"",
+        "quote": "best",
+        "span": {
+          "start": 20,
+          "end": 24
+        },
+        "reason": "'best' has no measurable test",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-stock_orders",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Stock and order management",
+        "reason": "Who updates stock, and how you hear about new orders, is not stated",
+        "source": "checklist",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "c-customer_accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Customer accounts and guest checkout",
+        "reason": "Whether customers sign in, or can buy as a guest, is not stated",
+        "source": "checklist",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?",
+        "resolves": [
+          "p-guxeapub71vb",
+          "c-platform"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Is there a date you need this finished by, and is it fixed?",
+        "resolves": [
+          "c-deadline"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "Do you have a budget range in mind for this project?",
+        "resolves": [
+          "c-budget"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Where will you deliver and what will it cost, and can customers return or exchange items?",
+        "resolves": [
+          "c-shipping",
+          "c-returns"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+        "resolves": [
+          "c-taxes",
+          "c-stock_orders"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
+        "resolves": [
+          "c-product_content",
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Can customers buy without an account, and how will you decide the store is finished?",
+        "resolves": [
+          "c-customer_accounts",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Could you say more about what you mean by “best”?",
+        "resolves": [
+          "p-43sn6b1odwyxh"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "best",
+        "span": {
+          "start": 20,
+          "end": 24
+        },
+        "why": "'best' has no measurable test"
+      },
+      {
+        "term": "around",
+        "span": {
+          "start": 73,
+          "end": 79
+        },
+        "why": "'around' makes the figure approximate"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 3567
+    }
+  }
+}

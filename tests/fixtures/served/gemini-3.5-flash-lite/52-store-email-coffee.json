@@ -1,0 +1,305 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:31.721Z",
+  "text": "Subject: Online store for our coffee brand\n\nHi Dana,\n\nFollowing up on our call. We are a D2C coffee brand and want to move from Etsy to our own store.\n\nWhat we have so far:\n- 18 coffees, sold in 250 g and 1 kg bags, whole bean or ground\n- Subscriptions: customers choose a coffee and get it every 2 or 4 weeks\n- Checkout with credit cards and PayPal\n- Shipping across the US, free over $50. We use USPS.\n- Sales tax has to be calculated automatically\n- Unopened bags can be returned within 30 days\n\nWe have not decided between Shopify and WooCommerce, so please advise. Guests should be able to check out without an account. All product photos are ready, and we will write the descriptions.\n\nOur budget is $6,000 to $8,000. We would love to launch in early April.\n\nBest,\nMarcus",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An online store for our coffee brand; 18 coffees, sold in 250 g and 1 kg bags, whole bean or ground; Subscriptions: customers choose a coffee and get it every 2 or 4 weeks; Budget is $6,000 to $8,000 (+6 more).",
+    "items": [
+      {
+        "id": "p-1p19mpm12bcneg",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An online store for our coffee brand",
+        "quote": "Online store for our coffee brand",
+        "span": {
+          "start": 9,
+          "end": 42
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-5eol1v1y44um1",
+        "category": "features",
+        "label": "confirmed",
+        "text": "18 coffees, sold in 250 g and 1 kg bags, whole bean or ground",
+        "quote": "18 coffees, sold in 250 g and 1 kg bags, whole bean or ground",
+        "span": {
+          "start": 175,
+          "end": 236
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "p-17hrysvmewqqd",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Subscriptions: customers choose a coffee and get it every 2 or 4 weeks",
+        "quote": "Subscriptions: customers choose a coffee and get it every 2 or 4 weeks",
+        "span": {
+          "start": 239,
+          "end": 309
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-j5npd716gyhgx",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Checkout with credit cards and PayPal",
+        "quote": "Checkout with credit cards and PayPal",
+        "span": {
+          "start": 312,
+          "end": 349
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "p-1jvg5ij1j0ax45",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Shipping across the US, free over $50, using USPS",
+        "quote": "Shipping across the US, free over $50. We use USPS.",
+        "span": {
+          "start": 352,
+          "end": 403
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "p-pzk5gdcezyqj",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Sales tax calculated automatically",
+        "quote": "Sales tax has to be calculated automatically",
+        "span": {
+          "start": 406,
+          "end": 450
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "p-1csm7un5cbtgt",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Unopened bags can be returned within 30 days",
+        "quote": "Unopened bags can be returned within 30 days",
+        "span": {
+          "start": 453,
+          "end": 497
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "returns"
+      },
+      {
+        "id": "p-5zho9rlhb2g9",
+        "category": "technical",
+        "label": "unclear",
+        "text": "Platform undecided between Shopify and WooCommerce",
+        "quote": "We have not decided between Shopify and WooCommerce, so please advise.",
+        "span": {
+          "start": 499,
+          "end": 569
+        },
+        "reason": "Platform choice is left open for the builder to advise",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "p-1wo54gn10z47id",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Guests should be able to check out without an account",
+        "quote": "Guests should be able to check out without an account.",
+        "span": {
+          "start": 570,
+          "end": 624
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "p-1fxjy9j9448r",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "All product photos are ready, and client will write descriptions",
+        "quote": "All product photos are ready, and we will write the descriptions.",
+        "span": {
+          "start": 625,
+          "end": 690
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "p-w9xkyp1av7hfr",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget is $6,000 to $8,000",
+        "quote": "Our budget is $6,000 to $8,000.",
+        "span": {
+          "start": 692,
+          "end": 723
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
+        "id": "p-1mdd5ut3vw6aj",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Launch in early April",
+        "quote": "launch in early April.",
+        "span": {
+          "start": 741,
+          "end": 763
+        },
+        "reason": "Relative or partial date: confirm the exact calendar date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which additional pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the store will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-stock_orders",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Stock and order management",
+        "reason": "Who updates stock, and how you hear about new orders, is not stated",
+        "source": "checklist",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "When you say early April, what exact launch date do you need?",
+        "resolves": [
+          "p-1mdd5ut3vw6aj"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Should the store run on Shopify, WooCommerce or something custom?",
+        "resolves": [
+          "p-5zho9rlhb2g9"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "Who will keep stock up to date, and how do you want to hear about new orders?",
+        "resolves": [
+          "c-stock_orders"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How will you decide the online store is finished and ready to launch?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 3,
+        "text": "Do you need any extra pages besides the store, such as About Us or a blog?",
+        "resolves": [
+          "c-pages"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Will you need ongoing support or updates after launch?",
+        "resolves": [
+          "c-maintenance"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 12,
+      "totalQuotes": 12,
+      "ms": 3044
+    }
+  }
+}

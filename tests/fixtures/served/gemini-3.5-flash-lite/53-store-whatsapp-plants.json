@@ -1,0 +1,326 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:39.222Z",
+  "text": "[05/12/2026, 10:02:11] Meera: Hi! We have a plant nursery and want an online shop\n[05/12/2026, 10:02:40] Meera: around 80 plants and some pots\n[05/12/2026, 10:15:03] Kabir: Nice! Do you want Shopify or something custom?\n[05/12/2026, 10:16:20] Meera: Custom please, we don't want monthly fees\n[05/12/2026, 10:17:45] Kabir: How will customers pay?\n[05/12/2026, 10:21:09] Meera: Razorpay. We already have an account\n[05/12/2026, 10:22:30] Meera: plants are fragile so we only deliver inside Pune, our own van\n[05/12/2026, 10:24:02] Kabir: And who updates the stock?\n[05/12/2026, 10:25:51] Meera: my brother will update the stock every morning. He should get an alert for each new order\n[05/12/2026, 10:31:18] Kabir: Any date in mind?\n[05/12/2026, 10:33:00] Meera: before Holi would be great. Budget is 1.5 lakh",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An online shop for a plant nursery; Payment via Razorpay; Delivery inside Pune using own van; Budget is 1.5 lakh (+2 more).",
+    "items": [
+      {
+        "id": "p-ygv84amn73h4",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An online shop for a plant nursery",
+        "quote": "want an online shop",
+        "span": {
+          "start": 32,
+          "end": 51
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "messageId": "m1"
+      },
+      {
+        "id": "p-si4pivhgyeod",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Around 80 plants",
+        "quote": "around 80 plants",
+        "span": {
+          "start": 53,
+          "end": 69
+        },
+        "reason": "'around' makes the figure approximate",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products",
+        "messageId": "m2"
+      },
+      {
+        "id": "p-hl8k5id3c1os",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Some pots",
+        "quote": "some pots",
+        "span": {
+          "start": 74,
+          "end": 83
+        },
+        "reason": "'some' gives no number",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "messageId": "m2"
+      },
+      {
+        "id": "p-v3q82m1z00mzk",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Built custom to avoid monthly fees",
+        "quote": "Custom please, we don't want monthly fees",
+        "span": {
+          "start": 85,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform",
+        "messageId": "m4"
+      },
+      {
+        "id": "p-lt1yrd19ptddv",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Payment via Razorpay",
+        "quote": "Razorpay. We already have an account",
+        "span": {
+          "start": 128,
+          "end": 164
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_methods",
+        "messageId": "m6"
+      },
+      {
+        "id": "p-8j2ang1set5he",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Delivery inside Pune using own van",
+        "quote": "deliver inside Pune, our own van",
+        "span": {
+          "start": 196,
+          "end": 228
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping",
+        "messageId": "m7"
+      },
+      {
+        "id": "p-sw4bxiezr3ds",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Stock updated every morning and alerts for new orders",
+        "quote": "update the stock every morning. He should get an alert for each new order",
+        "span": {
+          "start": 246,
+          "end": 319
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "stock_orders",
+        "messageId": "m9"
+      },
+      {
+        "id": "p-8xzxl21r1i90s",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Delivery before Holi",
+        "quote": "before Holi would be great",
+        "span": {
+          "start": 321,
+          "end": 347
+        },
+        "reason": "A festival, not a date: Holi is next around 22 March 2027. Confirm the exact date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline",
+        "messageId": "m11"
+      },
+      {
+        "id": "p-d13gbw1ou9xcy",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Budget is 1.5 lakh",
+        "quote": "Budget is 1.5 lakh",
+        "span": {
+          "start": 349,
+          "end": 367
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget",
+        "messageId": "m11"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages are needed is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the store will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-returns",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Returns and exchanges policy",
+        "reason": "Whether customers can return or exchange, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "technical",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Which taxes apply, and whether customers need invoices, is not stated",
+        "source": "checklist",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "c-customer_accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Customer accounts and guest checkout",
+        "reason": "Whether customers sign in, or can buy as a guest, is not stated",
+        "source": "checklist",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "c-product_content",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Product photos and descriptions",
+        "reason": "Who supplies the photos and writes the descriptions is not stated",
+        "source": "checklist",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "Do you have an exact number for “around 80 plants”?",
+        "resolves": [
+          "p-si4pivhgyeod"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "You mentioned “some”: how many exactly, and which ones?",
+        "resolves": [
+          "p-hl8k5id3c1os"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "What exact calendar date do you mean by “before Holi would be great”?",
+        "resolves": [
+          "p-8xzxl21r1i90s"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the site do?",
+        "resolves": [
+          "p-lt1yrd19ptddv",
+          "p-8j2ang1set5he",
+          "p-sw4bxiezr3ds"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Can customers buy without an account, and how will you decide the store is finished?",
+        "resolves": [
+          "c-customer_accounts",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
+        "resolves": [
+          "c-product_content",
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Do prices include tax, and should each order get an invoice, for example with GST?",
+        "resolves": [
+          "c-taxes"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Can customers return or exchange items, and within how many days?",
+        "resolves": [
+          "c-returns"
+        ]
+      }
+    ],
+    "vagueTerms": [
+      {
+        "term": "around",
+        "span": {
+          "start": 53,
+          "end": 59
+        },
+        "why": "'around' makes the figure approximate"
+      },
+      {
+        "term": "some",
+        "span": {
+          "start": 74,
+          "end": 78
+        },
+        "why": "'some' gives no number"
+      }
+    ],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 1715
+    }
+  }
+}

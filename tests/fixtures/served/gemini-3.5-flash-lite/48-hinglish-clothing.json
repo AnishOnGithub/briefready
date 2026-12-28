@@ -1,0 +1,288 @@
+{
+  "kind": "served",
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-28T11:28:01.264Z",
+  "text": "bhai ek ecommerce site banana hai mere clothing brand ke liye, payment gateway chahiye aur admin panel bhi. diwali se pehle live chahiye. budget 50-60k tak. instagram jaisa look hona chahiye",
+  "result": {
+    "projectType": "online_store",
+    "summary": "Online store request. Confirmed so far: An ecommerce site for a clothing brand; Payment gateway; Admin panel.",
+    "items": [
+      {
+        "id": "p-1pbmj2o1dvlf8m",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "An ecommerce site for a clothing brand",
+        "quote": "ecommerce site banana hai mere clothing brand",
+        "span": {
+          "start": 8,
+          "end": 53
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-esrn4k1qa5mc6",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Payment gateway",
+        "quote": "payment gateway chahiye",
+        "span": {
+          "start": 63,
+          "end": 86
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-jl7uka7t11c0",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Admin panel",
+        "quote": "admin panel bhi",
+        "span": {
+          "start": 91,
+          "end": 106
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "stock_orders"
+      },
+      {
+        "id": "p-1ad5ir1mon66h",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Launch before Diwali",
+        "quote": "diwali se pehle live chahiye",
+        "span": {
+          "start": 108,
+          "end": 136
+        },
+        "reason": "A festival, not a date: Diwali is next around 29 October 2027. Confirm the exact date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-7b5ietjdlt1r",
+        "category": "budget",
+        "label": "unclear",
+        "text": "Budget 50-60k",
+        "quote": "budget 50-60k tak",
+        "span": {
+          "start": 138,
+          "end": 155
+        },
+        "reason": "Currency is not specified",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “50-60k tak” as a clear answer."
+        }
+      },
+      {
+        "id": "p-fxw09a1nw9a40",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Instagram-like look",
+        "quote": "instagram jaisa look hona chahiye",
+        "span": {
+          "start": 157,
+          "end": 190
+        },
+        "reason": "'Instagram-like' is a taste, not a specific design spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-products",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Product catalogue size",
+        "reason": "Number of products and variants is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "products"
+      },
+      {
+        "id": "c-platform",
+        "category": "technical",
+        "label": "missing",
+        "text": "Platform preference",
+        "reason": "Whether to use Shopify, WooCommerce, or custom is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "platform"
+      },
+      {
+        "id": "c-payment_methods",
+        "category": "technical",
+        "label": "missing",
+        "text": "Payment provider and methods",
+        "reason": "Which provider, and whether UPI, cards or cash on delivery, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_methods"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages the store needs is not stated",
+        "source": "checklist",
+        "checklistField": "pages"
+      },
+      {
+        "id": "c-shipping",
+        "category": "features",
+        "label": "missing",
+        "text": "Shipping and delivery: areas, charges, courier",
+        "reason": "Where you deliver, what it costs and who delivers is not stated",
+        "source": "checklist",
+        "checklistField": "shipping"
+      },
+      {
+        "id": "c-returns",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Returns and exchanges policy",
+        "reason": "Whether customers can return or exchange, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "technical",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Which taxes apply, and whether customers need invoices, is not stated",
+        "source": "checklist",
+        "checklistField": "taxes"
+      },
+      {
+        "id": "c-customer_accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "Customer accounts and guest checkout",
+        "reason": "Whether customers sign in, or can buy as a guest, is not stated",
+        "source": "checklist",
+        "checklistField": "customer_accounts"
+      },
+      {
+        "id": "c-product_content",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Product photos and descriptions",
+        "reason": "Who supplies the photos and writes the descriptions is not stated",
+        "source": "checklist",
+        "checklistField": "product_content"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "priority": 1,
+        "text": "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?",
+        "resolves": [
+          "c-products",
+          "c-platform"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "resolves": [
+          "p-1ad5ir1mon66h",
+          "p-7b5ietjdlt1r"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 1,
+        "text": "How will customers pay: UPI, cards or cash on delivery, and do you have a payment provider?",
+        "resolves": [
+          "c-payment_methods"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the payment gateway and the admin panel, what else should the site do?",
+        "resolves": [
+          "p-esrn4k1qa5mc6",
+          "p-jl7uka7t11c0"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "Where will you deliver and what will it cost, and can customers return or exchange items?",
+        "resolves": [
+          "c-shipping",
+          "c-returns"
+        ]
+      },
+      {
+        "id": "q6",
+        "priority": 2,
+        "text": "Can customers buy without an account, and how will you decide the store is finished?",
+        "resolves": [
+          "c-customer_accounts",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
+        "resolves": [
+          "c-product_content",
+          "p-fxw09a1nw9a40"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "Do prices include tax, and should each order get an invoice, for example with GST?",
+        "resolves": [
+          "c-taxes"
+        ]
+      }
+    ],
+    "vagueTerms": [],
+    "meta": {
+      "mode": "full",
+      "model": "gemini-3.5-flash-lite",
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 6601
+    }
+  }
+}
