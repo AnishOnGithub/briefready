@@ -133,7 +133,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
           <QuestionsView questions={questions} items={items} onSelectItem={onSelectItem} />
         </TabPanel>
         <TabPanel value="versions" className="p-4">
-          <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} onAgree={onAgree} />
+          <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} canAgree={s.canAgree} onAgree={onAgree} />
         </TabPanel>
         <TabPanel value="alerts" className="p-4">
           <AlertsView alerts={alerts} agreedVersion={versions.at(-1)?.v} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => void copy("Note", t, "")} />

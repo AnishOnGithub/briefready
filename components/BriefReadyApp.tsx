@@ -115,6 +115,8 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
             health={health}
             quick={review === "quick"}
             vague={s.liveVague}
+            doubtful={s.doubtful}
+            onAnyway={() => void s.analyse(false, true)}
             onDemo={() => setDemo("on")}
             focusDemo={demo === "left"}
             onBack={s.result ? s.dismissError : undefined}

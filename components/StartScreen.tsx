@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import type { HealthState } from "@/lib/use-health";
 import { SAMPLE_THREAD } from "@/lib/samples";
 import { HowItWorks } from "./HowItWorks";
+import { NotARequest } from "./Notices";
 import { PlanChooser } from "./PlanChooser";
 import { PrivacyNote } from "./PrivacyNote";
 import { RequestInput } from "./RequestInput";
@@ -15,12 +16,15 @@ interface Props extends ComponentProps<typeof RequestInput> {
   chooser: Omit<ComponentProps<typeof PlanChooser>, "health">;
   /** Set when there is an earlier review to go back to. */
   onBack?: () => void;
+  /** The text does not look like a project request. */
+  doubtful: boolean;
+  onAnyway: () => void;
   onDemo: () => void;
   /** Back from the demo: the keyboard returns to its button. */
   focusDemo?: boolean;
 }
 
-export function StartScreen({ onBack, onDemo, focusDemo, chooser, health, quick, ...input }: Props) {
+export function StartScreen({ onBack, onDemo, doubtful, onAnyway, focusDemo, chooser, health, quick, ...input }: Props) {
   return (
     <div className="mx-auto max-w-4xl">
       {onBack && (
@@ -36,6 +40,11 @@ export function StartScreen({ onBack, onDemo, focusDemo, chooser, health, quick,
       <div className="mt-4">
         <RequestInput {...input} />
       </div>
+      {doubtful && (
+        <div className="mt-4">
+          <NotARequest onAnyway={onAnyway} />
+        </div>
+      )}
       <div className="mt-4">
         <SampleChips
           onPick={(s) => {

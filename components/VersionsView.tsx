@@ -5,24 +5,25 @@ import { useSyncExternalStore } from "react";
 import type { BriefVersion, ReviewItem, VersionItem } from "@/lib/types";
 import { diffVersions, newVersion, type VersionDiff } from "@/lib/versions";
 import { Badge, EmptyState } from "./ui/bits";
-import { Button } from "./ui/button";
+import { AgreeButton } from "./AgreeButton";
 
 interface Props {
   versions: BriefVersion[];
   items: ReviewItem[];
   agreedNow: boolean;
+  canAgree: boolean;
   onAgree: () => void;
 }
 
-export function VersionsView({ versions, items, agreedNow, onAgree }: Props) {
+export function VersionsView({ versions, items, agreedNow, canAgree, onAgree }: Props) {
   const last = versions.at(-1);
   if (!last)
     return (
       <EmptyState icon={<FileCheck2 size={16} aria-hidden />} title="Nothing agreed yet">
         When the client accepts the brief, mark it as agreed. BriefReady keeps that version and compares every later message with it.
-        <Button size="sm" className="mt-3" onClick={onAgree}>
+        <AgreeButton ready={canAgree} className="mt-3" onClick={onAgree}>
           Mark brief as agreed
-        </Button>
+        </AgreeButton>
       </EmptyState>
     );
   const current = agreedNow ? null : diffVersions(last, newVersion(items, versions, 0));
@@ -34,9 +35,9 @@ export function VersionsView({ versions, items, agreedNow, onAgree }: Props) {
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <h3 className="text-14 font-semibold">Now</h3>
             <span className="text-13 text-muted">not agreed yet</span>
-            <Button size="sm" className="ml-auto" onClick={onAgree}>
+            <AgreeButton ready={canAgree} className="ml-auto" onClick={onAgree}>
               Agree as version {last.v + 1}
-            </Button>
+            </AgreeButton>
           </div>
           <DiffView diff={current} />
         </li>

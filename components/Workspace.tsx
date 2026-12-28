@@ -3,10 +3,12 @@
 import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2, PanelRight, PencilLine, Printer, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { needsCheck } from "@/lib/confidence";
+import { isProjectRequest } from "@/lib/is-request";
 import { threadSource } from "@/lib/thread";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
-import { ModeBanner } from "./Notices";
+import { ModeBanner, NotARequest } from "./Notices";
+import { AgreeButton, CANNOT_AGREE } from "./AgreeButton";
 import { BriefView, copyAll, copyMessage, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
 import { QuestionsCard } from "./QuestionsCard";
 import { ReadinessMeter } from "./ReadinessMeter";
@@ -60,6 +62,9 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
   const inline = demo?.start.area === "outputs" && !wide && !phone;
   if (!s.result) return null;
 
+  /** The AI found nothing the client said, or the user had junk analysed anyway. */
+  const nothingSaid = s.result.items.every((i) => i.label === "missing") && (s.result.meta.mode === "full" || !isProjectRequest(s.analysedText));
+
   const focus = (id: string) =>
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
@@ -102,6 +107,8 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
 
   const agreed = s.versions.at(-1)?.v;
   const agree = () => {
+    // Nothing on a touch screen shows a tooltip, so the reason is said here too.
+    if (!s.canAgree) return onToast(CANNOT_AGREE);
     const v = s.agree();
     if (v) onToast(`Version ${v} agreed and saved in this tab`);
   };
@@ -141,10 +148,10 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
                 <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
               </span>
             ) : (
-              <Button size="sm" variant="primary" onClick={agree}>
+              <AgreeButton variant="primary" ready={s.canAgree} onClick={agree}>
                 <FileCheck2 size={14} aria-hidden />
                 {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
-              </Button>
+              </AgreeButton>
             )}
             <Button size="sm" onClick={all} className="max-md:hidden">
               <Copy size={14} aria-hidden /> Copy all
@@ -237,6 +244,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
 
         <div id="area-review" className={`${(phone && area !== "review") || inline ? "hidden" : ""} min-w-0 space-y-5`}>
           <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={() => s.retry()} />
+          {nothingSaid && <NotARequest />}
           <ReadinessMeter
             readiness={s.readiness}
             meta={s.result.meta}

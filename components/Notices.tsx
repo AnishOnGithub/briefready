@@ -1,6 +1,7 @@
 "use client";
 
 import { Info, RotateCcw, TriangleAlert, WifiOff, X, Zap } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { UiError } from "@/lib/api-client";
 import type { AnalysisResult } from "@/lib/types";
 import { Button, IconButton } from "./ui/button";
@@ -27,6 +28,29 @@ export function ErrorPanel({ error, onRetry, onQuick, onDismiss }: { error: UiEr
       <IconButton label="Dismiss message" small onClick={onDismiss} className="-mr-1.5 -mt-0.5">
         <X size={16} aria-hidden />
       </IconButton>
+    </div>
+  );
+}
+
+/** Shown in place of a review, or above one in which the client said nothing that can be used. */
+export function NotARequest({ onAnyway }: { onAnyway?: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  // On a phone it opens below the button that was pressed.
+  useEffect(() => {
+    // In braces: newer browsers return a promise here, which React would take for a cleanup.
+    void box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
+  return (
+    <div ref={box} role="alert" className="rise flex scroll-m-4 flex-wrap items-center gap-x-3 gap-y-2 rounded-card bg-unclear-tint px-4 py-3 text-14">
+      <span className="flex min-w-0 flex-1 basis-60 items-start gap-2.5">
+        <Info size={16} className="mt-[3px] shrink-0 text-unclear" aria-hidden />
+        <span>This doesn’t look like a project request. Paste the client’s message about the work they want.</span>
+      </span>
+      {onAnyway && (
+        <Button size="sm" onClick={onAnyway}>
+          Analyse anyway
+        </Button>
+      )}
     </div>
   );
 }

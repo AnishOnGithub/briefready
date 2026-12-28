@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { postAnalyze, type UiError } from "./api-client";
 import { buildBrief, buildChecklist } from "./brief";
 import { carryOver, fillField, dismissedFields, removePoint, isSameRequest, toDeleted } from "./carry-over";
+import { isProjectRequest } from "./is-request";
 import { mergeChecklist } from "./merge";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
@@ -93,6 +94,8 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const [activeId, setActiveId] = useState<string | null>(null);
   const [replyDiff, setReplyDiff] = useState<ReplyDiff | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  /** The text that did not look like a project request: the notice stays until it is changed or analysed anyway. */
+  const [doubted, setDoubted] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   /** Set at once, unlike state: a second press in the same instant finds it. */
@@ -231,7 +234,8 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setAlerts([]);
   };
 
-  const analyse = useCallback(async (forceQuick = false) => {
+  /** `sure`: the user pressed "Analyse anyway". */
+  const analyse = useCallback(async (forceQuick = false, sure = false) => {
     if (busyRef.current) return;
     let job: Job;
     if (inputMode === "conversation") {
@@ -242,6 +246,13 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       if (!text.trim() || text.length > MAX_REQUEST_CHARS) return;
       job = { text: mask(text) };
     }
+    // Before any review, of either kind: junk gets a notice, not six Missing points.
+    const words = job.messages ? job.messages.filter((m) => m.author === "client").map((m) => m.text).join("\n") : job.text;
+    if (!sure && !isProjectRequest(words)) {
+      setDoubted(inputMode === "conversation" ? threadRaw : text);
+      return;
+    }
+    setDoubted(null);
     // The user's changes follow the same request through an edit; another client's message starts fresh.
     const same = isSameRequest(analysedText, job.text);
     const out = await run("analyse", job, forceQuick || plan === "quick" || (limitReached && !same));
@@ -262,7 +273,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setProjectTypeState(out.res.projectType);
     setStatus({ kind: "done" });
     announce(next);
-  }, [text, inputMode, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview]);
+  }, [text, inputMode, threadRaw, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview]);
 
   /** The same texts once more, keeping the user's changes and any merged reply. */
   const reanalyse = useCallback(async (forceQuick = false) => {
@@ -335,12 +346,13 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   }, []);
 
   /* ---------- agreement and scope ---------- */
+  const canAgree = readiness.confirmed > 0;
   const agree = useCallback(() => {
-    if (sameAsLast(items, versions)) return null;
+    if (!canAgree || sameAsLast(items, versions)) return null;
     const v = newVersion(items, versions, Date.now());
     setVersions([...versions, v]);
     return v.v;
-  }, [items, versions]);
+  }, [items, versions, canAgree]);
 
   /** Compare a message that came after the agreement with the agreed brief. Rules only, in this browser. */
   const checkLater = useCallback((): number | null => {
@@ -495,11 +507,12 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // input
     text, setText, redact, setRedact, reply, setReply, liveVague, inputMode, setInputMode, threadRaw, setThreadRaw, messages, setMessages,
     // analysis
+    doubtful: doubted !== null && doubted === (inputMode === "conversation" ? threadRaw : text),
     status, result, analysedText, analysedReply, analysedMessages, analyse, reanalyse, mergeReply, cancel, retry, dismissError, editRequest, clearAll,
     // review
     items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, fillOpen, activeId, setActiveId,
     // after the agreement
-    versions, agree, agreedNow, later, alerts, checkLater, settleAlert,
+    versions, agree, canAgree, agreedNow, later, alerts, checkLater, settleAlert,
     // the whole state, and back to an earlier one
     saved, load: hydrate,
     // outputs

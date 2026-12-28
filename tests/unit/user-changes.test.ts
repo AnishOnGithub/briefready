@@ -16,7 +16,7 @@ describe("points the user confirmed are never passed off as the client's words",
     expect(briefText(moved)).toBe(`Budget: £3,000 ${BY_YOU}`);
     const brief = buildBrief([moved], "website");
     const row = brief.sections.find((s) => s.category === "budget")!.rows[0];
-    expect(row.values).toEqual([`Budget: £3,000 ${BY_YOU}`]);
+    expect(row.values).toEqual([`£3,000 ${BY_YOU}`]);
   });
 
   it("points the user added and confirmed are marked; a text edit alone is not", () => {

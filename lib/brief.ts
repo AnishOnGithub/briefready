@@ -77,7 +77,12 @@ export function buildBrief(items: ReviewItem[], type: ProjectType): DraftBrief {
       [...hits, ...open].forEach((h) => used.add(h.id));
       const label = cap(field.name);
       // "Platforms | iOS and Android", not "Platforms | Platforms: iOS and Android".
-      const value = (h: ReviewItem) => (briefText(h).startsWith(`${label}: `) ? cap(briefText(h).slice(label.length + 2)) : briefText(h));
+      const named = [`${label}: `, ...(field.key === "budget" ? ["Budget: "] : [])];
+      const value = (h: ReviewItem) => {
+        const text = briefText(h);
+        const name = named.find((n) => text.startsWith(n));
+        return name ? cap(text.slice(name.length)) : text;
+      };
       rows.push({ label, field: field.key, values: hits.map(value), itemIds: hits.map((h) => h.id), open: open.map(openPoint) });
     }
     const rest = confirmed.filter((i) => i.category === category && !used.has(i.id));
