@@ -69,7 +69,7 @@ The plans are a demo. **Everything is open during the preview, no payment is tak
 
 ## Run it yourself
 
-You need **Node.js 22.12 or later** (22 or 24).
+You need **Node.js 22.12 or later** (22 or 24). Last tried on a fresh clone on 28 December 2026 with Node 22.24, without an API key.
 
 ```bash
 git clone https://github.com/AnishOnGithub/briefready.git
@@ -148,6 +148,7 @@ npm run eval
 | `npm run e2e` | Playwright: every main flow, every failure, and accessibility in both themes. Builds the app first. The AI is mocked |
 | `npm run eval` | Scores the rules and scope alerts on the labelled data and writes `docs/EVAL_RESULTS.md`. No network |
 | `npm run eval -- --record` | Asks the configured AI for every labelled request and saves its answers with provider, model and date. It paces itself for a free tier; run it again to resume |
+| `npx tsx scripts/smoke-live.ts [site]` | Goes through every feature once on a running site, the live one by default, and prints a table. Uses a few AI reviews |
 | `npx tsx scripts/record-served.ts <site>` | Asks a running copy of the app instead, so the key can stay on that copy. Saves the reviews it returns |
 
 ## How good is it?
@@ -156,9 +157,9 @@ From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
 - **Rules:** the right label for 98% of topics overall, 93% on requests held back from tuning.
-- **Online stores:** on six new requests, the rules' first run gave the right label for 85% of topics (73 of 86) and found 9 of 13 features. Its misses have been fixed since, so there is no blind score for the current rules. The AI review, asked once on the live site and not adjusted for them, got 97% (83 of 86) and all 13 features.
-- **Scope alerts:** on 16 new conversations, the first run found 17 of 20 changes, with 8 false alarms. Those have been fixed since, except one miss, so the current rules have no blind score.
-- **AI review (Gemini 3.5 Flash-Lite, 54 live reviews):** it found every stated feature, 125 of 125, against 113 for the rules. It gave the right label for 96% of topics, against 98% for the rules. About $0.004 a review at the paid rate.
+- **Online stores:** on six new requests, the rules' first run gave the right label for 85% of topics (73 of 86) and found 9 of 13 features. Its misses have been fixed since, so there is no blind score for the current rules. The AI review, asked once on the live site and not adjusted for them, got 94% (81 of 86) and all 13 features.
+- **Scope alerts:** on 16 new conversations, the first run found 17 of 20 changes, with 8 false alarms. On six more with removals in Hinglish, it found 3 of 10 changes, with 1 false alarm. Those have been fixed since, except one miss, so the current rules have no blind score.
+- **AI review (Gemini 3.5 Flash-Lite, 54 live reviews):** it found every stated feature, 125 of 125, against 113 for the rules. It gave the right label for 95% of topics, against 98% for the rules. About $0.004 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
 
@@ -198,6 +199,7 @@ All test data was written for this project, so real messages will score lower.
 
 | | |
 |---|---|
+| [Submission](docs/SUBMISSION.md) | Everything for Round 3 on one page |
 | [Features](docs/FEATURES.md) | What each part does and where to click |
 | [Architecture](docs/ARCHITECTURE.md) | How it works and why it is built this way |
 | [Eval results](docs/EVAL_RESULTS.md) | Accuracy, measured |
@@ -213,7 +215,7 @@ All test data was written for this project, so real messages will score lower.
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 54 requests, 38 conversations, ten scope risk requests and five sample files in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
+**Hand-written test data.** The 54 requests, 44 conversations, ten scope risk requests and five sample files in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 

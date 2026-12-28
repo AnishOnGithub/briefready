@@ -2,17 +2,42 @@
 
 ## Last full run
 
-Run on **28 December 2026** on commit **`2b392ea`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **28 December 2026** on commit **`f2ee63c`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **861 passed**, 0 failed |
-| Browser tests | `npm run e2e` | **81 passed**, 0 failed |
+| Unit and route tests | `npm test` | **948 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **86 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
+
+## Smoke test on a local copy, 28 December 2026, 23:52 IST
+
+`scripts/smoke-live.ts` goes through every feature once, in a real browser. It was tried on a production build of commit `daf8337` on the development machine, without an AI key, so steps 3 and 4 were left out. **This is not the live site.**
+
+The first trial failed step 9: a second reply replaced the first one, and a short answer under a question was not understood. Both are fixed in `daf8337`, and all steps were run again.
+
+| # | Step | Result | Notes |
+|---|---|---|---|
+| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 12 animations, then a Quick check |
+| 2 | Each sample analyses without errors: vague website, mobile app, branding, WhatsApp | Pass | vague website 21 points, mobile app 20 points, branding 12 points, whatsapp conversation 18 points |
+| 5 | Junk input: notice, and “Analyse anyway” works | Pass | Nothing confirmed from the injected order |
+| 6 | Empty input: Analyse is off. Over the limit: a clear message | Pass | “This is 10 characters over the limit.” |
+| 7 | A refresh mid-review restores everything; Back to the last review works | Pass | Label, half-typed reply and text kept |
+| 8 | Change a label, edit, delete with undo, add a point, fill in the brief | Pass | All five, each shown at once in the brief |
+| 9 | Client replied?: merge a reply, and a numbered reply to the questions | Pass | A new date replaces the old one; answers read under their question and by number alone |
+| 10 | Agree (double-click): one version. Scope check (double-click): no repeats. Hinglish message: Changed, Added, Removed | Pass | 1 version, 3 alerts, budget shown as “50–60k → 80k” |
+| 11 | Copy as message, Copy list, Copy brief, Copy all, Copy change-request note | Pass | Five kinds of copy, each read back from the clipboard |
+| 12 | Export: .md download and print view, with and without your details | Pass | Both ways; the branded PDF has 2 pages |
+| 13 | Upload .txt, .md, .docx and .pdf; a scanned PDF shows the plain message | Pass | Four files read; the scan left the box as it was |
+| 14 | Read-only link: create, open in a new profile, copy the answers; an over-long brief falls back | Pass | Link of 1201 characters; the long one offers the text instead |
+| 15 | Recent reviews: off by default; on, save, reload, reopen, delete all | Pass | Nothing stored before it was switched on, nothing left after |
+| 16 | My checklist: an added point appears in the next matching review | Pass | In the review and in the questions |
+| 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
+| 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
 
 ## Lighthouse
 
@@ -44,6 +69,8 @@ The review screen was last scored on 25 December 2026 (`3411fe7`): 100 for acces
 **The gym request** (`gym-request`): the request that lost its features on the live site, in both kinds of review; a quote line on every point; filling in the brief by keyboard, in the tablet drawer and at 320 px.
 
 **Round 3** (`questions-card`, `demo`, `not-a-request`, `online-store`): the questions card copies the same message as the Questions tab; the whole tour, with the AI and without it; the notice for text that is not a project request, and Analyse anyway; no agreement on a brief with nothing confirmed; the online store checklist for a Hinglish request.
+
+**Final pass** (`replies`, `short-request`, `plans`): replies that build on each other, and answers by question number; no blank gap under a short request at 1440, 1040 and 390 px; a new visitor who runs eleven AI reviews without being stopped, before and after 31 December 2026.
 
 **Extra features** (`exclusions`, `risk`, `recent-reviews`, `branded-export`, `own-checklist`, `share`, `upload`): marking what is not included; the scope risk line; saving, reopening, renaming and deleting reviews, and storage that is blocked or full; the printed brief with your details; a point of your own from the menu to the questions; a read-only link opened, answered and pasted back, a cut link, and a brief too long for one; one file of each kind and a scan. Each checks accessibility in both themes.
 

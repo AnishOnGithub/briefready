@@ -2,9 +2,9 @@
 
 ## Quality
 
-- **The AI review finds more features than the rules, and labels slightly worse.** In 54 live reviews it found all 125 stated features and gave the right label for 96% of topics, against 98% for the rules. Its commonest mistake now is calling something Confirmed that is only partly settled, such as "live before March 15" with no year.
-- **Unclear is the AI's weakest label.** Of 68 points that should be Unclear, it said Confirmed for 11.
-- **"Check this" catches some mistakes, not most.** Over 54 live reviews it marked 11 of the 27 wrong labels (41%). A point without the flag can still be wrong.
+- **The AI review finds more features than the rules, and labels slightly worse.** In 54 live reviews it found all 125 stated features and gave the right label for 95% of topics, against 98% for the rules. Its commonest mistake now is calling something Confirmed that is only partly settled, such as "live before March 15" with no year.
+- **Unclear is the AI's weakest label.** Of 77 points that should be Unclear, it said Confirmed for 18. Some of those are budgets without a currency: the saved reviews are older than the check that now catches them.
+- **"Check this" catches some mistakes, not most.** Over 54 live reviews it marked 10 of the 33 wrong labels (30%). A point without the flag can still be wrong.
 - **One answer per request was measured.** The AI answers differently each time.
 - **No real client request has been tested yet.** All test data was written for this project, and the rules were improved while looking at most of it. Expect lower scores on real messages. On requests held back from tuning, the rules found 71% of the features.
 - **Online stores are new.** On the six requests written before the store rules, the first run labelled 85% of topics correctly and found 9 of 13 features. Those misses are fixed, but new wording will bring new ones. A marketplace with many sellers, or a mix of shop and app, may get the wrong type: change it under the results.
