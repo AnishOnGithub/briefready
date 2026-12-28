@@ -22,6 +22,9 @@ export interface Readiness {
   level: "empty" | "not_ready" | "ready_to_quote" | "ready";
 }
 
+/** Up to this many open details, a price will hold. With more, it is a rough one. */
+export const FEW_DETAILS = 2;
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 export function computeReadiness(items: ReviewItem[], type: ProjectType): Readiness {
@@ -48,16 +51,18 @@ export function computeReadiness(items: ReviewItem[], type: ProjectType): Readin
     };
   }
   if (open.length > 0) {
+    const rough = beforeStart > FEW_DETAILS;
+    const quote = rough ? "Enough for a rough quote" : "Ready to quote";
     return {
       confirmed, unclear, missing, total, percent, blockers, beforeStart, toCheck,
       verdict:
         beforeStart > 0
-          ? `Ready to quote: settle ${plural(beforeStart, "detail", "details")} before starting`
+          ? `${quote}: settle ${plural(beforeStart, "detail", "details")} before starting`
           : `Ready to start: ${plural(open.length, "minor point", "minor points")} left open`,
-      headline: beforeStart > 0 ? "Ready to quote" : "Ready to start",
+      headline: beforeStart > 0 ? quote : "Ready to start",
       detail:
         beforeStart > 0
-          ? `You can price this. Settle ${plural(beforeStart, "detail", "details")} before work starts.`
+          ? `${rough ? "" : "You can price this. "}Settle ${plural(beforeStart, "detail", "details")} before work starts.`
           : `Only ${plural(open.length, "minor point is", "minor points are")} left open.`,
       level: "ready_to_quote",
     };
