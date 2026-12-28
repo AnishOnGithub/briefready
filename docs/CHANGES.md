@@ -167,4 +167,14 @@ Closing gaps with similar tools. Everything runs in the browser: no accounts, no
 | 28 Dec, 20:00 | `a748be0` | **Upload a file** (.txt, .md, .docx, .pdf, up to 2 MB), read in the browser. A scanned PDF is said to be one |
 | 28 Dec, 20:03 | `2b392ea` | The new screens are checked for accessibility in both themes |
 
+### Final pass
+
+Fixes from testing the live site by hand. No new features.
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 23:03 | `a4db34d` | Six Hinglish conversations labelled for removals, before the rule was changed |
+| 28 Dec, 23:04 | `5d4197f` | Their first run, recorded: 0 of 6 removals found, 3 of 10 changes, 1 false alarm |
+| 28 Dec, 23:08 | `10a00d9` | Scope alerts read removals in Hinglish (“admin panel ki zarurat nahi hai”, “hata do”, “mat daalo”, “skip kar do”): 6 of 6 now. A first request that says no this way no longer confirms the feature |
+
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
