@@ -7,6 +7,7 @@
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
 | `risk/` | Ten written requests with the scope risk level and warning signs a careful reader would give them, labelled before the rule existed |
+| `files/` | One written request as `.txt`, `.md`, `.docx` and `.pdf`, and a PDF that holds only a picture |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
 | `served/` | Finished AI reviews of the same requests, as a running copy of the site returned them, saved by `scripts/record-served.ts`. The token counts come from that site's own log |

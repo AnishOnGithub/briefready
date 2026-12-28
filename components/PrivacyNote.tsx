@@ -18,7 +18,7 @@ export function PrivacyNote({ id, health, quick }: { id: string; health: HealthS
             <AiPart health={health} /> Our server never logs your text; an AI review stays in its memory for about ten minutes.{" "}
           </>
         )}
-        This tab keeps your work until you close it.
+        Files are read in your browser, and only their text is analysed. This tab keeps your work until you close it.
       </span>
     </p>
   );

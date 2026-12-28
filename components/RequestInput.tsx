@@ -1,11 +1,13 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { MAX_REQUEST_CHARS as MAX_CHARS } from "@/lib/schemas";
 import { PLACEHOLDER, THREAD_PLACEHOLDER } from "@/lib/samples";
 import { MAX_THREAD_CHARS, threadProblem, type ParsedMessage } from "@/lib/thread";
 import type { InputMode } from "@/lib/use-briefready";
 import type { VagueTerm } from "@/lib/types";
+import { FileButton, type FileNote } from "./FileButton";
 import { ThreadInput } from "./ThreadInput";
 import { Kbd, ProChip } from "./ui/bits";
 import { Button } from "./ui/button";
@@ -38,6 +40,14 @@ export function RequestInput(p: Props) {
   const problem = thread ? threadProblem(p.messages) : undefined;
   const over = len > max;
   const wrong = over || Boolean(problem);
+  const [note, setNote] = useState<FileNote>(null);
+  // Reading takes a moment: the text goes behind whatever stands in the box by then, and replaces nothing.
+  const now = useRef(value);
+  useEffect(() => {
+    now.current = value;
+  });
+  const type = thread ? p.setThreadRaw : p.onChange;
+  const addText = (text: string) => type(now.current.trim() ? `${now.current.trimEnd()}\n\n${text}` : text);
   const words = [...new Set(p.vague.map((v) => `“${v.term}”`))];
 
   return (
@@ -45,7 +55,7 @@ export function RequestInput(p: Props) {
       <div
         className={`rounded-card border bg-surface transition-colors focus-within:outline-1 ${wrong ? "border-missing outline-missing" : "border-field focus-within:border-accent focus-within:outline-accent"}`}
       >
-        <div className="px-3 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3">
           <Segmented
             label="What are you pasting?"
             value={p.mode}
@@ -62,6 +72,7 @@ export function RequestInput(p: Props) {
               },
             ]}
           />
+          <FileButton key={p.mode} onText={addText} onNote={setNote} />
         </div>
         <label htmlFor="request" className="sr-only">
           {thread ? "Conversation with the client" : "Client project request"}
@@ -70,7 +81,10 @@ export function RequestInput(p: Props) {
           id="request"
           key={p.mode}
           value={value}
-          onChange={(e) => (thread ? p.setThreadRaw(e.target.value) : p.onChange(e.target.value))}
+          onChange={(e) => {
+            setNote(null);
+            type(e.target.value);
+          }}
           placeholder={thread ? THREAD_PLACEHOLDER : PLACEHOLDER}
           aria-describedby="privacy-note char-count"
           aria-invalid={wrong}
@@ -91,6 +105,7 @@ export function RequestInput(p: Props) {
           </Button>
         </div>
       </div>
+      <div role="status">{note && <p className={`text-13 ${note.bad ? "text-missing" : "text-muted"}`}>{note.text}</p>}</div>
       {!thread && over && (
         <p role="alert" className="text-13 text-missing">
           This is {(len - max).toLocaleString("en")} characters over the limit. Remove the parts that are not about the project.
