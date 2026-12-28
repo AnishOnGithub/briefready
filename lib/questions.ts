@@ -56,31 +56,29 @@ export const isOpen = (i: ReviewItem) => i.label === "missing" || i.label === "u
 /**
  * Topics that may share one question, with the hand-written question for both. Tried in this
  * order when there are more open topics than questions, least important first.
+ *
+ * Only topics a client would think about together. Two that have nothing to do with each other stay
+ * two questions, also when that means the least important one is left out.
  */
 const PAIRS: Array<[string, string, string]> = [
   // Nice to know
-  ["seo", "maintenance", "Does showing up in Google search matter to you, and will you want support after launch?"],
-  ["audience", "rights", "Who are your ideal customers, and do you need full ownership of the final files?"],
-  ["pages", "maintenance", "Which pages does the store need, and will you want support after launch?"],
-  ["revisions", "ownership", "How many rounds of changes would you expect, and do you need to own the source files?"],
-  ["maintenance", "ownership", "Will you want support after launch, and do you need to own the source files?"],
+  ["revisions", "maintenance", "How many rounds of changes would you expect before launch, and will you want support after it?"],
   // Needed to start
   ["shipping", "returns", "Where will you deliver and what will it cost, and can customers return or exchange items?"],
-  ["taxes", "stock_orders", "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?"],
+  ["taxes", "stock_orders", "For each new order, do you need a tax invoice, for example with GST, and who updates the stock?"],
   ["product_content", "brand_refs", "Will you supply the product photos and descriptions, and do you have a logo and brand colours?"],
-  ["customer_accounts", "acceptance", "Can customers buy without an account, and how will you decide the store is finished?"],
   ["content_owner", "brand_refs", "Will you supply the text and photos, and do you already have a logo and brand colours?"],
   ["cms", "hosting_domain", "Will your team update the site themselves, and do you already have a domain and hosting?"],
   ["purpose", "acceptance", "What should this project achieve for you, and how will you judge that it is finished?"],
-  ["integrations", "store_accounts", "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?"],
-  ["admin", "brand_refs", "Who will update the app's content, and do you already have a logo and brand colours?"],
+  ["platforms", "store_accounts", "Should the app work on iPhone, Android or both, and do you have Apple and Google developer accounts?"],
+  ["accounts", "admin", "Will people need to log in, and who on your team will keep the content up to date?"],
   ["data", "hosting", "Is there existing data to move across, and do you have a preferred place to host it?"],
   ["integrations", "data", "Which existing tools should it connect to, and is there any data to move across?"],
   ["style_refs", "formats_usage", "Which designs do you like the look of, and where will yours be used, print or web?"],
   ["tone", "audience_topics", "Who are the readers, and how should the writing sound to them?"],
   ["review_publish", "acceptance", "Who will review and publish the drafts, and when do you count a piece as finished?"],
-  ["responsibilities", "acceptance", "What will you provide yourselves, and how will you decide the work is finished?"],
   // Needed to quote: only when nothing else makes room
+  ["payment_methods", "customer_accounts", "How will customers pay: UPI, cards or cash on delivery, and can they check out without an account?"],
   ["budget", "payment_terms", "What budget range do you have in mind, and can you pay part of it in advance?"],
   ["products", "platform", "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?"],
   ["core_features", "accounts", "What must people be able to do in it, and will they need to log in?"],
@@ -212,9 +210,9 @@ function pairUp(groups: Group[], room: number, settled: ReadonlySet<string>): Gr
     if (settled.has("features") && a === "core_features") continue; // it would ask for them again
     const ga = out.find((g) => g.field === a);
     const gb = out.find((g) => g.field === b);
-    if (!ga || !gb || ga.priority !== gb.priority) continue;
+    if (!ga || !gb) continue;
     const shared = [sharedQuestion(ga, gb), sharedQuestion(ga, gb, true)].find((q) => q && questionProblems(q).length === 0);
-    const joined: Group = { priority: ga.priority, text: shared ?? text, resolves: [...ga.resolves, ...gb.resolves] };
+    const joined: Group = { priority: Math.min(ga.priority, gb.priority) as Priority, text: shared ?? text, resolves: [...ga.resolves, ...gb.resolves] };
     out = [...out.filter((g) => g !== ga && g !== gb), joined];
   }
   return out;

@@ -14,9 +14,24 @@ const level = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/
 const MARK = /^[\s>*•–-]*(?:q(?:uestion)?\s*\d*\s*[:.)]\s*)?(?:\(?\d{1,2}[.):]\s*)?[*_\s]*/i;
 const ANSWER = /^[*_\s]*(?:a(?:ns(?:wer)?)?\s*[:.)-]|[-–—:→>]+)?\s*/i;
 
+/** Shared questions the app no longer asks. A client may still be answering a message sent before 29 December 2026. */
+const RETIRED = [
+  "Does showing up in Google search matter to you, and will you want support after launch?",
+  "Who are your ideal customers, and do you need full ownership of the final files?",
+  "Which pages does the store need, and will you want support after launch?",
+  "How many rounds of changes would you expect, and do you need to own the source files?",
+  "Will you want support after launch, and do you need to own the source files?",
+  "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+  "Can customers buy without an account, and how will you decide the store is finished?",
+  "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
+  "Who will update the app's content, and do you already have a logo and brand colours?",
+  "What will you provide yourselves, and how will you decide the work is finished?",
+];
+
 const FIXED = [
   ...Object.values(CHECKLISTS).flatMap((fields) => fields.map((f) => f.question)),
   ...PAIR_TEXTS,
+  ...RETIRED,
 ];
 /** The greeting, group titles and sign-off of "Copy as message". */
 const FRAME = (["friendly", "formal"] as const).flatMap((tone) =>

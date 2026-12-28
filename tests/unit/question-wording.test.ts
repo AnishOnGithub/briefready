@@ -131,6 +131,24 @@ describe("two topics in one question", () => {
     expect(questionsFor("31-best-price")).toContain("How many exactly is “around 200 products”, and should the store run on Shopify, WooCommerce or something custom?");
   });
 
+  it("only shares a question between related topics, and still asks about everything that blocks a quote", () => {
+    const missing = (type: ProjectType) => buildQuestions(mergeChecklist([], type), type);
+    const store = missing("online_store").map((q) => q.text);
+    expect(store).toHaveLength(8);
+    expect(store).toContain("How will customers pay: UPI, cards or cash on delivery, and can they check out without an account?");
+    expect(store).toContain("Where will you deliver and what will it cost, and can customers return or exchange items?");
+    expect(store).toContain("How will you decide the work is finished and ready to sign off?");
+
+    // Sign-off goes with the goal or the review of drafts, never with accounts, logos or tools.
+    const topicsOf = new Map(PROJECT_TYPES.flatMap((type) => mergeChecklist([], type).map((i) => [i.id, i.checklistField] as const)));
+    for (const type of PROJECT_TYPES)
+      for (const q of missing(type)) {
+        const topics = q.resolves.map((id) => topicsOf.get(id));
+        if (topics.includes("acceptance") && topics.length > 1) expect(topics.filter((t) => t !== "acceptance")).toEqual([expect.stringMatching(/^(?:purpose|review_publish)$/)]);
+        if (topics.includes("maintenance") && topics.length > 1) expect(topics).toContain("revisions");
+      }
+  });
+
   it("never asks for a date or amount again in any saved AI review", () => {
     for (const f of saved) {
       const { items, projectType } = f.result;
