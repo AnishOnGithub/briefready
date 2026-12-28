@@ -159,5 +159,6 @@ Closing gaps with similar tools. Everything runs in the browser: no accounts, no
 | 28 Dec, 19:23 | `472c4bb` | Ten requests labelled for scope risk, before the rule was written |
 | 28 Dec, 19:29 | `197b1ae` | Text pasted before the page has finished loading is no longer wiped |
 | 28 Dec, 19:29 | `cfa6fd1` | **Scope risk** in the readiness box: low, medium or high, with the warning signs in the client’s words. First run: 8 of 10 levels right |
+| 28 Dec, 19:38 | `899aabd` | **Recent reviews**: a switch in the menu, off by default, keeps up to 20 reviews in this browser; open, rename, delete, delete all |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
