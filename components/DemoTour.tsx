@@ -9,6 +9,7 @@ import { useBriefReady, type BriefReadyState } from "@/lib/use-briefready";
 import { aiReady, type HealthState } from "@/lib/use-health";
 import type { PlanState } from "@/lib/use-plan";
 import { AnalysisProgress } from "./AnalysisProgress";
+import { Spotlight } from "./Spotlight";
 import { Button } from "./ui/button";
 import { Workspace, type Start } from "./Workspace";
 
@@ -22,6 +23,9 @@ const SHOW: Record<number, Start> = {
   3: { area: "source", tab: "brief" },
   4: { area: "outputs", tab: "alerts" },
 };
+
+/** What each step lights up. Step 2 is about one point. */
+const LIT: Record<number, string> = { 1: "[data-source] [data-pulse-box]", 2: "#area-review", 3: "#reply-box", 4: "#area-outputs" };
 
 interface Props {
   health: HealthState;
@@ -106,10 +110,11 @@ export function DemoTour({ health, plan, proof, onToast, onExit }: Props) {
       {done ? (
         <Workspace key={SHOW[step].area} s={s} aiReady={aiReady(health)} onToast={onToast} proof={proof} demo={{ start: SHOW[step], spotlight, onCheck: next }} />
       ) : (
-        <div className="pt-6 md:pt-10">
-          <AnalysisProgress step={s.status.kind === "loading" ? s.status.step : 0} onCancel={onExit} purpose="analyse" />
-        </div>
+        <AnalysisProgress step={s.status.kind === "loading" ? s.status.step : 0} onCancel={onExit} purpose="analyse" preview={s.preview} className="pt-5" />
       )}
+
+      {/* Keyed to nothing: the same light moves from step to step. */}
+      {done && <Spotlight target={step === 2 && timeline ? `#${CSS.escape(`item-${timeline.id}`)}` : LIT[step]} />}
 
       <section ref={bar} tabIndex={-1} aria-label="Demo: what’s new in Round 3" className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface shadow-float focus:outline-none">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 md:px-6">
@@ -117,7 +122,9 @@ export function DemoTour({ health, plan, proof, onToast, onExit }: Props) {
             <p className="text-13 text-muted">
               Step {step} of {LAST}
             </p>
-            <p className="text-16 font-medium">{caption}</p>
+            <p key={done ? step : 0} className="demo-in demo-slide text-16 font-medium">
+              {caption}
+            </p>
           </div>
           <div className="flex items-center gap-2 max-sm:w-full">
             <Button variant="ghost" size="sm" onClick={onExit} className="-ml-2.5 max-sm:mr-auto">

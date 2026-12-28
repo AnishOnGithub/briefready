@@ -61,7 +61,7 @@ export function ReviewPane(props: Props) {
   const [groupBy, setGroupBy] = useState<GroupBy>("status");
   /** The group whose "Add point" form is open. */
   const [adding, setAdding] = useState<string | null>(null);
-  const first = useFirst(analysis) && !resume;
+  const first = useFirst(analysis, "points") && !resume;
   const [grouped, setGrouped] = useState(false);
   const fields = new Map<string, number>();
   for (const { checklistField: f } of items) if (f) fields.set(f, (fields.get(f) ?? 0) + 1);
@@ -174,7 +174,7 @@ function ItemRow({
   onToast,
   spotlight,
 }: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; flipKey: string; /** Its place in the first arrival. */ enter?: number }) {
-  const fresh = useFirst(item.updated ? item : null);
+  const fresh = useFirst(item.updated ? item : null, "updated");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.text);
   const meta = LABEL_META[item.label];

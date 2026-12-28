@@ -67,6 +67,16 @@ interface Options {
   seed?: SessionState;
 }
 
+/** The text being analysed, and the rules' own points. */
+export interface Preview {
+  text: string;
+  messages?: Message[];
+  items: ReviewItem[];
+  /** The review will be made of these alone. */
+  quick: boolean;
+}
+const NONE: string[] = [];
+
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let userCounter = 0;
 
@@ -92,6 +102,10 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const [deleted, setDeleted] = useState<DeletedPoint[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [activeId, setActiveId] = useState<string | null>(null);
+  /** What the rules found in the text being read, shown while the AI is still at it. */
+  const [preview, setPreview] = useState<Preview | null>(null);
+  /** The messages checked against the agreement just now. */
+  const [newMessages, setNewMessages] = useState<string[]>(NONE);
   /** How the review on screen came about. The page uses it to show what is new, once. */
   const [arrived, setArrived] = useState<Purpose | null>(null);
   /** The version agreed just now, in this visit. */
@@ -181,14 +195,16 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       // Step 1: vague wording, checked locally (no network).
       setStatus({ kind: "loading", step: 0, purpose });
       const rules = runRules(job.text);
+      const local = (why: { fallback?: "unavailable"; notice?: string } = {}) => buildResult({ sources, rules, mode: "rules_only", override: job.projectType, startedAt: Date.now(), redacted: /\[(?:email|phone) hidden\]/.test(`${job.text}${job.reply ?? ""}`), ...why });
+      const byRules = local();
+      setPreview({ text: job.text, messages: job.messages, items: byRules.items, quick });
       await tick();
 
       // Step 2: the server extracts requirements (AI, or the rules when AI is not available).
       // A quick check never leaves the browser: the same rules run here.
       setStatus({ kind: "loading", step: 1, purpose });
-      const local = (why: { fallback?: "unavailable"; notice?: string } = {}) => buildResult({ sources, rules, mode: "rules_only", override: job.projectType, startedAt: Date.now(), redacted: /\[(?:email|phone) hidden\]/.test(`${job.text}${job.reply ?? ""}`), ...why });
       let res: AnalysisResult;
-      if (quick) res = local();
+      if (quick) res = byRules;
       else {
         const outcome = await postAnalyze({ text: job.messages ? "" : job.text, messages: job.messages, reply: job.reply, projectType: job.projectType, redact }, { signal: ctrl.signal });
         if (ctrl.signal.aborted && !outcome.ok && outcome.error.kind === "cancelled") {
@@ -380,6 +396,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     });
     setLater([...later, ...added.map(({ id, author, timestamp, text: t }) => ({ id, author, timestamp, text: t }))]);
     setAlerts([...alerts, ...found]);
+    setNewMessages(added.map((m) => m.id));
     setReply("");
     setAnnouncement(found.length === 0 ? "No changes to the agreed brief in this message." : `${found.length} scope ${found.length === 1 ? "alert" : "alerts"}.`);
     return found.length;
@@ -541,7 +558,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // the whole state, and back to an earlier one
     saved, load: hydrate,
     // outputs
-    arrived, justAgreed, questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
+    preview, newMessages, arrived, justAgreed, questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
   };
 }
 

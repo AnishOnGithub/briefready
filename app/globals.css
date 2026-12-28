@@ -182,7 +182,7 @@
   margin: 0 -0.15em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  transition: box-shadow 150ms ease-out;
+  transition: box-shadow 150ms ease-out, background-color var(--dur-base) ease-out;
 }
 .mark-confirmed { --mark: var(--confirmed-mark); --edge: var(--confirmed); }
 .mark-unclear { --mark: var(--unclear-mark); --edge: var(--unclear); }
@@ -208,6 +208,23 @@
 @keyframes sweep {
   from { background-size: 0% 100%; }
 }
+/* The AI read a phrase differently from the rules: its colour changes over. */
+.recolour { animation: recolour var(--dur-slow) var(--ease-out) backwards; }
+@keyframes recolour {
+  from { background-color: var(--was); }
+}
+
+/* A value that no longer holds, crossed out from left to right */
+.strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 1.5px;
+}
+.strike-in { animation: strike 200ms var(--ease-out) var(--d, 0ms) backwards; }
+@keyframes strike {
+  from { background-size: 0% 1.5px; }
+}
+.fade-in { animation: fade var(--dur-base) ease-out var(--d, 0ms) backwards; }
+.badge-in { animation: pop 150ms var(--ease-out) var(--d, 0ms) backwards; --pop: 0.8; }
+
 /* The example beside the headline */
 .demo-in { animation: rise var(--dur-base) var(--ease-out) var(--d, 0ms) backwards; }
 .demo-slide { animation-name: slide-in; animation-duration: var(--dur-slow); }
@@ -238,7 +255,7 @@
   from { opacity: 0; transform: translateY(4px); }
 }
 @keyframes pop {
-  from { opacity: 0; transform: scale(0.98); }
+  from { opacity: 0; transform: scale(var(--pop, 0.98)); }
 }
 @keyframes fade {
   from { opacity: 0; }
@@ -255,7 +272,7 @@
 @keyframes slide-out {
   to { transform: translateX(100%); }
 }
-.slide { animation: slide 200ms ease-out both; }
+.slide { animation: slide var(--dur-spring) var(--spring) backwards; }
 .slide[data-state="closed"] { animation: slide-out 150ms ease-in both; }
 
 /* A number that counts from its old value to a new one, and up from zero on entrance. */
@@ -361,8 +378,17 @@
   .group:focus-within > .row-actions { opacity: 1; }
 }
 .rise { animation: rise var(--dur-base) var(--ease-out) backwards; }
-.pop { animation: pop 150ms ease-out both; }
-.fade { animation: fade 150ms ease-out both; }
+.pop { animation: pop 180ms var(--ease-out) backwards; }
+/* From the thing that opened it */
+.pop-from { transform-origin: var(--radix-popover-content-transform-origin); animation-duration: 150ms; --pop: 0.9; }
+.fade { animation: fade 150ms ease-out backwards; }
+.arrive { animation: fade 200ms ease-out backwards; }
+.waiting { animation: pulse-soft 2s ease-in-out infinite; }
+
+/* Light to dark and back. The page underneath stays usable. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 250ms; }
 .pop[data-state="closed"],
 .fade[data-state="closed"] { animation: leave 150ms ease-out both; }
 .skeleton {

@@ -139,7 +139,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
           <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} canAgree={s.canAgree} onAgree={onAgree} />
         </TabPanel>
         <TabPanel value="alerts" className="p-4">
-          <AlertsView alerts={alerts} agreedVersion={versions.at(-1)?.v} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => copy("Note", t, "")} />
+          <AlertsView alerts={alerts} agreed={versions.at(-1)} fresh={s.newMessages} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => copy("Note", t, "")} />
         </TabPanel>
       </Tabs>
     </section>
@@ -233,7 +233,7 @@ export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOp
 }
 
 function Stamp({ version, press }: { version: BriefVersion; press: boolean }) {
-  const first = useFirst(version);
+  const first = useFirst(version, "stamp");
   return <span className={`stamp float-right ml-4 text-confirmed ${press && first ? "stamp-press" : ""}`}>Agreed v{version.v}</span>;
 }
 

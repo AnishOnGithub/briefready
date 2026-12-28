@@ -85,7 +85,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
   return (
     <>
       <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} />
-      <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview || inDemo ? "pb-10" : "py-6 md:py-10"}`}>
+      <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview || inDemo || s.status.kind === "loading" ? "pb-10" : "py-6 md:py-10"}`}>
         <p className="sr-only" aria-live="polite" role="status">
           {s.announcement}
         </p>
@@ -98,7 +98,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
           </div>
         )}
 
-        {!inDemo && s.status.kind === "loading" && <AnalysisProgress step={s.status.step} onCancel={s.cancel} purpose={s.status.purpose} />}
+        {!inDemo && s.status.kind === "loading" && <AnalysisProgress step={s.status.step} onCancel={s.cancel} purpose={s.status.purpose} preview={s.preview} className="pt-6 md:pt-[4.5625rem]" />}
 
         {editing && (
           <StartScreen

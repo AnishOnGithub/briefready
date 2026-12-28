@@ -4,7 +4,7 @@ import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2,
 import { useState } from "react";
 import { needsCheck } from "@/lib/confidence";
 import { isProjectRequest } from "@/lib/is-request";
-import { pulse, reducedMotion, scrollBehavior } from "@/lib/motion";
+import { pulse, useFirst, reducedMotion, scrollBehavior } from "@/lib/motion";
 import { threadSource } from "@/lib/thread";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
@@ -61,6 +61,10 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
   const [tab, setTab] = useState<OutputTab>(demo?.start.tab ?? "brief");
   const [view, setView] = useState(DEFAULT_VIEW);
   const [checkFirst, setCheckFirst] = useState(false);
+  /** The review arrives in place of its grey shapes. */
+  const arriving = useFirst(s.result, "workspace") && s.arrived !== null ? "arrive" : "";
+  /** The rules' highlights change over to the AI's, until the first edit. */
+  const before = arriving && s.result?.meta.mode === "full" && s.items === s.result.items ? s.preview?.items : undefined;
   // On a tablet the outputs are a drawer, which would cover the demo's bar: there they take the review's place.
   const inline = demo?.start.area === "outputs" && !wide && !phone;
   if (!s.result) return null;
@@ -228,12 +232,12 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
       <div className="mt-5 grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] xl:grid-cols-[minmax(0,5fr)_minmax(0,8fr)_minmax(0,6fr)]">
         <div id="area-source" className={`${phone && area !== "source" ? "hidden" : "flex"} flex-col gap-4 ${SOURCE} md:overflow-y-auto`}>
           {s.analysedMessages ? (
-            <ThreadPane title="Conversation" messages={s.analysedMessages} ranges={threadSource(s.analysedMessages).ranges} items={s.items} vague={s.result.vagueTerms} {...pane} onSelect={selectItem} />
+            <ThreadPane title="Conversation" messages={s.analysedMessages} ranges={threadSource(s.analysedMessages).ranges} items={s.items} vague={s.result.vagueTerms} {...pane} before={before} onSelect={selectItem} />
           ) : (
-            <SourcePane title="Original request" text={s.analysedText} items={s.items} origin="request" vague={s.result.vagueTerms} {...pane} onSelectItem={selectItem} />
+            <SourcePane title="Original request" text={s.analysedText} items={s.items} origin="request" vague={s.result.vagueTerms} {...pane} before={before} onSelectItem={selectItem} />
           )}
           {s.analysedReply && <SourcePane title="Client reply" text={s.analysedReply} items={s.items} origin="reply" vague={[]} {...pane} onSelectItem={selectItem} />}
-          {s.later.length > 0 && <ThreadPane title="After the agreement" messages={s.later} alerts={s.alerts} {...pane} onSelect={selectAlert} />}
+          {s.later.length > 0 && <ThreadPane title="After the agreement" messages={s.later} alerts={s.alerts} fresh={s.newMessages} {...pane} onSelect={selectAlert} />}
           {!phone && questionsCard}
           <ReplyBox
             reply={s.reply}
@@ -247,7 +251,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
           />
         </div>
 
-        <div id="area-review" className={`${(phone && area !== "review") || inline ? "hidden" : ""} min-w-0 space-y-5`}>
+        <div id="area-review" className={`${(phone && area !== "review") || inline ? "hidden" : ""} ${arriving} min-w-0 space-y-5`}>
           <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={() => s.retry()} />
           {nothingSaid && <NotARequest />}
           <ReadinessMeter
@@ -281,7 +285,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
         </div>
 
         {(wide || phone || inline) && (
-          <div id="area-outputs" className={`${phone && area !== "outputs" ? "hidden" : ""} min-w-0 rounded-card border border-line bg-surface ${COLUMN} xl:overflow-y-auto`}>
+          <div id="area-outputs" className={`${phone && area !== "outputs" ? "hidden" : ""} ${arriving} min-w-0 rounded-card border border-line bg-surface ${COLUMN} xl:overflow-y-auto`}>
             {outputs}
           </div>
         )}

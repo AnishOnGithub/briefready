@@ -54,14 +54,48 @@ export function play(el: Element, frames: Keyframe[], options: KeyframeAnimation
   return el.animate(frames, { duration: DUR.base, easing: EASE_OUT, ...options });
 }
 
-const seen = new WeakSet<object>();
-/** True for the first component that shows this object, for as long as that component is there. */
-export function useFirst(it: object | null | undefined): boolean {
-  const [first] = useState(() => Boolean(it) && !seen.has(it!));
+const seen = new Map<string, WeakSet<object>>();
+const isNew = (where: string, it: object | null | undefined) => Boolean(it) && !seen.get(where)?.has(it!);
+/** True while a part of the page (`where`) shows this object for the first time. */
+export function useFirst(it: object | null | undefined, where: string): boolean {
+  const [now, setNow] = useState(() => ({ it, first: isNew(where, it) }));
+  if (now.it !== it) setNow({ it, first: isNew(where, it) });
   useEffect(() => {
-    if (it) seen.add(it);
-  }, [it]);
-  return first;
+    if (!it) return;
+    if (!seen.has(where)) seen.set(where, new WeakSet());
+    seen.get(where)!.add(it);
+  }, [it, where]);
+  return now.first;
+}
+
+/**
+ * For a list of tabs or options: the mark of the chosen one slides over from the one before it.
+ * Each option holds its own mark ([data-mark]) and shows it when chosen, so there is nothing to measure
+ * until something changes. Use as a ref.
+ */
+export function slideMark(list: HTMLElement | null) {
+  if (!list) return;
+  const chosen = (s: string | null | undefined) => s === "active" || s === "checked";
+  const obs = new MutationObserver((changes) => {
+    let from: Element | null = null;
+    let to: Element | null = null;
+    for (const { target, oldValue } of changes) {
+      if (chosen((target as HTMLElement).dataset.state)) to = (target as HTMLElement).querySelector("[data-mark]");
+      else if (chosen(oldValue)) from = (target as HTMLElement).querySelector("[data-mark]");
+    }
+    if (!from || !to) return;
+    const a = from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    if (a.width && b.width) play(to, [{ transformOrigin: "0 0", transform: `translateX(${a.left - b.left}px) scaleX(${a.width / b.width})` }, { transformOrigin: "0 0", transform: "none" }], { duration: DUR.spring, easing: spring() });
+  });
+  obs.observe(list, { subtree: true, attributes: true, attributeFilter: ["data-state"], attributeOldValue: true });
+  return () => obs.disconnect();
+}
+
+/** Crossfade the whole page over a change of theme, where the browser can. */
+export function crossfade(change: () => void) {
+  if (reducedMotion() || !document.startViewTransition) return change();
+  document.startViewTransition(change);
 }
 
 /** One soft ring around an element, in the colour of its label. Drawn over it, so nothing moves. */

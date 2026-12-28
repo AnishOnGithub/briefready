@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { LABEL_NAMES } from "@/lib/categories";
 import { pulse, scrollBehavior } from "@/lib/motion";
 import type { Label, ReviewItem, VagueTerm } from "@/lib/types";
@@ -14,6 +14,10 @@ export interface Mark {
   quote: string;
   /** Said instead of the label, for highlights that are not review points. */
   says?: string;
+  /** Drawn from left to right, this many ms from now. */
+  sweepAt?: number;
+  /** The colour it had before this review: the rules' label, or null for none. */
+  was?: Label | null;
 }
 
 interface Piece {
@@ -54,6 +58,15 @@ export function buildLines(text: string, marks: Mark[], vague: VagueTerm[], acti
   return lines;
 }
 
+/** How far apart highlights start while a text is being read, and how many are drawn one by one. */
+const READ_STEP = 200;
+const READ_MAX = 12;
+export const reading = (marks: Mark[]): Mark[] => [...marks].sort((a, b) => a.start - b.start).map((m, n) => ({ ...m, sweepAt: Math.min(n, READ_MAX) * READ_STEP }));
+
+/** What the rules had made of the same phrase, for the change of colour when the AI's answer arrives. */
+export const ruled = (before: ReviewItem[] | undefined, item: ReviewItem): Label | null | undefined =>
+  before && (before.find((b) => b.span && b.label !== "missing" && b.span.start < item.span!.end && b.span.end > item.span!.start)?.label ?? null);
+
 interface Props {
   title: string;
   text: string;
@@ -62,17 +75,19 @@ interface Props {
   vague: VagueTerm[];
   activeId: string | null;
   setActiveId: (id: string | null) => void;
-  onSelectItem: (id: string) => void;
+  /** Without it the highlights only show: the review is not there yet. */
+  onSelectItem?: (id: string) => void;
+  /** The rules' points, when this is the first look at the AI's. */
+  before?: ReviewItem[];
 }
 
-export function SourcePane({ title, text, items, origin, vague, activeId, setActiveId, onSelectItem }: Props) {
-  const marks = useMemo<Mark[]>(
-    () =>
-      items
-        .filter((i) => i.span && i.label !== "missing" && (i.origin ?? "request") === origin)
-        .map((i) => ({ start: i.span!.start, end: i.span!.end, itemId: i.id, label: i.label, text: i.text, quote: i.quote ?? "" })),
-    [items, origin],
-  );
+export function SourcePane({ title, text, items, origin, vague, activeId, setActiveId, onSelectItem, before }: Props) {
+  const marks = useMemo<Mark[]>(() => {
+    const found = items
+      .filter((i) => i.span && i.label !== "missing" && (i.origin ?? "request") === origin)
+      .map((i) => ({ start: i.span!.start, end: i.span!.end, itemId: i.id, label: i.label, text: i.text, quote: i.quote ?? "", was: ruled(before, i) }));
+    return onSelectItem ? found : reading(found);
+  }, [items, origin, before, onSelectItem]);
   const lines = useMemo(() => buildLines(text, marks, vague, activeId), [text, marks, vague, activeId]);
 
   return (
@@ -113,7 +128,7 @@ export function SourceBox({ title, activeId, children }: { title: string; active
   }, [activeId]);
 
   return (
-    <section aria-label={title} className="flex min-h-32 shrink flex-col">
+    <section aria-label={title} data-source className="flex min-h-40 shrink flex-col">
       <h2 className="mb-2 text-13 font-medium text-muted">{title}</h2>
       {/* Focusable, so the keyboard can scroll it. */}
       <div ref={ref} tabIndex={0} role="group" aria-label={`${title}: text`} data-pulse-box className="relative min-h-0 overflow-auto rounded-card border border-line bg-surface py-3">
@@ -132,7 +147,7 @@ export function PieceView({
   piece: Piece;
   activeId: string | null;
   setActiveId: (id: string | null) => void;
-  onSelectItem: (id: string) => void;
+  onSelectItem?: (id: string) => void;
 }) {
   const inner = piece.vague ? (
     <span className="vague" title={piece.vague.why}>
@@ -143,11 +158,21 @@ export function PieceView({
   );
   if (!piece.mark) return <>{inner}</>;
   const m = piece.mark;
+  const change = m.was !== undefined && m.was !== m.label;
+  const look = `mark mark-${m.label} ${m.sweepAt === undefined ? "" : "sweep"} ${change ? "recolour" : ""}`;
+  const style = { "--d": `${m.sweepAt ?? 0}ms`, "--sweep": "200ms", "--was": m.was ? `var(--${m.was}-mark)` : "transparent" } as CSSProperties;
+  if (!onSelectItem)
+    return (
+      <mark className={look} style={style}>
+        {inner}
+      </mark>
+    );
   return (
     <mark
       data-item={m.itemId}
       data-active={activeId === m.itemId}
-      className={`mark mark-${m.label}`}
+      className={look}
+      style={style}
       role="button"
       tabIndex={0}
       aria-label={`“${m.quote}”: ${m.says ?? LABEL_NAMES[m.label]}, ${m.text}. Show it.`}

@@ -25,7 +25,7 @@ interface Props {
 export function ReplyBox({ reply, setReply, onMerge, onCheck, agreedVersion, diff, again, spotlight }: Props) {
   const over = reply.length > MAX_REQUEST_CHARS;
   return (
-    <section aria-labelledby="reply-title" className={`no-print shrink-0 rounded-card border bg-surface p-4 ${spotlight ? "border-accent outline-1 -outline-offset-1 outline-accent" : "border-line"}`}>
+    <section id="reply-box" aria-labelledby="reply-title" className={`no-print shrink-0 rounded-card border bg-surface p-4 ${spotlight ? "border-accent outline-1 -outline-offset-1 outline-accent" : "border-line"}`}>
       <h2 id="reply-title" className="flex items-center gap-2 text-14 font-semibold">
         {agreedVersion ? "New client message?" : again ? "Client replied again?" : "Client replied?"}
         {agreedVersion !== undefined && <ProChip />}

@@ -1,5 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { AnswerCache } from "@/lib/ai/cache";
+import { analyze } from "@/lib/analyze";
 import { EXAMPLE_REQUEST } from "@/lib/samples";
+import { expectAccessible } from "../helpers/axe";
+import { aiOn } from "../helpers/page";
 
 /** Every other test runs with reduced motion. These run with motion on and check where things end up. */
 test.use({ contextOptions: { reducedMotion: "no-preference" } });
@@ -110,4 +114,50 @@ test("the switch in the shortcuts dialog turns motion off, and is remembered", a
   await page.keyboard.press("?");
   await page.getByRole("switch", { name: "Reduce motion" }).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-motion");
+});
+
+test("while the AI reads, the text shows what the rules found, and only finished steps are ticked", async ({ page }) => {
+  await aiOn(page);
+  let answer = () => {};
+  const wait = new Promise<void>((r) => (answer = r));
+  await page.route("**/api/analyze", async (r) => {
+    await wait;
+    await r.fulfill({ json: await analyze(r.request().postDataJSON(), { provider: null, cache: new AnswerCache() }) });
+  });
+  await page.goto("/");
+  await expect(page.getByText("AI ready", { exact: true })).toBeVisible();
+  await page.getByLabel("Client project request").fill(EXAMPLE_REQUEST);
+  await page.getByRole("button", { name: "Analyse request" }).click();
+
+  const progress = page.getByRole("region", { name: "Analysis progress" });
+  await expect(progress.getByText("Rules found these first. The AI is still reading.")).toBeVisible();
+  await expect(progress.locator("mark")).toHaveText(["website for our bakery", "online cake ordering", "around 3 lakh", "before Diwali", "modern"]);
+  await expect(progress.getByRole("listitem").filter({ hasText: "(done)" })).toHaveCount(1);
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate((t) => void (document.documentElement.dataset.theme = t), theme);
+    await expectAccessible(page, `loading, ${theme}`);
+  }
+  answer();
+  await expect(page.getByRole("region", { name: "Review" })).toBeVisible();
+  await expect(progress).toHaveCount(0);
+});
+
+test("scope alerts show the old value crossed out, and collapse into the brief", async ({ page }) => {
+  await review(page);
+  await page.getByRole("button", { name: "Mark brief as agreed" }).click();
+  await page.getByRole("textbox", { name: "New client message" }).fill("Could we also add a blog? And we don't need the online cake ordering anymore.");
+  await page.getByRole("button", { name: "Check for scope changes" }).click();
+  await settled(page);
+  const alerts = page.getByRole("tabpanel", { name: /Alerts/ });
+  await expect(alerts.getByRole("listitem")).toHaveText([/Added.*blog/, /Removed.*Online cake ordering/]);
+  await expect(alerts.locator(".strike")).toHaveText("Online cake ordering");
+  await expect(alerts.locator(".strike")).toHaveCSS("background-size", "100% 1.5px");
+
+  await alerts.getByRole("button", { name: "Add to the brief" }).click();
+  await alerts.getByRole("button", { name: "Remove from the brief" }).click();
+  await settled(page);
+  await expect(alerts.getByText("In the brief")).toHaveCount(2);
+  const confirmed = group(page, /^Confirmed 2/);
+  await expect(confirmed.getByText("Blog", { exact: true })).toBeVisible();
+  await expect(confirmed.getByText("Online cake ordering", { exact: true })).toHaveCount(0);
 });

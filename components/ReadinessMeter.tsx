@@ -34,7 +34,7 @@ export const LABEL_MEANING: Record<Label, { title: string; short: string; long: 
 
 export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks, proof }: Props) {
   /** The numbers arrive once per analysis; after that they only move when a point does. */
-  const first = useFirst(meta);
+  const first = useFirst(meta, "readiness");
   const share = (n: number) => (r.total === 0 ? 0 : n / r.total);
   const parts = [
     { colour: "bg-confirmed", from: 0, part: share(r.confirmed) },

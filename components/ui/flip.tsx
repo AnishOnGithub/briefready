@@ -9,7 +9,8 @@ import { DUR, play, reducedMotion, spring } from "@/lib/motion";
  * Inside <Flip>, mark an element with
  *   data-flip="key"        it moves when its place changes. The key names the thing, not the element,
  *                          so a card that React rebuilds in another group still travels there.
- *   data-flip-stretch      its height changes too (the frame behind a list)
+ *   data-flip-stretch      its height changes too (the frame behind a list); "inside" when a moving
+ *                          element already carries it along
  *   data-flip-card         it fades in when it is new, and out when it goes
  *   data-flip-tint="…"     a colour that fades out when the value changes
  */
@@ -86,8 +87,9 @@ export class Flip extends Component<Props> {
         if (card && before.size && seen(now)) play(now.el, [{ opacity: 0, transform: "scale(0.98)" }, {}], { id: FLIP, duration: DUR.base, delay: 60, fill: "backwards" });
         continue;
       }
-      const dx = was.x - now.x;
-      const dy = was.y - now.y;
+      const carried = now.el.dataset.flipStretch === "inside";
+      const dx = carried ? 0 : was.x - now.x;
+      const dy = carried ? 0 : was.y - now.y;
       const sy = "flipStretch" in now.el.dataset && now.h ? was.h / now.h : 1;
       const travels = card && was.tint !== now.tint;
       if ((Math.abs(dx) + Math.abs(dy) > 1 || Math.abs(sy - 1) > 0.005) && (seen(was) || seen(now)))
