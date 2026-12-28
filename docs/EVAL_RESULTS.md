@@ -21,15 +21,17 @@ The free review, with no AI. The rules were improved while looking at the first 
 | Measure | Tuning set (42) | Held back (12) | All (54) |
 |---|---|---|---|
 | Project type | 100% (42/42) | 100% (12/12) | 100% (54/54) |
-| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (335/336) | 97% (71/73) | 99% (406/409) |
-| Label accuracy (right one of the three) | 99% (473/480) | 93% (115/123) | 98% (588/603) |
+| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (342/343) | 97% (73/75) | 99% (415/418) |
+| Label accuracy (right one of the three) | 99% (474/481) | 93% (115/123) | 98% (589/604) |
 | Payment terms, revisions and ownership: right label (nearly always Missing, not in the scores above) | 99% (117/118) | 100% (34/34) | 99% (151/152) |
 | Features found | 98% (89/91) | 71% (24/34) | 90% (113/125) |
 | Feature points that are real features | 95% (89/94) | 77% (24/31) | 90% (113/125) |
-| Budget read correctly (currency, limits, approximate or not) | 100% (38/38) | 91% (10/11) | 98% (48/49) |
+| Budget read correctly (currency, limits, approximate or not) | 100% (39/39) | 91% (10/11) | 98% (49/50) |
 | Date read correctly | 100% (19/19) | 100% (7/7) | 100% (26/26) |
 
 Payment terms, revision rounds and ownership joined every checklist on 28 December 2026. Clients hardly ever mention them, so the right answer is nearly always Missing. They have a row of their own, because counting them with the rest would lift every score. The saved AI reviews were made before these topics existed, so nothing is claimed about the AI here.
+
+Since 28 December 2026 a budget without a currency (“50k”, “3 lakh”) counts as Unclear, in the app and in the hand labels: it could be rupees or dollars. Eight budgets were relabelled from Confirmed, and one that was not scored now is. Figures marked “first run” keep the labels they were scored with.
 
 ## AI review, from live answers
 
@@ -38,21 +40,21 @@ Reviews of 54 requests as a running copy of the site returned them (2026-12-26, 
 | Measure | Rules only (54) | gemini-3.5-flash-lite (54) |
 |---|---|---|
 | Project type | 100% (54/54) | 96% (52/54) |
-| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (406/409) | 97% (396/409) |
-| Label accuracy (right one of the three) | 98% (588/603) | 96% (576/603) |
+| Gaps found (labelled Missing or Unclear, not shown as Confirmed) | 99% (415/418) | 95% (398/418) |
+| Label accuracy (right one of the three) | 98% (589/604) | 95% (571/604) |
 | Payment terms, revisions and ownership: right label (nearly always Missing, not in the scores above) | 99% (151/152) | n/a |
 | Features found | 90% (113/125) | 100% (125/125) |
 | Feature points that are real features | 90% (113/125) | 94% (125/133) |
-| Budget read correctly (currency, limits, approximate or not) | 98% (48/49) | 98% (48/49) |
+| Budget read correctly (currency, limits, approximate or not) | 98% (49/50) | 98% (49/50) |
 | Date read correctly | 100% (26/26) | 96% (25/26) |
-| Label accuracy on the held-back requests only | 93% (115/123) | 96% (118/123) |
-| Topic labelled wrongly most often | brand_refs, 3 of 15 | brand_refs, 5 of 27 |
+| Label accuracy on the held-back requests only | 93% (115/123) | 94% (116/123) |
+| Topic labelled wrongly most often | brand_refs, 3 of 15 | budget, 8 of 33 |
 | Confirmed points without a matching quote (must be 0) | 0 | 0 |
 | Features the rules find and this review loses (must be 0) | n/a | 0 |
 | Hallucinated Confirmed points: the AI confirmed it, no such words in the text. The quote check moved them to Unclear | n/a | 0 |
 | Points the safety net added from the rules | n/a | 33 |
-| Wrong labels that say “Check this” (higher is better) | n/a | 41% (11/27) |
-| Right labels that say “Check this” (lower is better) | n/a | 1% (9/701) |
+| Wrong labels that say “Check this” (higher is better) | n/a | 30% (10/33) |
+| Right labels that say “Check this” (lower is better) | n/a | 2% (11/696) |
 | Time per review, median and 95th percentile | n/a | 2.95 s, 7.83 s |
 | Tokens per review, average | n/a | 2759 in, 1098 out |
 | Cost per review at the paid rate | $0 | $0.0036 |
@@ -61,22 +63,22 @@ Per label, over checklist topics and features together:
 
 | Label (precision / recall / F1) | Rules only | gemini-3.5-flash-lite |
 |---|---|---|
-| confirmed | 0.99 / 0.95 / 0.97 | 0.96 / 0.98 / 0.97 |
-| unclear | 0.90 / 0.93 / 0.91 | 0.86 / 0.79 / 0.82 |
+| confirmed | 0.99 / 0.94 / 0.97 | 0.94 / 0.98 / 0.96 |
+| unclear | 0.91 / 0.94 / 0.92 | 0.88 / 0.73 / 0.79 |
 | missing | 0.95 / 0.99 / 0.97 | 0.99 / 0.98 / 0.98 |
 
 Confusion matrices. Rows are the hand label, columns what the review said:
 
 | Rules only | said confirmed | said unclear | said missing |
 |---|---|---|---|
-| **should be confirmed** | 295 | 3 | 14 |
-| **should be unclear** | 2 | 63 | 3 |
+| **should be confirmed** | 287 | 3 | 14 |
+| **should be unclear** | 2 | 72 | 3 |
 | **should be missing** | 1 | 4 | 343 |
 
 | gemini-3.5-flash-lite | said confirmed | said unclear | said missing |
 |---|---|---|---|
-| **should be confirmed** | 305 | 5 | 2 |
-| **should be unclear** | 11 | 54 | 3 |
+| **should be confirmed** | 298 | 4 | 2 |
+| **should be unclear** | 18 | 56 | 3 |
 | **should be missing** | 2 | 4 | 342 |
 
 Prices: gemini-3.5-flash-lite, $0.30 in and $2.50 out per million tokens. Within the free tier a review costs nothing.
@@ -88,8 +90,8 @@ Six requests for online stores (49 to 54): two in Hinglish, one email and one Wh
 | Measure | Rules, first run | Rules, now | AI review (6), live |
 |---|---|---|---|
 | Project type | **100% (6/6)** | 100% (6/6) | 100% (6/6) |
-| Gaps found | **94% (48/51)** | 100% (51/51) | 96% (49/51) |
-| Label accuracy | **85% (73/86)** | 100% (86/86) | 97% (83/86) |
+| Gaps found | **94% (48/51)** | 100% (53/53) | 92% (49/53) |
+| Label accuracy | **85% (73/86)** | 100% (86/86) | 94% (81/86) |
 | Features found | **69% (9/13)** | 85% (11/13) | 100% (13/13) |
 | Feature points that are real features | **60% (9/15)** | 85% (11/13) | 100% (13/13) |
 | Budget read correctly | **60% (3/5)** | 100% (5/5) | 100% (5/5) |

@@ -36,7 +36,7 @@ for (const kind of ["AI review", "quick check"] as const) {
 test("an Unclear value can be settled from the brief", async ({ page }) => {
   const region = await review(page, "quick check");
   const brief = page.getByRole("tabpanel", { name: "Brief" });
-  const budget = brief.getByRole("button", { name: "Unclear, fill in: Budget range: around 3 lakh · to confirm: whether this is the ceiling" });
+  const budget = brief.getByRole("button", { name: "Unclear, fill in: Budget range: around 3 lakh · to confirm: currency and whether this is the ceiling" });
 
   // Escape and an empty answer change nothing.
   await budget.click();

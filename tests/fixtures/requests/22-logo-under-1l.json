@@ -36,7 +36,7 @@
     },
     {
       "fieldKey": "budget",
-      "label": "confirmed",
+      "label": "unclear",
       "quote": "under 1L",
       "budget": {
         "currency": null,

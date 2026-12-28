@@ -42,7 +42,7 @@
     },
     {
       "fieldKey": "budget",
-      "label": "confirmed",
+      "label": "unclear",
       "quote": "80k max",
       "budget": {
         "currency": null,

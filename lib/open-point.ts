@@ -1,6 +1,7 @@
 import { dateText, extractDates, longDate } from "./dates";
 import { plainTitle } from "./hinglish";
-import { extractMoney, knowsCurrency, moneyText } from "./money";
+import { currencyOpen, moneyIn } from "./currency";
+import { isFirmAmount, knowsCurrency, moneyText } from "./money";
 import type { ReviewItem } from "./types";
 import { detectVagueTerms } from "./vague-terms";
 
@@ -20,11 +21,13 @@ const quoted = (s: string) => `“${s.replace(/[“”"]/g, "").replace(/[.,;:!?
 const leadOf = (s: string) => (/\bse pehle\b/i.test(s) ? "before " : /\btak\b/i.test(s) ? "by " : (s.match(/\b(before|by|until)\b/i)?.[1].toLowerCase().concat(" ") ?? ""));
 
 function budget(quote: string, reason: string): Omit<OpenPoint, "itemId"> {
-  const m = extractMoney(quote)[0] ?? extractMoney(`budget ${quote}`)[0];
+  const m = moneyIn(quote);
   if (!m) return { value: quoted(quote), confirm: "an amount", edit: quote };
   const value = moneyText(m);
   const open = /\b(?:conflict\w*|contradict\w*|older|but)\b/i.test(reason) ? "which amount holds" : m.max === undefined ? "the ceiling" : "whether this is the ceiling";
-  return { value, confirm: knowsCurrency(m) ? open : `currency and ${open}`, edit: value };
+  const currency = currencyOpen(reason);
+  if (currency.only && isFirmAmount(m)) return { value, confirm: "the currency", edit: value };
+  return { value, confirm: knowsCurrency(m) && !currency.open ? open : `currency and ${open}`, edit: value };
 }
 
 function deadline(quote: string, reason: string): Omit<OpenPoint, "itemId"> {

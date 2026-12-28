@@ -30,7 +30,7 @@ test("the example marks itself up once, waits under the pointer, replays, and lo
 
   await page.mouse.move(100, 900);
   await expect.poll(opacity).toBe(1);
-  await expect(question).toHaveText(/around 3 lakh/);
+  await expect(question).toHaveText(/around ₹3 lakh/);
 
   const states = () => example(page).evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
   await example(page).getByRole("button", { name: "Replay" }).click();
@@ -131,7 +131,7 @@ test("while the AI reads, the text shows what the rules found, and only finished
 
   const progress = page.getByRole("region", { name: "Analysis progress" });
   await expect(progress.getByText("Rules found these first. The AI is still reading.")).toBeVisible();
-  await expect(progress.locator("mark")).toHaveText(["website for our bakery", "online cake ordering", "around 3 lakh", "before Diwali", "modern"]);
+  await expect(progress.locator("mark")).toHaveText(["website for our bakery", "online cake ordering", "around ₹3 lakh", "before Diwali", "modern"]);
   await expect(progress.getByRole("listitem").filter({ hasText: "(done)" })).toHaveCount(1);
   for (const theme of ["dark", "light"]) {
     await page.evaluate((t) => void (document.documentElement.dataset.theme = t), theme);

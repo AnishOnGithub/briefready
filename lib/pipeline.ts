@@ -2,6 +2,7 @@ import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { flagItems } from "./confidence";
+import { withCurrencyCheck } from "./currency";
 import { markAssumedYear } from "./dates";
 import { MAX_SUGGESTIONS } from "./exclusions";
 import { hasLooseHinglish } from "./hinglish";
@@ -90,6 +91,8 @@ function capItems(items: ReviewItem[]): ReviewItem[] {
 
 export interface BuildInput {
   sources: Sources;
+  /** What the freelancer wrote in between. Never evidence, but "what is your budget in rupees?" names the currency. */
+  context?: string;
   rules: RuleOutput;
   mode: Mode;
   modelOutput?: ModelOutput | null;
@@ -160,12 +163,13 @@ export function buildResult(input: BuildInput): AnalysisResult {
     totalQuotes += reply.totalQuotes;
   }
 
-  items = items.map((i) => ({ ...i, text: markAssumedYear(i.text, i.quote) }));
+  const allText = [sources.request, sources.reply, input.context].filter(Boolean).join("\n");
+  items = withCurrencyCheck(items, allText).map((i) => ({ ...i, text: markAssumedYear(i.text, i.quote) }));
   const stable = assignStableIds(items);
   modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
   items = capItems(mergeChecklist(stable.items, type));
   const modelMissing = new Set(modelOutput?.items.flatMap((m) => (m.label === "missing" && m.checklistField ? [m.checklistField] : [])));
-  if (modelOutput) items = flagItems({ items, sources, modelMissing, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
+  if (modelOutput) items = flagItems({ items, sources, allText, modelMissing, rules, type, modelQuotes: new Map([...modelQuotes].map(([id, q]) => [stable.idMap.get(id) ?? id, q])) });
   const questions = buildQuestions(items, type, modelQuestions);
   const now = input.now ?? Date.now;
 

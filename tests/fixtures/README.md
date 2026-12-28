@@ -18,7 +18,7 @@ Written requests are never described as real ones, and hand-written answers are 
 
 `expected` has one entry for each checklist topic of the project type:
 
-- **confirmed**: the text gives an answer you could price against. `quote` is the evidence.
+- **confirmed**: the text gives an answer you could price against. `quote` is the evidence. A budget without a currency (“50k”, “3 lakh”) is not such an answer: it is **unclear**. That has been the rule since 28 December 2026. Eight budgets labelled confirmed before then were relabelled, and the budget of request 48, which was not scored, now is.
 - **unclear**: the text touches the topic, but the answer is vague, approximate, partial or hedged.
 - **missing**: the text says nothing about it. Asking "how much would it cost?" is not a budget.
 

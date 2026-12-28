@@ -75,6 +75,17 @@
     {
       "fieldKey": "ownership",
       "label": "missing"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "unclear",
+      "quote": "50-60k tak",
+      "budget": {
+        "currency": null,
+        "min": 50000,
+        "max": 60000,
+        "approx": false
+      }
     }
   ],
   "features": [
@@ -87,7 +98,5 @@
       "label": "confirmed"
     }
   ],
-  "notScored": [
-    "budget"
-  ]
+  "notScored": []
 }

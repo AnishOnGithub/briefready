@@ -36,7 +36,7 @@
     },
     {
       "fieldKey": "budget",
-      "label": "confirmed",
+      "label": "unclear",
       "quote": "35k a month",
       "budget": {
         "currency": null,

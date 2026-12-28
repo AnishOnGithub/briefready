@@ -52,7 +52,8 @@ export async function analyze(req: AnalyzeRequest, deps: AnalyzeDeps = {}): Prom
   const reply = (replyRed?.text ?? req.reply)?.trim() ? (replyRed?.text ?? req.reply) : undefined;
   const sources = { request: text, ranges: thread?.ranges, reply };
   const rules = runRules(text, new Date(startedAt));
-  const common = { sources, rules, override: req.projectType, startedAt, now, redacted: Boolean(req.redact) && MASKED.test(`${text}\n${reply ?? ""}`) };
+  const context = messages?.filter((m) => m.author === "me").map((m) => m.text).join("\n");
+  const common = { sources, context, rules, override: req.projectType, startedAt, now, redacted: Boolean(req.redact) && MASKED.test(`${text}\n${reply ?? ""}`) };
 
   const access: AiAccess = deps.provider === undefined ? aiAccess(deps.country) : { provider: deps.provider, reason: "not_configured" };
   const { provider } = access;

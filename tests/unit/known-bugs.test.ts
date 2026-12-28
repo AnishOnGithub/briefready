@@ -28,7 +28,7 @@ describe("budget", () => {
     expect(field(r, "budget")[0].quote).toContain("around 3 lakh");
   });
 
-  it.each(["2–3 lakh", "Rs. 40,000", "50k", "under 1L"])("a clear figure is Confirmed: Budget is %s", async (amount) => {
+  it.each(["₹2–3 lakh", "Rs. 40,000", "£50k", "under ₹1L"])("a clear figure is Confirmed: Budget is %s", async (amount) => {
     const r = await review(`We need a website for our cafe. Budget is ${amount}.`);
     expect(labels(r, "budget")).toEqual(["confirmed"]);
     expect(field(r, "budget")[0].quote).toContain(amount);
@@ -94,7 +94,7 @@ describe("platforms", () => {
 
 describe("client reply without the model", () => {
   it("reads the amount, feature, pages and festival date", async () => {
-    const r = await review("We need a website for our cafe.", "Budget is 2–3 lakh, we need online booking and 5 pages. Before Diwali please.");
+    const r = await review("We need a website for our cafe.", "Budget is ₹2–3 lakh, we need online booking and 5 pages. Before Diwali please.");
     const fromReply = r.items.filter((i) => i.origin === "reply").map((i) => [i.checklistField, i.label]);
     expect(fromReply).toContainEqual(["budget", "confirmed"]);
     expect(fromReply).toContainEqual(["features", "confirmed"]);
@@ -142,7 +142,7 @@ describe("found while checking the fixes", () => {
 
   it("reads Hinglish hedges and ceilings", async () => {
     expect(labels(await review("Website chahiye. Budget 50k ke around hai."), "budget")).toEqual(["unclear"]);
-    expect(labels(await review("Website chahiye. Budget 50k tak hai."), "budget")).toEqual(["confirmed"]);
+    expect(labels(await review("Website chahiye. Budget ₹50k tak hai."), "budget")).toEqual(["confirmed"]);
   });
 
   it("a count next to another point is still seen", async () => {

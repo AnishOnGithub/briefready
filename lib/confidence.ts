@@ -1,6 +1,6 @@
 import { isSingleAnswer } from "./carry-over";
+import { withCurrencyCheck } from "./currency";
 import { isHedged } from "./features";
-import { isFirmAmount } from "./money";
 import { cleanQuote, normalise } from "./quote-check";
 import { rulesOnlyItems, type RuleOutput } from "./rules";
 import { detectVagueTerms } from "./vague-terms";
@@ -15,8 +15,8 @@ import type { Check, ProjectType, ReviewItem, Sources } from "./types";
  */
 
 /** What the rules make of a topic, leaving out passing mentions and single vague words. */
-function ruleReading(sources: Sources, rules: RuleOutput, type: ProjectType): ReviewItem[] {
-  return rulesOnlyItems(sources.request, rules, type).filter((i) => i.checklistField && !i.vague && !/^r-(field|deliverable)/.test(i.id));
+function ruleReading(sources: Sources, rules: RuleOutput, type: ProjectType, allText: string): ReviewItem[] {
+  return withCurrencyCheck(rulesOnlyItems(sources.request, rules, type), allText).filter((i) => i.checklistField && !i.vague && !/^r-(field|deliverable)/.test(i.id));
 }
 
 const overlaps = (a: ReviewItem, b: ReviewItem) => Boolean(a.span && b.span && a.span.start < b.span.end && b.span.start < a.span.end);
@@ -26,6 +26,8 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 export interface FlagInput {
   items: ReviewItem[];
   sources: Sources;
+  /** Everything written in the exchange, for the currency of a budget. */
+  allText?: string;
   rules: RuleOutput;
   type: ProjectType;
   /** The quotes exactly as the model wrote them, by item id, to see which needed forgiving to match. */
@@ -34,8 +36,8 @@ export interface FlagInput {
   modelMissing?: Set<string>;
 }
 
-export function flagItems({ items, sources, rules, type, modelQuotes, modelMissing }: FlagInput): ReviewItem[] {
-  const reading = ruleReading(sources, rules, type);
+export function flagItems({ items, sources, allText = sources.request, rules, type, modelQuotes, modelMissing }: FlagInput): ReviewItem[] {
+  const reading = ruleReading(sources, rules, type, allText);
 
   const check = (item: ReviewItem): Check | undefined => {
     if (item.source === "user") return undefined;
@@ -68,8 +70,7 @@ export function flagItems({ items, sources, rules, type, modelQuotes, modelMissi
     const twin = item.origin !== "reply" && reading.find((r) => r.checklistField === field && (overlaps(r, item) || isSingleAnswer(field)));
     if (twin && twin.label !== item.label) {
       if (item.label === "confirmed") return { kind: "disagree", why: `The rules read “${short(twin.quote!)}” as Unclear${twin.reason ? `: ${lower(twin.reason)}` : ""}.` };
-      const firm = field !== "budget" || rules.budgets.some((b) => b.raw === twin.quote && isFirmAmount(b));
-      if (firm) return { kind: "disagree", why: `The rules read “${short(twin.quote!)}” as a clear answer.` };
+      if (field !== "budget" || twin.label === "confirmed") return { kind: "disagree", why: `The rules read “${short(twin.quote!)}” as a clear answer.` };
     }
 
     const asWritten = modelQuotes?.get(item.id);

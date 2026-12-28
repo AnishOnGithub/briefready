@@ -1,5 +1,6 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { findField } from "./checklists";
+import { currencyQuestion } from "./currency";
 import { extractDates, longDate } from "./dates";
 import { withoutKnownExamples, withPageExamples } from "./examples";
 import { hasLooseHinglish } from "./hinglish";
@@ -103,6 +104,8 @@ function unclearQuestion(item: ReviewItem, type: ProjectType): string {
   const quote = item.quote!;
   const field = findField(type, item.checklistField);
   if (item.checklistField === "budget") {
+    const currency = currencyQuestion(item);
+    if (currency) return currency;
     const money = extractMoney(quote)[0] ?? extractMoney(`Budget ${quote}`)[0];
     if (money) return `Is ${quoteShort(quote)} your ceiling, or is there room to move?`;
   }
@@ -151,11 +154,15 @@ function sharedQuestion(a: Group, b: Group, short = false): string | null {
     if (!date && !money) return null;
     const firm = date?.iso && date.day && !date.past && !a.lead?.reason?.startsWith("The deadline is counted");
     const when = firm ? `Is ${longDate(date.iso!)} a firm deadline` : date ? `What exact date do you mean by ${quoteShort(short ? date.text : said(a)!)}` : "When do you need this finished";
+    const currency = money ? currencyQuestion(b.lead!, "clause") : null;
+    if (currency) return `${when}, and ${currency}?`;
     return `${when}, and ${money ? `is ${quoteShort(quote!.replace(BUDGET_LEAD, ""), 5)} your ceiling` : "what budget range do you have in mind"}?`;
   }
   if (a.field === "budget" && b.field === "payment_terms") {
     const quote = said(a);
     if (!quote || !(extractMoney(quote)[0] ?? extractMoney(`Budget ${quote}`)[0])) return null;
+    const currency = currencyQuestion(a.lead!, "advance");
+    if (currency) return currency;
     return `Is ${quoteShort(quote.replace(BUDGET_LEAD, ""), 5)} your ceiling, and can you pay part of it in advance?`;
   }
   if (a.field === "products" && b.field === "platform" && /\d/.test(said(a) ?? "")) {

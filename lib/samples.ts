@@ -72,4 +72,4 @@ export const SAMPLE_THREAD = `[12/01/2027, 10:15] Priya (Bakery): Hi! We need a 
 export const DEMO_MESSAGE = "Could we also add online cake ordering? And our budget is now £2,200. We don't need the contact form anymore.";
 
 /** The short request marked up beside the headline. */
-export const EXAMPLE_REQUEST = "Hi! We need a website for our bakery with online cake ordering. Budget around 3 lakh, live before Diwali. Should look modern.";
+export const EXAMPLE_REQUEST = "Hi! We need a website for our bakery with online cake ordering. Budget around ₹3 lakh, live before Diwali. Should look modern.";
