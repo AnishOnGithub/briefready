@@ -258,21 +258,91 @@
 .slide { animation: slide 200ms ease-out both; }
 .slide[data-state="closed"] { animation: slide-out 150ms ease-in both; }
 
-/* A percentage that counts up to its value, and from the old value to a new one. */
-@property --pct {
+/* A number that counts from its old value to a new one, and up from zero on entrance. */
+@property --n {
   syntax: "<integer>";
   inherits: false;
   initial-value: 0;
 }
 @keyframes count-up {
-  from { --pct: 0; }
+  from { --n: 0; }
 }
-.count-up {
-  counter-reset: pct var(--pct);
-  transition: --pct 200ms ease-out;
-  animation: count-up 200ms ease-out;
+.num {
+  counter-reset: n var(--n);
+  transition: --n 400ms var(--ease-out);
 }
-.count-up::after { content: counter(pct) "%"; }
+.num-enter { animation: count-up 400ms var(--ease-out); }
+.num::after { content: counter(n); }
+.num-pct::after { content: counter(n) "%"; }
+
+/* The readiness bar: each part is as wide as the bar, moved and scaled into its place. */
+.bar-part {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transform: translateX(var(--from)) scaleX(var(--part));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.bar-enter .bar-part { animation: bar var(--dur-slow) var(--ease-out) var(--d, 0ms) backwards; }
+@keyframes bar {
+  from { transform: translateX(0) scaleX(0); }
+}
+.bar-gap {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--from));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.bar-gap::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--surface);
+}
+
+/* A tick that is drawn once. Lucide's paths have different lengths; 40 covers them all. */
+.draw path { stroke-dasharray: 40; animation: draw 250ms var(--ease-out) backwards; }
+.draw-check path:last-child { stroke-dasharray: 40; animation: draw 250ms var(--ease-out) var(--d, 0ms) backwards; }
+@keyframes draw {
+  from { stroke-dashoffset: 40; }
+}
+
+/* A card that a client's reply just changed: an outline that fades, once. */
+.just-updated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: outline-fade 1.2s ease-out;
+}
+@keyframes outline-fade {
+  from { opacity: 0.9; }
+}
+
+/* "Agreed v1", pressed onto the brief */
+.stamp {
+  display: inline-block;
+  transform: rotate(-4deg);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stamp-press { animation: stamp 300ms var(--ease-out) backwards; }
+@keyframes stamp {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.15); }
+}
 
 /* A point's actions float over its corner until needed, so the text gets the full width. */
 @media (hover: hover) and (min-width: 768px) {
@@ -290,7 +360,7 @@
   .group:hover > .row-actions,
   .group:focus-within > .row-actions { opacity: 1; }
 }
-.rise { animation: rise 200ms ease-out both; }
+.rise { animation: rise var(--dur-base) var(--ease-out) backwards; }
 .pop { animation: pop 150ms ease-out both; }
 .fade { animation: fade 150ms ease-out both; }
 .pop[data-state="closed"],

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { LABEL_NAMES } from "@/lib/categories";
-import { scrollBehavior } from "@/lib/motion";
+import { pulse, scrollBehavior } from "@/lib/motion";
 import type { Label, ReviewItem, VagueTerm } from "@/lib/types";
 
 export interface Mark {
@@ -99,6 +99,7 @@ export function SourceBox({ title, activeId, children }: { title: string; active
   // Keep the active phrase visible inside this pane (without scrolling the page).
   useEffect(() => {
     if (!activeId || !ref.current) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const el = ref.current.querySelector<HTMLElement>(`[data-item="${CSS.escape(activeId)}"]`);
     if (!el) return;
     const box = ref.current;
@@ -106,13 +107,16 @@ export function SourceBox({ title, activeId, children }: { title: string; active
     if (top < box.scrollTop + 24 || top > box.scrollTop + box.clientHeight - 48) {
       box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: scrollBehavior() });
     }
+    // From a point to its phrase: one soft ring. Waits a moment, so running over a list does not flicker.
+    if (!el.matches(":hover, :focus")) timer = setTimeout(() => box.querySelectorAll<HTMLElement>(`[data-item="${CSS.escape(activeId)}"]`).forEach(pulse), 140);
+    return () => clearTimeout(timer);
   }, [activeId]);
 
   return (
     <section aria-label={title} className="flex min-h-32 shrink flex-col">
       <h2 className="mb-2 text-13 font-medium text-muted">{title}</h2>
       {/* Focusable, so the keyboard can scroll it. */}
-      <div ref={ref} tabIndex={0} role="group" aria-label={`${title}: text`} className="relative min-h-0 overflow-auto rounded-card border border-line bg-surface py-3">
+      <div ref={ref} tabIndex={0} role="group" aria-label={`${title}: text`} data-pulse-box className="relative min-h-0 overflow-auto rounded-card border border-line bg-surface py-3">
         {children}
       </div>
     </section>

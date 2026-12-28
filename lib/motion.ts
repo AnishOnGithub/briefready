@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 /**
  * Motion shows what just changed. The numbers match the tokens in app/globals.css; everything that
@@ -52,4 +52,36 @@ export function useReducedMotion(): { reduced: boolean; byDevice: boolean } {
 export function play(el: Element, frames: Keyframe[], options: KeyframeAnimationOptions = {}): Animation | null {
   if (reducedMotion() || !el.animate) return null;
   return el.animate(frames, { duration: DUR.base, easing: EASE_OUT, ...options });
+}
+
+const seen = new WeakSet<object>();
+/** True for the first component that shows this object, for as long as that component is there. */
+export function useFirst(it: object | null | undefined): boolean {
+  const [first] = useState(() => Boolean(it) && !seen.has(it!));
+  useEffect(() => {
+    if (it) seen.add(it);
+  }, [it]);
+  return first;
+}
+
+/** One soft ring around an element, in the colour of its label. Drawn over it, so nothing moves. */
+export function pulse(el: HTMLElement) {
+  if (reducedMotion()) return;
+  const box = el.closest<HTMLElement>("[data-pulse-box]");
+  if (!box) return;
+  const b = box.getBoundingClientRect();
+  const colour = getComputedStyle(el).getPropertyValue("--edge") || "var(--accent)";
+  for (const r of el.getClientRects()) {
+    const ring = document.createElement("span");
+    ring.setAttribute("aria-hidden", "true");
+    Object.assign(ring.style, {
+      position: "absolute", pointerEvents: "none", zIndex: "6", borderRadius: "6px", border: `2px solid ${colour}`, opacity: "0",
+      left: `${r.left - b.left - box.clientLeft + box.scrollLeft}px`, top: `${r.top - b.top - box.clientTop + box.scrollTop}px`, width: `${r.width}px`, height: `${r.height}px`,
+    });
+    box.append(ring);
+    const grow = (px: number) => `scale(${1 + px / r.width}, ${1 + px / r.height})`;
+    const a = play(ring, [{ opacity: 0, transform: "none" }, { opacity: 0.9, transform: grow(2), offset: 0.4 }, { opacity: 0, transform: grow(6) }], { duration: 300 });
+    if (a) void a.finished.finally(() => ring.remove()).catch(() => {});
+    else ring.remove();
+  }
 }
