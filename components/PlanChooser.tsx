@@ -61,7 +61,7 @@ function Option({ value, title, chip, ribbon, disabled, children }: { value: Rev
           {chip}
           {ribbon && <Badge tone="confirmed">{ribbon}</Badge>}
         </span>
-        <span id={`plan-${value}-text`} className="mt-1 block text-13 text-muted">
+        <span id={`plan-${value}-text`} className="mt-1 block min-h-10 text-13 text-muted">
           {children}
         </span>
       </span>
