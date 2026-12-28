@@ -9,3 +9,13 @@ export async function expectAccessible(page: Page, where: string) {
   const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad.map((v) => `${where}: ${v.id} ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
 }
+
+/** The same in both themes, on the screen as it stands. */
+export async function expectAccessibleInBothThemes(page: Page, where: string) {
+  const own = await page.evaluate(() => document.documentElement.dataset.theme);
+  for (const theme of ["light", "dark"]) {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    await expectAccessible(page, `${where}, ${theme}`);
+  }
+  await page.evaluate((t) => (document.documentElement.dataset.theme = t), own);
+}

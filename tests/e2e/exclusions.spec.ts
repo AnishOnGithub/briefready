@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { analyze } from "@/lib/analyze";
 import { fakeProvider, recordedOutput } from "../helpers/ai";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { aiOn } from "../helpers/page";
 
 const REQUEST = "We need a website for our pottery studio with a contact form. Launch by 30 June 2027. Budget £3,000.";
@@ -18,7 +18,7 @@ test("what is not included: decided in the brief, and right in every export", as
   const outputs = page.getByRole("region", { name: "Outputs" });
   const list = outputs.getByRole("region", { name: TITLE });
   await expect(list.getByRole("listitem")).toHaveCount(5);
-  await expectAccessible(page, "out of scope, undecided");
+  await expectAccessibleInBothThemes(page, "out of scope, undecided");
 
   await list.getByRole("button", { name: "Mark as included: Product or stock photography" }).click();
   await list.getByRole("button", { name: "Mark as not included: SEO beyond the basic setup" }).click();
@@ -30,7 +30,7 @@ test("what is not included: decided in the brief, and right in every export", as
   const point = page.getByRole("region", { name: "Review", exact: true }).getByRole("listitem").filter({ hasText: "Product or stock photography" });
   await expect(point).toContainText("Added by you");
   await expect(list.getByRole("listitem").filter({ hasText: "SEO beyond" })).toContainText("Not included");
-  await expectAccessible(page, "out of scope, decided");
+  await expectAccessibleInBothThemes(page, "out of scope, decided");
 
   const check = (text: string) => {
     expect(text).toContain("Product or stock photography (added by you)");
@@ -84,5 +84,5 @@ test("AI suggestions are tagged, and never points of the review", async ({ page 
   await expect(row).toContainText("AI suggestion");
   await expect(row).toContainText("Local customers search there first");
   await expect(page.getByRole("region", { name: "Review", exact: true })).not.toContainText("Google Business Profile");
-  await expectAccessible(page, "AI suggestion");
+  await expectAccessibleInBothThemes(page, "AI suggestion");
 });

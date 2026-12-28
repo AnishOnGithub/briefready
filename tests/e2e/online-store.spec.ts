@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { loadFixtures } from "@/scripts/fixtures";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const REQUEST = loadFixtures().find((f) => f.id === "48-hinglish-clothing")!.text;
 
@@ -15,5 +15,5 @@ test("a Hinglish shop request gets the online store checklist and questions", as
     await expect(page.getByRole("listitem").filter({ hasText: topic }).filter({ hasText: "Blocks quote" }).first()).toBeVisible();
   }
   await expect(page.locator("#area-review").getByText("SEO", { exact: false })).toHaveCount(0);
-  await expectAccessible(page, "online store review");
+  await expectAccessibleInBothThemes(page, "online store review");
 });

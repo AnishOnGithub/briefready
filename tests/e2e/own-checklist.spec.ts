@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const REQUEST = "We need a website for our pottery studio with a contact form. Launch by 30 June 2027. Budget £3,000.";
 const dialog = (page: Page) => page.getByRole("dialog", { name: "My checklist" });
@@ -22,7 +22,7 @@ test("my checklist: add a point, analyse, and it is in the review, the questions
   await dialog(page).getByLabel("Question for the client").fill("Do you need us to carry insurance");
   await dialog(page).getByLabel("Section of the brief").selectOption("Budget");
   await dialog(page).getByLabel("Blocks the quote").check();
-  await expectAccessible(page, "my checklist, adding");
+  await expectAccessibleInBothThemes(page, "my checklist, adding");
   await dialog(page).getByRole("button", { name: "Add", exact: true }).click();
   await expect(rows).toHaveCount(3);
   await page.keyboard.press("Escape");
@@ -66,5 +66,5 @@ test("my checklist: add a point, analyse, and it is in the review, the questions
   await expect(rows).toHaveCount(3);
   await dialog(page).getByLabel("Checklist file").setInputFiles({ name: "list.json", mimeType: "application/json", buffer: Buffer.from("{}") });
   await expect(dialog(page).getByText("This is not a checklist exported from BriefReady.")).toBeVisible();
-  await expectAccessible(page, "my checklist");
+  await expectAccessibleInBothThemes(page, "my checklist");
 });

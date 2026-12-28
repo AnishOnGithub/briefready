@@ -5,7 +5,7 @@ import { analyze } from "@/lib/analyze";
 import { DEMO_MESSAGE } from "@/lib/samples";
 import type { ModelOutput } from "@/lib/types";
 import { fakeProvider } from "../helpers/ai";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { aiOn } from "../helpers/page";
 
 const item = (ref: string, category: string, label: string, text: string, quote: string | null, checklistField: string | null = null) => ({ ref, category, label, text, quote, reason: quote ? null : "Not stated", checklistField, from: "request" });
@@ -41,7 +41,7 @@ const check = async (page: Page, where: string) => {
   for (const t of ["dark", "light"]) {
     await theme(page, t);
     await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
-    await expectAccessible(page, `${where}, ${t}`);
+    await expectAccessibleInBothThemes(page, `${where}, ${t}`);
   }
 };
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const FILES = "tests/fixtures/files";
 
@@ -25,7 +25,7 @@ test("a scan is said to be one, and the box stays as it was", async ({ page }) =
   await page.getByLabel("Request file").setInputFiles(`${FILES}/scanned.pdf`);
   await expect(page.getByText(/^This PDF has no text in it, so it is probably a scan/)).toBeVisible();
   await expect(page.getByLabel("Client project request")).toHaveValue("My own text");
-  await expectAccessible(page, "scanned file");
+  await expectAccessibleInBothThemes(page, "scanned file");
 });
 
 test("the Word and PDF readers are fetched only when needed", async ({ page }) => {

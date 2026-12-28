@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const REQUEST = "We need a website for our pottery studio with a contact form. Something modern and SECRETWORD. Launch by 30 June 2027. Budget £3,000.";
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
@@ -19,7 +19,7 @@ test("a read-only link: warned first, opened by the client, answered and pasted 
   await expect(dialog.getByText("Anyone with this link can read the brief. Don’t include anything private.")).toBeVisible();
   await expect(dialog.getByRole("textbox")).toHaveCount(0);
   await dialog.getByRole("button", { name: "Create link" }).click();
-  await expectAccessible(page, "share");
+  await expectAccessibleInBothThemes(page, "share");
   await dialog.getByRole("button", { name: "Copy link" }).click();
   await expect(page.getByText("Link copied", { exact: true })).toBeVisible();
   const link = await clipboard(page);
@@ -35,7 +35,7 @@ test("a read-only link: warned first, opened by the client, answered and pasted 
   await expect(client.getByText("SECRETWORD")).toHaveCount(0);
   await expect(client.getByRole("heading", { name: "Original request" })).toHaveCount(0);
   await expect(client.getByRole("button", { name: "Copy my answers" })).toBeDisabled();
-  await expectAccessible(client, "shared brief");
+  await expectAccessibleInBothThemes(client, "shared brief");
   await client.getByLabel(/^1\. /).fill("Home, Shop and Contact");
   await client.getByRole("button", { name: "Copy my answers" }).click();
   await expect(client.getByText("Answers copied. Paste them in your reply", { exact: true })).toBeVisible();
@@ -72,7 +72,7 @@ test("the original request only when chosen; a very long brief offers the text i
   await client.goto("about:blank");
   await client.goto(link.slice(0, 1500));
   await expect(client.getByText("This link doesn’t hold a brief")).toBeVisible();
-  await expectAccessible(client, "broken link");
+  await expectAccessibleInBothThemes(client, "broken link");
 });
 
 test("a browser that can’t compress still gets the brief as text", async ({ page }) => {

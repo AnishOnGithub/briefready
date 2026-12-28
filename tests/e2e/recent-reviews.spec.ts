@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const POTTERY = "We need a website for our pottery studio with a contact form. Launch by 30 June 2027. Budget £3,000. Write to mina@example.com.";
 const DOGS = "We need a mobile app for our dog walkers: owners can book a walk and pay in the app. Budget £9,000.";
@@ -28,7 +28,7 @@ test("recent reviews: save, reload, reopen, edit, rename and delete", async ({ p
   await expect(panel(page).getByText("Saved only in this browser. Anyone using this device can see them. Turn off or delete anytime.")).toBeVisible();
   await expect(rows(page)).toHaveCount(1);
   await expect(rows(page)).toContainText("On screen");
-  await expectAccessible(page, "recent reviews");
+  await expectAccessibleInBothThemes(page, "recent reviews");
   await page.keyboard.press("Escape");
   // An edit is saved as it is made.
   await page.getByLabel("Label for: Contact form").selectOption("unclear");
@@ -90,7 +90,7 @@ test("switching it off asks about what is saved", async ({ page }) => {
   await analyse(page, POTTERY);
   await toggle(page);
   await expect(panel(page).getByText("Delete the saved review too?")).toBeVisible();
-  await expectAccessible(page, "asked about saved reviews");
+  await expectAccessibleInBothThemes(page, "asked about saved reviews");
   await panel(page).getByRole("button", { name: "Keep it", exact: true }).click();
   await expect(rows(page)).toHaveCount(1);
   await panel(page).getByRole("switch").click();

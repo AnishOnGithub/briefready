@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 test("scope risk: one line that opens to the warning signs, and is in no export", async ({ page }) => {
   await page.goto("/");
@@ -15,7 +15,7 @@ test("scope risk: one line that opens to the warning signs, and is in no export"
   const sign = box.getByRole("listitem").filter({ hasText: "Clone request" });
   await expect(sign).toContainText("like Amazon");
   await expect(sign).toContainText("usually hides a long feature list.");
-  await expectAccessible(page, "scope risk, open");
+  await expectAccessibleInBothThemes(page, "scope risk, open");
 
   await page.getByRole("button", { name: "Copy all" }).click();
   await expect(page.getByText(/copied/i).first()).toBeVisible();

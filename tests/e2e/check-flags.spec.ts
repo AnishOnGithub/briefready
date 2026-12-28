@@ -1,4 +1,4 @@
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { expect, test } from "@playwright/test";
 import { aiOn } from "../helpers/page";
 import { analyze } from "@/lib/analyze";
@@ -29,7 +29,7 @@ test("points to check: reason, toggle, and settling one", async ({ page }) => {
     await show();
     await expect(page.getByRole("tooltip")).toContainText("The rules read “between £6,000 and £8,000” as a clear answer. These flags catch some wrong labels, not all. Read the quote.");
   }
-  await expectAccessible(page, "flag explained");
+  await expectAccessibleInBothThemes(page, "flag explained");
   await chip.click();
   await expect(page.getByRole("dialog", { name: /Why check/ })).toContainText("The rules read “between £6,000 and £8,000” as a clear answer.");
   await page.getByRole("button", { name: "The label is right" }).click();

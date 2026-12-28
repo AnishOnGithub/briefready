@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 
 const REQUEST = "We need a website for our pottery studio with a contact form. Launch by 30 June 2027. Budget £3,000.";
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#1d4ed8"/></svg>';
@@ -52,7 +52,7 @@ test("your details and the client's name head the printed brief and the download
   await expect(dialog.getByText("Use a PNG or SVG file.")).toBeVisible();
   await logo.setInputFiles({ name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from(SVG) });
   await expect(dialog.getByAltText("Your logo")).toBeVisible();
-  await expectAccessible(page, "your details");
+  await expectAccessibleInBothThemes(page, "your details");
   await dialog.getByRole("button", { name: "Done" }).click();
 
   // Kept over a reload, and used by every review.

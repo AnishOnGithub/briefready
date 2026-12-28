@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { AnswerCache } from "@/lib/ai/cache";
 import { analyze } from "@/lib/analyze";
 import { EXAMPLE_REQUEST } from "@/lib/samples";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { aiOn } from "../helpers/page";
 
 /** Every other test runs with reduced motion. These run with motion on and check where things end up. */
@@ -135,7 +135,7 @@ test("while the AI reads, the text shows what the rules found, and only finished
   await expect(progress.getByRole("listitem").filter({ hasText: "(done)" })).toHaveCount(1);
   for (const theme of ["dark", "light"]) {
     await page.evaluate((t) => void (document.documentElement.dataset.theme = t), theme);
-    await expectAccessible(page, `loading, ${theme}`);
+    await expectAccessibleInBothThemes(page, `loading, ${theme}`);
   }
   answer();
   await expect(page.getByRole("region", { name: "Review" })).toBeVisible();

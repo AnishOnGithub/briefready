@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { analyze } from "@/lib/analyze";
-import { expectAccessible } from "../helpers/axe";
+import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { fakeProvider } from "../helpers/ai";
 import { aiOn } from "../helpers/page";
 
@@ -26,7 +26,7 @@ for (const ai of [false, true])
     await expect(page.getByRole("alert").filter({ hasText: NOTICE })).toBeVisible();
     await expect(page.getByRole("region", { name: "Review" })).toHaveCount(0);
     expect(calls).toBe(0);
-    await expectAccessible(page, "junk notice");
+    await expectAccessibleInBothThemes(page, "junk notice");
 
     // Changing the text takes the notice away.
     await box.fill(`${JUNK} `);
@@ -42,7 +42,7 @@ for (const ai of [false, true])
     await expect(agree).toHaveAttribute("aria-disabled", "true");
     await agree.focus();
     await expect(page.getByRole("tooltip")).toContainText("Confirm at least one point first.");
-    await expectAccessible(page, "empty review");
+    await expectAccessibleInBothThemes(page, "empty review");
     await agree.click({ force: true });
     await expect(page.getByText(/Version 1 agreed/)).toHaveCount(0);
 
