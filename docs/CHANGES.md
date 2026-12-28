@@ -137,4 +137,13 @@ Motion here shows what just changed. No animation library was added: the pass co
 | 28 Dec, 16:48 | `212a751` | Layout shift on a phone from 0.01 to 0. [Lighthouse before and after](TESTING.md#lighthouse) |
 | 28 Dec, 16:48 | `566cd21` | New screenshots and two screen recordings |
 
+### After checking the live site
+
+Commit `2efe652` went live on 28 December 2026. Every fix above was tried there again, in both kinds of review. All held except one, fixed here.
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 17:02 | `1d91acb` | The AI review measured on nine more requests, the six online stores among them |
+| 28 Dec, 17:02 | `c35dcb9` | A question that covers two topics asks about the date, amount or number the client gave, not for it again |
+
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.

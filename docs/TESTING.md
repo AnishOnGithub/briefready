@@ -2,13 +2,13 @@
 
 ## Last full run
 
-Run on **28 December 2026** on commit **`212a751`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **28 December 2026** on commit **`c35dcb9`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **707 passed**, 0 failed |
+| Unit and route tests | `npm test` | **709 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **61 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
@@ -30,6 +30,8 @@ Lighthouse 13.9.1 on local production builds, 28 December 2026. Before is `6077b
 | Fonts | 85 KB | 108 KB |
 
 The blocking time is the page starting up, not the animations. With the processor slowed four times, replaying the example causes no long task. Pressing Analyse still does: 240 ms and 160 ms, while the review is worked out and drawn. Relabelling, deleting, agreeing, switching tabs and changing theme each cause tasks of 54 to 90 ms at that speed. None of them shifts the layout.
+
+**On the live site**, the same day, commit `2efe652`: phone performance 94, 96, 96, layout shift 0, largest paint 0.9 s, blocking time 240–280 ms. Desktop performance 100. Accessibility, best practices and SEO 100 on both.
 
 The review screen was last scored on 25 December 2026 (`3411fe7`): 100 for accessibility and best practices, in both themes, at 1440 and 390 px. Lighthouse cannot time a screen reached by clicking.
 
