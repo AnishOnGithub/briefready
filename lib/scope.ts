@@ -1,5 +1,6 @@
 import { extractAdditions } from "./additions";
 import { findField } from "./checklists";
+import { currencyNamed, moneyIn, moneyLabel, NO_CURRENCY } from "./currency";
 import { dateText, extractDates, longDate, type DateHit } from "./dates";
 import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
 import { mergeChecklist } from "./merge";
@@ -58,7 +59,6 @@ export function pageCount(s: string): number | undefined {
   return n > 0 ? n : undefined;
 }
 const amount = (m: MoneyHit) => String(m.max ?? m.min ?? "");
-const moneyIn = (s: string) => extractMoney(s)[0] ?? extractMoney(`budget ${s}`)[0];
 const sameMoney = (a: MoneyHit, b: MoneyHit) => amount(a) === amount(b) && (a.min === b.min || a.min === undefined || b.min === undefined) && (!a.currency || !b.currency || a.currency === b.currency);
 
 /* ---------- which amounts and dates are about this project ---------- */
@@ -141,8 +141,11 @@ export function detectChanges(agreed: ReviewItem[], message: { id: string; text:
   const oldMoney = of("budget").flatMap((i) => { const m = moneyIn(said(i)); return m ? [{ i, m }] : []; });
   if (money && !oldMoney.some((o) => sameMoney(o.m, money))) {
     const before = oldMoney.at(-1);
-    if (before) add("changed", "budget", money.span, Number(amount(money)) < Number(amount(before.m)) ? "budget_down" : "budget_up", { before: before.m.raw, after: money.raw, itemId: before.i.id });
-    else add("added", "budget", money.span, "budget_new", { after: money.raw, itemId: of("budget")[0]?.id });
+    // "make it 80k" after an agreed "₹50,000" means rupees. Two bare figures stay bare.
+    const agreedIn = before?.m.currency ?? currencyNamed(of("budget").map((i) => `${i.text} ${said(i)}`).join("\n"));
+    const after = moneyLabel(money, money.currency ?? agreedIn);
+    if (before) add("changed", "budget", money.span, Number(amount(money)) < Number(amount(before.m)) ? "budget_down" : "budget_up", { before: moneyLabel(before.m, agreedIn), after, itemId: before.i.id });
+    else add("added", "budget", money.span, "budget_new", { after, itemId: of("budget")[0]?.id });
   }
 
   // Page count.
@@ -231,7 +234,7 @@ export function applyAlert(items: ReviewItem[], a: ScopeAlert, type: ProjectType
   } else {
     const old = items.filter((i) => i.checklistField === a.what && i.label !== "missing");
     const history = [...old.flatMap((i) => i.history ?? []), ...old.map((i) => ({ quote: i.changedFrom ? i.text : (i.quote ?? i.text), messageId: i.messageId }))].slice(-20);
-    next = [...items.filter((i) => i.checklistField !== a.what), { ...base, category: ITEM[a.what].category, label: "confirmed", text: ITEM[a.what].text(a), checklistField: a.what, ...(history.length ? { history } : {}) }];
+    next = [...items.filter((i) => i.checklistField !== a.what), { ...base, category: ITEM[a.what].category, ...(a.what === "budget" && !currencyNamed(a.after) ? { label: "unclear" as const, reason: NO_CURRENCY } : { label: "confirmed" as const }), text: ITEM[a.what].text(a), checklistField: a.what, ...(history.length ? { history } : {}) }];
   }
   return mergeChecklist(next, type);
 }

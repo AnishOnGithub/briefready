@@ -26,6 +26,8 @@ test("a read-only link: warned first, opened by the client, answered and pasted 
   expect(link).toMatch(/\/brief#b=[\w-]+$/);
   expect(link.length).toBeLessThan(2000);
 
+  // Both pages share one browser profile here, so what the sender's page keeps is not the client's page's doing.
+  const kept = await page.evaluate(() => Object.keys(localStorage));
   const client = await context.newPage();
   const requests: string[] = [];
   client.on("request", (r) => requests.push(r.url() + (r.postData() ?? "")));
@@ -43,7 +45,7 @@ test("a read-only link: warned first, opened by the client, answered and pasted 
   expect(answers).toMatch(/^1\. Which pages .*\?\nHome, Shop and Contact$/);
   // The brief is in no request, and nothing is kept.
   expect(requests.some((r) => r.includes("b=") || r.includes("Shop and Contact"))).toBe(false);
-  expect(await client.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  expect(await client.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])).toEqual(kept);
   await client.setViewportSize({ width: 320, height: 800 });
   expect(await client.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 

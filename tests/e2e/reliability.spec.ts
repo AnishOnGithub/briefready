@@ -139,6 +139,7 @@ test("text pasted before the page has finished loading is kept", async ({ page }
 test("a refresh keeps typed text, a refresh keeps the review, and Clear everything removes both", async ({ page }) => {
   await server(page, "ok");
   await open(page);
+  await expect(page.locator("#char-count")).toHaveText(`${TEXT.length} / 8,000`); // the page has loaded and read it
   await page.reload();
   await expect(page.getByLabel("Client project request")).toHaveValue(TEXT);
   await analyse(page);
