@@ -18,6 +18,7 @@ import {
 } from "@/lib/brief";
 import { openText, type OpenPoint } from "@/lib/open-point";
 import { PRIORITY_NAMES } from "@/lib/categories";
+import { details, letterhead, withLetterhead } from "@/lib/details";
 import { copyText, downloadText } from "@/lib/clipboard";
 import { useFirst } from "@/lib/motion";
 import type { BriefVersion, Category, ClientQuestion, ReviewItem } from "@/lib/types";
@@ -96,6 +97,10 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
             {formats}
             <CopyButton onCopy={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
           </Actions>
+          <label className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-13 text-muted">
+            Client name (optional)
+            <Input className="h-8 min-w-40 flex-1 text-13" maxLength={80} autoComplete="off" value={s.clientName} onChange={(e) => s.setClientName(e.target.value)} placeholder="For the printed brief" />
+          </label>
           <BriefView
             brief={brief}
             agreed={s.agreedNow ? versions.at(-1) : undefined}
@@ -173,7 +178,8 @@ export const copyMessage = (s: BriefReadyState, tone: Tone, onToast: (m: string)
 /** Everything at once, for the toolbar. */
 export const copyAll = (s: BriefReadyState, format: TextFormat, onToast: (m: string) => void) => put(allToText(s.brief, s.items, s.questions, format), "Everything copied", onToast);
 export function downloadAll(s: BriefReadyState, onToast: (m: string) => void) {
-  downloadText("briefready-brief.md", allToText(s.brief, s.items, s.questions, "markdown"));
+  const text = allToText(s.brief, s.items, s.questions, "markdown");
+  downloadText("briefready-brief.md", withLetterhead(text, letterhead(details.read(), s.clientName, new Date())));
   onToast("Downloaded briefready-brief.md");
 }
 
@@ -196,7 +202,7 @@ export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOp
       <p className="mt-1 text-12 text-muted">{BRIEF_NOTE}</p>
       <div className="mt-5 grid gap-y-5">
         {brief.sections.map((s) => (
-          <section key={s.category} className="break-inside-avoid">
+          <section key={s.category}>
             <h3 className="mb-2 border-b border-line pb-1 text-14 font-semibold">{s.title}</h3>
             <dl className="space-y-1.5 text-13">
               {s.rows.map((r, i) => (

@@ -49,6 +49,8 @@ What BriefReady does and where to find it. Everything is open during the preview
 
 **Copy all**, **Download .md** and **Print or save as PDF** are in the toolbar.
 
+**Your details** (in the menu) puts your name, business, email or phone, website and logo (PNG or SVG, up to 200 KB) in the header and footer of the printed brief and the .md download. **Client name**, above the brief, adds "Prepared for …" and the date. Print is A4 with the footer on every page, and holds nothing of the app itself. With no details set, both stay as plain as before. What you copy is always the brief alone.
+
 ## After the agreement
 
 1. **Mark brief as agreed** saves version 1 in this tab. It needs at least one Confirmed point.

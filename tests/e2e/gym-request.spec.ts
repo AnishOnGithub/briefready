@@ -42,7 +42,7 @@ test("an Unclear value can be settled from the brief", async ({ page }) => {
   await budget.click();
   await page.keyboard.type("never mind");
   await page.keyboard.press("Escape");
-  await expect(brief.getByRole("textbox")).toHaveCount(0);
+  await expect(brief.getByRole("textbox", { name: "Budget range" })).toHaveCount(0);
   await expect(budget).toBeFocused();
 
   // It starts with what the client said.

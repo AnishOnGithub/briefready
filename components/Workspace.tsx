@@ -10,7 +10,8 @@ import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
 import { ModeBanner, NotARequest } from "./Notices";
 import { AgreeButton, CANNOT_AGREE } from "./AgreeButton";
-import { BriefView, copyAll, copyMessage, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
+import { copyAll, copyMessage, DEFAULT_VIEW, downloadAll, OutputPanel, type OutputTab } from "./OutputPanel";
+import { PrintBrief } from "./PrintBrief";
 import { QuestionsCard } from "./QuestionsCard";
 import { ReadinessMeter } from "./ReadinessMeter";
 import { ReplyBox } from "./ReplyBox";
@@ -300,10 +301,7 @@ export function Workspace({ s, aiReady, onToast, proof, kept, demo }: Props) {
         </Dialog>
       )}
 
-      {/* Print: a clean one-page brief */}
-      <div id="print-brief" className="hidden print:block">
-        <BriefView brief={s.brief} />
-      </div>
+      <PrintBrief brief={s.brief} clientName={s.clientName} />
     </div>
   );
 }

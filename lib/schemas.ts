@@ -267,6 +267,8 @@ export const SessionStateSchema = z.object({
   redact: z.boolean().optional(),
   deleted: z.array(DeletedPointSchema).max(200).optional(),
   exclusions: z.array(ExclusionDecisionSchema).max(60).optional(),
+  /** For the header of an exported brief. */
+  clientName: z.string().max(80).optional(),
   /** Its place among the reviews kept on this device. Empty: the user deleted it there, so it is not kept again. */
   reviewId: z.string().max(40).optional(),
 });

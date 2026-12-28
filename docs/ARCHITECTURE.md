@@ -36,7 +36,7 @@ flowchart TD
   SC --> AL[Alerts: added, changed, removed<br/>and a change-request note]
   AL -->|accept| UI
   UI --> SS[(sessionStorage<br/>this tab only)]
-  UI -.->|only if switched on| LS[(localStorage<br/>recent reviews)]
+  UI -.->|only if switched on| LS[(localStorage<br/>recent reviews, your details)]
 ```
 
 The quick check runs the same pipeline as the server, from the rule engine to the questions, without the provider and confidence steps.

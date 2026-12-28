@@ -419,23 +419,32 @@
 }
 
 /* Print: a clean one-page draft brief */
+/* The brief on paper: components/PrintBrief.tsx. On screen it is nowhere to be seen. */
+#print-brief { display: none; }
 @media print {
   :root, [data-theme="dark"] {
     --canvas: #fff;
     --surface: #fff;
+    --subtle: #f1f1f3;
+    --field: #8a8b94;
     --fg: #000;
     --muted: #444;
     --line: #bbb;
+    --unclear: #92500a;
     color-scheme: light;
   }
-  body * { visibility: hidden; }
-  #print-brief, #print-brief * { visibility: visible; }
-  #print-brief {
-    position: absolute;
-    inset: 0;
-    padding: 0;
-    font-size: 11pt;
-  }
-  .no-print { display: none !important; }
-  @page { margin: 16mm; }
+  @page { size: A4; margin: 18mm 16mm; }
+  html, body { background: #fff; }
+  body { display: block; }
+  /* Nothing of the app itself, wherever it stands, and no empty pages in its place. */
+  body:has(> #print-brief) > *:not(#print-brief), .no-print { display: none !important; }
+  /* A table's footer repeats at the bottom of every page. */
+  #print-brief { display: table; width: 100%; font-size: 11pt; }
+  .print-body, .print-foot { display: table-row-group; }
+  .print-foot { display: table-footer-group; break-inside: avoid; }
+  .print-body > *, .print-foot > * { display: table-cell; }
+  /* A heading stays with its first line, and a line is never cut in two. */
+  #print-brief :is(h2, h3) { break-after: avoid; }
+  #print-brief :is(dl > div, li, p) { break-inside: avoid; }
+  #print-brief dl > div:first-child, #print-brief ul > li:first-child { break-before: avoid; }
 }

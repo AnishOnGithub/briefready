@@ -26,12 +26,13 @@ interface Props {
   onShowHowItWorks: () => void;
   onShowPlans: () => void;
   onShowReviews: () => void;
+  onShowDetails: () => void;
   /** Reviews are kept on this device. */
   keep: boolean;
   onKeep: (on: boolean) => void;
 }
 
-export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans, onShowReviews, keep, onKeep }: Props) {
+export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans, onShowReviews, onShowDetails, keep, onKeep }: Props) {
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -95,6 +96,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans,
               <MenuCheck checked={keep} onCheckedChange={onKeep}>
                 Keep my reviews on this device
               </MenuCheck>
+              <MenuItem onSelect={onShowDetails}>Your details</MenuItem>
               <MenuLine />
               <MenuItem className="sm:hidden" onSelect={onShowHowItWorks}>
                 How it works

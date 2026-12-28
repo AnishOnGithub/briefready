@@ -16,7 +16,7 @@ export function ExclusionsSection({ exclusions, onDecide }: { exclusions: Exclus
     requestAnimationFrame(() => document.getElementById(what === "out" || what === "open" ? `exclusion-${e.id}` : "exclusions")?.focus({ preventScroll: true }));
   };
   return (
-    <section aria-labelledby={onDecide && "exclusions"} className="break-inside-avoid">
+    <section aria-labelledby={onDecide && "exclusions"}>
       <h3 id={onDecide && "exclusions"} tabIndex={onDecide && -1} className="mb-2 border-b border-line pb-1 text-14 font-semibold">
         {EXCLUSIONS_TITLE}
       </h3>
