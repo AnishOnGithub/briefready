@@ -135,7 +135,7 @@ const WEBSITE: ChecklistField[] = [
     key: "cms",
     category: "technical",
     name: "editing needs",
-    missing: "CMS / editing needs",
+    missing: "CMS (editing tool)",
     reason: "Whether you need to edit the site yourselves is not stated",
     question: "Will your team need to update the site yourselves after launch?",
     priority: 2,

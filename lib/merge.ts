@@ -22,6 +22,11 @@ export function itemCoversField(item: ReviewItem, field: ChecklistField): boolea
   return field.match.test(`${item.text} ${item.quote ?? ""}`);
 }
 
+/** "Main goal", "Goal of the website", "Project purpose": the AI's own name for the checklist's main goal. */
+const GOAL = String.raw`(?:goals?|purpose|aims?|objectives?)`;
+const GOAL_POINT = new RegExp(String.raw`^(?:the )?(?:(?:main|overall|primary|business|project|website|site|app) ){0,2}${GOAL}(?: (?:and|&|/) ${GOAL})?(?: (?:of|for|behind) (?:the |this )?(?:project|website|site|app|platform|work))?[.]?$`, "i");
+const nameGoal = (i: ReviewItem, hasGoal: boolean): ReviewItem => (hasGoal && i.label === "missing" && i.source === "model" && !i.checklistField && GOAL_POINT.test(i.text.trim()) ? { ...i, checklistField: "purpose" } : i);
+
 /** Remove exact duplicates (same label, category and wording, or same quote span). Keeps the first. */
 export function dedupeItems(items: ReviewItem[]): ReviewItem[] {
   const seen = new Set<string>();
@@ -46,11 +51,12 @@ export function dedupeItems(items: ReviewItem[]): ReviewItem[] {
  *   but only if it came from the checklist; model and user items stay until the user deletes them.
  */
 export function mergeChecklist(
-  items: ReviewItem[],
+  given: ReviewItem[],
   type: ProjectType,
   /** Checklist fields the user deleted: never re-added. */
   dismissed: ReadonlySet<string> = new Set(),
 ): ReviewItem[] {
+  const items = given.map((i) => nameGoal(i, getChecklist(type).some((f) => f.key === "purpose")));
   const fields = getChecklist(type).filter((f) => !dismissed.has(f.key));
   const fieldKeys = new Set(fields.map((f) => f.key));
   const present = items.filter((i) => i.label !== "missing");
@@ -61,6 +67,8 @@ export function mergeChecklist(
   // or whose field is now covered.
   const kept = items.filter((i) => {
     if (i.label === "missing" && i.source === "model" && hasFeature && FEATURE_LIST.has(i.checklistField ?? "")) return false;
+    // One point for the main goal: a stated one leaves no missing one.
+    if (i.label === "missing" && i.source === "model" && i.checklistField === "purpose" && present.some((p) => p.checklistField === "purpose")) return false;
     if (i.source !== "checklist") return true;
     if (!i.checklistField || !fieldKeys.has(i.checklistField)) return false;
     const field = fields.find((f) => f.key === i.checklistField)!;
