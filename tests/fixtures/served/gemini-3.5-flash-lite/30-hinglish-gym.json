@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:05:27.847Z",
+  "at": "2026-12-28T19:13:32.660Z",
   "text": "Hi sir, gym ke liye app banwana hai, Android aur iPhone dono. Members apni attendance dekh sake, trainer ke saath chat kar sake aur fees online pay kar sake. Budget 3 lakh tak hai, usse zyada nahi. April end tak chahiye. Logo ready hai.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for a gym; Runs on Android and iPhone; Members can view their attendance; Members can chat with their trainer; Budget up to 3 lakh (+2 more).",
+    "summary": "Mobile app request. Confirmed so far: An app for a gym; Android and iPhone platforms; Members can view their attendance; Members can chat with their trainer (+2 more).",
     "items": [
       {
         "id": "p-v83b5h1k7gp8z",
@@ -25,7 +25,7 @@
         "id": "p-s0y7wstw8eje",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Runs on Android and iPhone",
+        "text": "Android and iPhone platforms",
         "quote": "Android aur iPhone dono",
         "span": {
           "start": 37,
@@ -84,13 +84,14 @@
       {
         "id": "p-1eopp331em9e8p",
         "category": "budget",
-        "label": "confirmed",
+        "label": "unclear",
         "text": "Budget up to 3 lakh",
         "quote": "Budget 3 lakh tak hai",
         "span": {
           "start": 158,
           "end": 179
         },
+        "reason": "Currency not stated (probably ₹)",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -138,44 +139,32 @@
         "checklistField": "purpose"
       },
       {
-        "id": "c-accounts",
-        "category": "technical",
-        "label": "missing",
-        "text": "User accounts and login",
-        "reason": "How members log in and manage accounts is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "accounts"
-      },
-      {
         "id": "c-admin",
         "category": "technical",
         "label": "missing",
-        "text": "Admin and content management",
-        "reason": "Who updates content and manages the admin panel is not stated",
+        "text": "Admin content management",
+        "reason": "Who updates content or manages members is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "admin"
       },
       {
+        "id": "c-accounts",
+        "category": "features",
+        "label": "missing",
+        "text": "User accounts and login",
+        "reason": "Whether users sign in, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "accounts"
+      },
+      {
         "id": "c-integrations",
         "category": "technical",
         "label": "missing",
-        "text": "Payment gateway",
-        "reason": "Which payment gateway to use for online fees is not stated",
-        "source": "model",
-        "origin": "request",
+        "text": "Integrations with other tools",
+        "reason": "Which existing tools or services it must connect to is not stated",
+        "source": "checklist",
         "checklistField": "integrations"
-      },
-      {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the app will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
       },
       {
         "id": "c-store_accounts",
@@ -187,6 +176,33 @@
         "checklistField": "store_accounts"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -194,85 +210,108 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which exact date in April do you need the app launched?",
+        "text": "Will people need to log in, and who on your team will keep the content up to date?",
         "resolves": [
-          "p-urqz4m1rmojqo"
+          "c-accounts",
+          "c-admin"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "How should members log in to their accounts?",
+        "text": "What exact calendar date do you mean by “April end tak chahiye”?",
         "resolves": [
-          "c-accounts"
+          "p-urqz4m1rmojqo"
         ]
       },
       {
         "id": "q3",
-        "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "priority": 1,
+        "text": "For the budget, is that ₹3 lakh, or another currency?",
         "resolves": [
-          "c-purpose"
+          "p-1eopp331em9e8p"
         ]
       },
       {
         "id": "q4",
-        "priority": 2,
-        "text": "Which payment gateway would you like to use for online fee payments?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-integrations"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Who will manage the gym members and attendance data from the admin side?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "c-admin"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
+        "text": "Besides viewing attendance, chatting with trainer and paying fees online, what else should the app do?",
         "resolves": [
-          "c-store_accounts"
+          "p-awryj91dni8cb",
+          "p-ei4m171l284r9",
+          "p-1aflblz18c2r7h"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?",
         "resolves": [
-          "c-acceptance"
+          "c-integrations"
         ]
       },
       {
         "id": "q8",
-        "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "priority": 2,
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
-          "c-maintenance"
+          "c-store_accounts"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "SMS gateway for chat notifications",
+        "reason": "Clients often expect push notifications or SMS alerts for chats"
+      },
+      {
+        "text": "Payment gateway setup assistance",
+        "reason": "Online fee collection requires a verified merchant account setup"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 2809
+      "ms": 2296
     }
   },
   "usage": {
-    "inputTokens": 2678,
-    "outputTokens": 1363
+    "inputTokens": 2971,
+    "outputTokens": 628
   }
 }

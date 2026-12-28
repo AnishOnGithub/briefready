@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:53.932Z",
+  "at": "2026-12-28T19:12:08.595Z",
   "text": "Bhai ek website chahiye apni mithai ki dukaan ke liye. Online order ho jaye aur UPI payment bhi. Diwali se pehle live karna hai. Budget 40-50k ke around hai. Photos hum bhej denge.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a sweet shop; Online orders; UPI payment integration (+1 more).",
+    "summary": "Website request. Confirmed so far: A website for a sweet shop; Online ordering; UPI payment (+1 more).",
     "items": [
       {
-        "id": "p-1kz6vib6xgkcd",
+        "id": "p-1y29lf31fklchd",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A website for a sweet shop",
-        "quote": "apni mithai ki dukaan ke liye",
+        "quote": "mithai ki dukaan ke liye",
         "span": {
-          "start": 24,
+          "start": 29,
           "end": 53
         },
         "quoteVerified": true,
@@ -25,7 +25,7 @@
         "id": "p-yyzyyuo3z4vg",
         "category": "features",
         "label": "confirmed",
-        "text": "Online orders",
+        "text": "Online ordering",
         "quote": "Online order ho jaye",
         "span": {
           "start": 55,
@@ -40,7 +40,7 @@
         "id": "p-104lx7ky8rmfe",
         "category": "features",
         "label": "confirmed",
-        "text": "UPI payment integration",
+        "text": "UPI payment",
         "quote": "UPI payment bhi",
         "span": {
           "start": 80,
@@ -77,7 +77,7 @@
           "start": 129,
           "end": 156
         },
-        "reason": "'around' and lack of currency makes the exact budget approximate",
+        "reason": "Currency not stated (probably ₹)",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -99,6 +99,16 @@
         "checklistField": "content_owner"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the shop wants the website to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
@@ -107,25 +117,6 @@
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
-      },
-      {
-        "id": "c-content_owner",
-        "category": "content_responsibilities",
-        "label": "missing",
-        "text": "Text content",
-        "reason": "Who will write the text for the website is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "content_owner"
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
       },
       {
         "id": "c-brand_refs",
@@ -140,7 +131,7 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -173,6 +164,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -182,6 +182,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -189,6 +198,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -211,9 +229,10 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Is “Budget 40-50k ke around hai” your ceiling, or is there room to move?",
+        "text": "Is your budget ceiling ₹40,000–50,000 or in another currency, and can you pay part of it in advance?",
         "resolves": [
-          "p-1oeq93a33cy94"
+          "p-1oeq93a33cy94",
+          "c-payment_terms"
         ]
       },
       {
@@ -228,7 +247,7 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Besides the features you listed, what else should the site do?",
+        "text": "Besides the online ordering and the UPI payment, what else should the site do?",
         "resolves": [
           "p-yyzyyuo3z4vg",
           "p-104lx7ky8rmfe"
@@ -237,16 +256,15 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
-          "c-content_owner",
           "c-brand_refs"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?",
         "resolves": [
           "c-integrations"
         ]
@@ -262,16 +280,26 @@
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "SMS or WhatsApp order notifications",
+        "reason": "Clients expecting online orders usually assume automated alerts are included"
+      },
+      {
+        "text": "Menu item photography editing",
+        "reason": "Clients often expect raw photos to be edited for the website"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 2622
+      "ms": 5778
     }
   },
   "usage": {
-    "inputTokens": 2676,
-    "outputTokens": 953
+    "inputTokens": 2962,
+    "outputTokens": 1024
   }
 }

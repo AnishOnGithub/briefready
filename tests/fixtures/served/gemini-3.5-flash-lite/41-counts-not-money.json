@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:06:50.362Z",
+  "at": "2026-12-28T19:15:59.514Z",
   "text": "Our cricket scores site gets 3 lakh users a month and we have 10k followers on Instagram. We now want an app for iPhone and Android with live scores, match alerts and a fantasy league. There are 5,000 matches in our database. Tell us what it would cost.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for iPhone and Android; Live scores feature; Match alerts feature (+3 more).",
+    "summary": "Mobile app request. Confirmed so far: An app for iPhone and Android; Live scores; Match alerts (+2 more).",
     "items": [
       {
-        "id": "p-1cku1j1yfzrtj",
+        "id": "p-1bjyod01xnzupy",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An app for iPhone and Android",
-        "quote": "app for iPhone and Android",
+        "quote": "an app for iPhone and Android",
         "span": {
-          "start": 105,
+          "start": 102,
           "end": 131
         },
         "quoteVerified": true,
@@ -23,13 +23,13 @@
         "checklistField": "platforms"
       },
       {
-        "id": "p-1d5pkew1qusbam",
+        "id": "p-4s01b6rrz3oo",
         "category": "features",
         "label": "confirmed",
-        "text": "Live scores feature",
-        "quote": "live scores",
+        "text": "Live scores",
+        "quote": "with live scores",
         "span": {
-          "start": 137,
+          "start": 132,
           "end": 148
         },
         "quoteVerified": true,
@@ -41,7 +41,7 @@
         "id": "p-18fozt31pb2z4l",
         "category": "features",
         "label": "confirmed",
-        "text": "Match alerts feature",
+        "text": "Match alerts",
         "quote": "match alerts",
         "span": {
           "start": 150,
@@ -53,13 +53,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-64dstsrkcnii",
+        "id": "p-1gfao71j2cz53",
         "category": "features",
         "label": "confirmed",
-        "text": "Fantasy league feature",
-        "quote": "fantasy league",
+        "text": "A fantasy league",
+        "quote": "a fantasy league",
         "span": {
-          "start": 169,
+          "start": 167,
           "end": 183
         },
         "quoteVerified": true,
@@ -68,28 +68,24 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-vguo7x1i9zmvz",
-        "category": "technical",
-        "label": "confirmed",
-        "text": "Database containing 5,000 matches",
-        "quote": "5,000 matches in our database",
-        "span": {
-          "start": 195,
-          "end": 224
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
         "text": "Main goal",
-        "reason": "What the app should achieve is not stated",
+        "reason": "What the client wants the app to achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
+      },
+      {
+        "id": "c-deadline",
+        "category": "timeline",
+        "label": "missing",
+        "text": "Deadline",
+        "reason": "No deadline or launch date given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
       },
       {
         "id": "c-budget",
@@ -100,16 +96,6 @@
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
-      },
-      {
-        "id": "c-deadline",
-        "category": "timeline",
-        "label": "missing",
-        "text": "Deadline",
-        "reason": "No timeline or launch date given",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "deadline"
       },
       {
         "id": "p-5okg8i1jvmcsk",
@@ -172,6 +158,15 @@
         "checklistField": "store_accounts"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -181,6 +176,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -188,21 +192,31 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Will users need to create an account and log in?",
+        "text": "Will people need to log in, and who on your team will keep the content up to date?",
         "resolves": [
-          "c-accounts"
+          "c-accounts",
+          "c-admin"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "When do you need the app to launch?",
+        "text": "Is there a date you need this finished by, and is it fixed?",
         "resolves": [
           "c-deadline"
         ]
@@ -210,25 +224,26 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind?",
+        "text": "Do you have a budget range in mind for this project?",
         "resolves": [
           "c-budget"
         ]
       },
       {
         "id": "q4",
-        "priority": 2,
-        "text": "What is the main goal you want this app to achieve?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-purpose"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Who on your team will update the app's content, and how often?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "c-admin"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
@@ -242,32 +257,41 @@
       {
         "id": "q7",
         "priority": 2,
-        "text": "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-integrations",
-          "c-store_accounts"
+          "c-integrations"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
-          "c-acceptance"
+          "c-store_accounts"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "App logo and branding",
+        "reason": "Clients often assume visual assets are created as part of development"
+      },
+      {
+        "text": "Privacy policy and terms of service",
+        "reason": "App stores require these legal pages before publishing"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 6,
-      "totalQuotes": 6,
-      "ms": 1851
+      "verifiedQuotes": 5,
+      "totalQuotes": 5,
+      "ms": 3275
     }
   },
   "usage": {
-    "inputTokens": 2683,
-    "outputTokens": 833
+    "inputTokens": 2976,
+    "outputTokens": 830
   }
 }

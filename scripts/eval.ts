@@ -161,7 +161,7 @@ async function main() {
       ["All", scores(rules)],
     ]),
     "",
-    "Payment terms, revision rounds and ownership joined every checklist on 28 December 2026. Clients hardly ever mention them, so the right answer is nearly always Missing. They have a row of their own, because counting them with the rest would lift every score. The saved AI reviews were made before these topics existed, so nothing is claimed about the AI here.",
+    "Payment terms, revision rounds and ownership joined every checklist on 28 December 2026. Clients hardly ever mention them, so the right answer is nearly always Missing. They have a row of their own, because counting them with the rest would lift every score. The AI reviews were asked again once these topics existed, on commit `3d7125d`.",
     "",
     "Since 28 December 2026 a budget without a currency (“50k”, “3 lakh”) counts as Unclear, in the app and in the hand labels: it could be rupees or dollars. Eight budgets were relabelled from Confirmed, and one that was not scored now is. Figures marked “first run” keep the labels they were scored with.",
     "",

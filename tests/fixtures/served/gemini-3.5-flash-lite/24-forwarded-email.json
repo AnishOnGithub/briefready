@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:41.887Z",
+  "at": "2026-12-28T19:12:49.455Z",
   "text": "Can you look at this one?\n\n---------- Forwarded message ---------\nFrom: Office <office@example.org>\nDate: Mon, 14 Dec 2026 at 09:12\nSubject: New website for the trust\n\nDear all,\n\nThe trust needs a new website by 30 April 2027 so that donors can find our annual reports. We need an online donations page, an events calendar and a news section. Volunteers must be able to sign up for events.\n\nThe board has approved up to £7,500. We will write the text ourselves. Photos still need to be taken.\n\n> On 10 Dec 2026, Treasurer wrote:\n> We only have £3,000 for this.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A new website for the trust; Main goal: donors can find annual reports; Online donations page; Events calendar; Website needed by 30 April 2027; Budget: up to £7,500 (+4 more).",
+    "summary": "Website request. Confirmed so far: A new website for the trust; Purpose: so that donors can find our annual reports; Online donations page; Events calendar; Launch by 30 April 2027; Budget up to £7,500 (+5 more).",
     "items": [
       {
         "id": "p-7e0h3r1mu8wet",
@@ -19,13 +19,17 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
+        "origin": "request",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
+        }
       },
       {
         "id": "p-1hf79m516bgqob",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Main goal: donors can find annual reports",
+        "text": "Purpose: so that donors can find our annual reports",
         "quote": "so that donors can find our annual reports",
         "span": {
           "start": 226,
@@ -37,13 +41,13 @@
         "checklistField": "purpose"
       },
       {
-        "id": "p-1t125sq1243qj8",
+        "id": "p-1l3alz91fpg3qj",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Website needed by 30 April 2027",
-        "quote": "website by 30 April 2027",
+        "text": "Launch by 30 April 2027",
+        "quote": "by 30 April 2027",
         "span": {
-          "start": 201,
+          "start": 209,
           "end": 225
         },
         "quoteVerified": true,
@@ -112,30 +116,25 @@
         "checklistField": "features"
       },
       {
-        "id": "p-1rld8ny16rtyk8",
+        "id": "p-sxowe4yzvuaq",
         "category": "budget",
-        "label": "unclear",
-        "text": "Conflicting budget figures provided",
-        "quote": "We only have £3,000 for this.",
+        "label": "confirmed",
+        "text": "Budget up to £7,500",
+        "quote": "up to £7,500",
         "span": {
-          "start": 531,
-          "end": 560
+          "start": 414,
+          "end": 426
         },
-        "reason": "The treasurer stated £3,000 while the board approved up to £7,500",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "budget",
-        "check": {
-          "kind": "disagree",
-          "why": "The rules read “up to £7,500” as a clear answer."
-        }
+        "checklistField": "budget"
       },
       {
         "id": "p-lm5sk21dc2ym0",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client writes the text",
+        "text": "Client will write the text themselves",
         "quote": "We will write the text ourselves",
         "span": {
           "start": 428,
@@ -149,14 +148,13 @@
       {
         "id": "p-2lt0eb52vi4l",
         "category": "content_responsibilities",
-        "label": "unclear",
-        "text": "Photos need to be taken",
+        "label": "confirmed",
+        "text": "Photos still need to be taken",
         "quote": "Photos still need to be taken",
         "span": {
           "start": 462,
           "end": 491
         },
-        "reason": "It is unclear who will take the photos",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -176,22 +174,23 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS or editing needs",
-        "reason": "What system will be used to edit the site is not stated",
+        "text": "CMS or editing tool",
+        "reason": "Which CMS or editing tool should be used is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "cms"
       },
       {
-        "id": "p-sxowe4yzvuaq",
+        "id": "p-6in4rx13yxycv",
         "category": "budget",
-        "label": "confirmed",
-        "text": "Budget: up to £7,500",
-        "quote": "up to £7,500",
+        "label": "unclear",
+        "text": "Budget given only as “£3,000”",
+        "quote": "£3,000",
         "span": {
-          "start": 414,
-          "end": 426
+          "start": 544,
+          "end": 550
         },
+        "reason": "From an older, quoted message: confirm which amount holds",
         "quoteVerified": true,
         "source": "rules",
         "checklistField": "budget"
@@ -254,6 +253,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -263,6 +271,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -270,13 +287,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the website?",
+        "text": "Which pages do you need on the website besides the donations page and events calendar?",
         "resolves": [
           "c-pages"
         ]
@@ -284,17 +310,17 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Is the budget £3,000 or up to £7,500?",
+        "text": "Is “£3,000” your ceiling, or is there room to move?",
         "resolves": [
-          "p-1rld8ny16rtyk8"
+          "p-6in4rx13yxycv"
         ]
       },
       {
         "id": "q3",
-        "priority": 2,
-        "text": "Who will be taking the photos for the website?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "p-2lt0eb52vi4l"
+          "c-payment_terms"
         ]
       },
       {
@@ -308,7 +334,7 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Do you have a preferred system for editing the website?",
+        "text": "Do you have a preferred platform or CMS for editing the site?",
         "resolves": [
           "c-cms"
         ]
@@ -339,16 +365,22 @@
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Logo and brand guidelines creation",
+        "reason": "Clients often assume brand assets are redesigned as part of a new website"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 13,
       "totalQuotes": 13,
-      "ms": 2952
+      "ms": 6522
     }
   },
   "usage": {
-    "inputTokens": 2792,
-    "outputTokens": 1292
+    "inputTokens": 3078,
+    "outputTokens": 1221
   }
 }

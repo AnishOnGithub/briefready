@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:31.426Z",
+  "at": "2026-12-28T19:11:41.920Z",
   "text": "We want a platform like Airbnb but for parking spaces. Drivers find and pay for a space, owners list theirs. It needs to be scalable and launch ASAP. Budget is flexible.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A platform like Airbnb but for parking spaces; User types: Drivers find and pay for a space, owners; Drivers find and pay for a space; Owners list theirs.",
+    "summary": "Web app request. Confirmed so far: A parking space rental platform like Airbnb; User types: Drivers find and pay for a space, owners; Drivers find and pay for a space; Owners list their parking spaces.",
     "items": [
       {
         "id": "p-1nxvrnuyi9a84",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A platform like Airbnb but for parking spaces",
+        "text": "A parking space rental platform like Airbnb",
         "quote": "a platform like Airbnb but for parking spaces",
         "span": {
           "start": 8,
@@ -40,7 +40,7 @@
         "id": "p-duktbakhjreo",
         "category": "features",
         "label": "confirmed",
-        "text": "Owners list theirs",
+        "text": "Owners list their parking spaces",
         "quote": "owners list theirs",
         "span": {
           "start": 89,
@@ -52,20 +52,19 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1vr21dp1tm8e2b",
+        "id": "p-1kfg9vh1n9ukpf",
         "category": "technical",
         "label": "unclear",
-        "text": "Scalable performance",
-        "quote": "It needs to be scalable",
+        "text": "Platform scalability",
+        "quote": "needs to be scalable",
         "span": {
-          "start": 109,
+          "start": 112,
           "end": 132
         },
         "reason": "'scalable' has no measurable test",
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "hosting"
+        "origin": "request"
       },
       {
         "id": "p-7szjy0ix1bza",
@@ -77,7 +76,7 @@
           "start": 137,
           "end": 148
         },
-        "reason": "'ASAP' has no date",
+        "reason": "'asap' has no date",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -87,27 +86,27 @@
         "id": "p-1ckkgh91jqe4gz",
         "category": "budget",
         "label": "unclear",
-        "text": "Flexible budget",
+        "text": "Budget is flexible",
         "quote": "Budget is flexible",
         "span": {
           "start": 150,
           "end": 168
         },
-        "reason": "'Budget is flexible' gives no figure",
+        "reason": "'budget is flexible' gives no figure",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the platform will be signed off is not stated",
+        "text": "Purpose and main goal",
+        "reason": "What the platform aims to achieve is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "acceptance"
+        "checklistField": "purpose"
       },
       {
         "id": "p-1hgou6v1gicxjh",
@@ -126,15 +125,6 @@
           "kind": "missed",
           "why": "The AI marked this Missing, but the rules found “Drivers find and pay for a space, owners” in the text."
         }
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
       },
       {
         "id": "c-accounts",
@@ -173,6 +163,42 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-hosting",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and environments",
+        "reason": "Where it runs and who pays for hosting is not stated",
+        "source": "checklist",
+        "checklistField": "hosting"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -180,6 +206,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -202,9 +237,10 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind, rather than “budget is flexible”?",
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
         "resolves": [
-          "p-1ckkgh91jqe4gz"
+          "p-1ckkgh91jqe4gz",
+          "c-payment_terms"
         ]
       },
       {
@@ -219,33 +255,32 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Besides the features you listed, what else should the app do?",
-        "resolves": [
-          "p-xb3hx417w9mwi",
-          "p-duktbakhjreo"
-        ]
-      },
-      {
-        "id": "q6",
-        "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
           "c-brand_refs"
         ]
       },
       {
-        "id": "q7",
+        "id": "q6",
         "priority": 2,
         "text": "Is there existing data to move across, and do you have a preferred place to host it?",
         "resolves": [
           "c-data",
-          "p-1vr21dp1tm8e2b"
+          "c-hosting"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "When you say “scalable”, what would you check before signing off?",
+        "resolves": [
+          "p-1kfg9vh1n9ukpf"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?",
         "resolves": [
           "c-integrations"
         ]
@@ -277,16 +312,30 @@
         "why": "'budget is flexible' gives no figure"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Payment gateway setup",
+        "reason": "Processing payments requires a configured merchant account and gateway"
+      },
+      {
+        "text": "Legal terms and privacy policy",
+        "reason": "Marketplace platforms require custom terms for hosts and drivers"
+      },
+      {
+        "text": "Email notification system",
+        "reason": "Bookings and listings require automated confirmation and reminder emails"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2265
+      "ms": 4752
     }
   },
   "usage": {
-    "inputTokens": 2865,
-    "outputTokens": 979
+    "inputTokens": 3264,
+    "outputTokens": 1089
   }
 }

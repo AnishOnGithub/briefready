@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:53.923Z",
+  "at": "2026-12-28T19:10:59.492Z",
   "text": "Dear team,\n\nI own Trattoria Lucia, a family Italian restaurant in York with 60 covers. Our current website is ten years old, does not work on mobiles and we can no longer update it ourselves, so we would like a complete rebuild.\n\nWhat we need:\n- A home page with photos of the restaurant and our story\n- Menus (lunch, dinner, wine) that we can update ourselves every season\n- Online table booking; we currently take bookings by phone and would like to use OpenTable\n- A gift voucher shop where customers can buy vouchers for £25, £50 or £100\n- A private dining page with an enquiry form for events of up to 30 guests\n- Opening hours, a map and parking information\n- Links to Instagram and TripAdvisor\n\nWe will provide the menus and the text about our history. We have some old photos but would like professional photography if you can arrange it.\n\nTiming: we are reopening after a refurbishment on 3 May 2027 and the website must be live a week before that.\n\nBudget: we have set aside between £6,000 and £8,000 for the website, plus whatever the photography costs.\n\nOur nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access.\n\nPlease let me know if you need anything else.\n\nKind regards,\nLucia Romano",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website rebuild for Trattoria Lucia; A home page with photos of the restaurant and our story; Menus that can be updated every season; Online table booking using OpenTable; Website live by 26 April 2027; Budget between £6,000 and £8,000 (+8 more).",
+    "summary": "Website request. Confirmed so far: A website rebuild for a restaurant; Home page with restaurant photos and story; Seasonally updateable lunch, dinner and wine menus; Launch a week before 3 May 2027; Budget between £6,000 and £8,000 (+8 more).",
     "items": [
       {
-        "id": "p-1osb4ma1um8j3w",
+        "id": "p-d17oeik44h24",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website rebuild for Trattoria Lucia",
-        "quote": "complete rebuild",
+        "text": "A website rebuild for a restaurant",
+        "quote": "like a complete rebuild",
         "span": {
-          "start": 211,
+          "start": 204,
           "end": 227
         },
         "quoteVerified": true,
@@ -23,9 +23,9 @@
       },
       {
         "id": "p-121zswt6njr13",
-        "category": "deliverables",
+        "category": "features",
         "label": "confirmed",
-        "text": "A home page with photos of the restaurant and our story",
+        "text": "Home page with restaurant photos and story",
         "quote": "A home page with photos of the restaurant and our story",
         "span": {
           "start": 246,
@@ -37,10 +37,10 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-9wfwsx1msmw3z",
+        "id": "p-1k2op6s1plebki",
         "category": "features",
         "label": "confirmed",
-        "text": "Menus that can be updated every season",
+        "text": "Seasonally updateable lunch, dinner and wine menus",
         "quote": "Menus (lunch, dinner, wine) that we can update ourselves every season",
         "span": {
           "start": 304,
@@ -49,13 +49,13 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "cms"
+        "checklistField": "pages"
       },
       {
-        "id": "p-x7b761asxplz",
+        "id": "p-1qys2ux1wgf5bv",
         "category": "features",
         "label": "confirmed",
-        "text": "Online table booking using OpenTable",
+        "text": "Online table booking via OpenTable",
         "quote": "Online table booking; we currently take bookings by phone and would like to use OpenTable",
         "span": {
           "start": 376,
@@ -63,14 +63,13 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "integrations"
+        "origin": "request"
       },
       {
         "id": "p-1bvekiv1p9el2p",
         "category": "features",
         "label": "confirmed",
-        "text": "A gift voucher shop for £25, £50 or £100",
+        "text": "Gift voucher shop for £25, £50 and £100 vouchers",
         "quote": "A gift voucher shop where customers can buy vouchers for £25, £50 or £100",
         "span": {
           "start": 468,
@@ -78,14 +77,13 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "features"
+        "origin": "request"
       },
       {
         "id": "p-16qofmt1f7b0iz",
-        "category": "deliverables",
+        "category": "features",
         "label": "confirmed",
-        "text": "A private dining page with an enquiry form for up to 30 guests",
+        "text": "Private dining page with enquiry form for up to 30 guests",
         "quote": "A private dining page with an enquiry form for events of up to 30 guests",
         "span": {
           "start": 544,
@@ -98,9 +96,9 @@
       },
       {
         "id": "p-4s778h10t8rjj",
-        "category": "deliverables",
+        "category": "features",
         "label": "confirmed",
-        "text": "Opening hours, a map and parking information",
+        "text": "Opening hours, map and parking information",
         "quote": "Opening hours, a map and parking information",
         "span": {
           "start": 619,
@@ -112,7 +110,7 @@
         "checklistField": "pages"
       },
       {
-        "id": "p-1x45t6n1fjctm5",
+        "id": "p-1oxqrhr18hk11l",
         "category": "features",
         "label": "confirmed",
         "text": "Links to Instagram and TripAdvisor",
@@ -124,7 +122,7 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "features"
+        "checklistField": "integrations"
       },
       {
         "id": "p-19pvtrd18ddgon",
@@ -142,16 +140,32 @@
         "checklistField": "content_owner"
       },
       {
-        "id": "p-xl2uwe183szlo",
+        "id": "p-1pj55sk1ddfeyq",
         "category": "content_responsibilities",
         "label": "unclear",
         "text": "Professional photography arranged by the builder",
-        "quote": "professional photography if you can arrange it",
+        "quote": "would like professional photography if you can arrange it",
         "span": {
-          "start": 799,
+          "start": 788,
           "end": 845
         },
-        "reason": "'if you can arrange it' leaves professional photography optional and unconfirmed",
+        "reason": "'if you can arrange it' makes photography optional",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-c3s6z7147xf81",
+        "category": "content_responsibilities",
+        "label": "unclear",
+        "text": "Old photos available for use",
+        "quote": "We have some old photos",
+        "span": {
+          "start": 760,
+          "end": 783
+        },
+        "reason": "'some old photos' has no count or file format stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -161,7 +175,7 @@
         "id": "p-10n1gpsrc67ju",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Website live by 26 April 2027",
+        "text": "Launch a week before 3 May 2027",
         "quote": "website must be live a week before that",
         "span": {
           "start": 917,
@@ -195,7 +209,7 @@
         "id": "p-ekn5zo10w86te",
         "category": "technical",
         "label": "confirmed",
-        "text": "Hosting and domain access available via nephew",
+        "text": "Hosting and domain access handed over by nephew",
         "quote": "nephew currently looks after the hosting and the domain (trattorialucia.co.uk), and he would be happy to hand over access",
         "span": {
           "start": 1070,
@@ -207,14 +221,14 @@
         "checklistField": "hosting_domain"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
+        "id": "c-purpose",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the site will be signed off is not stated",
+        "text": "Main purpose or goal",
+        "reason": "What specific business results the website should achieve is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "acceptance"
+        "checklistField": "purpose"
       },
       {
         "id": "p-1o67gs21glew38",
@@ -232,58 +246,22 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-wegs1w11uzziq",
-        "category": "features",
+        "id": "p-1i89xpb2ye93",
+        "category": "technical",
         "label": "confirmed",
-        "text": "Enquiry form",
-        "quote": "enquiry form",
+        "text": "Editing needs: that we can update ourselves every season",
+        "quote": "that we can update ourselves every season",
         "span": {
-          "start": 574,
-          "end": 586
+          "start": 332,
+          "end": 373
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "features",
-        "feature": "contact_form"
-      },
-      {
-        "id": "p-15kdfkp1gftnvn",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Map",
-        "quote": "map",
-        "span": {
-          "start": 636,
-          "end": 639
-        },
-        "quoteVerified": true,
-        "source": "rules",
-        "checklistField": "features",
-        "feature": "maps"
-      },
-      {
-        "id": "p-19uffxm1mb7by4",
-        "category": "deliverables",
-        "label": "unclear",
-        "text": "Amount described as \"some\"",
-        "quote": "some",
-        "span": {
-          "start": 768,
-          "end": 772
-        },
-        "reason": "'some' gives no number",
-        "quoteVerified": true,
-        "source": "rules",
-        "vague": true
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
+        "checklistField": "cms",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “that we can update ourselves every season” in the text."
+        }
       },
       {
         "id": "c-brand_refs",
@@ -304,6 +282,33 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -311,6 +316,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -324,16 +338,16 @@
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "You mentioned “some”: how many exactly, and which ones?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "p-19uffxm1mb7by4"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "text": "What is the main goal you want this new website to achieve for the restaurant?",
         "resolves": [
           "c-purpose"
         ]
@@ -341,13 +355,21 @@
       {
         "id": "q4",
         "priority": 2,
-        "text": "Would you like us to arrange and quote for professional photography for the restaurant?",
+        "text": "Do you want us to arrange and quote for professional photography?",
         "resolves": [
-          "p-xl2uwe183szlo"
+          "p-1pj55sk1ddfeyq"
         ]
       },
       {
         "id": "q5",
+        "priority": 2,
+        "text": "You mentioned “some”: how many exactly, and which ones?",
+        "resolves": [
+          "p-c3s6z7147xf81"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -355,27 +377,19 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
-        "text": "How will you test and sign off the website before launch?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
           "c-seo"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
-        "resolves": [
-          "c-maintenance"
         ]
       }
     ],
@@ -397,16 +411,26 @@
         "why": "'professional' is a taste, not a spec: no reference given"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Payment gateway setup",
+        "reason": "Gift voucher sales require a connected payment processor like Stripe"
+      },
+      {
+        "text": "Brand style guide",
+        "reason": "A rebuild often needs refreshed fonts and colours if old assets are outdated"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 17,
-      "totalQuotes": 17,
-      "ms": 6599
+      "verifiedQuotes": 16,
+      "totalQuotes": 16,
+      "ms": 6851
     }
   },
   "usage": {
-    "inputTokens": 2960,
-    "outputTokens": 1506
+    "inputTokens": 3246,
+    "outputTokens": 1797
   }
 }

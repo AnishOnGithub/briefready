@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:01.409Z",
+  "at": "2026-12-28T19:10:03.249Z",
   "text": "Hey!\n\nWe're launching a coffee roastery called Ember & Oak and need a logo, a colour palette and packaging design for 3 bag sizes.\n\nThe look should be premium but friendly. We'll print the bags ourselves.\n\nDeadline is ASAP. Could you send a few options to start?\n\nCheers,\nSam",
   "result": {
     "projectType": "design_branding",
-    "summary": "Design / branding request. Confirmed so far: A logo; A colour palette (+2 more).",
+    "summary": "Design / branding request. Confirmed so far: Logo design; Colour palette (+1 more).",
     "items": [
       {
         "id": "p-hp10j1ufcqxp",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A logo",
+        "text": "Logo design",
         "quote": "need a logo",
         "span": {
           "start": 63,
@@ -26,7 +26,7 @@
         "id": "p-b7cp1x15ggsjv",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A colour palette",
+        "text": "Colour palette",
         "quote": "a colour palette",
         "span": {
           "start": 76,
@@ -53,13 +53,13 @@
         "checklistField": "assets"
       },
       {
-        "id": "p-1smoxvqqhh78g",
+        "id": "p-138hvfl1anso1r",
         "category": "constraints",
         "label": "unclear",
         "text": "Look and feel: premium",
-        "quote": "look should be premium",
+        "quote": "premium",
         "span": {
-          "start": 136,
+          "start": 151,
           "end": 158
         },
         "reason": "'premium' is a taste, not a spec",
@@ -69,13 +69,13 @@
         "checklistField": "style_refs"
       },
       {
-        "id": "p-19ab1eu1x1orms",
+        "id": "p-fpi3yf1fr9keh",
         "category": "constraints",
         "label": "unclear",
         "text": "Look and feel: friendly",
-        "quote": "but friendly",
+        "quote": "friendly",
         "span": {
-          "start": 159,
+          "start": 163,
           "end": 171
         },
         "reason": "'friendly' is a taste, not a spec",
@@ -85,27 +85,13 @@
         "checklistField": "style_refs"
       },
       {
-        "id": "p-1pvqxpn1lv9knx",
-        "category": "technical",
-        "label": "confirmed",
-        "text": "Client will print the bags themselves",
-        "quote": "We'll print the bags ourselves",
-        "span": {
-          "start": 173,
-          "end": 203
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-h5gznh1o79ky7",
+        "id": "p-1vaepdd1fvd7nn",
         "category": "timeline",
         "label": "unclear",
-        "text": "Deadline is ASAP",
-        "quote": "Deadline is ASAP",
+        "text": "Deadline: ASAP",
+        "quote": "ASAP",
         "span": {
-          "start": 206,
+          "start": 218,
           "end": 222
         },
         "reason": "'ASAP' has no date",
@@ -115,20 +101,40 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-1lf16zx1iwj4br",
+        "id": "p-9fmx131sdtt1x",
         "category": "deliverables",
         "label": "unclear",
-        "text": "Initial design concepts count",
-        "quote": "send a few options",
+        "text": "Number of initial options",
+        "quote": "a few options",
         "span": {
-          "start": 234,
+          "start": 239,
           "end": 252
         },
-        "reason": "'a few' gives no exact number",
+        "reason": "'a few' gives no number",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "c-audience",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Target audience",
+        "reason": "Who the brand appeals to is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "audience"
+      },
+      {
+        "id": "c-rights",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Ownership and rights",
+        "reason": "Who owns the final and source files is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "rights"
       },
       {
         "id": "c-budget",
@@ -141,14 +147,24 @@
         "checklistField": "budget"
       },
       {
-        "id": "c-formats_usage",
-        "category": "deliverables",
+        "id": "c-concepts_revisions",
+        "category": "technical",
         "label": "missing",
-        "text": "File formats and usage",
-        "reason": "File formats and where the designs will be used are not stated",
+        "text": "Revision rounds",
+        "reason": "How many revisions are included is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "formats_usage"
+        "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Payment terms",
+        "reason": "Advance payment and payment schedule are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_terms"
       },
       {
         "id": "c-acceptance",
@@ -161,55 +177,57 @@
         "checklistField": "acceptance"
       },
       {
-        "id": "c-audience",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Target audience",
-        "reason": "Who the brand must appeal to is not stated",
-        "source": "checklist",
-        "checklistField": "audience"
-      },
-      {
-        "id": "c-rights",
-        "category": "constraints",
-        "label": "missing",
-        "text": "Ownership and usage rights",
-        "reason": "Who owns the final files and rights is not stated",
-        "source": "checklist",
-        "checklistField": "rights"
+        "id": "p-t1gxfh1tv7j5n",
+        "category": "technical",
+        "label": "unclear",
+        "text": "File formats and where the designs will be used",
+        "quote": "print",
+        "span": {
+          "start": 179,
+          "end": 184
+        },
+        "reason": "Mentioned, but not spelled out clearly enough to price",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "formats_usage",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “print” in the text."
+        }
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "How many initial design options would you like us to provide?",
+        "text": "You mentioned “a few”: how many exactly, and which ones?",
         "resolves": [
-          "p-1lf16zx1iwj4br"
+          "p-9fmx131sdtt1x",
+          "c-concepts_revisions"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "When you say ASAP, what exact date do you need the final designs?",
+        "text": "When you say “asap”, what date do you need it finished by?",
         "resolves": [
-          "p-h5gznh1o79ky7"
+          "p-1vaepdd1fvd7nn"
         ]
       },
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind?",
+        "text": "Do you have a budget range in mind for this project?",
         "resolves": [
           "c-budget"
         ]
       },
       {
         "id": "q4",
-        "priority": 2,
-        "text": "What file formats do you need, and who is printing the packaging?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-formats_usage"
+          "c-payment_terms"
         ]
       },
       {
@@ -223,26 +241,26 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "How will you decide when the logo and packaging designs are finished?",
+        "text": "Where will the designs be used, print, web or both, and which file types do you need?",
         "resolves": [
-          "c-acceptance"
+          "p-t1gxfh1tv7j5n"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Could you share two or three visual examples of styles you like?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
-          "p-1smoxvqqhh78g",
-          "p-19ab1eu1x1orms"
+          "c-acceptance"
         ]
       },
       {
         "id": "q8",
-        "priority": 3,
-        "text": "Do you need full ownership of the final designs and source files?",
+        "priority": 2,
+        "text": "Could you share two or three examples that feel “premium” to you?",
         "resolves": [
-          "c-rights"
+          "p-138hvfl1anso1r",
+          "p-fpi3yf1fr9keh"
         ]
       }
     ],
@@ -280,16 +298,26 @@
         "why": "'a few' gives no number"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Brand guidelines document",
+        "reason": "Clients often expect a style guide included with a new logo and colours"
+      },
+      {
+        "text": "Social media asset templates",
+        "reason": "Clients often expect matching templates for posts alongside brand identity work"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 3457
+      "ms": 9906
     }
   },
   "usage": {
-    "inputTokens": 2721,
-    "outputTokens": 1281
+    "inputTokens": 2983,
+    "outputTokens": 1640
   }
 }

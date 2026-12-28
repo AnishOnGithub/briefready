@@ -1,21 +1,21 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:08.912Z",
+  "at": "2026-12-28T19:10:13.296Z",
   "text": "Hello,\n\nWe're a dental clinic in Bristol and need a new 4-page website: Home, Treatments, About and Contact. It must be built on WordPress so our receptionist can edit opening hours.\n\nPatients should be able to book appointments through our existing Calendly account. We will supply all text and photos.\n\nWe already own the domain brightsmiles.co.uk and want the site live by 15 April 2027. Our budget is £4,500.\n\nThanks,\nDr Shah",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a dental clinic in Bristol; Four pages: Home, Treatments, About and Contact; Patients can book appointments through an existing Calendly account; Launch by 15 April 2027; Budget is £4,500 (+4 more).",
+    "summary": "Website request. Confirmed so far: A website for a dental clinic; Four pages: Home, Treatments, About and Contact; Patients can book appointments through Calendly; Site live by 15 April 2027; Budget is £4,500 (+4 more).",
     "items": [
       {
-        "id": "p-2sn5xz1k7d9at",
+        "id": "p-11800kc1fj345i",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A website for a dental clinic in Bristol",
-        "quote": "a dental clinic in Bristol",
+        "text": "A website for a dental clinic",
+        "quote": "a new 4-page website",
         "span": {
-          "start": 14,
-          "end": 40
+          "start": 50,
+          "end": 70
         },
         "quoteVerified": true,
         "source": "model",
@@ -55,7 +55,7 @@
         "id": "p-12hezy710onob5",
         "category": "features",
         "label": "confirmed",
-        "text": "Patients can book appointments through an existing Calendly account",
+        "text": "Patients can book appointments through Calendly",
         "quote": "book appointments through our existing Calendly account",
         "span": {
           "start": 211,
@@ -70,7 +70,7 @@
         "id": "p-3z45verqz0cw",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client supplies all text and photos",
+        "text": "Client will supply all text and photos",
         "quote": "We will supply all text and photos",
         "span": {
           "start": 268,
@@ -85,7 +85,7 @@
         "id": "p-16yn1kj109vpdd",
         "category": "technical",
         "label": "confirmed",
-        "text": "Client already owns the domain brightsmiles.co.uk",
+        "text": "Domain brightsmiles.co.uk is already owned",
         "quote": "own the domain brightsmiles.co.uk",
         "span": {
           "start": 316,
@@ -100,7 +100,7 @@
         "id": "p-1im3twcdte7e6",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch by 15 April 2027",
+        "text": "Site live by 15 April 2027",
         "quote": "live by 15 April 2027",
         "span": {
           "start": 368,
@@ -127,11 +127,21 @@
         "checklistField": "budget"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main purpose or goal",
+        "reason": "What the clinic wants the website to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-hosting_domain",
         "category": "technical",
         "label": "missing",
         "text": "Hosting provider",
-        "reason": "Where the site will be hosted is not stated",
+        "reason": "Where the website will be hosted is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "hosting_domain"
@@ -161,15 +171,6 @@
         "checklistField": "integrations"
       },
       {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
-      },
-      {
         "id": "c-brand_refs",
         "category": "content_responsibilities",
         "label": "missing",
@@ -188,6 +189,24 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -195,19 +214,36 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q2",
         "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "text": "What is the main goal you want this website to achieve for the clinic?",
         "resolves": [
           "c-purpose"
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 2,
         "text": "Besides booking appointments, what else should the site do?",
         "resolves": [
@@ -215,7 +251,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -223,23 +259,23 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
-        "text": "Which hosting provider do you use or prefer for the WordPress site?",
+        "text": "Where will the website be hosted, or do you need hosting recommendations?",
         "resolves": [
           "c-hosting_domain"
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide the website is finished and ready to launch?",
+        "text": "How will you decide the site is finished and ready to launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -247,25 +283,36 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
         "resolves": [
+          "c-revisions",
           "c-maintenance"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Logo and brand identity design",
+        "reason": "Patients expect a professional visual brand which is not mentioned"
+      },
+      {
+        "text": "Privacy policy and terms of service pages",
+        "reason": "Clinics need legal compliance pages which are not listed in the 4 pages"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 5295
+      "ms": 11122
     }
   },
   "usage": {
-    "inputTokens": 2737,
-    "outputTokens": 1054
+    "inputTokens": 3023,
+    "outputTokens": 1276
   }
 }

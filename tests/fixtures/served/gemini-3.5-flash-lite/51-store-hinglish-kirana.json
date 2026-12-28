@@ -1,35 +1,21 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:28:24.219Z",
+  "at": "2026-12-28T19:17:16.005Z",
   "text": "bhaiya apni kirana shop ka saman online bechna hai, blinkit jaisa kuch. customer ghar se order kare aur hum 5 km tak deliver kar denge. kaafi saare items hain. payment online ya cash dono chalega. jaldi chahiye, kitna kharcha aayega?",
   "result": {
     "projectType": "online_store",
-    "summary": "Online store request. Confirmed so far: An online store for a grocery shop like Blinkit; Customers can order from home; Delivery up to 5 km (+1 more).",
+    "summary": "Online store request. Confirmed so far: An online store for a grocery shop; Local delivery up to 5 km; Online or cash payments.",
     "items": [
       {
-        "id": "p-1hbd0a85ya6e",
+        "id": "p-14eph8d1yzkh87",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "An online store for a grocery shop like Blinkit",
-        "quote": "kirana shop ka saman online bechna hai, blinkit jaisa kuch",
+        "text": "An online store for a grocery shop",
+        "quote": "kirana shop ka saman online",
         "span": {
           "start": 12,
-          "end": 70
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-lxzrym1hingx4",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Customers can order from home",
-        "quote": "customer ghar se order kare",
-        "span": {
-          "start": 72,
-          "end": 99
+          "end": 39
         },
         "quoteVerified": true,
         "source": "model",
@@ -39,7 +25,7 @@
         "id": "p-1yw8hrj1tbvr99",
         "category": "features",
         "label": "confirmed",
-        "text": "Delivery up to 5 km",
+        "text": "Local delivery up to 5 km",
         "quote": "5 km tak deliver kar denge",
         "span": {
           "start": 108,
@@ -51,14 +37,14 @@
         "checklistField": "shipping"
       },
       {
-        "id": "p-1yrd5ma1livc0g",
+        "id": "p-1kvffaz1ttdoht",
         "category": "features",
         "label": "confirmed",
-        "text": "Payment online or cash both accepted",
-        "quote": "payment online ya cash dono chalega",
+        "text": "Online or cash payments",
+        "quote": "payment online ya cash",
         "span": {
           "start": 160,
-          "end": 195
+          "end": 182
         },
         "quoteVerified": true,
         "source": "model",
@@ -68,6 +54,22 @@
           "kind": "disagree",
           "why": "The rules read “cash” as Unclear: not settled in the text: confirm it."
         }
+      },
+      {
+        "id": "p-4iqh3u1d8639w",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel similar to Blinkit",
+        "quote": "blinkit jaisa kuch",
+        "span": {
+          "start": 52,
+          "end": 70
+        },
+        "reason": "'Blinkit jaisa kuch' is a vague reference, not a precise design spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
       },
       {
         "id": "p-5nyp0z1wns6lx",
@@ -86,27 +88,11 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-1jwnrd41wbyw1m",
-        "category": "deliverables",
-        "label": "unclear",
-        "text": "Many items in the product catalogue",
-        "quote": "kaafi saare items hain",
-        "span": {
-          "start": 136,
-          "end": 158
-        },
-        "reason": "'kaafi saare' is not an exact product count",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "products"
-      },
-      {
         "id": "c-platform",
         "category": "deliverables",
         "label": "missing",
-        "text": "Platform choice",
-        "reason": "Whether to use Shopify, WooCommerce, or a custom app is not stated",
+        "text": "Platform",
+        "reason": "Whether Shopify, WooCommerce or a custom platform should be used is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "platform"
@@ -115,20 +101,30 @@
         "id": "c-budget",
         "category": "budget",
         "label": "missing",
-        "text": "Budget amount",
-        "reason": "Asking how much it costs is not stating a budget amount or range",
+        "text": "Budget",
+        "reason": "No budget or price range given",
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
       },
       {
-        "id": "p-nez6vr105wlq1",
+        "id": "p-1jwnrd41wbyw1m",
         "category": "deliverables",
-        "label": "missing",
-        "text": "Main goal",
-        "reason": "What specific business goal the store should achieve is not stated",
-        "source": "model",
-        "origin": "request"
+        "label": "unclear",
+        "text": "Products and variants: kaafi saare items hain",
+        "quote": "kaafi saare items hain",
+        "span": {
+          "start": 136,
+          "end": 158
+        },
+        "reason": "Not settled in the text: confirm it",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "products",
+        "check": {
+          "kind": "missed",
+          "why": "The AI marked this Missing, but the rules found “kaafi saare items hain” in the text."
+        }
       },
       {
         "id": "c-pages",
@@ -185,13 +181,13 @@
         "checklistField": "product_content"
       },
       {
-        "id": "c-brand_refs",
-        "category": "content_responsibilities",
+        "id": "c-payment_terms",
+        "category": "budget",
         "label": "missing",
-        "text": "Brand assets and style references",
-        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
         "source": "checklist",
-        "checklistField": "brand_refs"
+        "checklistField": "payment_terms"
       },
       {
         "id": "c-acceptance",
@@ -203,6 +199,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -210,19 +215,20 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "priority": 1,
-        "text": "Could you share the details on this point: main goal?",
-        "resolves": [
-          "p-nez6vr105wlq1"
-        ]
-      },
-      {
-        "id": "q2",
         "priority": 1,
         "text": "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?",
         "resolves": [
@@ -231,7 +237,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q2",
         "priority": 1,
         "text": "When you say “jaldi”, what date do you need it finished by?",
         "resolves": [
@@ -239,38 +245,46 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind for this project?",
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
         "resolves": [
-          "c-budget"
+          "c-budget",
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Should customers create an account, or can they also buy as a guest?",
+        "resolves": [
+          "c-customer_accounts"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Can customers buy without an account, and how will you decide the store is finished?",
-        "resolves": [
-          "c-customer_accounts",
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q6",
-        "priority": 2,
-        "text": "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+        "text": "For each new order, do you need a tax invoice, for example with GST, and who updates the stock?",
         "resolves": [
           "c-taxes",
           "c-stock_orders"
         ]
       },
       {
-        "id": "q7",
+        "id": "q6",
         "priority": 2,
         "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
         "resolves": [
           "c-product_content",
-          "c-brand_refs"
+          "p-4iqh3u1d8639w"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
         ]
       },
       {
@@ -292,12 +306,30 @@
         "why": "'jaldi' has no date"
       }
     ],
+    "suggestions": [
+      {
+        "text": "GST and tax configuration",
+        "reason": "Online stores need correct tax settings applied for invoicing"
+      },
+      {
+        "text": "SMS notification setup",
+        "reason": "Order confirmation messages need a third-party SMS gateway"
+      },
+      {
+        "text": "Returns and refunds policy page",
+        "reason": "Customers purchasing groceries online expect clear store policies"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 5644
+      "ms": 7731
     }
+  },
+  "usage": {
+    "inputTokens": 3013,
+    "outputTokens": 1103
   }
 }

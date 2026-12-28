@@ -1,7 +1,7 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:38.919Z",
+  "at": "2026-12-28T19:10:46.158Z",
   "text": "Need an app. How much?",
   "result": {
     "projectType": "mobile_app",
@@ -22,60 +22,54 @@
         "origin": "request"
       },
       {
-        "id": "p-vgvn4x1p3ov4v",
-        "category": "budget",
-        "label": "unclear",
-        "text": "Asks how much it will cost",
-        "quote": "How much?",
-        "span": {
-          "start": 13,
-          "end": 22
-        },
-        "reason": "Asking how much does not state a budget or range",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
-      },
-      {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
         "text": "Main goal",
-        "reason": "What the app should achieve is not stated",
+        "reason": "What the client wants the app to achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
+      },
+      {
+        "id": "c-core_features",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Core features and screens",
+        "reason": "What features or screens the app needs is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "core_features"
       },
       {
         "id": "c-platforms",
         "category": "deliverables",
         "label": "missing",
         "text": "Platforms",
-        "reason": "Whether it runs on iOS, Android or both is not stated",
+        "reason": "Whether the app runs on iOS, Android or both is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "platforms"
-      },
-      {
-        "id": "c-core_features",
-        "category": "features",
-        "label": "missing",
-        "text": "Core features",
-        "reason": "What the app does is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "core_features"
       },
       {
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
         "text": "Deadline",
-        "reason": "No launch date or timeframe is given",
+        "reason": "No target launch date given",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
+      },
+      {
+        "id": "c-budget",
+        "category": "budget",
+        "label": "missing",
+        "text": "Budget",
+        "reason": "No budget or range given",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
       },
       {
         "id": "c-accounts",
@@ -123,6 +117,15 @@
         "checklistField": "store_accounts"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -132,6 +135,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -139,38 +151,48 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "What is the main thing this app should do?",
+        "text": "What are the three to five main things users must be able to do in the app?",
         "resolves": [
-          "c-purpose",
           "c-core_features"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "Should the app run on iPhone, Android or both?",
+        "text": "Should the app work on iPhone, Android or both, and do you have Apple and Google developer accounts?",
         "resolves": [
-          "c-platforms"
+          "c-platforms",
+          "c-store_accounts"
         ]
       },
       {
         "id": "q3",
         "priority": 1,
-        "text": "Will users need to create an account and log in?",
+        "text": "Will people need to log in, and who on your team will keep the content up to date?",
         "resolves": [
-          "c-accounts"
+          "c-accounts",
+          "c-admin"
         ]
       },
       {
         "id": "q4",
         "priority": 1,
-        "text": "Do you have a target launch date in mind?",
+        "text": "Is there a date you need this finished by, and is it fixed?",
         "resolves": [
           "c-deadline"
         ]
@@ -178,49 +200,59 @@
       {
         "id": "q5",
         "priority": 1,
-        "text": "Do you have a budget range in mind?",
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
         "resolves": [
-          "p-vgvn4x1p3ov4v"
+          "c-budget",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Who will update the app's content, and do you already have a logo and brand colours?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "c-admin",
-          "c-brand_refs"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Which existing tools should the app connect to, and do you have Apple and Google developer accounts?",
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
-          "c-integrations",
-          "c-store_accounts"
+          "c-brand_refs"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-acceptance"
+          "c-integrations"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "App store developer accounts setup",
+        "reason": "Publishing requires accounts with Apple and Google"
+      },
+      {
+        "text": "UI and UX wireframe designs",
+        "reason": "Screen layouts and user flows need to be designed before building"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 2,
-      "totalQuotes": 2,
-      "ms": 1884
+      "verifiedQuotes": 1,
+      "totalQuotes": 1,
+      "ms": 2024
     }
   },
   "usage": {
-    "inputTokens": 2809,
-    "outputTokens": 714
+    "inputTokens": 3215,
+    "outputTokens": 808
   }
 }

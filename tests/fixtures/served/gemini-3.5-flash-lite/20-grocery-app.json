@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:08.933Z",
+  "at": "2026-12-28T19:12:21.929Z",
   "text": "Hello team, we run three grocery stores in Hyderabad and want a delivery app. Customers should be able to search for items, order groceries and pay by UPI. The rider needs to see the address on a map. Android only for now.\n\nWe can spend 2–3 lakh. It has to be ready before Eid because that is our busiest time. Login should be with mobile number and OTP.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: A delivery app for three grocery stores in Hyderabad; Android only for now; Customers can search for items; Customers can order groceries; Budget of 2 to 3 lakh (+3 more).",
+    "summary": "Mobile app request. Confirmed so far: A delivery app for three grocery stores in Hyderabad; Android only for now; Customers should be able to search for items; Customers should be able to order groceries (+3 more).",
     "items": [
       {
-        "id": "p-11x0d0u1mgwkkc",
+        "id": "p-1nvmq481t7xeqy",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A delivery app for three grocery stores in Hyderabad",
-        "quote": "want a delivery app",
+        "quote": "a delivery app",
         "span": {
-          "start": 57,
+          "start": 62,
           "end": 76
         },
         "quoteVerified": true,
@@ -25,7 +25,7 @@
         "id": "p-cs7rzow0nth6",
         "category": "features",
         "label": "confirmed",
-        "text": "Customers can search for items",
+        "text": "Customers should be able to search for items",
         "quote": "search for items",
         "span": {
           "start": 106,
@@ -40,7 +40,7 @@
         "id": "p-1az8ezi15yfeko",
         "category": "features",
         "label": "confirmed",
-        "text": "Customers can order groceries",
+        "text": "Customers should be able to order groceries",
         "quote": "order groceries",
         "span": {
           "start": 124,
@@ -55,7 +55,7 @@
         "id": "p-1v6u7o0ol4qr2",
         "category": "features",
         "label": "confirmed",
-        "text": "Customers can pay by UPI",
+        "text": "Customers should be able to pay by UPI",
         "quote": "pay by UPI",
         "span": {
           "start": 144,
@@ -99,13 +99,14 @@
       {
         "id": "p-rvfdfxh9zrmb",
         "category": "budget",
-        "label": "confirmed",
+        "label": "unclear",
         "text": "Budget of 2 to 3 lakh",
         "quote": "spend 2–3 lakh",
         "span": {
           "start": 231,
           "end": 245
         },
+        "reason": "Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -156,21 +157,11 @@
         "id": "c-admin",
         "category": "technical",
         "label": "missing",
-        "text": "Admin and content management",
-        "reason": "Who updates items, prices and manages orders is not stated",
+        "text": "Admin system",
+        "reason": "Who updates products and prices is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "admin"
-      },
-      {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the app will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
       },
       {
         "id": "c-brand_refs",
@@ -200,6 +191,33 @@
         "checklistField": "store_accounts"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -207,27 +225,58 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "What exact calendar date is Eid, and is that deadline firm?",
+        "text": "Which exact date does Eid fall on this year, and is that deadline firm?",
         "resolves": [
           "p-lguh8wtbcmia"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What is the main business goal you want this app to achieve?",
+        "priority": 1,
+        "text": "Which currency is your budget of 2–3 lakh in, and can you pay part of it in advance?",
         "resolves": [
-          "c-purpose"
+          "p-rvfdfxh9zrmb",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "Besides the features you listed, what else should the app do?",
+        "resolves": [
+          "p-cs7rzow0nth6",
+          "p-1az8ezi15yfeko",
+          "p-1v6u7o0ol4qr2",
+          "p-vtrpczg4oakt",
+          "p-11ls9rk1sd5z5y"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -235,57 +284,51 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q6",
         "priority": 2,
-        "text": "Who will manage the store inventory, update item prices, and view incoming orders?",
+        "text": "How will your store staff manage inventory, update prices and view incoming orders?",
         "resolves": [
           "c-admin"
         ]
       },
       {
-        "id": "q5",
+        "id": "q7",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?",
         "resolves": [
           "c-integrations"
         ]
       },
       {
-        "id": "q6",
+        "id": "q8",
         "priority": 2,
         "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
           "c-store_accounts"
         ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "How will you decide the app is finished and ready to launch?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
-        "resolves": [
-          "c-maintenance"
-        ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "SMS gateway setup for OTP",
+        "reason": "Sending OTP texts requires a third-party service and account setup"
+      },
+      {
+        "text": "Google Maps API billing setup",
+        "reason": "Mapping displays require an active billing account with Google"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 10376
+      "ms": 3056
     }
   },
   "usage": {
-    "inputTokens": 2702,
-    "outputTokens": 1266
+    "inputTokens": 2995,
+    "outputTokens": 1243
   }
 }

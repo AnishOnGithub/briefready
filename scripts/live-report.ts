@@ -147,7 +147,9 @@ export function servedReport(sets: ServedSet[], rules: Run[]): string[] {
   };
   const seconds = (s: ServedSet) => [0.5, 0.95].map((q) => `${two(quantile(s.reviews.map((r) => r.served.result.meta.ms), q) / 1000)} s`).join(", ");
   return [
-    `Reviews of ${shared.size} requests as a running copy of the site returned them (${[...new Set(sides.flatMap((s) => s.dates))].sort().join(", ")}), one answer each. They include the quote check and the rules' safety net, so this is what a user gets, not what the model said on its own. A model answers differently each time, so a gap of a few points may be chance.`,
+    `Reviews of ${shared.size} requests as a running copy of the site returned them (${[...new Set(sides.flatMap((s) => s.dates))].sort().join(", ")}), one answer each. They include the quote check and the rules' safety net, so this is what a user gets, not what the model said on its own. A model answers differently each time, so a gap of a few points may be chance. The set before this one, on 28 December, found 125 of 125 features and gave the right label for 571 of 604 topics.`,
+    "",
+    "The answers are left as the site gave them. In one (01) the AI took “how much this would cost” for a Confirmed budget. The app has rejected that since, and the scores below do not include the fix.",
     "",
     ...metricsTable([["Rules only", own.map((r) => r.score)], ...sides.map((s): [string, Run["score"][]] => [s.model, runs(s).map((r) => r.score)])]),
     row("Label accuracy on the held-back requests only", held(own), (s) => held(runs(s))),

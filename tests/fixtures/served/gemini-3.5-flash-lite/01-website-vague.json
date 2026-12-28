@@ -1,22 +1,89 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:01:46.406Z",
+  "at": "2026-12-28T19:09:43.247Z",
   "text": "Hi there,\n\nWe run a small bakery and need a modern website built quickly. It should look clean and work well on phones.\n\nCustomers should be able to see our menu and maybe order cakes online. We also want a contact form.\n\nCan you let me know how much this would cost?\n\nThanks, Priya",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a small bakery; Customers can see our menu; Contact form.",
+    "summary": "Website request. Confirmed so far: A website for a small bakery; Customers can see our menu; Contact form; Client is asking for the cost.",
     "items": [
       {
-        "id": "p-byoi9h4tiy2v",
+        "id": "p-iohfqnnywhjp",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A website for a small bakery",
-        "quote": "run a small bakery",
+        "quote": "website built quickly",
         "span": {
-          "start": 14,
-          "end": 32
+          "start": 51,
+          "end": 72
         },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “quickly”."
+        }
+      },
+      {
+        "id": "p-xjy6s21gqvgtk",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: modern",
+        "quote": "modern website",
+        "span": {
+          "start": 44,
+          "end": 58
+        },
+        "reason": "'modern' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-oa28eo1o8jj9y",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "Wanted quickly",
+        "quote": "built quickly",
+        "span": {
+          "start": 59,
+          "end": 72
+        },
+        "reason": "'quickly' has no date",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "p-2h4sze9ocxq4",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: clean",
+        "quote": "look clean",
+        "span": {
+          "start": 84,
+          "end": 94
+        },
+        "reason": "'clean' is a taste, not a spec",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "brand_refs"
+      },
+      {
+        "id": "p-2a80gw1nds0hq",
+        "category": "technical",
+        "label": "unclear",
+        "text": "Mobile responsiveness: work well on phones",
+        "quote": "work well on phones",
+        "span": {
+          "start": 99,
+          "end": 118
+        },
+        "reason": "'work well' has no measurable test",
         "quoteVerified": true,
         "source": "model",
         "origin": "request"
@@ -40,26 +107,26 @@
         "id": "p-wv9jzd1t1vqs7",
         "category": "features",
         "label": "unclear",
-        "text": "Maybe order cakes online",
+        "text": "Customers can maybe order cakes online",
         "quote": "maybe order cakes online",
         "span": {
           "start": 166,
           "end": 190
         },
-        "reason": "'maybe' leaves it undecided whether this is in scope",
+        "reason": "'maybe' leaves it undecided whether ordering is in scope",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "features"
       },
       {
-        "id": "p-1vaqzyym6tz50",
+        "id": "p-1nbexrjbc0ju9",
         "category": "features",
         "label": "confirmed",
         "text": "Contact form",
-        "quote": "a contact form",
+        "quote": "contact form",
         "span": {
-          "start": 205,
+          "start": 207,
           "end": 219
         },
         "quoteVerified": true,
@@ -68,67 +135,29 @@
         "checklistField": "features"
       },
       {
-        "id": "p-xjy6s21gqvgtk",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: modern",
-        "quote": "modern website",
+        "id": "p-aek0xm1gckhqw",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Client is asking for the cost",
+        "quote": "how much this would cost",
         "span": {
-          "start": 44,
-          "end": 58
+          "start": 242,
+          "end": 266
         },
-        "reason": "'modern' is a taste, not a spec",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "brand_refs"
+        "checklistField": "budget"
       },
       {
-        "id": "p-2h4sze9ocxq4",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: clean",
-        "quote": "look clean",
-        "span": {
-          "start": 84,
-          "end": 94
-        },
-        "reason": "'clean' is a taste, not a spec",
-        "quoteVerified": true,
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the bakery wants the website to achieve is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "brand_refs"
-      },
-      {
-        "id": "p-2a80gw1nds0hq",
-        "category": "technical",
-        "label": "unclear",
-        "text": "Work well on phones",
-        "quote": "work well on phones",
-        "span": {
-          "start": 99,
-          "end": 118
-        },
-        "reason": "'work well' has no measurable test",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-oa28eo1o8jj9y",
-        "category": "timeline",
-        "label": "unclear",
-        "text": "Wanted quickly",
-        "quote": "built quickly",
-        "span": {
-          "start": 59,
-          "end": 72
-        },
-        "reason": "'quickly' has no date",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "deadline"
+        "checklistField": "purpose"
       },
       {
         "id": "c-pages",
@@ -141,23 +170,34 @@
         "checklistField": "pages"
       },
       {
-        "id": "c-budget",
-        "category": "budget",
+        "id": "c-cms",
+        "category": "technical",
         "label": "missing",
-        "text": "Budget range",
-        "reason": "No budget or range given",
+        "text": "CMS (editing tool)",
+        "reason": "Which CMS or editing tool is needed is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "budget"
+        "checklistField": "cms"
       },
       {
-        "id": "c-purpose",
-        "category": "deliverables",
+        "id": "c-hosting_domain",
+        "category": "technical",
         "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "hosting_domain"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the site will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
       },
       {
         "id": "c-content_owner",
@@ -167,24 +207,6 @@
         "reason": "Who writes the text and supplies the photos is not stated",
         "source": "checklist",
         "checklistField": "content_owner"
-      },
-      {
-        "id": "c-cms",
-        "category": "technical",
-        "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
-        "source": "checklist",
-        "checklistField": "cms"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain name is not stated",
-        "source": "checklist",
-        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -205,13 +227,22 @@
         "checklistField": "seo"
       },
       {
-        "id": "c-acceptance",
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
         "category": "acceptance",
         "label": "missing",
-        "text": "Acceptance criteria / definition of done",
-        "reason": "Nothing says how the work will be checked and signed off",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
         "source": "checklist",
-        "checklistField": "acceptance"
+        "checklistField": "revisions"
       },
       {
         "id": "c-maintenance",
@@ -221,6 +252,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -243,14 +283,21 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "text": "When you say “quickly”, what date do you need it finished by?",
         "resolves": [
-          "p-oa28eo1o8jj9y",
-          "c-budget"
+          "p-oa28eo1o8jj9y"
         ]
       },
       {
         "id": "q4",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
@@ -259,7 +306,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -269,7 +316,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "When you say “work well”, what would you check before signing off?",
         "resolves": [
@@ -277,20 +324,11 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
           "c-integrations"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
-        "resolves": [
-          "c-cms",
-          "c-hosting_domain"
         ]
       }
     ],
@@ -336,16 +374,26 @@
         "why": "'maybe' leaves it undecided whether this is in scope"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Google Business Profile setup",
+        "reason": "Local customers search there first, so clients expect it"
+      },
+      {
+        "text": "Logo design",
+        "reason": "Clients often assume a new website includes a new logo"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 5061
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 5132
     }
   },
   "usage": {
-    "inputTokens": 2764,
-    "outputTokens": 1121
+    "inputTokens": 3050,
+    "outputTokens": 885
   }
 }

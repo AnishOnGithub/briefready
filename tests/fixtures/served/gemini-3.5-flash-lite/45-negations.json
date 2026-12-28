@@ -1,14 +1,14 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:07:20.369Z",
+  "at": "2026-12-28T19:16:26.187Z",
   "text": "We want a very simple Android app for our bird club. Members record a sighting, add a photo and see it on a map. No login needed, no payments, no ads. We don't need an iPhone version. The club has 150 pounds a month for running it but nothing fixed for the build yet. No deadline, it's a hobby.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An Android app for a bird club; No iPhone version needed; Members record a sighting; Add a photo; No deadline; 150 pounds a month for running it (+5 more).",
+    "summary": "Mobile app request. Confirmed so far: An Android app for a bird club; No iPhone version needed; Members record a sighting; Add a photo (+4 more).",
     "items": [
       {
-        "id": "p-sjto1qpbx94",
+        "id": "p-1nxvcy614igl0",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An Android app for a bird club",
@@ -16,6 +16,20 @@
         "span": {
           "start": 22,
           "end": 51
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-1cyw0hc68zl7a",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "No iPhone version needed",
+        "quote": "don't need an iPhone version",
+        "span": {
+          "start": 154,
+          "end": 182
         },
         "quoteVerified": true,
         "source": "model",
@@ -111,70 +125,10 @@
         "origin": "request"
       },
       {
-        "id": "p-1cyw0hc68zl7a",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "No iPhone version needed",
-        "quote": "don't need an iPhone version",
-        "span": {
-          "start": 154,
-          "end": 182
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "platforms"
-      },
-      {
-        "id": "p-dmqcg811gzgam",
-        "category": "budget",
-        "label": "confirmed",
-        "text": "150 pounds a month for running it",
-        "quote": "150 pounds a month for running it",
-        "span": {
-          "start": 197,
-          "end": 230
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "maintenance"
-      },
-      {
-        "id": "p-1var3hgd0kxce",
-        "category": "budget",
-        "label": "confirmed",
-        "text": "Nothing fixed for the build budget yet",
-        "quote": "nothing fixed for the build yet",
-        "span": {
-          "start": 235,
-          "end": 266
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
-      },
-      {
-        "id": "p-1x5c63pkhp7uj",
-        "category": "timeline",
-        "label": "confirmed",
-        "text": "No deadline",
-        "quote": "No deadline",
-        "span": {
-          "start": 268,
-          "end": 279
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "deadline"
-      },
-      {
         "id": "p-te6mf885gofe",
         "category": "constraints",
         "label": "unclear",
-        "text": "Complexity: very simple",
+        "text": "Scope: very simple Android app",
         "quote": "very simple Android app",
         "span": {
           "start": 10,
@@ -186,34 +140,46 @@
         "origin": "request"
       },
       {
-        "id": "c-budget",
+        "id": "p-2ifbpq15alw8",
         "category": "budget",
-        "label": "missing",
-        "text": "Build budget",
-        "reason": "The build budget amount is not settled",
+        "label": "unclear",
+        "text": "Monthly running budget of 150 pounds a month, build budget not fixed",
+        "quote": "150 pounds a month for running it but nothing fixed for the build yet",
+        "span": {
+          "start": 197,
+          "end": 266
+        },
+        "reason": "Build budget has no amount or range specified",
+        "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "budget",
         "check": {
-          "kind": "missed",
-          "why": "Marked Missing, but the rules found “150 pounds a month” in the text."
+          "kind": "disagree",
+          "why": "The rules read “150 pounds a month” as a clear answer."
         }
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the app will be signed off is not stated",
+        "id": "p-1x5c63pkhp7uj",
+        "category": "timeline",
+        "label": "unclear",
+        "text": "No deadline",
+        "quote": "No deadline",
+        "span": {
+          "start": 268,
+          "end": 279
+        },
+        "reason": "No deadline or target date set",
+        "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "acceptance"
+        "checklistField": "deadline"
       },
       {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Main goal",
+        "text": "Purpose and goal",
         "reason": "What the club wants the app to achieve is not stated",
         "source": "model",
         "origin": "request",
@@ -258,27 +224,89 @@
         "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
         "source": "checklist",
         "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
+        "id": "c-maintenance",
+        "category": "technical",
+        "label": "missing",
+        "text": "Maintenance and support after launch",
+        "reason": "Who looks after it after launch is not stated",
+        "source": "checklist",
+        "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "What is your target budget for building the app?",
+        "text": "Is there a date you need this finished by, and is it fixed?",
         "resolves": [
-          "c-budget"
+          "p-1x5c63pkhp7uj"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What is the main thing this app should achieve for the club?",
+        "priority": 1,
+        "text": "Is “150 pounds a month for running it but” your ceiling, or is there room to move?",
         "resolves": [
-          "c-purpose"
+          "p-2ifbpq15alw8"
         ]
       },
       {
         "id": "q3",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Who on your team will update the app's content, and how often?",
         "resolves": [
@@ -286,7 +314,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q6",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -294,35 +322,19 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q7",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Apart from payments, does it need to connect to any tools you already use, like a booking system or CRM?",
         "resolves": [
           "c-integrations"
         ]
       },
       {
-        "id": "q6",
+        "id": "q8",
         "priority": 2,
         "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
           "c-store_accounts"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "How will you decide the app is finished and ready to publish?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 3,
-        "text": "When you say “simple”, what would you check before signing off?",
-        "resolves": [
-          "p-te6mf885gofe"
         ]
       }
     ],
@@ -336,16 +348,26 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Google Play Console account setup",
+        "reason": "Google requires a developer account fee to publish apps"
+      },
+      {
+        "text": "App icon and branding design",
+        "reason": "Custom graphics are often expected by clients for mobile apps"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 12,
-      "totalQuotes": 12,
-      "ms": 2837
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 2775
     }
   },
   "usage": {
-    "inputTokens": 2707,
-    "outputTokens": 1407
+    "inputTokens": 3000,
+    "outputTokens": 716
   }
 }

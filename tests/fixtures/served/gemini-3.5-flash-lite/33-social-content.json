@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:05:50.349Z",
+  "at": "2026-12-28T19:14:57.704Z",
   "text": "We need someone to handle Instagram for our skincare brand. 12 posts and 8 reels every month, captions included. Voice should be warm and a bit cheeky. I'll approve everything on Fridays and you schedule it. We can do 35k a month, starting January 2027.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: Manage Instagram for a skincare brand; Budget 35k a month (+3 more).",
+    "summary": "Content request. Confirmed so far: Instagram management for a skincare brand; Starting January 2027 (+3 more).",
     "items": [
       {
         "id": "p-1ifl87e10i1onk",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Manage Instagram for a skincare brand",
+        "text": "Instagram management for a skincare brand",
         "quote": "handle Instagram for our skincare brand",
         "span": {
           "start": 19,
@@ -55,13 +55,13 @@
         "id": "p-14le8gz1kh7d9d",
         "category": "constraints",
         "label": "unclear",
-        "text": "Tone: warm and a bit cheeky",
+        "text": "Voice should be warm and a bit cheeky",
         "quote": "Voice should be warm and a bit cheeky",
         "span": {
           "start": 113,
           "end": 150
         },
-        "reason": "'warm and a bit cheeky' is a subjective tone, not a detailed style guide",
+        "reason": "'warm and a bit cheeky' is a taste, not a spec",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -73,7 +73,7 @@
       },
       {
         "id": "p-42uyxrf90ilh",
-        "category": "content_responsibilities",
+        "category": "acceptance",
         "label": "confirmed",
         "text": "Approve everything on Fridays and schedule it",
         "quote": "I'll approve everything on Fridays and you schedule it",
@@ -87,15 +87,16 @@
         "checklistField": "review_publish"
       },
       {
-        "id": "p-gtchlxe2zatv",
+        "id": "p-x6koge1w6heqs",
         "category": "budget",
-        "label": "confirmed",
+        "label": "unclear",
         "text": "Budget 35k a month",
-        "quote": "35k a month",
+        "quote": "We can do 35k a month",
         "span": {
-          "start": 218,
+          "start": 208,
           "end": 229
         },
+        "reason": "Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -104,102 +105,167 @@
       {
         "id": "p-h3bv6zrk8szh",
         "category": "timeline",
-        "label": "unclear",
+        "label": "confirmed",
         "text": "Starting January 2027",
         "quote": "starting January 2027",
         "span": {
           "start": 231,
           "end": 252
         },
-        "reason": "Relative or partial date: confirm the exact calendar date",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "deadline"
+        "checklistField": "deadline",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “January 2027” as Unclear: relative or partial date: confirm the exact calendar date."
+        }
       },
       {
         "id": "c-audience_topics",
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Topics and audience",
-        "reason": "Specific target topics or audience details are not stated",
+        "reason": "The topics and target audience are not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "audience_topics"
-      },
-      {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How success or completion of the content is measured is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
       },
       {
         "id": "c-seo",
         "category": "technical",
         "label": "missing",
         "text": "SEO keywords",
-        "reason": "Whether content must target search keywords is not stated",
-        "source": "checklist",
+        "reason": "Whether SEO keywords are needed is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "seo"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria",
+        "reason": "How the work will be signed off is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which exact date in January 2027 should the management start?",
+        "text": "Which currency is your budget of 35k a month in?",
         "resolves": [
-          "p-h3bv6zrk8szh"
+          "p-x6koge1w6heqs"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What specific topics or target audience should the posts focus on?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-audience_topics"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "How will you decide that the monthly content tasks are successfully completed?",
+        "text": "What specific topics or themes should the posts and reels focus on?",
         "resolves": [
-          "c-acceptance"
+          "c-audience_topics"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have any examples or brand guidelines for the warm and cheeky voice?",
+        "text": "How will you decide when the monthly content batch is fully signed off?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
+        "text": "How should the writing sound, for example formal, warm, playful?",
         "resolves": [
           "p-14le8gz1kh7d9d"
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 3,
-        "text": "Are there search keywords you want the content to target?",
+        "text": "Do you need any specific hashtag or SEO keyword strategy included?",
         "resolves": [
           "c-seo"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "How many rounds of changes would you expect to be included?",
+        "resolves": [
+          "c-revisions"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Do you need to own the final files and the source files?",
+        "resolves": [
+          "c-ownership"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Brand guideline creation",
+        "reason": "Defining the visual style is often needed before creating content"
+      },
+      {
+        "text": "Community management",
+        "reason": "Clients often assume replying to comments and messages is included"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2487
+      "ms": 6392
     }
   },
   "usage": {
-    "inputTokens": 2823,
-    "outputTokens": 1067
+    "inputTokens": 3214,
+    "outputTokens": 1160
   }
 }

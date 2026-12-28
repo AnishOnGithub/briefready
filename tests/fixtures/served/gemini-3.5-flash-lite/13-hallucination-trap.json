@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:16.423Z",
+  "at": "2026-12-28T19:11:21.917Z",
   "text": "Can you build a website for our accountancy firm? It should look trustworthy and have a page for each of our services. We want it quickly.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for an accountancy firm.",
+    "summary": "Website request. Confirmed so far: A website for an accountancy firm; A page for each of our services.",
     "items": [
       {
         "id": "p-ofve8a182xjkk",
@@ -24,14 +24,13 @@
       {
         "id": "p-1tbkg9p1ti4hef",
         "category": "deliverables",
-        "label": "unclear",
+        "label": "confirmed",
         "text": "A page for each of our services",
         "quote": "a page for each of our services",
         "span": {
           "start": 86,
           "end": 117
         },
-        "reason": "The exact number and names of the services are not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -73,31 +72,11 @@
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Main purpose and goal",
-        "reason": "What the website should achieve for the firm is not stated",
+        "text": "Main purpose or goal",
+        "reason": "What the firm wants the website to achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
-      },
-      {
-        "id": "c-features",
-        "category": "features",
-        "label": "missing",
-        "text": "Key features",
-        "reason": "Whether the site needs forms, logins or other features is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "features"
-      },
-      {
-        "id": "c-content_owner",
-        "category": "content_responsibilities",
-        "label": "missing",
-        "text": "Content owner",
-        "reason": "Who will supply the text and images is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "content_owner"
       },
       {
         "id": "c-budget",
@@ -110,10 +89,28 @@
         "checklistField": "budget"
       },
       {
+        "id": "c-features",
+        "category": "features",
+        "label": "missing",
+        "text": "Key features (forms, booking, shop, login, blog)",
+        "reason": "Which features the site needs is not stated",
+        "source": "checklist",
+        "checklistField": "features"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner (text and images)",
+        "reason": "Who writes the text and supplies the photos is not stated",
+        "source": "checklist",
+        "checklistField": "content_owner"
+      },
+      {
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -146,6 +143,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -155,6 +161,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -162,19 +177,20 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "priority": 1,
-        "text": "Which pages do you need, for example home, about, menu, contact?",
-        "resolves": [
-          "p-1tbkg9p1ti4hef"
-        ]
-      },
-      {
-        "id": "q2",
         "priority": 1,
         "text": "Which features do you need, such as a contact form, booking, online shop or blog?",
         "resolves": [
@@ -182,7 +198,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q2",
         "priority": 1,
         "text": "When you say “quickly”, what date do you need it finished by?",
         "resolves": [
@@ -190,11 +206,19 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q3",
         "priority": 1,
         "text": "Do you have a budget range in mind for this project?",
         "resolves": [
           "c-budget"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
         ]
       },
       {
@@ -243,16 +267,26 @@
         "why": "'quickly' has no date"
       }
     ],
+    "suggestions": [
+      {
+        "text": "CMS training session",
+        "reason": "Clients often assume training on how to edit the site is included"
+      },
+      {
+        "text": "Logo and brand guidelines",
+        "reason": "Clients often expect visual identity design to be part of the build"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 4,
       "totalQuotes": 4,
-      "ms": 2474
+      "ms": 6254
     }
   },
   "usage": {
-    "inputTokens": 2665,
-    "outputTokens": 1029
+    "inputTokens": 2951,
+    "outputTokens": 826
   }
 }

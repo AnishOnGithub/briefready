@@ -1,7 +1,7 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:05:04.392Z",
+  "at": "2026-12-28T19:13:09.555Z",
   "text": "So we might need a website, or maybe just a refresh of the old one. Perhaps five pages or so. A booking calendar would be nice to have, and possibly a blog down the line. Money wise somewhere around 2k, flexible. Hopefully sometime in spring. Not sure who writes the content yet.",
   "result": {
     "projectType": "website",
@@ -11,13 +11,13 @@
         "id": "p-skngay1qai5c8",
         "category": "deliverables",
         "label": "unclear",
-        "text": "A website or refresh of the old one",
+        "text": "New website or a website refresh",
         "quote": "might need a website, or maybe just a refresh",
         "span": {
           "start": 6,
           "end": 51
         },
-        "reason": "'might' and 'maybe' leave the scope undecided",
+        "reason": "'might' and 'maybe' leave the core deliverable undecided",
         "quoteVerified": true,
         "source": "model",
         "origin": "request"
@@ -26,7 +26,7 @@
         "id": "p-1qt9mk71skli1h",
         "category": "deliverables",
         "label": "unclear",
-        "text": "Five pages or so",
+        "text": "Around five pages",
         "quote": "five pages or so",
         "span": {
           "start": 76,
@@ -55,32 +55,32 @@
         "checklistField": "features"
       },
       {
-        "id": "p-1hi2tofgal13p",
+        "id": "p-6x1v2k6sxybe",
         "category": "features",
         "label": "unclear",
-        "text": "A blog down the line",
-        "quote": "possibly a blog",
+        "text": "Blog down the line",
+        "quote": "possibly a blog down the line",
         "span": {
           "start": 140,
-          "end": 155
+          "end": 169
         },
-        "reason": "'possibly' leaves it undecided whether this is in scope",
+        "reason": "'possibly' and 'down the line' leave this feature undecided",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "features"
       },
       {
-        "id": "p-9sxhce1o92m08",
+        "id": "p-1t4oo1tgy53q3",
         "category": "budget",
         "label": "unclear",
         "text": "Budget around 2k, flexible",
-        "quote": "around 2k, flexible",
+        "quote": "somewhere around 2k, flexible",
         "span": {
-          "start": 192,
+          "start": 182,
           "end": 211
         },
-        "reason": "'around' makes the figure approximate",
+        "reason": "'around' and 'flexible' make the budget approximate. Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -90,7 +90,7 @@
         "id": "p-ajlenhp0skx",
         "category": "timeline",
         "label": "unclear",
-        "text": "Hopefully sometime in spring",
+        "text": "Launch sometime in spring",
         "quote": "Hopefully sometime in spring",
         "span": {
           "start": 213,
@@ -103,16 +103,16 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-am928n1thsznt",
+        "id": "p-vd8vutydkc2v",
         "category": "content_responsibilities",
         "label": "unclear",
-        "text": "Who writes the content is not sure yet",
-        "quote": "Not sure who writes the content",
+        "text": "Content writer not decided yet",
+        "quote": "Not sure who writes the content yet",
         "span": {
           "start": 243,
-          "end": 274
+          "end": 278
         },
-        "reason": "Content ownership is not decided",
+        "reason": "Who will supply the text is not settled",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -141,7 +141,7 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -174,6 +174,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -183,6 +192,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -190,6 +208,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -204,7 +231,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "text": "Which pages do you need, for example home, about, services, contact?",
         "resolves": [
           "p-1qt9mk71skli1h"
         ]
@@ -215,20 +242,28 @@
         "text": "Should “booking calendar would be nice to have” definitely be part of this project?",
         "resolves": [
           "p-tfzk141ydn8jy",
-          "p-1hi2tofgal13p"
+          "p-6x1v2k6sxybe"
         ]
       },
       {
         "id": "q4",
         "priority": 1,
-        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "text": "What exact calendar date do you mean by “Hopefully sometime in spring”?",
         "resolves": [
-          "p-ajlenhp0skx",
-          "p-9sxhce1o92m08"
+          "p-ajlenhp0skx"
         ]
       },
       {
         "id": "q5",
+        "priority": 1,
+        "text": "Which currency is your budget of 2k in, and can you pay part of it in advance?",
+        "resolves": [
+          "p-1t4oo1tgy53q3",
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 2,
         "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
@@ -237,29 +272,20 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
-          "p-am928n1thsznt",
+          "p-vd8vutydkc2v",
           "c-brand_refs"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
-        "resolves": [
-          "c-integrations"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-cms",
-          "c-hosting_domain"
+          "c-integrations"
         ]
       }
     ],
@@ -313,16 +339,26 @@
         "why": "'around' makes the figure approximate"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Logo and brand identity update",
+        "reason": "Clients refreshing a site often expect brand assets to be refreshed too"
+      },
+      {
+        "text": "Social media links setup",
+        "reason": "Linking social profiles to the site is often assumed to be part of building it"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2533
+      "ms": 7788
     }
   },
   "usage": {
-    "inputTokens": 2778,
-    "outputTokens": 1087
+    "inputTokens": 3064,
+    "outputTokens": 1131
   }
 }

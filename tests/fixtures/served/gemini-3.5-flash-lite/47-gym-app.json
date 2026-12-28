@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:07:35.371Z",
+  "at": "2026-12-28T19:16:39.525Z",
   "text": "Hey, I need an app for my gym so members can book classes and track their workouts. It should work on iOS and Android. Should be simple and launch ASAP, ideally before March 15. We already have a logo. Budget around 3 lakh.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An app for a gym; Works on iOS and Android; Members can book classes; Members can track their workouts (+1 more).",
+    "summary": "Mobile app request. Confirmed so far: An app for a gym; Works on iOS and Android; Members can book classes; Members can track their workouts.",
     "items": [
       {
         "id": "p-1rbjsy1wda6bo",
@@ -67,15 +67,16 @@
         "checklistField": "platforms"
       },
       {
-        "id": "p-1spff8w12rc66",
-        "category": "content_responsibilities",
-        "label": "confirmed",
-        "text": "Client already has a logo",
-        "quote": "already have a logo",
+        "id": "p-j2wnyeqizos4",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Look and feel: simple",
+        "quote": "Should be simple",
         "span": {
-          "start": 181,
-          "end": 200
+          "start": 119,
+          "end": 135
         },
+        "reason": "'simple' has no measurable test",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -91,42 +92,27 @@
           "start": 140,
           "end": 176
         },
-        "reason": "“ideally” leaves this open: confirm whether 15 March 2027 is a firm deadline",
+        "reason": "“ideally” leaves this open: confirm whether 15 March 2027 (year assumed) is a firm deadline",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
       },
       {
-        "id": "p-8feqxt1jb0rf7",
+        "id": "p-1u22pke1kg2mws",
         "category": "budget",
         "label": "unclear",
         "text": "Budget around 3 lakh",
-        "quote": "around 3 lakh",
+        "quote": "Budget around 3 lakh",
         "span": {
-          "start": 209,
+          "start": 202,
           "end": 222
         },
-        "reason": "'around' makes the budget approximate",
+        "reason": "'around' makes the figure approximate. Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
-      },
-      {
-        "id": "p-phz75k1m4zsw2",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: simple",
-        "quote": "Should be simple",
-        "span": {
-          "start": 119,
-          "end": 135
-        },
-        "reason": "'simple' is a taste, not a measurable spec",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
       },
       {
         "id": "c-purpose",
@@ -139,22 +125,13 @@
         "checklistField": "purpose"
       },
       {
-        "id": "c-store_accounts",
+        "id": "c-accounts",
         "category": "technical",
         "label": "missing",
-        "text": "App store developer accounts",
-        "reason": "Who provides Apple and Google developer accounts is not stated",
+        "text": "User accounts and login",
+        "reason": "Whether users need accounts to log in is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "store_accounts"
-      },
-      {
-        "id": "c-accounts",
-        "category": "features",
-        "label": "missing",
-        "text": "User accounts and login",
-        "reason": "Whether users sign in, and how, is not stated",
-        "source": "checklist",
         "checklistField": "accounts"
       },
       {
@@ -176,6 +153,24 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-store_accounts",
+        "category": "technical",
+        "label": "missing",
+        "text": "App store accounts and publishing",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
+        "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -185,6 +180,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -192,15 +196,25 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Will users need to create an account and log in?",
+        "text": "Will people need to log in, and who on your team will keep the content up to date?",
         "resolves": [
-          "c-accounts"
+          "c-accounts",
+          "c-admin"
         ]
       },
       {
@@ -214,9 +228,10 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Is “around 3 lakh” your ceiling, or is there room to move?",
+        "text": "Which currency is your budget of 3 lakh in, and can you pay part of it in advance?",
         "resolves": [
-          "p-8feqxt1jb0rf7"
+          "p-1u22pke1kg2mws",
+          "c-payment_terms"
         ]
       },
       {
@@ -240,9 +255,9 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "Who on your team will update the app's content, and how often?",
+        "text": "Apart from booking, does it need to connect to any tools you already use, like payments or a CRM?",
         "resolves": [
-          "c-admin"
+          "c-integrations"
         ]
       },
       {
@@ -256,9 +271,9 @@
       {
         "id": "q8",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "When you say “simple”, what would you check before signing off?",
         "resolves": [
-          "c-integrations"
+          "p-j2wnyeqizos4"
         ]
       }
     ],
@@ -296,16 +311,26 @@
         "why": "'around' makes the figure approximate"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Push notification setup",
+        "reason": "Clients often expect reminders for classes but it is not mentioned"
+      },
+      {
+        "text": "App store submission",
+        "reason": "Publishing to Apple and Google stores is a separate step"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 3500
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 9310
     }
   },
   "usage": {
-    "inputTokens": 2724,
-    "outputTokens": 1109
+    "inputTokens": 3017,
+    "outputTokens": 1143
   }
 }

@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:01.433Z",
+  "at": "2026-12-28T19:12:15.262Z",
   "text": "website for cafe, 50k, asap",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: Website for a cafe; Budget of 50k.",
+    "summary": "Website request. Confirmed so far: A website for a cafe.",
     "items": [
       {
         "id": "p-1xw15p11c24ydj",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Website for a cafe",
+        "text": "A website for a cafe",
         "quote": "website for cafe",
         "span": {
           "start": 0,
@@ -24,13 +24,14 @@
       {
         "id": "p-6ssg9r1w76s9t",
         "category": "budget",
-        "label": "confirmed",
-        "text": "Budget of 50k",
+        "label": "unclear",
+        "text": "Budget 50k",
         "quote": "50k",
         "span": {
           "start": 18,
           "end": 21
         },
+        "reason": "Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -40,7 +41,7 @@
         "id": "p-1vaepdd1fvd7nn",
         "category": "timeline",
         "label": "unclear",
-        "text": "Wanted asap",
+        "text": "Launch ASAP",
         "quote": "asap",
         "span": {
           "start": 23,
@@ -67,7 +68,7 @@
         "category": "features",
         "label": "missing",
         "text": "Key features",
-        "reason": "Key features such as online menu or booking are not stated",
+        "reason": "No features such as a menu, online ordering or contact form are stated",
         "source": "model",
         "origin": "request",
         "checklistField": "features"
@@ -104,7 +105,7 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -137,6 +138,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -146,6 +156,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -153,13 +172,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need for the cafe website?",
+        "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
@@ -167,7 +195,7 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Besides the website for a cafe, what features should it include, such as an online menu or contact form?",
+        "text": "Which features do you need, such as a contact form, booking, online shop or blog?",
         "resolves": [
           "c-features"
         ]
@@ -175,21 +203,31 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "When you say asap, what exact date do you need the website live by?",
+        "text": "When you say “asap”, what date do you need it finished by?",
         "resolves": [
           "p-1vaepdd1fvd7nn"
         ]
       },
       {
         "id": "q4",
-        "priority": 2,
-        "text": "What is the main goal you want this website to achieve for your cafe?",
+        "priority": 1,
+        "text": "Which currency is your budget of 50k in, and can you pay part of it in advance?",
         "resolves": [
-          "c-purpose"
+          "p-6ssg9r1w76s9t",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q5",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -198,7 +236,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -206,20 +244,12 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
         ]
       }
     ],
@@ -233,16 +263,26 @@
         "why": "'asap' has no date"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Logo and brand identity design",
+        "reason": "Cafes often need a logo or visual style created before building the site"
+      },
+      {
+        "text": "Google Business Profile setup",
+        "reason": "Local customers search there first, so clients expect it"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 3,
       "totalQuotes": 3,
-      "ms": 6836
+      "ms": 1996
     }
   },
   "usage": {
-    "inputTokens": 2647,
-    "outputTokens": 742
+    "inputTokens": 2933,
+    "outputTokens": 828
   }
 }

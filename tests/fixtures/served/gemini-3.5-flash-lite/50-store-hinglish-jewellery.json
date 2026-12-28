@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:28:16.717Z",
+  "at": "2026-12-28T19:17:02.670Z",
   "text": "Namaste, mujhe apni handmade jewellery ka online store banwana hai. Abhi sirf Instagram pe bechti hu. 120 products hain, colour options ke saath. Shopify pe banana hai. UPI aur COD dono chahiye. Delivery pure India mein, 999 ke upar free shipping. Photos main de dungi, descriptions aap likh dena. 15 March 2027 tak live karna hai. Budget 80k max.",
   "result": {
     "projectType": "online_store",
-    "summary": "Online store request. Confirmed so far: An online store for handmade jewellery; Product catalogue of 120 products with colour options; UPI and COD payment methods; Launch by 15 March 2027; Maximum budget 80k (+3 more).",
+    "summary": "Online store request. Confirmed so far: An online store for handmade jewellery; Product catalogue of 120 products with colour options; Payment methods: UPI and COD; Launch by 15 March 2027 (+3 more).",
     "items": [
       {
         "id": "p-cc693l15xdqw7",
@@ -55,7 +55,7 @@
         "id": "p-a7trkk1xdh9km",
         "category": "features",
         "label": "confirmed",
-        "text": "UPI and COD payment methods",
+        "text": "Payment methods: UPI and COD",
         "quote": "UPI aur COD dono chahiye",
         "span": {
           "start": 169,
@@ -70,7 +70,7 @@
         "id": "p-1s8m7zfy4vpxx",
         "category": "features",
         "label": "confirmed",
-        "text": "Delivery across all India with free shipping above 999",
+        "text": "Shipping across India with free shipping over 999",
         "quote": "Delivery pure India mein, 999 ke upar free shipping",
         "span": {
           "start": 195,
@@ -85,7 +85,7 @@
         "id": "p-1qadt981gf332a",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client supplies photos and builder writes descriptions",
+        "text": "Client provides photos and builder writes descriptions",
         "quote": "Photos main de dungi, descriptions aap likh dena",
         "span": {
           "start": 248,
@@ -114,27 +114,18 @@
       {
         "id": "p-1uzs2l91e0k04r",
         "category": "budget",
-        "label": "confirmed",
-        "text": "Maximum budget 80k",
+        "label": "unclear",
+        "text": "Budget 80k max",
         "quote": "Budget 80k max",
         "span": {
           "start": 332,
           "end": 346
         },
+        "reason": "Currency not stated (probably ₹)",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
-      },
-      {
-        "id": "c-pages",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Page list",
-        "reason": "Which pages are needed besides the store is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "pages"
       },
       {
         "id": "c-acceptance",
@@ -145,6 +136,15 @@
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
+      },
+      {
+        "id": "c-pages",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Page list",
+        "reason": "Which pages the store needs is not stated",
+        "source": "checklist",
+        "checklistField": "pages"
       },
       {
         "id": "c-returns",
@@ -192,6 +192,24 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -199,11 +217,36 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
+        "priority": 1,
+        "text": "For the budget, is that ₹80,000, or another currency?",
+        "resolves": [
+          "p-1uzs2l91e0k04r"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "Besides the features you listed, what else should the site do?",
         "resolves": [
@@ -213,7 +256,7 @@
         ]
       },
       {
-        "id": "q2",
+        "id": "q4",
         "priority": 2,
         "text": "Should customers create an account, or can they also buy as a guest?",
         "resolves": [
@@ -221,15 +264,7 @@
         ]
       },
       {
-        "id": "q3",
-        "priority": 2,
-        "text": "Who will keep stock up to date, and how do you want to hear about new orders?",
-        "resolves": [
-          "c-stock_orders"
-        ]
-      },
-      {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -237,45 +272,52 @@
         ]
       },
       {
-        "id": "q5",
-        "priority": 2,
-        "text": "Do prices include tax, and should each order get an invoice, for example with GST?",
-        "resolves": [
-          "c-taxes"
-        ]
-      },
-      {
         "id": "q6",
         "priority": 2,
-        "text": "How will you decide the store is finished and ready to launch?",
+        "text": "For each new order, do you need a tax invoice, for example with GST, and who updates the stock?",
         "resolves": [
-          "c-acceptance"
+          "c-taxes",
+          "c-stock_orders"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Can customers return or exchange items, and within how many days?",
+        "text": "How will you decide the online store is finished and ready to launch?",
         "resolves": [
-          "c-returns"
+          "c-acceptance"
         ]
       },
       {
         "id": "q8",
-        "priority": 3,
-        "text": "Which additional pages do you need, such as About Us, Contact, or FAQ?",
+        "priority": 2,
+        "text": "Can customers return or exchange items, and within how many days?",
         "resolves": [
-          "c-pages"
+          "c-returns"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "GST and tax configuration",
+        "reason": "Setting up tax rates for India needs local rules"
+      },
+      {
+        "text": "Courier partner integration",
+        "reason": "Connecting a specific shipping partner is required for automated rates"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 2240
+      "ms": 2260
     }
+  },
+  "usage": {
+    "inputTokens": 3033,
+    "outputTokens": 997
   }
 }

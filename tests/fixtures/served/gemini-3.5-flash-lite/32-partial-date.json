@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:05:42.847Z",
+  "at": "2026-12-28T19:13:45.994Z",
   "text": "We're a two-person architecture practice and want a portfolio site with a project gallery and a short contact form. Launch before March 15. We can go to 80k max. Squarespace is fine if that keeps it simple to edit.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A portfolio website for a two-person architecture practice; Project gallery; Short contact form; Launch before March 15; Budget up to 80k max (+1 more).",
+    "summary": "Website request. Confirmed so far: A portfolio site for a two-person architecture practice; Project gallery; Short contact form; Launch before March 15 (+1 more).",
     "items": [
       {
         "id": "p-11fowsouwf72q",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A portfolio website for a two-person architecture practice",
+        "text": "A portfolio site for a two-person architecture practice",
         "quote": "a portfolio site",
         "span": {
           "start": 50,
@@ -67,19 +67,20 @@
         "checklistField": "deadline",
         "check": {
           "kind": "disagree",
-          "why": "The rules read “before March 15” as Unclear: no year is given: confirm whether 15 March 2027 is a firm deadline."
+          "why": "The rules read “before March 15” as Unclear: no year is given: confirm whether 15 March 2027 (year assumed) is a firm deadline."
         }
       },
       {
         "id": "p-1d5z632zy9na8",
         "category": "budget",
-        "label": "confirmed",
+        "label": "unclear",
         "text": "Budget up to 80k max",
         "quote": "80k max",
         "span": {
           "start": 153,
           "end": 160
         },
+        "reason": "Currency not stated",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -105,58 +106,48 @@
         }
       },
       {
-        "id": "p-bgcm129ewgoc",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Keep editing simple",
-        "quote": "keeps it simple to edit",
-        "span": {
-          "start": 190,
-          "end": 213
-        },
-        "reason": "'simple' is a subjective preference, not a measurable spec",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
         "text": "Page list and page count",
-        "reason": "Which pages are needed beyond the gallery is not stated",
+        "reason": "Which pages are needed besides the gallery is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
       },
       {
-        "id": "c-content_owner",
-        "category": "content_responsibilities",
-        "label": "missing",
-        "text": "Content owner",
-        "reason": "Who will supply the text and project photos is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "content_owner"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who sets up the hosting and domain is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "hosting_domain"
-      },
-      {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
+        "text": "Main goal",
+        "reason": "What the practice wants the portfolio site to achieve is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "purpose"
+      },
+      {
+        "id": "p-1lz8nrnpducmp",
+        "category": "acceptance",
+        "label": "unclear",
+        "text": "Quality described as \"simple\"",
+        "quote": "simple",
+        "span": {
+          "start": 199,
+          "end": 205
+        },
+        "reason": "'simple' has no measurable test",
+        "quoteVerified": true,
+        "source": "rules",
+        "vague": true
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner (text and images)",
+        "reason": "Who writes the text and supplies the photos is not stated",
+        "source": "checklist",
+        "checklistField": "content_owner"
       },
       {
         "id": "c-brand_refs",
@@ -166,6 +157,15 @@
         "reason": "No logo, brand guide or examples of the wanted look are given",
         "source": "checklist",
         "checklistField": "brand_refs"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -186,6 +186,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -195,6 +204,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -202,27 +220,46 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Besides a project gallery and a contact form, what other pages do you need?",
+        "text": "Which pages do you need, for example home, about, services, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "priority": 1,
+        "text": "Which currency is your budget of 80k in, and can you pay part of it in advance?",
         "resolves": [
-          "c-purpose"
+          "p-1d5z632zy9na8",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
+        "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q4",
         "priority": 2,
         "text": "Besides the project gallery and the short contact form, what else should the site do?",
         "resolves": [
@@ -231,25 +268,18 @@
         ]
       },
       {
-        "id": "q4",
-        "priority": 2,
-        "text": "Will you provide all the project photos and text, or do you need help with content?",
-        "resolves": [
-          "c-content_owner"
-        ]
-      },
-      {
         "id": "q5",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
+          "c-content_owner",
           "c-brand_refs"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Do you already have a domain name and a Squarespace account set up?",
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
         "resolves": [
           "c-hosting_domain"
         ]
@@ -265,9 +295,9 @@
       {
         "id": "q8",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "When you say “simple”, what would you check before signing off?",
         "resolves": [
-          "c-acceptance"
+          "p-1lz8nrnpducmp"
         ]
       }
     ],
@@ -281,16 +311,26 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Google Analytics setup",
+        "reason": "Tracking visitor numbers is often assumed by clients"
+      },
+      {
+        "text": "Social media links integration",
+        "reason": "Connecting professional profiles is standard for portfolio sites"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 6128
+      "ms": 6240
     }
   },
   "usage": {
-    "inputTokens": 2689,
-    "outputTokens": 1050
+    "inputTokens": 2975,
+    "outputTokens": 895
   }
 }

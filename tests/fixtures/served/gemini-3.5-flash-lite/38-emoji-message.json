@@ -1,35 +1,35 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:06:27.858Z",
+  "at": "2026-12-28T19:15:39.513Z",
   "text": "Heyyy 👋😊 so excited to finally do this!! We're opening a dog groomers 🐶✂️ and need a cute website 💕 People should book a slot online 📅, see before/after pics 📸 and leave reviews ⭐⭐⭐⭐⭐ Opening day is 3 April 2027 🎉 so site up by then pls 🙏 Got £900 for it 💸",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a dog groomers; People can book a slot online; People can see before and after pictures; Launch by 3 April 2027; Budget £900 (+1 more).",
+    "summary": "Website request. Confirmed so far: A website for a dog groomers; People should book a slot online; See before/after pics; Site up by 3 April 2027; Budget of £900 (+2 more).",
     "items": [
       {
-        "id": "p-1bpnml3164rn51",
+        "id": "p-rk0c9h11ybqh3",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A website for a dog groomers",
-        "quote": "opening a dog groomers 🐶✂️ and need a cute website 💕",
+        "quote": "need a cute website",
         "span": {
-          "start": 49,
-          "end": 103
+          "start": 81,
+          "end": 100
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request"
       },
       {
-        "id": "p-vo5koay29488",
+        "id": "p-g7s2ak1ph3ye",
         "category": "features",
         "label": "confirmed",
-        "text": "People can book a slot online",
-        "quote": "book a slot online 📅",
+        "text": "People should book a slot online",
+        "quote": "book a slot online",
         "span": {
           "start": 118,
-          "end": 139
+          "end": 136
         },
         "quoteVerified": true,
         "source": "model",
@@ -37,14 +37,14 @@
         "checklistField": "features"
       },
       {
-        "id": "p-1muro5c1xvenxa",
+        "id": "p-xgcsyfpgd3w9",
         "category": "features",
         "label": "confirmed",
-        "text": "People can see before and after pictures",
-        "quote": "see before/after pics 📸",
+        "text": "See before/after pics",
+        "quote": "see before/after pics",
         "span": {
           "start": 141,
-          "end": 165
+          "end": 162
         },
         "quoteVerified": true,
         "source": "model",
@@ -52,14 +52,14 @@
         "checklistField": "features"
       },
       {
-        "id": "p-997ki1qu6c4f",
+        "id": "p-1qqp3i91jylrqf",
         "category": "features",
         "label": "confirmed",
-        "text": "People can leave reviews",
-        "quote": "leave reviews ⭐⭐⭐⭐⭐",
+        "text": "Leave reviews",
+        "quote": "leave reviews",
         "span": {
           "start": 170,
-          "end": 189
+          "end": 183
         },
         "quoteVerified": true,
         "source": "model",
@@ -67,14 +67,14 @@
         "checklistField": "features"
       },
       {
-        "id": "p-ywlv7u7uqaz0",
+        "id": "p-1mpm4fc1w4dvoe",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch by 3 April 2027",
-        "quote": "Opening day is 3 April 2027 🎉 so site up by then pls 🙏",
+        "text": "Site up by 3 April 2027",
+        "quote": "site up by then",
         "span": {
-          "start": 190,
-          "end": 246
+          "start": 224,
+          "end": 239
         },
         "quoteVerified": true,
         "source": "model",
@@ -82,14 +82,14 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-idqpq0qvgj2a",
+        "id": "p-cvcl6n1bscau5",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget £900",
-        "quote": "Got £900 for it 💸",
+        "text": "Budget of £900",
+        "quote": "Got £900 for it",
         "span": {
           "start": 247,
-          "end": 265
+          "end": 262
         },
         "quoteVerified": true,
         "source": "model",
@@ -97,57 +97,33 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-14i7231qd4xzp",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Look and feel: cute website",
-        "quote": "need a cute website 💕",
-        "span": {
-          "start": 81,
-          "end": 103
-        },
-        "reason": "'cute' is a taste, not a spec",
-        "quoteVerified": true,
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the site is expected to achieve for the business is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "brand_refs"
+        "checklistField": "purpose"
       },
       {
         "id": "c-pages",
         "category": "deliverables",
         "label": "missing",
         "text": "Page list and page count",
-        "reason": "Which pages are needed is not stated",
+        "reason": "Which specific pages are needed is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "pages"
       },
       {
-        "id": "c-content_owner",
-        "category": "content_responsibilities",
-        "label": "missing",
-        "text": "Content owner for text and photos",
-        "reason": "Who provides text and images is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "content_owner"
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
-      },
-      {
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
-        "source": "checklist",
+        "text": "CMS or editing tool",
+        "reason": "What system will be used to build and edit the site is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "cms"
       },
       {
@@ -156,8 +132,41 @@
         "label": "missing",
         "text": "Hosting and domain",
         "reason": "Who provides hosting and the domain name is not stated",
-        "source": "checklist",
+        "source": "model",
+        "origin": "request",
         "checklistField": "hosting_domain"
+      },
+      {
+        "id": "p-fvodrq8vswf4",
+        "category": "timeline",
+        "label": "confirmed",
+        "text": "3 April 2027",
+        "quote": "3 April 2027",
+        "span": {
+          "start": 205,
+          "end": 217
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "deadline"
+      },
+      {
+        "id": "c-content_owner",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Content owner (text and images)",
+        "reason": "Who writes the text and supplies the photos is not stated",
+        "source": "checklist",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
       },
       {
         "id": "c-integrations",
@@ -178,6 +187,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -187,6 +205,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -194,88 +221,108 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the site besides the booking and review features?",
+        "text": "Which pages do you need, for example home, about, services, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-purpose"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "Besides booking a slot online 📅, seeing before/after pics 📸 and leaving reviews ⭐⭐⭐⭐⭐, what else should the site do?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "p-vo5koay29488",
-          "p-1muro5c1xvenxa",
-          "p-997ki1qu6c4f"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have the text and photos ready, or will I need to help create them?",
+        "text": "Besides the features you listed, what else should the site do?",
         "resolves": [
-          "c-content_owner"
+          "p-g7s2ak1ph3ye",
+          "p-xgcsyfpgd3w9",
+          "p-1qqp3i91jylrqf"
         ]
       },
       {
         "id": "q5",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
-          "c-integrations"
+          "c-content_owner",
+          "c-brand_refs"
         ]
       },
       {
         "id": "q6",
         "priority": 2,
-        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
+        "text": "Do you already have hosting and a domain name set up?",
         "resolves": [
-          "c-cms",
           "c-hosting_domain"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Would you like a system like WordPress so you can edit the site yourself?",
         "resolves": [
-          "c-acceptance"
+          "c-cms"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "Could you share examples of other websites whose cute style you like?",
+        "text": "Apart from booking, does it need to connect to any tools you already use, like payments or a CRM?",
         "resolves": [
-          "p-14i7231qd4xzp"
+          "c-integrations"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Logo design",
+        "reason": "Clients often assume branding is included when asking for a cute website"
+      },
+      {
+        "text": "Google Business Profile setup",
+        "reason": "Local dog groomers rely heavily on local search visibility to get clients"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 4812
+      "ms": 5408
     }
   },
   "usage": {
-    "inputTokens": 2705,
-    "outputTokens": 1008
+    "inputTokens": 2991,
+    "outputTokens": 643
   }
 }

@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:07:05.364Z",
+  "at": "2026-12-28T19:16:12.851Z",
   "text": "Our museum opened on 2 February 2019 and still has no proper website. You will get all texts and images from us by 1 March 2027. Launch is 1 June 2027, on our summer opening. We need online tickets, opening hours and an events calendar, in Dutch and English. Hosting must be in the EU. Budget EUR 18,000 - 22,000, excluding yearly maintenance, which we would like a separate price for.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for a museum; Separate price for yearly maintenance; Online tickets feature; Opening hours display; Launch on 1 June 2027; Budget EUR 18,000 - 22,000 (+4 more).",
+    "summary": "Website request. Confirmed so far: A website for a museum; Bilingual in Dutch and English; Online tickets; Opening hours; Launch on 1 June 2027; Budget EUR 18,000 - 22,000 (+5 more).",
     "items": [
       {
         "id": "p-sv3x6w4mk3ny",
@@ -22,13 +22,72 @@
         "origin": "request"
       },
       {
-        "id": "p-11dd4izb38uxx",
+        "id": "p-2eevov1wg0kdh",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Online tickets",
+        "quote": "online tickets",
+        "span": {
+          "start": 183,
+          "end": 197
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1j2u4m01gou6hy",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Opening hours",
+        "quote": "opening hours",
+        "span": {
+          "start": 199,
+          "end": 212
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-1rr02j71vaaacd",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Events calendar",
+        "quote": "an events calendar",
+        "span": {
+          "start": 217,
+          "end": 235
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "features"
+      },
+      {
+        "id": "p-oalm0up3avdk",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Bilingual in Dutch and English",
+        "quote": "in Dutch and English",
+        "span": {
+          "start": 237,
+          "end": 257
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request"
+      },
+      {
+        "id": "p-z9w71m14njzj8",
         "category": "content_responsibilities",
         "label": "confirmed",
         "text": "Client supplies all texts and images by 1 March 2027",
-        "quote": "all texts and images from us by 1 March 2027",
+        "quote": "You will get all texts and images from us by 1 March 2027",
         "span": {
-          "start": 83,
+          "start": 70,
           "end": 127
         },
         "quoteVerified": true,
@@ -52,69 +111,10 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-2eevov1wg0kdh",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Online tickets feature",
-        "quote": "online tickets",
-        "span": {
-          "start": 183,
-          "end": 197
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "features"
-      },
-      {
-        "id": "p-1j2u4m01gou6hy",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Opening hours display",
-        "quote": "opening hours",
-        "span": {
-          "start": 199,
-          "end": 212
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "features"
-      },
-      {
-        "id": "p-1rr02j71vaaacd",
-        "category": "features",
-        "label": "confirmed",
-        "text": "Events calendar feature",
-        "quote": "an events calendar",
-        "span": {
-          "start": 217,
-          "end": 235
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "features"
-      },
-      {
-        "id": "p-39faiehc4oqo",
-        "category": "constraints",
-        "label": "confirmed",
-        "text": "Website in Dutch and English",
-        "quote": "in Dutch and English",
-        "span": {
-          "start": 237,
-          "end": 257
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
         "id": "p-g6kf8h1iwe6yn",
         "category": "technical",
         "label": "confirmed",
-        "text": "Hosting must be in the EU",
+        "text": "Hosting in the EU",
         "quote": "Hosting must be in the EU",
         "span": {
           "start": 259,
@@ -141,13 +141,13 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-12mjkud1gm60zb",
-        "category": "deliverables",
+        "id": "p-7nqin01hgfkfy",
+        "category": "budget",
         "label": "confirmed",
         "text": "Separate price for yearly maintenance",
-        "quote": "a separate price for",
+        "quote": "separate price for",
         "span": {
-          "start": 364,
+          "start": 366,
           "end": 384
         },
         "quoteVerified": true,
@@ -156,34 +156,39 @@
         "checklistField": "maintenance"
       },
       {
-        "id": "c-pages",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Page list and page count",
-        "reason": "Which specific pages are needed is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "pages"
-      },
-      {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Main goal",
+        "text": "Main goal and purpose",
         "reason": "What the museum wants the website to achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
+        "id": "c-pages",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the site will be signed off is not stated",
+        "text": "Page list and page count",
+        "reason": "Which pages are needed is not stated",
         "source": "model",
         "origin": "request",
-        "checklistField": "acceptance"
+        "checklistField": "pages"
+      },
+      {
+        "id": "p-10hx8264enff4",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Dutch and English",
+        "quote": "Dutch and English",
+        "span": {
+          "start": 240,
+          "end": 257
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "features",
+        "feature": "multilingual"
       },
       {
         "id": "c-brand_refs",
@@ -198,7 +203,7 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -220,33 +225,67 @@
         "reason": "Whether search engine visibility is part of the job is not stated",
         "source": "checklist",
         "checklistField": "seo"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the website besides the events calendar and opening hours?",
+        "text": "Which pages do you need on the website besides the events calendar and tickets?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
-        "priority": 2,
-        "text": "What is the main goal you want this new website to achieve for the museum?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-purpose"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "Besides the online tickets, the opening hours and the events calendar, what else should the site do?",
+        "text": "What is the main goal you want the new website to achieve for the museum?",
         "resolves": [
-          "p-2eevov1wg0kdh",
-          "p-1j2u4m01gou6hy",
-          "p-1rr02j71vaaacd"
+          "c-purpose"
         ]
       },
       {
@@ -276,7 +315,7 @@
       {
         "id": "q7",
         "priority": 2,
-        "text": "How will you decide the website is finished and ready to launch?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
           "c-acceptance"
         ]
@@ -291,16 +330,26 @@
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Ticket provider API integration",
+        "reason": "Online tickets usually require connecting a third-party ticketing platform"
+      },
+      {
+        "text": "Cookie banner and privacy policy",
+        "reason": "European websites legally require cookie consent and privacy pages"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 3439
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 3205
     }
   },
   "usage": {
-    "inputTokens": 2735,
-    "outputTokens": 1341
+    "inputTokens": 3021,
+    "outputTokens": 726
   }
 }

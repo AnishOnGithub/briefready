@@ -1,7 +1,7 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:27:38.754Z",
+  "at": "2026-12-28T19:10:39.489Z",
   "text": "We make handmade soy candles and want an online shop on Shopify with roughly 30 products. Customers pay by card through Stripe. Maybe an Instagram feed on the home page? We need it before Christmas!",
   "result": {
     "projectType": "online_store",
@@ -22,13 +22,13 @@
         "origin": "request"
       },
       {
-        "id": "p-echjbp97mxi3",
+        "id": "p-uct2xe1vu37ws",
         "category": "technical",
         "label": "confirmed",
         "text": "Built on Shopify",
-        "quote": "online shop on Shopify",
+        "quote": "on Shopify",
         "span": {
-          "start": 41,
+          "start": 53,
           "end": 63
         },
         "quoteVerified": true,
@@ -40,7 +40,7 @@
         "id": "p-ky1yor5vlych",
         "category": "deliverables",
         "label": "unclear",
-        "text": "Product catalogue size of roughly 30 products",
+        "text": "Roughly 30 products in the product catalogue",
         "quote": "roughly 30 products",
         "span": {
           "start": 69,
@@ -99,6 +99,16 @@
         "checklistField": "deadline"
       },
       {
+        "id": "c-shipping",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Shipping and delivery",
+        "reason": "Shipping areas, charges and couriers are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "shipping"
+      },
+      {
         "id": "c-budget",
         "category": "budget",
         "label": "missing",
@@ -107,16 +117,6 @@
         "source": "model",
         "origin": "request",
         "checklistField": "budget"
-      },
-      {
-        "id": "c-shipping",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Shipping and delivery",
-        "reason": "Shipping areas and charges are not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "shipping"
       },
       {
         "id": "p-8css8wg1hewy",
@@ -192,6 +192,15 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -201,6 +210,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -208,6 +226,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -230,14 +257,22 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "text": "What exact calendar date do you mean by “before Christmas”?",
         "resolves": [
-          "p-1n32tl34299yl",
-          "c-budget"
+          "p-1n32tl34299yl"
         ]
       },
       {
         "id": "q4",
+        "priority": 1,
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
+        "resolves": [
+          "c-budget",
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Where will you deliver and what will it cost, and can customers return or exchange items?",
         "resolves": [
@@ -246,26 +281,17 @@
         ]
       },
       {
-        "id": "q5",
-        "priority": 2,
-        "text": "Besides paying, what else should the site do?",
-        "resolves": [
-          "p-1duessk1uu913e"
-        ]
-      },
-      {
         "id": "q6",
         "priority": 2,
-        "text": "Can customers buy without an account, and how will you decide the store is finished?",
+        "text": "Should customers create an account, or can they also buy as a guest?",
         "resolves": [
-          "c-customer_accounts",
-          "c-acceptance"
+          "c-customer_accounts"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+        "text": "For each new order, do you need a tax invoice, for example with GST, and who updates the stock?",
         "resolves": [
           "c-taxes",
           "c-stock_orders"
@@ -299,12 +325,26 @@
         "why": "'maybe' leaves it undecided whether this is in scope"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Logo and brand identity design",
+        "reason": "Stores need visual branding before products can be added"
+      },
+      {
+        "text": "Legal terms and privacy policies",
+        "reason": "Online shops require legal store policies for customers"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 7,
       "totalQuotes": 7,
-      "ms": 2632
+      "ms": 4099
     }
+  },
+  "usage": {
+    "inputTokens": 3004,
+    "outputTokens": 691
   }
 }

@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:28:31.721Z",
+  "at": "2026-12-28T19:17:23.815Z",
   "text": "Subject: Online store for our coffee brand\n\nHi Dana,\n\nFollowing up on our call. We are a D2C coffee brand and want to move from Etsy to our own store.\n\nWhat we have so far:\n- 18 coffees, sold in 250 g and 1 kg bags, whole bean or ground\n- Subscriptions: customers choose a coffee and get it every 2 or 4 weeks\n- Checkout with credit cards and PayPal\n- Shipping across the US, free over $50. We use USPS.\n- Sales tax has to be calculated automatically\n- Unopened bags can be returned within 30 days\n\nWe have not decided between Shopify and WooCommerce, so please advise. Guests should be able to check out without an account. All product photos are ready, and we will write the descriptions.\n\nOur budget is $6,000 to $8,000. We would love to launch in early April.\n\nBest,\nMarcus",
   "result": {
     "projectType": "online_store",
-    "summary": "Online store request. Confirmed so far: An online store for our coffee brand; 18 coffees, sold in 250 g and 1 kg bags, whole bean or ground; Subscriptions: customers choose a coffee and get it every 2 or 4 weeks; Budget is $6,000 to $8,000 (+6 more).",
+    "summary": "Online store request. Confirmed so far: An online store for a coffee brand; 18 coffees sold in 250 g and 1 kg bags, whole bean or ground; Subscriptions every 2 or 4 weeks; Budget is $6,000 to $8,000 (+8 more).",
     "items": [
       {
         "id": "p-1p19mpm12bcneg",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "An online store for our coffee brand",
+        "text": "An online store for a coffee brand",
         "quote": "Online store for our coffee brand",
         "span": {
           "start": 9,
@@ -25,7 +25,7 @@
         "id": "p-5eol1v1y44um1",
         "category": "features",
         "label": "confirmed",
-        "text": "18 coffees, sold in 250 g and 1 kg bags, whole bean or ground",
+        "text": "18 coffees sold in 250 g and 1 kg bags, whole bean or ground",
         "quote": "18 coffees, sold in 250 g and 1 kg bags, whole bean or ground",
         "span": {
           "start": 175,
@@ -37,13 +37,13 @@
         "checklistField": "products"
       },
       {
-        "id": "p-17hrysvmewqqd",
+        "id": "p-1vx5p5vlg4e15",
         "category": "features",
         "label": "confirmed",
-        "text": "Subscriptions: customers choose a coffee and get it every 2 or 4 weeks",
-        "quote": "Subscriptions: customers choose a coffee and get it every 2 or 4 weeks",
+        "text": "Subscriptions every 2 or 4 weeks",
+        "quote": "get it every 2 or 4 weeks",
         "span": {
-          "start": 239,
+          "start": 284,
           "end": 309
         },
         "quoteVerified": true,
@@ -69,7 +69,7 @@
         "id": "p-1jvg5ij1j0ax45",
         "category": "features",
         "label": "confirmed",
-        "text": "Shipping across the US, free over $50, using USPS",
+        "text": "Shipping across the US with free shipping over $50 via USPS",
         "quote": "Shipping across the US, free over $50. We use USPS.",
         "span": {
           "start": 352,
@@ -84,7 +84,7 @@
         "id": "p-pzk5gdcezyqj",
         "category": "features",
         "label": "confirmed",
-        "text": "Sales tax calculated automatically",
+        "text": "Automatic sales tax calculation",
         "quote": "Sales tax has to be calculated automatically",
         "span": {
           "start": 406,
@@ -99,7 +99,7 @@
         "id": "p-1csm7un5cbtgt",
         "category": "features",
         "label": "confirmed",
-        "text": "Unopened bags can be returned within 30 days",
+        "text": "Return policy for unopened bags within 30 days",
         "quote": "Unopened bags can be returned within 30 days",
         "span": {
           "start": 453,
@@ -111,16 +111,16 @@
         "checklistField": "returns"
       },
       {
-        "id": "p-5zho9rlhb2g9",
+        "id": "p-ywbml413hyjze",
         "category": "technical",
         "label": "unclear",
-        "text": "Platform undecided between Shopify and WooCommerce",
-        "quote": "We have not decided between Shopify and WooCommerce, so please advise.",
+        "text": "Platform choice between Shopify and WooCommerce",
+        "quote": "between Shopify and WooCommerce",
         "span": {
-          "start": 499,
-          "end": 569
+          "start": 519,
+          "end": 550
         },
-        "reason": "Platform choice is left open for the builder to advise",
+        "reason": "The platform has not been chosen yet",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -130,7 +130,7 @@
         "id": "p-1wo54gn10z47id",
         "category": "features",
         "label": "confirmed",
-        "text": "Guests should be able to check out without an account",
+        "text": "Guest checkout without an account",
         "quote": "Guests should be able to check out without an account.",
         "span": {
           "start": 570,
@@ -145,7 +145,7 @@
         "id": "p-1fxjy9j9448r",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "All product photos are ready, and client will write descriptions",
+        "text": "Product photos ready and client writes descriptions",
         "quote": "All product photos are ready, and we will write the descriptions.",
         "span": {
           "start": 625,
@@ -208,6 +208,34 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "p-11c3dqu11m0bs",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Subscriptions",
+        "quote": "Subscriptions",
+        "span": {
+          "start": 239,
+          "end": 252
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "feature": "other"
+      },
+      {
+        "id": "p-12fypr21abhtlc",
+        "category": "features",
+        "label": "confirmed",
+        "text": "Choose a coffee",
+        "quote": "choose a coffee",
+        "span": {
+          "start": 264,
+          "end": 279
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "feature": "other"
+      },
+      {
         "id": "c-stock_orders",
         "category": "content_responsibilities",
         "label": "missing",
@@ -226,6 +254,24 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -233,13 +279,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "When you say early April, what exact launch date do you need?",
+        "text": "What exact date in early April do you need to launch?",
         "resolves": [
           "p-1mdd5ut3vw6aj"
         ]
@@ -247,13 +302,21 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "Should the store run on Shopify, WooCommerce or something custom?",
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "p-5zho9rlhb2g9"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q3",
+        "priority": 1,
+        "text": "Would you prefer Shopify or WooCommerce for your store?",
+        "resolves": [
+          "p-ywbml413hyjze"
+        ]
+      },
+      {
+        "id": "q4",
         "priority": 2,
         "text": "Who will keep stock up to date, and how do you want to hear about new orders?",
         "resolves": [
@@ -261,7 +324,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -269,37 +332,52 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "How will you decide the online store is finished and ready to launch?",
+        "text": "How will you decide the store is finished and ready to launch?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
-        "text": "Do you need any extra pages besides the store, such as About Us or a blog?",
+        "text": "Which pages beyond the shop and product pages do you need?",
         "resolves": [
           "c-pages"
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
         "resolves": [
+          "c-revisions",
           "c-maintenance"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Data migration from Etsy",
+        "reason": "Moving existing products, customer data, and order history from Etsy is not mentioned"
+      },
+      {
+        "text": "Email marketing setup",
+        "reason": "Automated welcome and cart abandonment emails are not mentioned"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 12,
-      "totalQuotes": 12,
-      "ms": 3044
+      "verifiedQuotes": 14,
+      "totalQuotes": 14,
+      "ms": 5313
     }
+  },
+  "usage": {
+    "inputTokens": 3143,
+    "outputTokens": 1636
   }
 }

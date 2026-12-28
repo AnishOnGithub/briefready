@@ -88,8 +88,8 @@ Paste a whole chat or email chain. The latest clear answer wins and the earlier 
 The app is scored on hand-labelled requests, and points worth checking are flagged.
 
 - **Before the window:** the labelled data, the flags, and the first 47 live AI reviews (`ff8f7b5`, `1c1d2aa`, `b25b4a3`, `ffae776`).
-- **Inside the window:** flags that explain themselves (`ca1fd3d`); the test numbers under every review (`6fd13f8`); online stores labelled before the feature was built (`31cad86`, `6d19787`, `42da7e6`); nine more live reviews (`1d91acb`); budgets without a currency (`5a999fa`).
-- **Result, 54 requests:** 0 Confirmed points without a quote. The AI review found 125 of 125 features and gave the right label for 95% of topics. The rules found 113 of 125 and got 98%.
+- **Inside the window:** flags that explain themselves (`ca1fd3d`); the test numbers under every review (`6fd13f8`); online stores labelled before the feature was built (`31cad86`, `6d19787`, `42da7e6`); nine more live reviews (`1d91acb`), then all 54 again; budgets without a currency (`5a999fa`).
+- **Result, 54 requests:** 0 Confirmed points without a quote. The AI review found 124 of 125 features and gave the right label for 95% of topics. The rules found 113 of 125 and got 98%.
 
 ### Improvement 3: scope alerts after the agreement
 
@@ -115,16 +115,16 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 
 | Check | Result |
 |---|---|
-| Unit and route tests | 963 passed |
+| Unit and route tests | 969 passed |
 | Browser tests | 86 passed, with axe accessibility checks in both themes |
 | Confirmed points without a quote | 0 |
 | Features lost by the AI review | 0 |
 
 | 54 written requests | Rules | AI review |
 |---|---|---|
-| Right label | 98% (589 of 604) | 95% (571 of 604) |
-| Features found | 90% (113 of 125) | 100% (125 of 125) |
-| Right label on the 12 requests held back from tuning | 93% | 94% |
+| Right label | 98% (589 of 604) | 95% (576 of 604) |
+| Features found | 90% (113 of 125) | 99% (124 of 125) |
+| Right label on the 12 requests held back from tuning | 93% | 98% |
 
 | Scope alerts: changes found / false alarms | First run | Now |
 |---|---|---|
@@ -132,9 +132,9 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 | Removals in Hinglish, 6 conversations | 3 of 10 / 1 | 10 of 10 / 0 |
 
 - **First run** means before the misses were fixed. It is the fairer number.
-- The AI reviews were saved before the currency check was added. Eight budget labels changed since, which lowers the AI score a little.
+- The AI answers differently each time. The set before this one found 125 of 125 features and got 571 of 604 labels right.
 - All test data was written for this project. Real messages will score lower.
-- **Smoke test:** an 18-step script goes through every feature in a real browser. On the live site, 29 December 2026 at 00:22 IST, all 18 passed. Two runs before it failed one step each: once for faults in the app, since fixed, and once for a fault in the test. [Details](TESTING.md)
+- **Smoke test:** an 18-step script goes through every feature in a real browser. On the live site, 29 December 2026 at 00:39 IST, all 18 passed. The first two runs that night failed one step each: once for faults in the app, since fixed, and once for a fault in the test. [Details](TESTING.md)
 - **User testing:** no sessions have been run yet. The [script](USER_TESTING.md) is ready and its results table is empty on purpose.
 
 Full documents: [TESTING.md](TESTING.md), [EVAL_RESULTS.md](EVAL_RESULTS.md), [LIMITATIONS.md](LIMITATIONS.md)

@@ -1,50 +1,40 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:08.923Z",
+  "at": "2026-12-28T19:11:15.248Z",
   "text": "Hi – we’d like a “simple” landing page for our app launch. It’s a one-pager with a sign-up form that sends emails to Mailchimp. Launch date: 12 March 2027. Budget’s £800–£1,000.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A landing page for an app launch; A one-pager; Sign-up form; Launch date: 12 March 2027; Budget is £800 to £1,000 (+1 more).",
+    "summary": "Website request. Confirmed so far: A one-page landing page for an app launch; Sign-up form that sends emails to Mailchimp; Launch date 12 March 2027; Budget £800 to £1,000 (+1 more).",
     "items": [
       {
-        "id": "p-1ojpib5psnexn",
+        "id": "p-2ulyem1fihmq4",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A landing page for an app launch",
-        "quote": "landing page for our app launch",
+        "text": "A one-page landing page for an app launch",
+        "quote": "a “simple” landing page for our app launch",
         "span": {
-          "start": 26,
+          "start": 15,
           "end": 57
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-gr1ai8fztwum",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "A one-pager",
-        "quote": "It’s a one-pager",
-        "span": {
-          "start": 59,
-          "end": 75
-        },
-        "quoteVerified": true,
-        "source": "model",
         "origin": "request",
-        "checklistField": "pages"
+        "checklistField": "pages",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “simple”."
+        }
       },
       {
-        "id": "p-16ckruglyl84e",
+        "id": "p-1f3gfz915i21a7",
         "category": "features",
         "label": "confirmed",
-        "text": "Sign-up form",
-        "quote": "sign-up form",
+        "text": "Sign-up form that sends emails to Mailchimp",
+        "quote": "a sign-up form that sends emails to Mailchimp",
         "span": {
-          "start": 83,
-          "end": 95
+          "start": 81,
+          "end": 126
         },
         "quoteVerified": true,
         "source": "model",
@@ -52,28 +42,13 @@
         "checklistField": "features"
       },
       {
-        "id": "p-1adjql0ujycga",
-        "category": "technical",
-        "label": "confirmed",
-        "text": "Sends emails to Mailchimp",
-        "quote": "sends emails to Mailchimp",
-        "span": {
-          "start": 101,
-          "end": 126
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "integrations"
-      },
-      {
-        "id": "p-1urnixg9nib6e",
+        "id": "p-1kgouflep8khv",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch date: 12 March 2027",
-        "quote": "Launch date: 12 March 2027",
+        "text": "Launch date 12 March 2027",
+        "quote": "12 March 2027",
         "span": {
-          "start": 128,
+          "start": 141,
           "end": 154
         },
         "quoteVerified": true,
@@ -82,13 +57,13 @@
         "checklistField": "deadline"
       },
       {
-        "id": "p-6os9nu1lrrtl8",
+        "id": "p-ppvckrv3h9rl",
         "category": "budget",
         "label": "confirmed",
-        "text": "Budget is £800 to £1,000",
-        "quote": "Budget’s £800–£1,000",
+        "text": "Budget £800 to £1,000",
+        "quote": "£800–£1,000",
         "span": {
-          "start": 156,
+          "start": 165,
           "end": 176
         },
         "quoteVerified": true,
@@ -106,49 +81,63 @@
           "start": 18,
           "end": 38
         },
-        "reason": "'simple' has no measurable technical spec",
+        "reason": "'simple' has no measurable test",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the client wants the landing page to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-content_owner",
         "category": "content_responsibilities",
         "label": "missing",
         "text": "Content owner",
-        "reason": "Who provides the text and images is not stated",
+        "reason": "Who will supply text and images is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
+      },
+      {
+        "id": "p-1nbitx91qxbdzr",
+        "category": "technical",
+        "label": "confirmed",
+        "text": "Tools it must connect to: Mailchimp",
+        "quote": "Mailchimp",
+        "span": {
+          "start": 117,
+          "end": 126
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "integrations"
+      },
+      {
+        "id": "c-cms",
+        "category": "technical",
+        "label": "missing",
+        "text": "CMS (editing tool)",
+        "reason": "Whether you need to edit the site yourselves is not stated",
+        "source": "checklist",
+        "checklistField": "cms"
       },
       {
         "id": "c-hosting_domain",
         "category": "technical",
         "label": "missing",
         "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain is not stated",
-        "source": "model",
-        "origin": "request",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
         "checklistField": "hosting_domain"
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What the project must achieve is not stated",
-        "source": "checklist",
-        "checklistField": "purpose"
-      },
-      {
-        "id": "c-cms",
-        "category": "technical",
-        "label": "missing",
-        "text": "CMS / editing needs",
-        "reason": "Whether you need to edit the site yourselves is not stated",
-        "source": "checklist",
-        "checklistField": "cms"
       },
       {
         "id": "c-seo",
@@ -160,6 +149,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -169,6 +167,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -176,39 +183,48 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-purpose"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q2",
         "priority": 2,
-        "text": "Besides the sign-up form, what else should the site do?",
+        "text": "What is the main goal you want this landing page to achieve?",
         "resolves": [
-          "p-16ckruglyl84e"
+          "c-purpose"
         ]
       },
       {
         "id": "q3",
         "priority": 2,
-        "text": "Will you supply the text and images for the page?",
+        "text": "Besides the sign-up form, what else should the site do?",
         "resolves": [
-          "c-content_owner"
+          "p-1f3gfz915i21a7"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Do you already have a domain name and hosting set up?",
+        "text": "Will you provide the text and images, or do you need help creating them?",
         "resolves": [
-          "c-hosting_domain"
+          "c-content_owner"
         ]
       },
       {
@@ -222,26 +238,25 @@
       {
         "id": "q6",
         "priority": 2,
+        "text": "Do you already have a domain name and hosting, or should we set them up?",
+        "resolves": [
+          "c-hosting_domain"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 2,
         "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 2,
-        "text": "Could you share examples of other landing page designs you like?",
+        "text": "Could you share any examples of landing page designs you like?",
         "resolves": [
           "p-cjqjc217m2duo"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 3,
-        "text": "Does showing up in Google search matter to you, and will you want support after launch?",
-        "resolves": [
-          "c-seo",
-          "c-maintenance"
         ]
       }
     ],
@@ -255,16 +270,26 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Google Analytics setup",
+        "reason": "Tracking visitors is often assumed for a launch landing page"
+      },
+      {
+        "text": "Privacy policy page",
+        "reason": "Collecting emails usually requires a privacy policy or terms"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 7,
-      "totalQuotes": 7,
-      "ms": 2423
+      "verifiedQuotes": 6,
+      "totalQuotes": 6,
+      "ms": 2797
     }
   },
   "usage": {
-    "inputTokens": 2702,
-    "outputTokens": 992
+    "inputTokens": 2988,
+    "outputTokens": 928
   }
 }

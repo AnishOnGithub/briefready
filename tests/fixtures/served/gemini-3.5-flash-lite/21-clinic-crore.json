@@ -1,28 +1,29 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:19.381Z",
+  "at": "2026-12-28T19:12:28.598Z",
   "text": "We operate 14 diagnostic centres and want one web based system to replace our current software. Receptionists register patients, lab technicians upload reports, and doctors view reports from anywhere. Patients should get an SMS alert when a report is ready.\n\nAbout 6 years of patient records must be migrated from the old database. We want it hosted on AWS in the Mumbai region.\n\nApproved budget: Rs. 1.2 crore. Go-live is planned for 1 September 2027.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web based system to replace current software; User types: Receptionists register patients, lab technicians; Receptionists register patients; Lab technicians upload reports; Go-live planned for 1 September 2027; Approved budget Rs. 1.2 crore (+3 more).",
+    "summary": "Web app request. Confirmed so far: A web based system to replace current software for 14 diagnostic centres; Receptionists register patients; Lab technicians upload reports; Go-live planned for 1 September 2027; Approved budget of Rs. 1.2 crore (+4 more).",
     "items": [
       {
-        "id": "p-1u872w0imbpnu",
+        "id": "p-p6c67a8seps",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A web based system to replace current software",
-        "quote": "one web based system",
+        "text": "A web based system to replace current software for 14 diagnostic centres",
+        "quote": "one web based system to replace our current software",
         "span": {
           "start": 42,
-          "end": 62
+          "end": 94
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
+        "origin": "request",
+        "checklistField": "core_features"
       },
       {
-        "id": "p-1s54geo1r4quti",
+        "id": "p-1t18scl194z6e3",
         "category": "features",
         "label": "confirmed",
         "text": "Receptionists register patients",
@@ -34,10 +35,10 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "core_features"
+        "checklistField": "users_roles"
       },
       {
-        "id": "p-dm1fl17k2kjj",
+        "id": "p-qc1zteqd6m4g",
         "category": "features",
         "label": "confirmed",
         "text": "Lab technicians upload reports",
@@ -49,10 +50,10 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "core_features"
+        "checklistField": "users_roles"
       },
       {
-        "id": "p-1kat6hoxjqgpe",
+        "id": "p-1ovqb3f1ok6bx5",
         "category": "features",
         "label": "confirmed",
         "text": "Doctors view reports from anywhere",
@@ -64,17 +65,17 @@
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "core_features"
+        "checklistField": "users_roles"
       },
       {
-        "id": "p-1pkvtts1jvhq72",
+        "id": "p-1mnvapy1usb1as",
         "category": "features",
         "label": "confirmed",
         "text": "Patients get an SMS alert when a report is ready",
-        "quote": "Patients should get an SMS alert",
+        "quote": "Patients should get an SMS alert when a report is ready",
         "span": {
           "start": 201,
-          "end": 233
+          "end": 256
         },
         "quoteVerified": true,
         "source": "model",
@@ -82,23 +83,22 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1rcp2611ykrjdb",
+        "id": "p-1wn5h6d1q8r6v3",
         "category": "technical",
-        "label": "unclear",
-        "text": "Migrate about 6 years of patient records",
-        "quote": "About 6 years of patient records",
+        "label": "confirmed",
+        "text": "About 6 years of patient records migrated from the old database",
+        "quote": "About 6 years of patient records must be migrated from the old database",
         "span": {
           "start": 259,
-          "end": 291
+          "end": 330
         },
-        "reason": "'About' makes the figure approximate",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "data",
         "check": {
-          "kind": "disagree",
-          "why": "The rules read “6 years of patient records must be migrated from the old…” as a clear answer."
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “About”."
         }
       },
       {
@@ -117,21 +117,6 @@
         "checklistField": "hosting"
       },
       {
-        "id": "p-h4b77i1k6wgho",
-        "category": "budget",
-        "label": "confirmed",
-        "text": "Approved budget Rs. 1.2 crore",
-        "quote": "Approved budget: Rs. 1.2 crore",
-        "span": {
-          "start": 380,
-          "end": 410
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
-      },
-      {
         "id": "p-1azdnkx1hftipj",
         "category": "timeline",
         "label": "confirmed",
@@ -147,47 +132,49 @@
         "checklistField": "deadline"
       },
       {
+        "id": "p-h4b77i1k6wgho",
+        "category": "budget",
+        "label": "confirmed",
+        "text": "Approved budget of Rs. 1.2 crore",
+        "quote": "Approved budget: Rs. 1.2 crore",
+        "span": {
+          "start": 380,
+          "end": 410
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
         "text": "Main purpose and goal",
-        "reason": "The specific goals or success criteria for replacing the current software are not stated",
+        "reason": "What specific business outcomes the system should drive is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
       },
       {
-        "id": "c-acceptance",
+        "id": "c-accounts",
         "category": "technical",
         "label": "missing",
+        "text": "Login and authentication details",
+        "reason": "How users log in and authenticate is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "accounts"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
         "text": "Acceptance criteria",
-        "reason": "How the system will be signed off is not stated",
+        "reason": "How the system will be tested and signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
-      },
-      {
-        "id": "p-12ddum7p30e3t",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "User types: Receptionists register patients, lab technicians",
-        "quote": "Receptionists register patients, lab technicians",
-        "span": {
-          "start": 96,
-          "end": 144
-        },
-        "quoteVerified": true,
-        "source": "rules",
-        "checklistField": "users_roles"
-      },
-      {
-        "id": "c-accounts",
-        "category": "features",
-        "label": "missing",
-        "text": "Login and authentication",
-        "reason": "How people sign in is not stated",
-        "source": "checklist",
-        "checklistField": "accounts"
       },
       {
         "id": "c-brand_refs",
@@ -208,6 +195,24 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -215,27 +220,44 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "How should people log in, for example email and password, or Google?",
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q2",
+        "priority": 1,
+        "text": "How should users log in, and do you need role-based access control?",
         "resolves": [
           "c-accounts"
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 2,
-        "text": "What are the main issues with your current software that this new system should solve?",
+        "text": "What is the main goal you want this new system to achieve?",
         "resolves": [
           "c-purpose"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -243,23 +265,7 @@
         ]
       },
       {
-        "id": "q4",
-        "priority": 2,
-        "text": "Exact number of patient records need to be migrated from the old database?",
-        "resolves": [
-          "p-1rcp2611ykrjdb"
-        ]
-      },
-      {
         "id": "q5",
-        "priority": 2,
-        "text": "How will you decide the system is finished and ready for go-live?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q6",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -267,11 +273,28 @@
         ]
       },
       {
+        "id": "q6",
+        "priority": 2,
+        "text": "How will you test and decide the system is ready to go live?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
         "id": "q7",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
         "resolves": [
+          "c-revisions",
           "c-maintenance"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Do you need to own the final files and the source files?",
+        "resolves": [
+          "c-ownership"
         ]
       }
     ],
@@ -285,16 +308,30 @@
         "why": "'about' makes the figure approximate"
       }
     ],
+    "suggestions": [
+      {
+        "text": "SMS gateway service setup",
+        "reason": "Sending SMS alerts requires an active SMS provider account and integration setup"
+      },
+      {
+        "text": "Old database schema analysis",
+        "reason": "Migrating 6 years of records requires examining the structure of the current software data"
+      },
+      {
+        "text": "Post-launch maintenance SLA",
+        "reason": "Critical hospital software usually needs defined uptime and support response guarantees"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 4515
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 3800
     }
   },
   "usage": {
-    "inputTokens": 2905,
-    "outputTokens": 1198
+    "inputTokens": 3304,
+    "outputTokens": 1419
   }
 }

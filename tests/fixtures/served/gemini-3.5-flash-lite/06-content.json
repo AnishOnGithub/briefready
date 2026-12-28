@@ -1,50 +1,21 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:23.916Z",
+  "at": "2026-12-28T19:10:31.943Z",
   "text": "Hi, we're an insurance broker looking for a copywriter. We'd like 8 blog posts per month about home insurance, around 1,200 words each, in a friendly but expert tone. Budget is £1,000 per month. We'd like to start in February 2027. Our marketing lead will review drafts.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: Copywriter for an insurance broker; Eight blog posts per month; Budget is £1,000 per month (+3 more).",
+    "summary": "Content request. Confirmed so far: Eight blog posts per month about home insurance; Budget is £1,000 per month (+2 more).",
     "items": [
       {
-        "id": "p-rhv7ye2r4rhc",
+        "id": "p-1o4gapr1b0x6dx",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Copywriter for an insurance broker",
-        "quote": "an insurance broker",
-        "span": {
-          "start": 10,
-          "end": 29
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-1mj1zr936rcbr",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Eight blog posts per month",
-        "quote": "8 blog posts per month",
+        "text": "Eight blog posts per month about home insurance",
+        "quote": "8 blog posts per month about home insurance",
         "span": {
           "start": 66,
-          "end": 88
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "quantity"
-      },
-      {
-        "id": "p-1hum1r0qf42z6",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Content type: blog posts",
-        "quote": "blog posts",
-        "span": {
-          "start": 68,
-          "end": 78
+          "end": 109
         },
         "quoteVerified": true,
         "source": "model",
@@ -52,34 +23,55 @@
         "checklistField": "content_types"
       },
       {
-        "id": "p-omus84md8eee",
-        "category": "content_responsibilities",
-        "label": "confirmed",
-        "text": "Marketing lead will review drafts",
-        "quote": "Our marketing lead will review drafts",
+        "id": "p-ju5icrx3x5pd",
+        "category": "deliverables",
+        "label": "unclear",
+        "text": "Quantity and length: around 1,200 words each",
+        "quote": "around 1,200 words each",
         "span": {
-          "start": 232,
-          "end": 269
+          "start": 111,
+          "end": 134
         },
+        "reason": "'around' makes the figure approximate",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "review_publish"
+        "checklistField": "quantity"
       },
       {
-        "id": "p-4ohhzz1ash371",
+        "id": "p-1v2yrln12kggfl",
         "category": "constraints",
         "label": "confirmed",
-        "text": "Topics about home insurance",
-        "quote": "about home insurance",
+        "text": "Topics and audience: home insurance for an insurance broker",
+        "quote": "insurance broker looking for a copywriter",
         "span": {
-          "start": 89,
-          "end": 109
+          "start": 13,
+          "end": 54
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
         "checklistField": "audience_topics"
+      },
+      {
+        "id": "p-1ie02mg116xdd2",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Tone of voice: friendly but expert",
+        "quote": "friendly but expert tone",
+        "span": {
+          "start": 141,
+          "end": 165
+        },
+        "reason": "'friendly' is a taste, not a spec: no reference given",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "tone",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “in a friendly but expert tone” as a clear answer."
+        }
       },
       {
         "id": "p-8wrh3n1l7djap",
@@ -97,50 +89,10 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-ju5icrx3x5pd",
-        "category": "deliverables",
-        "label": "unclear",
-        "text": "Length around 1,200 words each",
-        "quote": "around 1,200 words each",
-        "span": {
-          "start": 111,
-          "end": 134
-        },
-        "reason": "'around' makes the word count approximate",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "quantity",
-        "check": {
-          "kind": "loose_quote",
-          "why": "The AI quoted this slightly wrong. The words shown are the client’s own."
-        }
-      },
-      {
-        "id": "p-uz1wecwzwtmi",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Tone: friendly but expert",
-        "quote": "in a friendly but expert tone",
-        "span": {
-          "start": 136,
-          "end": 165
-        },
-        "reason": "'friendly' is a taste, not a spec",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "tone",
-        "check": {
-          "kind": "disagree",
-          "why": "The rules read “in a friendly but expert tone” as a clear answer."
-        }
-      },
-      {
         "id": "p-vt4e3c77c0zi",
         "category": "timeline",
         "label": "unclear",
-        "text": "Start in February 2027",
+        "text": "Deadline: start in February 2027",
         "quote": "start in February 2027",
         "span": {
           "start": 208,
@@ -153,23 +105,65 @@
         "checklistField": "deadline"
       },
       {
-        "id": "c-seo",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "SEO keywords",
-        "reason": "Whether SEO keywords should be included is not stated",
+        "id": "p-omus84md8eee",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Review process: marketing lead will review drafts",
+        "quote": "Our marketing lead will review drafts",
+        "span": {
+          "start": 232,
+          "end": 269
+        },
+        "quoteVerified": true,
         "source": "model",
         "origin": "request",
+        "checklistField": "review_publish"
+      },
+      {
+        "id": "c-revisions",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Number of revision rounds",
+        "reason": "How many rounds of edits are included is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "revisions"
+      },
+      {
+        "id": "c-ownership",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Ownership of final files",
+        "reason": "Who owns the copyright or source files is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "ownership"
+      },
+      {
+        "id": "c-seo",
+        "category": "technical",
+        "label": "missing",
+        "text": "SEO keywords",
+        "reason": "Whether content must target search keywords is not stated",
+        "source": "checklist",
         "checklistField": "seo"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
       },
       {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How drafts are approved and published is not stated",
-        "source": "model",
-        "origin": "request",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
         "checklistField": "acceptance"
       }
     ],
@@ -177,7 +171,7 @@
       {
         "id": "q1",
         "priority": 1,
-        "text": "Should the word count of around 1,200 words be a strict maximum or minimum?",
+        "text": "Should each blog post be strictly 1,200 words, or is there a flexible word count range?",
         "resolves": [
           "p-ju5icrx3x5pd"
         ]
@@ -185,31 +179,55 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "What exact date in February 2027 do you need the first posts delivered?",
+        "text": "Which specific date in February 2027 do you want the writing to start?",
         "resolves": [
           "p-vt4e3c77c0zi"
         ]
       },
       {
         "id": "q3",
-        "priority": 2,
-        "text": "Besides the marketing lead reviewing drafts, what else is needed for final sign-off?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-acceptance"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "Could you share two or three examples that feel “friendly” to you?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
-          "p-uz1wecwzwtmi"
+          "c-acceptance"
         ]
       },
       {
         "id": "q5",
+        "priority": 2,
+        "text": "Could you share an example of text that matches your preferred friendly and expert tone?",
+        "resolves": [
+          "p-1ie02mg116xdd2"
+        ]
+      },
+      {
+        "id": "q6",
         "priority": 3,
-        "text": "Do you want us to include specific SEO keywords for each blog post?",
+        "text": "How many revision rounds are included for each blog post?",
+        "resolves": [
+          "c-revisions"
+        ]
+      },
+      {
+        "id": "q7",
+        "priority": 3,
+        "text": "Will your team own all rights to the finished blog posts upon payment?",
+        "resolves": [
+          "c-ownership"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "Are there search keywords you want the content to target?",
         "resolves": [
           "c-seo"
         ]
@@ -233,16 +251,26 @@
         "why": "'friendly' is a taste, not a spec: no reference given"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Plagiarism check reports",
+        "reason": "Clients often expect assurance of original writing"
+      },
+      {
+        "text": "Content calendar planning",
+        "reason": "Structuring topics ahead of time is often assumed in monthly packages"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 9,
-      "totalQuotes": 9,
-      "ms": 6450
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 7457
     }
   },
   "usage": {
-    "inputTokens": 2683,
+    "inputTokens": 2961,
     "outputTokens": 1232
   }
 }

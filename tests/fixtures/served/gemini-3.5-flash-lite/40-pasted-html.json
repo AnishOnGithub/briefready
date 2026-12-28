@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:06:42.861Z",
+  "at": "2026-12-28T19:15:52.847Z",
   "text": "<div class=\"msg\"><p>Name: Farah</p><p>We need a <b>recipe website</b> with a <i>search bar</i> and user accounts so people can save favourites.</p><ul><li>Budget: $4,000</li><li>Deadline: 2027-06-15</li></ul><script>alert(\"hi\")</script></div>",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A recipe website; A search bar; User accounts so people can save favourites; Deadline: 2027-06-15; Budget: $4,000.",
+    "summary": "Website request. Confirmed so far: A recipe website; Search bar; User accounts so people can save favourites; Deadline: 2027-06-15; Budget: $4,000.",
     "items": [
       {
         "id": "p-1l2ehdx4t10ar",
@@ -25,7 +25,7 @@
         "id": "p-18rg0cw1vqa7vu",
         "category": "features",
         "label": "confirmed",
-        "text": "A search bar",
+        "text": "Search bar",
         "quote": "search bar",
         "span": {
           "start": 80,
@@ -85,8 +85,8 @@
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Main goal",
-        "reason": "What the website wants to achieve is not stated",
+        "text": "Main purpose and goal",
+        "reason": "What the site should achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
@@ -105,21 +105,11 @@
         "id": "c-content_owner",
         "category": "content_responsibilities",
         "label": "missing",
-        "text": "Content owner",
-        "reason": "Who provides text and images is not stated",
+        "text": "Content owner for text and recipes",
+        "reason": "Who supplies the content is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "content_owner"
-      },
-      {
-        "id": "c-hosting_domain",
-        "category": "technical",
-        "label": "missing",
-        "text": "Hosting and domain",
-        "reason": "Who provides hosting and the domain is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "hosting_domain"
       },
       {
         "id": "c-brand_refs",
@@ -134,10 +124,19 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
+      },
+      {
+        "id": "c-hosting_domain",
+        "category": "technical",
+        "label": "missing",
+        "text": "Hosting and domain",
+        "reason": "Who provides hosting and the domain name is not stated",
+        "source": "checklist",
+        "checklistField": "hosting_domain"
       },
       {
         "id": "c-integrations",
@@ -158,6 +157,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -167,6 +175,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -174,19 +191,36 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "text": "Which pages do you need, for example home, about, services, contact?",
         "resolves": [
           "c-pages"
         ]
       },
       {
         "id": "q2",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
@@ -194,7 +228,7 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Besides the search bar and the accounts, what else should the site do?",
         "resolves": [
@@ -203,7 +237,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Will you supply the text and photos, and do you already have a logo and brand colours?",
         "resolves": [
@@ -212,27 +246,20 @@
         ]
       },
       {
-        "id": "q5",
-        "priority": 2,
-        "text": "Do you already have a domain name and hosting, or should we set them up?",
-        "resolves": [
-          "c-hosting_domain"
-        ]
-      },
-      {
         "id": "q6",
         "priority": 2,
-        "text": "Will your team need to update the site yourselves after launch?",
+        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
-          "c-cms"
+          "c-integrations"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
-          "c-integrations"
+          "c-cms",
+          "c-hosting_domain"
         ]
       },
       {
@@ -245,16 +272,26 @@
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Logo design",
+        "reason": "Clients often assume branding is included with a new website"
+      },
+      {
+        "text": "Social media sharing links",
+        "reason": "Recipe sites usually need links to share dishes on social media"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 5,
       "totalQuotes": 5,
-      "ms": 2184
+      "ms": 1803
     }
   },
   "usage": {
-    "inputTokens": 2706,
-    "outputTokens": 1035
+    "inputTokens": 2992,
+    "outputTokens": 538
   }
 }

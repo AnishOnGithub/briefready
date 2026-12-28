@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:56.890Z",
+  "at": "2026-12-28T19:13:02.887Z",
   "text": "Hallo! We sell reusable coffee cups and need one landing page for our Black Friday campaign. It should have a countdown timer, a newsletter signup and a buy button that goes to our existing Shopify store. We send the texts and the product photos. Budget is max. €1.200. Can you also look after it until the campaign is over?",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: One landing page for a Black Friday campaign; Countdown timer; Newsletter signup; Budget is max. €1.200 (+5 more).",
+    "summary": "Website request. Confirmed so far: A landing page for a Black Friday campaign; Look after the campaign until it is over; A countdown timer; A newsletter signup; Budget is max. €1.200 (+4 more).",
     "items": [
       {
         "id": "p-1k0gwbxs4et7r",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "One landing page for a Black Friday campaign",
+        "text": "A landing page for a Black Friday campaign",
         "quote": "one landing page for our Black Friday campaign",
         "span": {
           "start": 45,
@@ -26,7 +26,7 @@
         "id": "p-vrsdh21hyfetw",
         "category": "features",
         "label": "confirmed",
-        "text": "Countdown timer",
+        "text": "A countdown timer",
         "quote": "a countdown timer",
         "span": {
           "start": 108,
@@ -41,7 +41,7 @@
         "id": "p-1mt78r11oojvrf",
         "category": "features",
         "label": "confirmed",
-        "text": "Newsletter signup",
+        "text": "A newsletter signup",
         "quote": "a newsletter signup",
         "span": {
           "start": 127,
@@ -56,7 +56,7 @@
         "id": "p-rx41eureijeg",
         "category": "features",
         "label": "confirmed",
-        "text": "Buy button linking to existing Shopify store",
+        "text": "A buy button linking to the existing Shopify store",
         "quote": "a buy button that goes to our existing Shopify store",
         "span": {
           "start": 151,
@@ -99,9 +99,9 @@
       },
       {
         "id": "p-v4qyykgu7lom",
-        "category": "technical",
+        "category": "deliverables",
         "label": "confirmed",
-        "text": "Maintenance until the campaign is over",
+        "text": "Look after the campaign until it is over",
         "quote": "look after it until the campaign is over",
         "span": {
           "start": 283,
@@ -116,8 +116,8 @@
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
-        "text": "Deadline",
-        "reason": "The exact date for launch is not stated",
+        "text": "Deadline for launch",
+        "reason": "The exact date for Black Friday or launch is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline",
@@ -135,16 +135,6 @@
         "source": "model",
         "origin": "request",
         "checklistField": "hosting_domain"
-      },
-      {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the landing page will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
       },
       {
         "id": "p-1lqmw5pfb1nzf",
@@ -200,19 +190,63 @@
         "reason": "Whether search engine visibility is part of the job is not stated",
         "source": "checklist",
         "checklistField": "seo"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "What exact date does the landing page need to be live by?",
+        "text": "What exact date do you need the landing page to go live by?",
         "resolves": [
           "c-deadline"
         ]
       },
       {
         "id": "q2",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
         "text": "What is the main thing this project should achieve for your business?",
         "resolves": [
@@ -220,9 +254,9 @@
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
-        "text": "Besides the countdown timer, the newsletter signup and buying button, what else should the site do?",
+        "text": "Besides the features you listed, what else should the site do?",
         "resolves": [
           "p-vrsdh21hyfetw",
           "p-1mt78r11oojvrf",
@@ -230,7 +264,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -238,23 +272,23 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Where should the landing page be hosted, and do you have a domain ready?",
+        "text": "Where should the landing page be hosted?",
         "resolves": [
           "c-hosting_domain"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
-        "text": "How will you decide the page is finished and ready for launch?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -263,16 +297,26 @@
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Email marketing platform integration",
+        "reason": "Connecting the newsletter signup to an email tool is needed"
+      },
+      {
+        "text": "Analytics and tracking setup",
+        "reason": "Campaign performance tracking is typically expected for Black Friday pages"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 9,
       "totalQuotes": 9,
-      "ms": 5460
+      "ms": 2276
     }
   },
   "usage": {
-    "inputTokens": 2698,
-    "outputTokens": 1047
+    "inputTokens": 2984,
+    "outputTokens": 1006
   }
 }

@@ -1,34 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:27:53.758Z",
+  "at": "2026-12-28T19:13:39.326Z",
   "text": "Hello, what is your best price for an ecommerce website? We sell sarees, around 200 products. Need product filters, size chart, order tracking and cash on delivery. Please share quotation and your previous work.",
   "result": {
     "projectType": "online_store",
-    "summary": "Online store request. Confirmed so far: An ecommerce website; Sarees as products; Product filters; Size chart (+2 more).",
+    "summary": "Online store request. Confirmed so far: An ecommerce website selling sarees; Product filters; Size chart (+2 more).",
     "items": [
       {
-        "id": "p-5191nv27ahsl",
+        "id": "p-gec4nh165gdhb",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "An ecommerce website",
-        "quote": "ecommerce website",
+        "text": "An ecommerce website selling sarees",
+        "quote": "ecommerce website? We sell sarees",
         "span": {
           "start": 38,
-          "end": 55
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-21u0o7vnjcpx",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Sarees as products",
-        "quote": "We sell sarees",
-        "span": {
-          "start": 57,
           "end": 71
         },
         "quoteVerified": true,
@@ -109,109 +95,76 @@
         "checklistField": "payment_methods"
       },
       {
+        "id": "p-1btkvgw14o1c1m",
+        "category": "constraints",
+        "label": "unclear",
+        "text": "Best price",
+        "quote": "best price",
+        "span": {
+          "start": 20,
+          "end": 30
+        },
+        "reason": "'best' has no measurable test",
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "budget"
+      },
+      {
         "id": "c-platform",
-        "category": "deliverables",
+        "category": "technical",
         "label": "missing",
-        "text": "Platform choice",
-        "reason": "Which platform to build the store on is not stated",
+        "text": "Platform",
+        "reason": "Which platform or CMS to use is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "platform"
-      },
-      {
-        "id": "c-pages",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Page list",
-        "reason": "Which pages are needed is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "pages"
-      },
-      {
-        "id": "c-shipping",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Shipping and delivery",
-        "reason": "Shipping areas and charges are not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "shipping"
-      },
-      {
-        "id": "c-returns",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Returns policy",
-        "reason": "Returns and exchanges policy is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "returns"
-      },
-      {
-        "id": "c-taxes",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Taxes and invoices",
-        "reason": "Tax handling and invoice requirements are not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "taxes"
-      },
-      {
-        "id": "c-product_content",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Product content",
-        "reason": "Who provides product photos and descriptions is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "product_content"
       },
       {
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
         "text": "Deadline",
-        "reason": "No deadline or launch date given",
+        "reason": "No launch date or deadline is stated",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
       },
       {
-        "id": "c-budget",
-        "category": "budget",
+        "id": "c-pages",
+        "category": "deliverables",
         "label": "missing",
-        "text": "Budget",
-        "reason": "No budget or range given",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "budget"
+        "text": "Page list",
+        "reason": "Which pages the store needs is not stated",
+        "source": "checklist",
+        "checklistField": "pages"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
+        "id": "c-shipping",
+        "category": "features",
         "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the store will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
+        "text": "Shipping and delivery: areas, charges, courier",
+        "reason": "Where you deliver, what it costs and who delivers is not stated",
+        "source": "checklist",
+        "checklistField": "shipping"
       },
       {
-        "id": "p-43sn6b1odwyxh",
-        "category": "acceptance",
-        "label": "unclear",
-        "text": "Quality described as \"best\"",
-        "quote": "best",
-        "span": {
-          "start": 20,
-          "end": 24
-        },
-        "reason": "'best' has no measurable test",
-        "quoteVerified": true,
-        "source": "rules",
-        "vague": true
+        "id": "c-returns",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Returns and exchanges policy",
+        "reason": "Whether customers can return or exchange, and how, is not stated",
+        "source": "checklist",
+        "checklistField": "returns"
+      },
+      {
+        "id": "c-taxes",
+        "category": "technical",
+        "label": "missing",
+        "text": "Taxes and invoices",
+        "reason": "Which taxes apply, and whether customers need invoices, is not stated",
+        "source": "checklist",
+        "checklistField": "taxes"
       },
       {
         "id": "c-stock_orders",
@@ -232,6 +185,15 @@
         "checklistField": "customer_accounts"
       },
       {
+        "id": "c-product_content",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Product photos and descriptions",
+        "reason": "Who supplies the photos and writes the descriptions is not stated",
+        "source": "checklist",
+        "checklistField": "product_content"
+      },
+      {
         "id": "c-brand_refs",
         "category": "content_responsibilities",
         "label": "missing",
@@ -241,6 +203,33 @@
         "checklistField": "brand_refs"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -248,13 +237,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "How many products will you sell, and should the store run on Shopify, WooCommerce or something custom?",
+        "text": "How many exactly is “around 200 products”, and should the store run on Shopify, WooCommerce or something custom?",
         "resolves": [
           "p-guxeapub71vb",
           "c-platform"
@@ -271,13 +269,22 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind for this project?",
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
         "resolves": [
-          "c-budget"
+          "p-1btkvgw14o1c1m",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q4",
+        "priority": 2,
+        "text": "Should customers create an account, or can they also buy as a guest?",
+        "resolves": [
+          "c-customer_accounts"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 2,
         "text": "Where will you deliver and what will it cost, and can customers return or exchange items?",
         "resolves": [
@@ -286,16 +293,16 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Do orders need tax invoices, for example with GST, and who will keep the stock up to date?",
+        "text": "For each new order, do you need a tax invoice, for example with GST, and who updates the stock?",
         "resolves": [
           "c-taxes",
           "c-stock_orders"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
         "resolves": [
@@ -304,20 +311,11 @@
         ]
       },
       {
-        "id": "q7",
-        "priority": 2,
-        "text": "Can customers buy without an account, and how will you decide the store is finished?",
-        "resolves": [
-          "c-customer_accounts",
-          "c-acceptance"
-        ]
-      },
-      {
         "id": "q8",
         "priority": 2,
-        "text": "Could you say more about what you mean by “best”?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
-          "p-43sn6b1odwyxh"
+          "c-acceptance"
         ]
       }
     ],
@@ -339,12 +337,30 @@
         "why": "'around' makes the figure approximate"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Payment gateway setup fees",
+        "reason": "Clients often assume setup fees and merchant accounts are included"
+      },
+      {
+        "text": "Shipping zone configuration",
+        "reason": "Setting up delivery rates and courier rules is often assumed"
+      },
+      {
+        "text": "Tax calculation setup",
+        "reason": "Configuring regional tax rules is commonly expected by clients"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 8,
-      "totalQuotes": 8,
-      "ms": 3567
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 3405
     }
+  },
+  "usage": {
+    "inputTokens": 3004,
+    "outputTokens": 1037
   }
 }

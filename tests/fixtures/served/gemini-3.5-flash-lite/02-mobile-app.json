@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:01:53.908Z",
+  "at": "2026-12-28T19:09:49.914Z",
   "text": "Hello,\n\nWe're a fitness studio and want an iOS and Android app for our members.\n\nMembers should be able to book classes, see the weekly timetable and get push notifications before a class starts. We already have a logo and brand colours.\n\nWe'd like the app live before 1 March 2027. Our budget is around £15,000.\n\nPayments should be handled somehow, maybe Stripe? Ideally it's simple for our staff to update the timetable.\n\nBest,\nTom",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An iOS and Android app for a fitness studio; Platforms: iOS and Android; Members should be able to book classes; Members should be able to see the weekly timetable; Launch before 1 March 2027 (+2 more).",
+    "summary": "Mobile app request. Confirmed so far: An iOS and Android app for a fitness studio; Platforms: iOS and Android; Members can book classes; Members can see the weekly timetable; App live before 1 March 2027 (+2 more).",
     "items": [
       {
-        "id": "p-1d4dumw41uii6",
+        "id": "p-13g4n3bu62wy5",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An iOS and Android app for a fitness studio",
-        "quote": "iOS and Android app for our members",
+        "quote": "an iOS and Android app for our members",
         "span": {
-          "start": 43,
+          "start": 40,
           "end": 78
         },
         "quoteVerified": true,
@@ -22,25 +22,10 @@
         "origin": "request"
       },
       {
-        "id": "p-1ejh6iq1btgruk",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Platforms: iOS and Android",
-        "quote": "iOS and Android app",
-        "span": {
-          "start": 43,
-          "end": 62
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "platforms"
-      },
-      {
         "id": "p-f3z2ny1etmrig",
         "category": "features",
         "label": "confirmed",
-        "text": "Members should be able to book classes",
+        "text": "Members can book classes",
         "quote": "book classes",
         "span": {
           "start": 107,
@@ -55,7 +40,7 @@
         "id": "p-1s4ostn6tiz9p",
         "category": "features",
         "label": "confirmed",
-        "text": "Members should be able to see the weekly timetable",
+        "text": "Members can see the weekly timetable",
         "quote": "see the weekly timetable",
         "span": {
           "start": 121,
@@ -70,7 +55,7 @@
         "id": "p-po3wfu11jkp88",
         "category": "features",
         "label": "confirmed",
-        "text": "Members should get push notifications before a class starts",
+        "text": "Members get push notifications before a class starts",
         "quote": "get push notifications before a class starts",
         "span": {
           "start": 150,
@@ -82,13 +67,13 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-i992ldwy7h4z",
+        "id": "p-1gi3wqptwm1sj",
         "category": "constraints",
         "label": "confirmed",
         "text": "Client has a logo and brand colours",
-        "quote": "already have a logo and brand colours",
+        "quote": "We already have a logo and brand colours",
         "span": {
-          "start": 199,
+          "start": 196,
           "end": 236
         },
         "quoteVerified": true,
@@ -97,13 +82,13 @@
         "checklistField": "brand_refs"
       },
       {
-        "id": "p-d93g4kymrsyi",
+        "id": "p-19v2g961wjut8o",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Launch before 1 March 2027",
-        "quote": "before 1 March 2027",
+        "text": "App live before 1 March 2027",
+        "quote": "live before 1 March 2027",
         "span": {
-          "start": 262,
+          "start": 257,
           "end": 281
         },
         "quoteVerified": true,
@@ -144,14 +129,14 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-9s0t9o8fladm",
-        "category": "features",
+        "id": "p-139op2h1l15fov",
+        "category": "technical",
         "label": "unclear",
-        "text": "Payment gateway using Stripe",
-        "quote": "maybe Stripe",
+        "text": "Maybe Stripe for payments",
+        "quote": "maybe Stripe?",
         "span": {
           "start": 350,
-          "end": 362
+          "end": 363
         },
         "reason": "'maybe' leaves it undecided whether this is in scope",
         "quoteVerified": true,
@@ -160,16 +145,16 @@
         "checklistField": "integrations"
       },
       {
-        "id": "p-1ircsl91w7pdhb",
-        "category": "content_responsibilities",
+        "id": "p-v4ljjgxqzht2",
+        "category": "deliverables",
         "label": "unclear",
-        "text": "Staff can update the timetable simply",
-        "quote": "Ideally it's simple for our staff to update the timetable",
+        "text": "Ideally simple for staff to update the timetable",
+        "quote": "Ideally it's simple",
         "span": {
           "start": 364,
-          "end": 421
+          "end": 383
         },
-        "reason": "'ideally' and 'simple' have no measurable test",
+        "reason": "'ideally' leaves it undecided whether this is in scope",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -180,19 +165,48 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Main goal",
-        "reason": "What the fitness studio wants the app to achieve is not stated",
+        "reason": "The main purpose and goal of the project is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
       },
       {
+        "id": "p-1mezbkttri31z",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Platforms: iOS and Android",
+        "quote": "iOS and Android",
+        "span": {
+          "start": 43,
+          "end": 58
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "platforms"
+      },
+      {
+        "id": "p-1akt7za1la838s",
+        "category": "features",
+        "label": "unclear",
+        "text": "Update the timetable",
+        "quote": "update the timetable",
+        "span": {
+          "start": 401,
+          "end": 421
+        },
+        "reason": "Hedged in the text: confirm whether it is in scope",
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "admin",
+        "feature": "admin"
+      },
+      {
         "id": "c-accounts",
-        "category": "technical",
+        "category": "features",
         "label": "missing",
         "text": "User accounts and login",
-        "reason": "How members log into accounts is not stated",
-        "source": "model",
-        "origin": "request",
+        "reason": "Whether users sign in, and how, is not stated",
+        "source": "checklist",
         "checklistField": "accounts"
       },
       {
@@ -200,10 +214,18 @@
         "category": "technical",
         "label": "missing",
         "text": "App store accounts and publishing",
-        "reason": "Who publishes the app to Apple and Google stores is not stated",
-        "source": "model",
-        "origin": "request",
+        "reason": "Who owns the App Store / Google Play accounts and publishes is not stated",
+        "source": "checklist",
         "checklistField": "store_accounts"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
       },
       {
         "id": "c-acceptance",
@@ -215,6 +237,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -222,40 +253,51 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Do you definitely want online payments integrated using Stripe?",
+        "text": "Will people need to log in, and who on your team will keep the content up to date?",
         "resolves": [
-          "p-159jgd41jrzdde",
-          "p-9s0t9o8fladm"
+          "c-accounts",
+          "p-v4ljjgxqzht2"
         ]
       },
       {
         "id": "q2",
         "priority": 1,
-        "text": "Is £15,000 your maximum fixed budget for this project?",
+        "text": "Should “Payments should be handled somehow” definitely be part of this project?",
         "resolves": [
-          "p-plbi8518yrs7r"
+          "p-159jgd41jrzdde"
         ]
       },
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you need member accounts with login credentials?",
+        "text": "Is “around £15,000” your ceiling, and can you pay part of it in advance?",
         "resolves": [
-          "c-accounts"
+          "p-plbi8518yrs7r",
+          "c-payment_terms"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
-        "text": "What is the main thing this project should achieve for your business?",
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
-          "c-purpose"
+          "c-purpose",
+          "c-acceptance"
         ]
       },
       {
@@ -271,25 +313,25 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "How should staff update the timetable, and what admin tools do they need?",
+        "text": "Should “update the timetable” definitely be part of this project?",
         "resolves": [
-          "p-1ircsl91w7pdhb"
+          "p-1akt7za1la838s"
         ]
       },
       {
         "id": "q7",
         "priority": 2,
-        "text": "Do you already have developer accounts set up with Apple and Google?",
+        "text": "Is the part you marked “maybe” definitely in scope for this project?",
         "resolves": [
-          "c-store_accounts"
+          "p-139op2h1l15fov"
         ]
       },
       {
         "id": "q8",
         "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
+        "text": "Do you have Apple and Google developer accounts, or should we help set them up?",
         "resolves": [
-          "c-acceptance"
+          "c-store_accounts"
         ]
       }
     ],
@@ -335,16 +377,26 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "App Store developer account setup",
+        "reason": "Publishing requires active Apple and Google developer accounts"
+      },
+      {
+        "text": "User password reset and account management",
+        "reason": "Members will need a way to sign up, log in, and reset forgotten passwords"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 11,
-      "totalQuotes": 11,
-      "ms": 3215
+      "verifiedQuotes": 12,
+      "totalQuotes": 12,
+      "ms": 5671
     }
   },
   "usage": {
-    "inputTokens": 2799,
-    "outputTokens": 1613
+    "inputTokens": 3092,
+    "outputTokens": 1311
   }
 }

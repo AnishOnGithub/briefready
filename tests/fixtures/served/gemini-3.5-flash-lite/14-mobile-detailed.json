@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:23.924Z",
+  "at": "2026-12-28T19:11:28.584Z",
   "text": "We're dog walkers and want an Android app (no iPhone for now) built in Flutter. Walkers log in with Google, owners see a live GPS map of the walk and get a photo when the dog is dropped off. Budget is $20k–$25k and it must be in the Play Store by 30 September 2027. We'll handle the Google Play account.",
   "result": {
     "projectType": "mobile_app",
-    "summary": "Mobile app request. Confirmed so far: An Android app for dog walkers; No iPhone version for now; Walkers log in with Google; Owners see a live GPS map of the walk; Must be in the Play Store by 30 September 2027; Budget is $20k–$25k (+4 more).",
+    "summary": "Mobile app request. Confirmed so far: An Android app for dog walkers; No iPhone version for now; Walkers log in with Google; Owners see a live GPS map of the walk; Must be in the Play Store by 30 September 2027; Budget is $20k–$25k (+3 more).",
     "items": [
       {
-        "id": "p-1st6zwueajnq8",
+        "id": "p-1puttix1ymgdez",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An Android app for dog walkers",
-        "quote": "Android app",
+        "quote": "an Android app",
         "span": {
-          "start": 30,
+          "start": 27,
           "end": 41
         },
         "quoteVerified": true,
@@ -22,7 +22,7 @@
         "origin": "request"
       },
       {
-        "id": "p-yzfkid1bty5uj",
+        "id": "p-b4kxr91egen87",
         "category": "deliverables",
         "label": "confirmed",
         "text": "No iPhone version for now",
@@ -33,7 +33,8 @@
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
+        "origin": "request",
+        "checklistField": "platforms"
       },
       {
         "id": "p-pl9l261jz0sgw",
@@ -110,13 +111,13 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-1m2kqj119v246r",
+        "id": "p-19eevz5pqxjmn",
         "category": "timeline",
         "label": "confirmed",
         "text": "Must be in the Play Store by 30 September 2027",
-        "quote": "Play Store by 30 September 2027",
+        "quote": "in the Play Store by 30 September 2027",
         "span": {
-          "start": 233,
+          "start": 226,
           "end": 264
         },
         "quoteVerified": true,
@@ -126,7 +127,7 @@
       },
       {
         "id": "p-16lpxmo1njlg9u",
-        "category": "content_responsibilities",
+        "category": "deliverables",
         "label": "confirmed",
         "text": "Client handles the Google Play account",
         "quote": "We'll handle the Google Play account",
@@ -144,51 +145,29 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Main goal",
-        "reason": "What the client wants the app to achieve is not stated",
+        "reason": "What the dog walkers want the app to achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
       },
       {
-        "id": "c-acceptance",
-        "category": "acceptance",
-        "label": "missing",
-        "text": "Acceptance criteria",
-        "reason": "How the app will be signed off is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "acceptance"
-      },
-      {
-        "id": "p-mxmg3d1135ptj",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Platforms: Android",
-        "quote": "Android",
-        "span": {
-          "start": 30,
-          "end": 37
-        },
-        "quoteVerified": true,
-        "source": "rules",
-        "checklistField": "platforms"
-      },
-      {
         "id": "c-admin",
-        "category": "content_responsibilities",
+        "category": "technical",
         "label": "missing",
         "text": "Admin / who updates content",
-        "reason": "Who keeps the app's content up to date, and how, is not stated",
-        "source": "checklist",
+        "reason": "How content is managed is not stated",
+        "source": "model",
+        "origin": "request",
         "checklistField": "admin"
       },
       {
         "id": "c-brand_refs",
-        "category": "content_responsibilities",
+        "category": "constraints",
         "label": "missing",
         "text": "Brand assets and style references",
-        "reason": "No logo, brand guide or examples of the wanted look are given",
-        "source": "checklist",
+        "reason": "No design style or brand assets are mentioned",
+        "source": "model",
+        "origin": "request",
         "checklistField": "brand_refs"
       },
       {
@@ -201,6 +180,33 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-acceptance",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Acceptance criteria / definition of done",
+        "reason": "Nothing says how the work will be checked and signed off",
+        "source": "checklist",
+        "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -208,11 +214,28 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q2",
         "priority": 2,
         "text": "What is the main thing this app should achieve for your dog walking business?",
         "resolves": [
@@ -220,7 +243,7 @@
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 2,
         "text": "Besides the features you listed, what else should the app do?",
         "resolves": [
@@ -230,19 +253,11 @@
         ]
       },
       {
-        "id": "q3",
-        "priority": 2,
-        "text": "Who on your team will update the app's content, and how often?",
-        "resolves": [
-          "c-admin"
-        ]
-      },
-      {
         "id": "q4",
         "priority": 2,
-        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "text": "How will you manage admin tasks and update content behind the app?",
         "resolves": [
-          "c-brand_refs"
+          "c-admin"
         ]
       },
       {
@@ -256,16 +271,25 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "How will you decide the app is finished and ready to launch?",
+        "text": "How will you decide the work is finished and ready to sign off?",
         "resolves": [
           "c-acceptance"
         ]
       },
       {
         "id": "q7",
-        "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "priority": 2,
+        "text": "Do you have existing brand assets or a preferred style for the app?",
         "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q8",
+        "priority": 3,
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
+        "resolves": [
+          "c-revisions",
           "c-maintenance"
         ]
       }
@@ -274,13 +298,13 @@
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 2463
+      "verifiedQuotes": 9,
+      "totalQuotes": 9,
+      "ms": 2631
     }
   },
   "usage": {
-    "inputTokens": 2707,
-    "outputTokens": 1125
+    "inputTokens": 3000,
+    "outputTokens": 756
   }
 }

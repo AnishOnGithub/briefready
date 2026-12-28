@@ -1,34 +1,38 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:06:57.864Z",
+  "at": "2026-12-28T19:16:06.183Z",
   "text": "I make wedding cakes that sell for ₹8,000 to ₹25,000. Last year's turnover was 18 lakh. I want a simple website with a photo gallery, a price list and a form to request a tasting. For the website I can spend ₹60,000. I'll write the text and I have good photos.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: A website for wedding cakes; Photo gallery; Price list; Budget of ₹60,000 (+2 more).",
+    "summary": "Website request. Confirmed so far: A website for wedding cakes; Photo gallery; Price list; Budget of ₹60,000 (+3 more).",
     "items": [
       {
-        "id": "p-khzwlswjdamy",
+        "id": "p-1m7xhwo18wr3lu",
         "category": "deliverables",
         "label": "confirmed",
         "text": "A website for wedding cakes",
-        "quote": "website with a photo gallery",
+        "quote": "a simple website",
         "span": {
-          "start": 104,
-          "end": 132
+          "start": 95,
+          "end": 111
         },
         "quoteVerified": true,
         "source": "model",
-        "origin": "request"
+        "origin": "request",
+        "check": {
+          "kind": "hedged",
+          "why": "Marked Confirmed, but the client’s words include “simple”."
+        }
       },
       {
-        "id": "p-13l31i58fzk5b",
+        "id": "p-19iadze4dt0vo",
         "category": "features",
         "label": "confirmed",
         "text": "Photo gallery",
-        "quote": "photo gallery",
+        "quote": "a photo gallery",
         "span": {
-          "start": 119,
+          "start": 117,
           "end": 132
         },
         "quoteVerified": true,
@@ -82,13 +86,28 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-s30kiikw4628",
+        "id": "p-1khxmq0ztr8oy",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Client writes the text and provides good photos",
-        "quote": "I'll write the text and I have good photos",
+        "text": "Client writes the text",
+        "quote": "I'll write the text",
         "span": {
           "start": 217,
+          "end": 236
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "content_owner"
+      },
+      {
+        "id": "p-c15o7grlqvyq",
+        "category": "content_responsibilities",
+        "label": "confirmed",
+        "text": "Client supplies photos",
+        "quote": "I have good photos",
+        "span": {
+          "start": 241,
           "end": 259
         },
         "quoteVerified": true,
@@ -97,10 +116,10 @@
         "checklistField": "content_owner"
       },
       {
-        "id": "p-11n6cjv1jy6ap",
+        "id": "p-iavv717s55sf",
         "category": "constraints",
         "label": "unclear",
-        "text": "Look and feel: simple",
+        "text": "Complexity: simple",
         "quote": "simple website",
         "span": {
           "start": 97,
@@ -109,18 +128,7 @@
         "reason": "'simple' has no measurable test",
         "quoteVerified": true,
         "source": "model",
-        "origin": "request",
-        "checklistField": "brand_refs"
-      },
-      {
-        "id": "c-purpose",
-        "category": "deliverables",
-        "label": "missing",
-        "text": "Main goal",
-        "reason": "What the client wants the website to achieve is not stated",
-        "source": "model",
-        "origin": "request",
-        "checklistField": "purpose"
+        "origin": "request"
       },
       {
         "id": "c-pages",
@@ -133,20 +141,39 @@
         "checklistField": "pages"
       },
       {
+        "id": "c-purpose",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Main goal",
+        "reason": "What the client wants the website to achieve is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "purpose"
+      },
+      {
         "id": "c-deadline",
         "category": "timeline",
         "label": "missing",
         "text": "Deadline",
-        "reason": "No launch date or timeframe given",
+        "reason": "No launch date or deadline given",
         "source": "model",
         "origin": "request",
         "checklistField": "deadline"
       },
       {
+        "id": "c-brand_refs",
+        "category": "content_responsibilities",
+        "label": "missing",
+        "text": "Brand assets and style references",
+        "reason": "No logo, brand guide or examples of the wanted look are given",
+        "source": "checklist",
+        "checklistField": "brand_refs"
+      },
+      {
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -179,6 +206,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -188,6 +224,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -195,13 +240,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need on the website?",
+        "text": "Which pages do you need, for example home, about, menu, contact?",
         "resolves": [
           "c-pages"
         ]
@@ -209,31 +263,48 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "When do you need the website to launch?",
+        "text": "Is there a date you need this finished by, and is it fixed?",
         "resolves": [
           "c-deadline"
         ]
       },
       {
         "id": "q3",
-        "priority": 2,
-        "text": "What is the main goal you want this website to achieve?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-purpose"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q4",
         "priority": 2,
+        "text": "What should this project achieve for you, and how will you judge that it is finished?",
+        "resolves": [
+          "c-purpose",
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 2,
         "text": "Besides the photo gallery, the price list and the form to request a tasting, what else should the site do?",
         "resolves": [
-          "p-13l31i58fzk5b",
+          "p-19iadze4dt0vo",
           "p-1l064yfmz0uc1",
           "p-17fweu11v2ewlr"
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
+        "priority": 2,
+        "text": "Do you have a logo, brand colours, or examples of designs you like?",
+        "resolves": [
+          "c-brand_refs"
+        ]
+      },
+      {
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -241,28 +312,12 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q8",
         "priority": 2,
         "text": "Will your team update the site themselves, and do you already have a domain and hosting?",
         "resolves": [
           "c-cms",
           "c-hosting_domain"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
-        "text": "How will you decide the work is finished and ready to sign off?",
-        "resolves": [
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q8",
-        "priority": 2,
-        "text": "Could you share a couple of website designs that you like?",
-        "resolves": [
-          "p-11n6cjv1jy6ap"
         ]
       }
     ],
@@ -276,16 +331,30 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Logo and brand identity design",
+        "reason": "Clients often assume visual branding is included when starting a new site"
+      },
+      {
+        "text": "Social media integration",
+        "reason": "Cake businesses usually expect social links and feeds connected"
+      },
+      {
+        "text": "Google Business Profile setup",
+        "reason": "Local customers search there first, so clients expect it"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 7,
-      "totalQuotes": 7,
-      "ms": 2888
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 4923
     }
   },
   "usage": {
-    "inputTokens": 2716,
-    "outputTokens": 1068
+    "inputTokens": 3002,
+    "outputTokens": 1208
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:38.928Z",
+  "at": "2026-12-28T19:11:55.255Z",
   "text": "Hi, I'm organising a charity fun run in June and need help setting up registration and a results page. Not sure what's possible. My email is sam@example.org or call 07700 900123.",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: Registration and a results page for a charity fun run; Setting up registration; A results page.",
+    "summary": "Website request. Confirmed so far: A charity fun run registration and results site; Registration setup; Results page.",
     "items": [
       {
-        "id": "p-17iyfg21ehtmkg",
+        "id": "p-17zn72i1jeczsg",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Registration and a results page for a charity fun run",
-        "quote": "charity fun run",
+        "text": "A charity fun run registration and results site",
+        "quote": "charity fun run in June and need help setting up registration and a results page",
         "span": {
           "start": 21,
-          "end": 36
+          "end": 101
         },
         "quoteVerified": true,
         "source": "model",
@@ -29,7 +29,7 @@
         "id": "p-1v2kvehvi52f3",
         "category": "features",
         "label": "confirmed",
-        "text": "Setting up registration",
+        "text": "Registration setup",
         "quote": "setting up registration",
         "span": {
           "start": 59,
@@ -44,7 +44,7 @@
         "id": "p-uof08p1w96t2v",
         "category": "features",
         "label": "confirmed",
-        "text": "A results page",
+        "text": "Results page",
         "quote": "a results page",
         "span": {
           "start": 87,
@@ -76,7 +76,7 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Main goal",
-        "reason": "What the project should achieve is not stated",
+        "reason": "What the site should achieve is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
@@ -130,7 +130,7 @@
         "id": "c-cms",
         "category": "technical",
         "label": "missing",
-        "text": "CMS / editing needs",
+        "text": "CMS (editing tool)",
         "reason": "Whether you need to edit the site yourselves is not stated",
         "source": "checklist",
         "checklistField": "cms"
@@ -163,6 +163,15 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -172,6 +181,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -179,13 +197,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "Which pages do you need, for example home, about, menu, contact?",
+        "text": "Which pages do you need, for example home, about, services, contact?",
         "resolves": [
           "c-pages"
         ]
@@ -201,9 +228,10 @@
       {
         "id": "q3",
         "priority": 1,
-        "text": "Do you have a budget range in mind for this project?",
+        "text": "What budget range do you have in mind, and can you pay part of it in advance?",
         "resolves": [
-          "c-budget"
+          "c-budget",
+          "c-payment_terms"
         ]
       },
       {
@@ -218,7 +246,7 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "Besides the setting up registration and the results page, what else should the site do?",
+        "text": "Besides the registration setup and the results page, what else should the site do?",
         "resolves": [
           "p-1v2kvehvi52f3",
           "p-uof08p1w96t2v"
@@ -261,17 +289,27 @@
         "why": "'fun' is a taste, not a spec: no reference given"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Payment gateway setup",
+        "reason": "Taking online registration fees typically requires a connected payment account"
+      },
+      {
+        "text": "Email marketing integration",
+        "reason": "Sending confirmation emails to runners usually needs a connected email tool"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 5,
       "totalQuotes": 5,
-      "ms": 4826,
+      "ms": 4357,
       "redacted": true
     }
   },
   "usage": {
-    "inputTokens": 2860,
-    "outputTokens": 793
+    "inputTokens": 3270,
+    "outputTokens": 473
   }
 }

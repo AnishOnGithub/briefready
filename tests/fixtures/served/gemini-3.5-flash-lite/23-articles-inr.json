@@ -1,20 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:04:34.386Z",
+  "at": "2026-12-28T19:12:42.788Z",
   "text": "Looking for a writer for our personal finance blog. We need 12 articles a month, 1,500 words each, simple English that a first-time investor can follow. We pay ₹2,500 per article. Our editor reviews and uploads everything to the site. Every piece should target the keywords we send. First batch by 1 February 2027.",
   "result": {
     "projectType": "content",
-    "summary": "Content request. Confirmed so far: A writer for a personal finance blog; 12 articles a month, 1,500 words each; First batch by 1 February 2027; Pay is ₹2,500 per article (+3 more).",
+    "summary": "Content request. Confirmed so far: Writing for a personal finance blog; 12 articles a month, 1,500 words each; First batch by 1 February 2027; Budget of ₹2,500 per article (+3 more).",
     "items": [
       {
-        "id": "p-nvva2v1vbmeg9",
+        "id": "p-dfrbf5hdhr7r",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A writer for a personal finance blog",
-        "quote": "writer for our personal finance blog",
+        "text": "Writing for a personal finance blog",
+        "quote": "our personal finance blog",
         "span": {
-          "start": 14,
+          "start": 25,
           "end": 50
         },
         "quoteVerified": true,
@@ -38,14 +38,14 @@
         "checklistField": "quantity"
       },
       {
-        "id": "p-14229gc16k4dtu",
+        "id": "p-h5b5g31od1jyd",
         "category": "constraints",
         "label": "unclear",
-        "text": "Tone: simple English",
-        "quote": "simple English that a",
+        "text": "Simple English tone for first-time investors",
+        "quote": "simple English that a first-time investor can follow",
         "span": {
           "start": 99,
-          "end": 120
+          "end": 151
         },
         "reason": "'simple' has no measurable test",
         "quoteVerified": true,
@@ -58,13 +58,13 @@
         }
       },
       {
-        "id": "p-14ioree1bpqadc",
+        "id": "p-1s82abe19ohmf0",
         "category": "budget",
         "label": "confirmed",
-        "text": "Pay is ₹2,500 per article",
-        "quote": "₹2,500 per article",
+        "text": "Budget of ₹2,500 per article",
+        "quote": "We pay ₹2,500 per article",
         "span": {
-          "start": 160,
+          "start": 153,
           "end": 178
         },
         "quoteVerified": true,
@@ -73,14 +73,14 @@
         "checklistField": "budget"
       },
       {
-        "id": "p-wjf9n8h9er2m",
+        "id": "p-194u0531eq1w8h",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "Editor reviews and uploads everything to the site",
-        "quote": "editor reviews and uploads everything",
+        "text": "Client editor reviews and uploads everything",
+        "quote": "Our editor reviews and uploads everything to the site",
         "span": {
-          "start": 184,
-          "end": 221
+          "start": 180,
+          "end": 233
         },
         "quoteVerified": true,
         "source": "model",
@@ -88,13 +88,13 @@
         "checklistField": "review_publish"
       },
       {
-        "id": "p-wr0kcb1dyou4t",
-        "category": "content_responsibilities",
+        "id": "p-g5qf1t13s2bkj",
+        "category": "technical",
         "label": "confirmed",
-        "text": "Every piece targets keywords sent by client",
-        "quote": "target the keywords we send",
+        "text": "Every piece targets client-provided keywords",
+        "quote": "Every piece should target the keywords we send",
         "span": {
-          "start": 254,
+          "start": 235,
           "end": 281
         },
         "quoteVerified": true,
@@ -122,10 +122,20 @@
         "category": "acceptance",
         "label": "missing",
         "text": "Acceptance criteria",
-        "reason": "How articles will be signed off or accepted is not stated",
+        "reason": "How articles will be signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
+      },
+      {
+        "id": "c-revisions",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Number of revision rounds",
+        "reason": "How many revisions are included per article is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "revisions"
       },
       {
         "id": "p-18d6f1wgv83y",
@@ -139,28 +149,66 @@
         },
         "quoteVerified": true,
         "source": "rules",
-        "checklistField": "content_types",
-        "check": {
-          "kind": "missed",
-          "why": "The AI marked this Missing, but the rules found “articles” in the text."
-        }
+        "checklistField": "content_types"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "priority": 2,
-        "text": "What are your criteria for accepting and signing off on each article?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-acceptance"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q2",
         "priority": 2,
-        "text": "Could you share an example of an article written in the simple English style you want?",
+        "text": "What criteria does your editor use to accept and sign off each article?",
         "resolves": [
-          "p-14229gc16k4dtu"
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q3",
+        "priority": 2,
+        "text": "When you say “simple”, what would you check before signing off?",
+        "resolves": [
+          "p-h5b5g31od1jyd"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 3,
+        "text": "How many rounds of revisions are included if changes are needed after the editor reviews?",
+        "resolves": [
+          "c-revisions"
+        ]
+      },
+      {
+        "id": "q5",
+        "priority": 3,
+        "text": "Do you need to own the final files and the source files?",
+        "resolves": [
+          "c-ownership"
         ]
       }
     ],
@@ -174,16 +222,26 @@
         "why": "'simple' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "Plagiarism checking report",
+        "reason": "Clients often expect proof of original writing before publishing"
+      },
+      {
+        "text": "Topic ideation and content calendar",
+        "reason": "Clients often assume the writer also plans the article topics"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 8,
       "totalQuotes": 8,
-      "ms": 2369
+      "ms": 2396
     }
   },
   "usage": {
-    "inputTokens": 2669,
-    "outputTokens": 1041
+    "inputTokens": 2947,
+    "outputTokens": 1064
   }
 }

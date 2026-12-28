@@ -1,41 +1,30 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:01.423Z",
+  "at": "2026-12-28T19:11:06.549Z",
   "text": "We're writing a children's picture book and need an illustrated front cover plus 12 interior illustrations in watercolour style. Files must be print-ready PDFs at 300 dpi. We'd like the first sketches within 6 weeks.",
   "result": {
     "projectType": "design_branding",
-    "summary": "Design / branding request. Confirmed so far: An illustrated front cover; 12 interior illustrations (+2 more).",
+    "summary": "Design / branding request. Confirmed so far: Illustrated front cover and 12 interior illustrations; First sketches within 6 weeks (+2 more).",
     "items": [
       {
-        "id": "p-1f8o3j9clgqov",
+        "id": "p-13eb13p1l9la5r",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "An illustrated front cover",
-        "quote": "an illustrated front cover",
+        "text": "Illustrated front cover and 12 interior illustrations",
+        "quote": "an illustrated front cover plus 12 interior illustrations",
         "span": {
           "start": 49,
-          "end": 75
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "assets"
-      },
-      {
-        "id": "p-hscu831w28w1p",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "12 interior illustrations",
-        "quote": "12 interior illustrations",
-        "span": {
-          "start": 81,
           "end": 106
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "assets"
+        "checklistField": "assets",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI quoted this slightly wrong. The words shown are the client’s own."
+        }
       },
       {
         "id": "p-uas6eu1ci3kfg",
@@ -68,27 +57,40 @@
         "checklistField": "formats_usage"
       },
       {
-        "id": "p-13a7rps70ghkm",
+        "id": "p-71n8ziqg3x9o",
         "category": "timeline",
-        "label": "unclear",
+        "label": "confirmed",
         "text": "First sketches within 6 weeks",
-        "quote": "within 6 weeks",
+        "quote": "first sketches within 6 weeks",
         "span": {
-          "start": 201,
+          "start": 186,
           "end": 215
         },
-        "reason": "Relative or partial date: confirm the exact calendar date",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "deadline"
+        "checklistField": "deadline",
+        "check": {
+          "kind": "disagree",
+          "why": "The rules read “within 6 weeks” as Unclear: relative or partial date: confirm the exact calendar date."
+        }
+      },
+      {
+        "id": "c-audience",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Target audience",
+        "reason": "Target audience for the children's picture book is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "audience"
       },
       {
         "id": "c-concepts_revisions",
         "category": "deliverables",
         "label": "missing",
         "text": "Number of concepts and revision rounds",
-        "reason": "How many concepts and revision rounds are included is not stated",
+        "reason": "How many initial concepts and revision rounds are included is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "concepts_revisions"
@@ -105,10 +107,10 @@
       },
       {
         "id": "c-rights",
-        "category": "deliverables",
+        "category": "technical",
         "label": "missing",
-        "text": "Ownership and usage rights",
-        "reason": "Ownership and usage rights are not stated",
+        "text": "Rights and ownership",
+        "reason": "Who owns the final files and source files is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "rights"
@@ -118,26 +120,26 @@
         "category": "acceptance",
         "label": "missing",
         "text": "Acceptance criteria",
-        "reason": "How the final designs will be signed off is not stated",
+        "reason": "How the illustrations will be signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
       },
       {
-        "id": "c-audience",
-        "category": "deliverables",
+        "id": "c-payment_terms",
+        "category": "budget",
         "label": "missing",
-        "text": "Target audience",
-        "reason": "Who the brand must appeal to is not stated",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
         "source": "checklist",
-        "checklistField": "audience"
+        "checklistField": "payment_terms"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "How many initial design concepts and revision rounds do you need?",
+        "text": "How many revision rounds would you like included for the sketches and final art?",
         "resolves": [
           "c-concepts_revisions"
         ]
@@ -145,23 +147,23 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "When you need the first sketches within 6 weeks, what exact calendar date is that?",
-        "resolves": [
-          "p-13a7rps70ghkm"
-        ]
-      },
-      {
-        "id": "q3",
-        "priority": 1,
-        "text": "Do you have a budget range in mind for the illustrations?",
+        "text": "Do you have a budget range in mind for this book illustration?",
         "resolves": [
           "c-budget"
         ]
       },
       {
+        "id": "q3",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
         "id": "q4",
         "priority": 2,
-        "text": "Who are your ideal customers, and which competitors do they compare you with?",
+        "text": "What age group is the children's picture book aimed at?",
         "resolves": [
           "c-audience"
         ]
@@ -169,7 +171,7 @@
       {
         "id": "q5",
         "priority": 2,
-        "text": "How will you decide the illustrations are finished and ready?",
+        "text": "How will you decide when the illustrations are finished and ready to print?",
         "resolves": [
           "c-acceptance"
         ]
@@ -177,23 +179,33 @@
       {
         "id": "q6",
         "priority": 3,
-        "text": "What are your requirements for ownership and usage rights?",
+        "text": "Will you need the editable source files or just the final print-ready PDFs?",
         "resolves": [
           "c-rights"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Character design development",
+        "reason": "Clients often assume character sheets are included in cover and interior pricing"
+      },
+      {
+        "text": "Book layout and typesetting",
+        "reason": "Clients often expect text formatting and placement inside the illustration fee"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 5,
-      "totalQuotes": 5,
-      "ms": 2225
+      "verifiedQuotes": 4,
+      "totalQuotes": 4,
+      "ms": 8624
     }
   },
   "usage": {
-    "inputTokens": 2827,
-    "outputTokens": 1061
+    "inputTokens": 3202,
+    "outputTokens": 1159
   }
 }

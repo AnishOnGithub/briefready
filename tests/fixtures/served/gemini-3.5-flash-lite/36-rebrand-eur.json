@@ -1,79 +1,20 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:06:12.855Z",
+  "at": "2026-12-28T19:15:26.177Z",
   "text": "After 15 years our family hotel in Porto needs a rebrand: new logo, colour palette, room key cards and signage. Guests are mostly couples and small families from Germany and the UK. Please show us two directions and allow two rounds of changes. Signage is made by a local printer who needs vector PDFs. No more than €3,000 in total, final files by 28 May 2027.",
   "result": {
     "projectType": "design_branding",
-    "summary": "Design / branding request. Confirmed so far: A rebrand for a family hotel in Porto; New logo design; Final files by 28 May 2027; Budget no more than €3,000 in total (+6 more).",
+    "summary": "Design / branding request. Confirmed so far: A rebrand for a family hotel including a new logo, colour palette, room key cards and signage; Two directions to be shown; Final files by 28 May 2027; Budget no more than €3,000 in total (+3 more).",
     "items": [
       {
-        "id": "p-1h5xue3rm9np5",
+        "id": "p-1794qh11lxji7z",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A rebrand for a family hotel in Porto",
-        "quote": "rebrand: new logo",
+        "text": "A rebrand for a family hotel including a new logo, colour palette, room key cards and signage",
+        "quote": "rebrand: new logo, colour palette, room key cards and signage",
         "span": {
           "start": 49,
-          "end": 66
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
-        "id": "p-1d71ziu11izr08",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "New logo design",
-        "quote": "new logo",
-        "span": {
-          "start": 58,
-          "end": 66
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "assets"
-      },
-      {
-        "id": "p-1ucy0do16plavm",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "New colour palette",
-        "quote": "colour palette",
-        "span": {
-          "start": 68,
-          "end": 82
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "assets"
-      },
-      {
-        "id": "p-m9inqwwjdk9u",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "New room key cards design",
-        "quote": "room key cards",
-        "span": {
-          "start": 84,
-          "end": 98
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request",
-        "checklistField": "assets"
-      },
-      {
-        "id": "p-7ai2vga1l2zu",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "New signage design",
-        "quote": "and signage",
-        "span": {
-          "start": 99,
           "end": 110
         },
         "quoteVerified": true,
@@ -83,9 +24,9 @@
       },
       {
         "id": "p-hk54s5bz4agz",
-        "category": "deliverables",
+        "category": "constraints",
         "label": "confirmed",
-        "text": "Target audience: couples and small families from Germany and the UK",
+        "text": "Target audience: guests are mostly couples and small families from Germany and the UK",
         "quote": "Guests are mostly couples and small families from Germany and the UK",
         "span": {
           "start": 112,
@@ -97,13 +38,28 @@
         "checklistField": "audience"
       },
       {
-        "id": "p-17ls74813d1cnm",
+        "id": "p-3gvix91rrmz1f",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Two design directions and two rounds of changes",
-        "quote": "show us two directions and allow two rounds of changes",
+        "text": "Two directions to be shown",
+        "quote": "show us two directions",
         "span": {
           "start": 189,
+          "end": 211
+        },
+        "quoteVerified": true,
+        "source": "model",
+        "origin": "request",
+        "checklistField": "concepts_revisions"
+      },
+      {
+        "id": "p-6ncfycj2yyz6",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "Two rounds of changes allowed",
+        "quote": "allow two rounds of changes",
+        "span": {
+          "start": 216,
           "end": 243
         },
         "quoteVerified": true,
@@ -112,19 +68,23 @@
         "checklistField": "concepts_revisions"
       },
       {
-        "id": "p-ervor41b9kesu",
+        "id": "p-3lj0ef1lw89hp",
         "category": "technical",
         "label": "confirmed",
-        "text": "Signage files provided as vector PDFs for a local printer",
-        "quote": "vector PDFs",
+        "text": "Vector PDFs required for a local printer who makes signage",
+        "quote": "Signage is made by a local printer who needs vector PDFs",
         "span": {
-          "start": 290,
+          "start": 245,
           "end": 301
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "formats_usage"
+        "checklistField": "formats_usage",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI’s quote matched only after ignoring capitals, spacing or punctuation."
+        }
       },
       {
         "id": "p-nnfs5q1fcoweg",
@@ -158,13 +118,47 @@
       },
       {
         "id": "c-style_refs",
-        "category": "constraints",
+        "category": "deliverables",
         "label": "missing",
         "text": "Style references",
-        "reason": "Examples of styles or preferences the hotel likes are not stated",
+        "reason": "Examples of styles or looks the client likes are not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "style_refs"
+      },
+      {
+        "id": "c-formats_usage",
+        "category": "technical",
+        "label": "missing",
+        "text": "File formats and usage",
+        "reason": "Required formats and usage for assets other than signage are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "formats_usage",
+        "check": {
+          "kind": "missed",
+          "why": "Marked Missing, but the rules found “vector PDFs” in the text."
+        }
+      },
+      {
+        "id": "c-rights",
+        "category": "deliverables",
+        "label": "missing",
+        "text": "Rights and ownership",
+        "reason": "Who owns the final and source files is not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "rights"
+      },
+      {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Payment terms",
+        "reason": "Advance payment and payment schedule are not stated",
+        "source": "model",
+        "origin": "request",
+        "checklistField": "payment_terms"
       },
       {
         "id": "c-acceptance",
@@ -175,54 +169,71 @@
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
-      },
-      {
-        "id": "c-rights",
-        "category": "constraints",
-        "label": "missing",
-        "text": "Ownership and usage rights",
-        "reason": "Who owns the final files and rights is not stated",
-        "source": "checklist",
-        "checklistField": "rights"
       }
     ],
     "questions": [
       {
         "id": "q1",
-        "priority": 2,
-        "text": "How will you decide when the rebrand designs are finished and ready to sign off?",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
         "resolves": [
-          "c-acceptance"
+          "c-payment_terms"
         ]
       },
       {
         "id": "q2",
         "priority": 2,
-        "text": "Could you share a few examples of design styles or hotel brands you like?",
+        "text": "Could you share a couple of brand styles or designs you like as a reference?",
         "resolves": [
           "c-style_refs"
         ]
       },
       {
         "id": "q3",
+        "priority": 2,
+        "text": "Do you need any specific file formats for the logo and key cards besides the vector PDFs for signage?",
+        "resolves": [
+          "c-formats_usage"
+        ]
+      },
+      {
+        "id": "q4",
+        "priority": 2,
+        "text": "How will you decide when the rebrand is finished and ready to approve?",
+        "resolves": [
+          "c-acceptance"
+        ]
+      },
+      {
+        "id": "q5",
         "priority": 3,
-        "text": "Do you need full ownership of the final designs and source files?",
+        "text": "Who will own the final design files and source files once the project is complete?",
         "resolves": [
           "c-rights"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Brand guideline document",
+        "reason": "Clients often expect brand usage rules included in a rebrand"
+      },
+      {
+        "text": "Social media template designs",
+        "reason": "Clients often assume social media assets are part of a new visual identity"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 2433
+      "verifiedQuotes": 7,
+      "totalQuotes": 7,
+      "ms": 5785
     }
   },
   "usage": {
-    "inputTokens": 2684,
-    "outputTokens": 1201
+    "inputTokens": 2946,
+    "outputTokens": 1636
   }
 }

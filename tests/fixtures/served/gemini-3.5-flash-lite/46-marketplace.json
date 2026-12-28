@@ -1,11 +1,11 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:07:27.870Z",
+  "at": "2026-12-28T19:16:32.856Z",
   "text": "We want to build a web app where home tutors list their subjects and parents book lessons. Parents pay online and we keep 15 percent of each lesson. Tutors upload their certificates and our team approves them. Both sides can leave a review. Phase 1 should be live by 1 July 2027 with a budget of ₹8,00,000. We don't have a logo yet.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web app where home tutors list subjects and parents book lessons; User types: tutors list their subjects and parents; Parents pay online and the platform keeps 15 percent of each lesson; Tutors upload certificates and the team approves them; Phase 1 should be live by 1 July 2027; Budget of ₹8,00,000 (+4 more).",
+    "summary": "Web app request. Confirmed so far: A web app where home tutors list subjects and parents book lessons; User types: tutors list their subjects and parents; Parents pay online and platform keeps 15 percent commission; Tutors upload certificates and team approves them; Phase 1 live by 1 July 2027; Budget of ₹8,00,000 (+4 more).",
     "items": [
       {
         "id": "p-rof38uhseawk",
@@ -25,7 +25,7 @@
         "id": "p-1d8xnhm93eguw",
         "category": "features",
         "label": "confirmed",
-        "text": "Parents pay online and the platform keeps 15 percent of each lesson",
+        "text": "Parents pay online and platform keeps 15 percent commission",
         "quote": "Parents pay online and we keep 15 percent of each lesson",
         "span": {
           "start": 91,
@@ -40,7 +40,7 @@
         "id": "p-ofc8nnof7u2t",
         "category": "features",
         "label": "confirmed",
-        "text": "Tutors upload certificates and the team approves them",
+        "text": "Tutors upload certificates and team approves them",
         "quote": "Tutors upload their certificates and our team approves them",
         "span": {
           "start": 149,
@@ -70,7 +70,7 @@
         "id": "p-gun64jlpv0ut",
         "category": "timeline",
         "label": "confirmed",
-        "text": "Phase 1 should be live by 1 July 2027",
+        "text": "Phase 1 live by 1 July 2027",
         "quote": "Phase 1 should be live by 1 July 2027",
         "span": {
           "start": 241,
@@ -115,8 +115,8 @@
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Purpose and goal of the project",
-        "reason": "What specific business goals the app should achieve is not stated",
+        "text": "Main purpose",
+        "reason": "What the primary business goal of the web app is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
@@ -126,7 +126,7 @@
         "category": "technical",
         "label": "missing",
         "text": "Hosting and environments",
-        "reason": "Where the app will be hosted is not stated",
+        "reason": "Where the web app will be hosted is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "hosting"
@@ -135,8 +135,8 @@
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
-        "text": "Acceptance criteria and definition of done",
-        "reason": "How the project will be signed off is not stated",
+        "text": "Acceptance criteria",
+        "reason": "How Phase 1 will be signed off is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "acceptance"
@@ -213,6 +213,24 @@
         "checklistField": "integrations"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -220,6 +238,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -233,14 +260,22 @@
       },
       {
         "id": "q2",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q3",
         "priority": 2,
-        "text": "What is the main business goal for this web app?",
+        "text": "What is the main goal you want this web app to achieve?",
         "resolves": [
           "c-purpose"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Is there existing data, like spreadsheets, that must be moved into the new system?",
         "resolves": [
@@ -248,7 +283,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Where would you like the web app to be hosted?",
         "resolves": [
@@ -256,15 +291,15 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
+        "text": "Does it need to connect to any other tools you already use, like a CRM or stock system?",
         "resolves": [
           "c-integrations"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "How will you decide when Phase 1 is ready to launch?",
         "resolves": [
@@ -272,25 +307,40 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
         "resolves": [
+          "c-revisions",
           "c-maintenance"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Logo design",
+        "reason": "You mentioned not having a logo yet, so creating one may be needed"
+      },
+      {
+        "text": "Payment gateway setup",
+        "reason": "Online payments require a configured merchant account and gateway"
+      },
+      {
+        "text": "Email notification system",
+        "reason": "Booking and approval updates typically require transactional emails"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 10,
       "totalQuotes": 10,
-      "ms": 2354
+      "ms": 2750
     }
   },
   "usage": {
-    "inputTokens": 2847,
-    "outputTokens": 1132
+    "inputTokens": 3222,
+    "outputTokens": 1229
   }
 }

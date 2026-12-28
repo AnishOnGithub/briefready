@@ -1,31 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:03:46.430Z",
+  "at": "2026-12-28T19:12:01.924Z",
   "text": "Hi,\n\nWe are an interior design studio in Pune and need a 6 page website: home, about, services, projects, press and contact. We prefer WordPress because Neha from our office will update the projects page.\n\nWe already have the domain and hosting with GoDaddy. All content and photos will come from us. Please add an enquiry form and a WhatsApp button.\n\nOur budget is ₹1.5 lakh and we want to launch by 10 March 2027.\n\nRegards,\nStudio team",
   "result": {
     "projectType": "website",
-    "summary": "Website request. Confirmed so far: Website for an interior design studio; Six pages: home, about, services, projects, press and contact; Enquiry form; WhatsApp button; Launch by 10 March 2027; Budget is ₹1.5 lakh (+3 more).",
+    "summary": "Website request. Confirmed so far: A 6 page website: home, about, services, projects, press and contact; An enquiry form; A WhatsApp button; Launch by 10 March 2027; Budget is ₹1.5 lakh (+3 more).",
     "items": [
-      {
-        "id": "p-j20w66n4oxb0",
-        "category": "deliverables",
-        "label": "confirmed",
-        "text": "Website for an interior design studio",
-        "quote": "interior design studio",
-        "span": {
-          "start": 15,
-          "end": 37
-        },
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
       {
         "id": "p-1rcoxgw1n4no7u",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "Six pages: home, about, services, projects, press and contact",
+        "text": "A 6 page website: home, about, services, projects, press and contact",
         "quote": "6 page website: home, about, services, projects, press and contact",
         "span": {
           "start": 57,
@@ -40,7 +26,7 @@
         "id": "p-z2bs4bpjwfxt",
         "category": "technical",
         "label": "confirmed",
-        "text": "Built on WordPress so Neha can update the projects page",
+        "text": "Built on WordPress so Neha from the office can update projects",
         "quote": "WordPress because Neha from our office will update the projects page",
         "span": {
           "start": 135,
@@ -52,25 +38,29 @@
         "checklistField": "cms"
       },
       {
-        "id": "p-1rsq9pi139f5vk",
+        "id": "p-1bfyktd79gqh3",
         "category": "technical",
         "label": "confirmed",
-        "text": "Domain and hosting with GoDaddy",
-        "quote": "domain and hosting with GoDaddy",
+        "text": "Domain and hosting are already with GoDaddy",
+        "quote": "already have the domain and hosting with GoDaddy",
         "span": {
-          "start": 226,
+          "start": 209,
           "end": 257
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "hosting_domain"
+        "checklistField": "hosting_domain",
+        "check": {
+          "kind": "loose_quote",
+          "why": "The AI quoted this slightly wrong. The words shown are the client’s own."
+        }
       },
       {
         "id": "p-1btxgjxkywai3",
         "category": "content_responsibilities",
         "label": "confirmed",
-        "text": "All content and photos supplied by the client",
+        "text": "Client will supply all content and photos",
         "quote": "All content and photos will come from us",
         "span": {
           "start": 259,
@@ -85,7 +75,7 @@
         "id": "p-6fyylkxkmim2",
         "category": "features",
         "label": "confirmed",
-        "text": "Enquiry form",
+        "text": "An enquiry form",
         "quote": "add an enquiry form",
         "span": {
           "start": 308,
@@ -100,7 +90,7 @@
         "id": "p-7tjnqa15wgns8",
         "category": "features",
         "label": "confirmed",
-        "text": "WhatsApp button",
+        "text": "A WhatsApp button",
         "quote": "a WhatsApp button",
         "span": {
           "start": 332,
@@ -189,6 +179,24 @@
         "checklistField": "seo"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -196,11 +204,28 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q2",
         "priority": 2,
         "text": "What is the main goal you want this website to achieve for your studio?",
         "resolves": [
@@ -208,16 +233,16 @@
         ]
       },
       {
-        "id": "q2",
+        "id": "q3",
         "priority": 2,
-        "text": "Besides adding an enquiry form and the whatsApp button, what else should the site do?",
+        "text": "Besides the enquiry form and the WhatsApp button, what else should the site do?",
         "resolves": [
           "p-6fyylkxkmim2",
           "p-7tjnqa15wgns8"
         ]
       },
       {
-        "id": "q3",
+        "id": "q4",
         "priority": 2,
         "text": "Do you have a logo, brand colours, or examples of designs you like?",
         "resolves": [
@@ -225,7 +250,7 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -233,7 +258,7 @@
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
         "text": "How will you decide the website is finished and ready to launch?",
         "resolves": [
@@ -241,7 +266,7 @@
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 3,
         "text": "Is showing up well in Google search part of what you need from us?",
         "resolves": [
@@ -249,25 +274,36 @@
         ]
       },
       {
-        "id": "q7",
+        "id": "q8",
         "priority": 3,
-        "text": "Will you need ongoing support or updates after launch?",
+        "text": "How many rounds of changes would you expect before launch, and will you want support after it?",
         "resolves": [
+          "c-revisions",
           "c-maintenance"
         ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Brand identity refresh",
+        "reason": "Interior design studios often need updated logos or typography"
+      },
+      {
+        "text": "Social media links setup",
+        "reason": "Studios usually want links to Instagram and Pinterest connected"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 9,
-      "totalQuotes": 9,
-      "ms": 5301
+      "verifiedQuotes": 8,
+      "totalQuotes": 8,
+      "ms": 2634
     }
   },
   "usage": {
-    "inputTokens": 2734,
-    "outputTokens": 1121
+    "inputTokens": 3020,
+    "outputTokens": 1125
   }
 }

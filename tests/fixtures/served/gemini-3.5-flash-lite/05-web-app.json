@@ -1,17 +1,17 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-26T13:02:16.414Z",
+  "at": "2026-12-28T19:10:24.546Z",
   "text": "We need a web app to track equipment loans in our school. Staff should log in, see which laptops and cameras are out, and check items back in. The office manager needs an admin dashboard and an export to CSV. It should be simple and secure. No rush, sometime next term.",
   "result": {
     "projectType": "web_app",
-    "summary": "Web app request. Confirmed so far: A web app to track equipment loans in a school; Staff can log in; View which laptops and cameras are out (+4 more).",
+    "summary": "Web app request. Confirmed so far: A web app to track equipment loans in our school; User types: Staff should log in, see which laptops and cameras are out, and check items back in. The office manager; Staff should log in; See which laptops and cameras are out (+4 more).",
     "items": [
       {
         "id": "p-11yygfm1gb9400",
         "category": "deliverables",
         "label": "confirmed",
-        "text": "A web app to track equipment loans in a school",
+        "text": "A web app to track equipment loans in our school",
         "quote": "a web app to track equipment loans in our school",
         "span": {
           "start": 8,
@@ -25,7 +25,7 @@
         "id": "p-9cshxq14x1vns",
         "category": "features",
         "label": "confirmed",
-        "text": "Staff can log in",
+        "text": "Staff should log in",
         "quote": "Staff should log in",
         "span": {
           "start": 58,
@@ -40,7 +40,7 @@
         "id": "p-19kg7v11th4lkv",
         "category": "features",
         "label": "confirmed",
-        "text": "View which laptops and cameras are out",
+        "text": "See which laptops and cameras are out",
         "quote": "see which laptops and cameras are out",
         "span": {
           "start": 79,
@@ -67,28 +67,28 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-1i2zut715zwdvh",
+        "id": "p-e3te7r1hfcxrt",
         "category": "features",
         "label": "confirmed",
-        "text": "Admin dashboard for the office manager",
-        "quote": "admin dashboard",
+        "text": "The office manager needs an admin dashboard",
+        "quote": "office manager needs an admin dashboard",
         "span": {
-          "start": 171,
+          "start": 147,
           "end": 186
         },
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "users_roles"
+        "checklistField": "core_features"
       },
       {
-        "id": "p-1cu7ynidkx5n0",
+        "id": "p-t1muab1vgnykx",
         "category": "features",
         "label": "confirmed",
-        "text": "Export to CSV",
-        "quote": "export to CSV",
+        "text": "An export to CSV",
+        "quote": "an export to CSV",
         "span": {
-          "start": 194,
+          "start": 191,
           "end": 207
         },
         "quoteVerified": true,
@@ -97,14 +97,14 @@
         "checklistField": "core_features"
       },
       {
-        "id": "p-163ofnm4u422k",
+        "id": "p-1y3sync6elgti",
         "category": "constraints",
         "label": "unclear",
         "text": "Look and feel: simple",
-        "quote": "simple",
+        "quote": "simple and secure",
         "span": {
           "start": 222,
-          "end": 228
+          "end": 239
         },
         "reason": "'simple' has no measurable test",
         "quoteVerified": true,
@@ -113,25 +113,10 @@
         "checklistField": "brand_refs"
       },
       {
-        "id": "p-1tk8rev1od9shx",
-        "category": "constraints",
-        "label": "unclear",
-        "text": "Security requirement: secure",
-        "quote": "secure",
-        "span": {
-          "start": 233,
-          "end": 239
-        },
-        "reason": "'secure' has no measurable test",
-        "quoteVerified": true,
-        "source": "model",
-        "origin": "request"
-      },
-      {
         "id": "p-as7xl01bpygey",
         "category": "timeline",
         "label": "unclear",
-        "text": "Timeline: sometime next term",
+        "text": "Wanted sometime next term",
         "quote": "sometime next term",
         "span": {
           "start": 250,
@@ -157,8 +142,8 @@
         "id": "c-purpose",
         "category": "deliverables",
         "label": "missing",
-        "text": "Main purpose",
-        "reason": "The main goal of the web app is not stated",
+        "text": "Main goal",
+        "reason": "The main goal of the project is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "purpose"
@@ -177,6 +162,20 @@
         "source": "rules",
         "checklistField": "core_features",
         "feature": "tracking"
+      },
+      {
+        "id": "p-i8w7m5keu4m3",
+        "category": "deliverables",
+        "label": "confirmed",
+        "text": "User types: Staff should log in, see which laptops and cameras are out, and check items back in. The office manager",
+        "quote": "Staff should log in, see which laptops and cameras are out, and check items back in. The office manager",
+        "span": {
+          "start": 58,
+          "end": 161
+        },
+        "quoteVerified": true,
+        "source": "rules",
+        "checklistField": "users_roles"
       },
       {
         "id": "c-data",
@@ -206,6 +205,15 @@
         "checklistField": "hosting"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -215,6 +223,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -222,13 +239,22 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
       {
         "id": "q1",
         "priority": 1,
-        "text": "When you say sometime next term, what exact target date do you need?",
+        "text": "What exact calendar date do you mean by “sometime next term”?",
         "resolves": [
           "p-as7xl01bpygey"
         ]
@@ -243,6 +269,14 @@
       },
       {
         "id": "q3",
+        "priority": 1,
+        "text": "Are you happy to pay part in advance, and the rest in stages or on completion?",
+        "resolves": [
+          "c-payment_terms"
+        ]
+      },
+      {
+        "id": "q4",
         "priority": 2,
         "text": "What should this project achieve for you, and how will you judge that it is finished?",
         "resolves": [
@@ -251,28 +285,29 @@
         ]
       },
       {
-        "id": "q4",
+        "id": "q5",
         "priority": 2,
         "text": "Besides the features you listed, what else should the app do?",
         "resolves": [
           "p-9cshxq14x1vns",
           "p-19kg7v11th4lkv",
           "p-1nip5b7tvjxh",
-          "p-1i2zut715zwdvh",
-          "p-1cu7ynidkx5n0",
+          "p-e3te7r1hfcxrt",
+          "p-t1muab1vgnykx",
           "p-zdep0h1yutdp3"
         ]
       },
       {
-        "id": "q5",
+        "id": "q6",
         "priority": 2,
-        "text": "Is there existing data, like spreadsheets, that must be moved into the new system?",
+        "text": "Is there existing data to move across, and do you have a preferred place to host it?",
         "resolves": [
-          "c-data"
+          "c-data",
+          "c-hosting"
         ]
       },
       {
-        "id": "q6",
+        "id": "q7",
         "priority": 2,
         "text": "Does it need to connect to any tools you already use, like payments or a booking system?",
         "resolves": [
@@ -280,19 +315,11 @@
         ]
       },
       {
-        "id": "q7",
-        "priority": 2,
-        "text": "Do you have a preferred place to host it, or should we recommend one?",
-        "resolves": [
-          "c-hosting"
-        ]
-      },
-      {
         "id": "q8",
         "priority": 2,
-        "text": "Could you share examples of other apps whose simple design you like?",
+        "text": "When you say “simple”, what would you check before signing off?",
         "resolves": [
-          "p-163ofnm4u422k"
+          "p-1y3sync6elgti"
         ]
       }
     ],
@@ -314,16 +341,26 @@
         "why": "'secure' has no measurable test"
       }
     ],
+    "suggestions": [
+      {
+        "text": "User permission levels",
+        "reason": "Schools often need multiple staff roles beyond a basic login"
+      },
+      {
+        "text": "Email notifications for overdue items",
+        "reason": "Automated reminders prevent equipment from being forgotten"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
-      "verifiedQuotes": 10,
-      "totalQuotes": 10,
-      "ms": 5085
+      "verifiedQuotes": 11,
+      "totalQuotes": 11,
+      "ms": 7267
     }
   },
   "usage": {
-    "inputTokens": 2692,
-    "outputTokens": 1199
+    "inputTokens": 2978,
+    "outputTokens": 719
   }
 }

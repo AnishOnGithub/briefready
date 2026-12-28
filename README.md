@@ -157,9 +157,9 @@ From `npm run eval` ([full results and their limits](docs/EVAL_RESULTS.md)):
 
 - **Confirmed points without a matching quote: 0.** The eval fails if there is one.
 - **Rules:** the right label for 98% of topics overall, 93% on requests held back from tuning.
-- **Online stores:** on six new requests, the rules' first run gave the right label for 85% of topics (73 of 86) and found 9 of 13 features. Its misses have been fixed since, so there is no blind score for the current rules. The AI review, asked once on the live site and not adjusted for them, got 94% (81 of 86) and all 13 features.
+- **Online stores:** on six new requests, the rules' first run gave the right label for 85% of topics (73 of 86) and found 9 of 13 features. Its misses have been fixed since, so there is no blind score for the current rules. The AI review got 94% (81 of 86) and all 13 features when it was first asked on the live site, and 98% (84 of 86) and 12 of 13 the last time.
 - **Scope alerts:** on 16 new conversations, the first run found 17 of 20 changes, with 8 false alarms. On six more with removals in Hinglish, it found 3 of 10 changes, with 1 false alarm. Those have been fixed since, except one miss, so the current rules have no blind score.
-- **AI review (Gemini 3.5 Flash-Lite, 54 live reviews):** it found every stated feature, 125 of 125, against 113 for the rules. It gave the right label for 95% of topics, against 98% for the rules. About $0.004 a review at the paid rate.
+- **AI review (Gemini 3.5 Flash-Lite, 54 live reviews):** it found 124 of 125 stated features, against 113 for the rules. It gave the right label for 95% of topics, against 98% for the rules. About $0.004 a review at the paid rate.
 
 All test data was written for this project, so real messages will score lower.
 

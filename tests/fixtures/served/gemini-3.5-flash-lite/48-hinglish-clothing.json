@@ -1,21 +1,21 @@
 {
   "kind": "served",
   "model": "gemini-3.5-flash-lite",
-  "at": "2026-12-28T11:28:01.264Z",
+  "at": "2026-12-28T19:16:48.903Z",
   "text": "bhai ek ecommerce site banana hai mere clothing brand ke liye, payment gateway chahiye aur admin panel bhi. diwali se pehle live chahiye. budget 50-60k tak. instagram jaisa look hona chahiye",
   "result": {
     "projectType": "online_store",
     "summary": "Online store request. Confirmed so far: An ecommerce site for a clothing brand; Payment gateway; Admin panel.",
     "items": [
       {
-        "id": "p-1pbmj2o1dvlf8m",
+        "id": "p-dha20hmwjg97",
         "category": "deliverables",
         "label": "confirmed",
         "text": "An ecommerce site for a clothing brand",
-        "quote": "ecommerce site banana hai mere clothing brand",
+        "quote": "ecommerce site banana hai mere clothing brand ke liye",
         "span": {
           "start": 8,
-          "end": 53
+          "end": 61
         },
         "quoteVerified": true,
         "source": "model",
@@ -54,7 +54,7 @@
         "id": "p-1ad5ir1mon66h",
         "category": "timeline",
         "label": "unclear",
-        "text": "Launch before Diwali",
+        "text": "Live by Diwali",
         "quote": "diwali se pehle live chahiye",
         "span": {
           "start": 108,
@@ -76,27 +76,23 @@
           "start": 138,
           "end": 155
         },
-        "reason": "Currency is not specified",
+        "reason": "Currency not stated (probably ₹)",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
-        "checklistField": "budget",
-        "check": {
-          "kind": "disagree",
-          "why": "The rules read “50-60k tak” as a clear answer."
-        }
+        "checklistField": "budget"
       },
       {
         "id": "p-fxw09a1nw9a40",
         "category": "constraints",
         "label": "unclear",
-        "text": "Instagram-like look",
+        "text": "Look and feel: instagram jaisa look",
         "quote": "instagram jaisa look hona chahiye",
         "span": {
           "start": 157,
           "end": 190
         },
-        "reason": "'Instagram-like' is a taste, not a specific design spec",
+        "reason": "'instagram jaisa look' is a taste reference, not a spec",
         "quoteVerified": true,
         "source": "model",
         "origin": "request",
@@ -107,7 +103,7 @@
         "category": "deliverables",
         "label": "missing",
         "text": "Product catalogue size",
-        "reason": "Number of products and variants is not stated",
+        "reason": "How many products need to be added is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "products"
@@ -116,8 +112,8 @@
         "id": "c-platform",
         "category": "technical",
         "label": "missing",
-        "text": "Platform preference",
-        "reason": "Whether to use Shopify, WooCommerce, or custom is not stated",
+        "text": "Platform",
+        "reason": "Which platform to build the store on is not stated",
         "source": "model",
         "origin": "request",
         "checklistField": "platform"
@@ -186,6 +182,15 @@
         "checklistField": "product_content"
       },
       {
+        "id": "c-payment_terms",
+        "category": "budget",
+        "label": "missing",
+        "text": "Advance payment and payment schedule",
+        "reason": "Whether an advance is paid, and when the rest is due, is not stated",
+        "source": "checklist",
+        "checklistField": "payment_terms"
+      },
+      {
         "id": "c-acceptance",
         "category": "acceptance",
         "label": "missing",
@@ -195,6 +200,15 @@
         "checklistField": "acceptance"
       },
       {
+        "id": "c-revisions",
+        "category": "acceptance",
+        "label": "missing",
+        "text": "Number of revision rounds included",
+        "reason": "How many rounds of changes are included is not stated",
+        "source": "checklist",
+        "checklistField": "revisions"
+      },
+      {
         "id": "c-maintenance",
         "category": "technical",
         "label": "missing",
@@ -202,6 +216,15 @@
         "reason": "Who looks after it after launch is not stated",
         "source": "checklist",
         "checklistField": "maintenance"
+      },
+      {
+        "id": "c-ownership",
+        "category": "constraints",
+        "label": "missing",
+        "text": "Who owns the final files and source files",
+        "reason": "Who owns the final files and the source files is not stated",
+        "source": "checklist",
+        "checklistField": "ownership"
       }
     ],
     "questions": [
@@ -217,27 +240,27 @@
       {
         "id": "q2",
         "priority": 1,
-        "text": "When do you need this finished, and what budget range do you have in mind?",
+        "text": "How will customers pay: UPI, cards or cash on delivery, and can they check out without an account?",
         "resolves": [
-          "p-1ad5ir1mon66h",
-          "p-7b5ietjdlt1r"
+          "c-payment_methods",
+          "c-customer_accounts"
         ]
       },
       {
         "id": "q3",
         "priority": 1,
-        "text": "How will customers pay: UPI, cards or cash on delivery, and do you have a payment provider?",
+        "text": "What exact calendar date do you mean by “diwali se pehle live chahiye”?",
         "resolves": [
-          "c-payment_methods"
+          "p-1ad5ir1mon66h"
         ]
       },
       {
         "id": "q4",
-        "priority": 2,
-        "text": "Besides the payment gateway and the admin panel, what else should the site do?",
+        "priority": 1,
+        "text": "Is your budget ₹50,000–60,000 or in another currency, and can you pay part of it in advance?",
         "resolves": [
-          "p-esrn4k1qa5mc6",
-          "p-jl7uka7t11c0"
+          "p-7b5ietjdlt1r",
+          "c-payment_terms"
         ]
       },
       {
@@ -252,15 +275,6 @@
       {
         "id": "q6",
         "priority": 2,
-        "text": "Can customers buy without an account, and how will you decide the store is finished?",
-        "resolves": [
-          "c-customer_accounts",
-          "c-acceptance"
-        ]
-      },
-      {
-        "id": "q7",
-        "priority": 2,
         "text": "Will you supply the product photos and descriptions, and do you have a logo and brand colours?",
         "resolves": [
           "c-product_content",
@@ -268,21 +282,43 @@
         ]
       },
       {
-        "id": "q8",
+        "id": "q7",
         "priority": 2,
         "text": "Do prices include tax, and should each order get an invoice, for example with GST?",
         "resolves": [
           "c-taxes"
         ]
+      },
+      {
+        "id": "q8",
+        "priority": 2,
+        "text": "How will you decide the work is finished and ready to sign off?",
+        "resolves": [
+          "c-acceptance"
+        ]
       }
     ],
     "vagueTerms": [],
+    "suggestions": [
+      {
+        "text": "Shipping rate configuration",
+        "reason": "Setting up shipping zones and courier charges is usually needed for stores"
+      },
+      {
+        "text": "Tax setup",
+        "reason": "Configuring GST or tax rules is required for online sales"
+      }
+    ],
     "meta": {
       "mode": "full",
       "model": "gemini-3.5-flash-lite",
       "verifiedQuotes": 6,
       "totalQuotes": 6,
-      "ms": 6601
+      "ms": 5084
     }
+  },
+  "usage": {
+    "inputTokens": 2983,
+    "outputTokens": 574
   }
 }

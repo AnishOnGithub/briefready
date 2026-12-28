@@ -120,14 +120,15 @@ describe("two topics in one question", () => {
   const dir = path.join(SERVED_DIR, "gemini-3.5-flash-lite");
   const saved = readdirSync(dir).map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Served);
 
-  const questionsFor = (id: string) => {
+  /** `without`: topics settled in the meantime, which changes what the others are paired with. */
+  const questionsFor = (id: string, ...without: string[]) => {
     const f = JSON.parse(readFileSync(path.join(dir, `${id}.json`), "utf8")) as Served;
-    return buildQuestions(f.result.items, f.result.projectType).map((q) => q.text);
+    return buildQuestions(f.result.items.filter((i) => !without.includes(i.checklistField ?? "")), f.result.projectType).map((q) => q.text);
   };
 
   it("asks about the date, amount or number the client gave, not for them", () => {
-    expect(questionsFor("48-hinglish-clothing")).toContain("What exact date do you mean by “diwali se pehle live chahiye”, and is “50-60k tak” your ceiling?");
-    expect(questionsFor("07-shop-mixed")).toContain("What exact date do you mean by “before Christmas”, and what budget range do you have in mind?");
+    expect(questionsFor("48-hinglish-clothing")).toContain("Is your budget ₹50,000–60,000 or in another currency, and can you pay part of it in advance?");
+    expect(questionsFor("07-shop-mixed", "payment_terms")).toContain("What exact date do you mean by “before Christmas”, and what budget range do you have in mind?");
     expect(questionsFor("31-best-price")).toContain("How many exactly is “around 200 products”, and should the store run on Shopify, WooCommerce or something custom?");
   });
 
