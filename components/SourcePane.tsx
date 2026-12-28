@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { LABEL_NAMES } from "@/lib/categories";
+import { scrollBehavior } from "@/lib/motion";
 import type { Label, ReviewItem, VagueTerm } from "@/lib/types";
 
 export interface Mark {
@@ -76,7 +77,7 @@ export function SourcePane({ title, text, items, origin, vague, activeId, setAct
 
   return (
     <SourceBox title={title} activeId={activeId}>
-      <ol className="leading-7">
+      <ol className="font-serif text-16 leading-7">
         {lines.map((pieces, n) => (
           <li key={n} className="grid grid-cols-[2.5rem_1fr] pr-4">
             <span aria-hidden className="select-none pr-3 text-right font-mono text-12 leading-7 text-muted">
@@ -103,7 +104,7 @@ export function SourceBox({ title, activeId, children }: { title: string; active
     const box = ref.current;
     const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     if (top < box.scrollTop + 24 || top > box.scrollTop + box.clientHeight - 48) {
-      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: "smooth" });
+      box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3), behavior: scrollBehavior() });
     }
   }, [activeId]);
 

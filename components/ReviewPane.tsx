@@ -254,10 +254,10 @@ function ItemRow({
         {item.reason && (!from || from.label === item.label) && <p className="mt-0.5 text-13 text-muted">{item.reason}</p>}
 
         {showQuote && (
-          <p className="mt-1.5 flex items-start gap-1.5 font-mono text-12 text-muted">
-            <CornerDownRight size={13} aria-hidden className="mt-px shrink-0" />
+          <p className="mt-1.5 flex max-w-prose items-start gap-1.5 text-12 text-muted">
+            <CornerDownRight size={13} aria-hidden className="mt-1 shrink-0" />
             <span>
-              <span className="font-sans">{item.quoteVerified === false ? "The AI’s quote:" : `Quoted from ${quotedFrom}:`}</span> “{item.quote}”
+              {item.quoteVerified === false ? "The AI’s quote:" : `Quoted from ${quotedFrom}:`} <span className="quote">“{item.quote}”</span>
             </span>
           </p>
         )}
@@ -268,7 +268,7 @@ function ItemRow({
             {[...item.history, { quote: item.quote ?? item.text, messageId: item.messageId }].map((h, n) => (
               <span key={n} className={n === item.history!.length ? "text-fg" : ""}>
                 {n > 0 && <span aria-hidden>→ </span>}
-                <span className="font-mono">“{h.quote}”</span>
+                <span className="quote">“{h.quote}”</span>
                 {h.messageId && ` (message ${messageNumber(h.messageId)})`}
               </span>
             ))}

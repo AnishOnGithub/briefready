@@ -36,6 +36,15 @@
   --overlay: rgb(10 10 11 / 0.4);
   --float: 0 8px 24px -8px rgb(10 10 11 / 0.16), 0 2px 6px -2px rgb(10 10 11 / 0.08);
   color-scheme: light;
+
+  /* Motion. The same numbers are in lib/motion.ts. */
+  --dur-fast: 120ms; /* hover, press */
+  --dur-base: 220ms; /* state changes */
+  --dur-slow: 420ms; /* entrances, bars */
+  --dur-hero: 350ms; /* one highlight in the hero */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: linear(0, 0.086, 0.263, 0.454, 0.622, 0.755, 0.851, 0.917, 0.959, 0.984, 0.997, 1.004, 1.006, 1.006, 1.005, 1.004, 1);
+  --dur-spring: 380ms;
 }
 
 [data-theme="dark"] {
@@ -73,8 +82,8 @@
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
-  --default-transition-duration: 150ms;
-  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
@@ -100,6 +109,8 @@
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Serif means "the client said this". Everything BriefReady says is in the sans. */
+  --font-serif: var(--font-newsreader), Georgia, serif;
 
   /* The type scale. text-14 is body text. */
   --text-12: 0.75rem;
@@ -179,6 +190,33 @@
 .mark[role="button"] { cursor: pointer; }
 .mark[data-active="true"] { box-shadow: 0 0 0 1.5px var(--edge); }
 
+/* The client's exact words, wherever they are quoted. */
+.quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+/* A highlighter drawn from left to right. --d is when it starts. */
+.sweep {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+  animation: sweep var(--sweep, var(--dur-hero)) var(--ease-out) var(--d, 0ms) backwards;
+}
+@keyframes sweep {
+  from { background-size: 0% 100%; }
+}
+/* The example beside the headline */
+.demo-in { animation: rise var(--dur-base) var(--ease-out) var(--d, 0ms) backwards; }
+.demo-slide { animation-name: slide-in; animation-duration: var(--dur-slow); }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+}
+.demo[data-rest="true"] :is(.sweep, .demo-in) { animation: none; }
+.demo[data-paused="true"] :is(.sweep, .demo-in) { animation-play-state: paused; }
+
 /* Wavy underline for vague words */
 .vague {
   text-decoration: underline wavy var(--unclear-solid) 1.5px;
@@ -195,7 +233,7 @@
   white-space: nowrap;
 }
 
-/* Motion: 150-200ms, CSS only */
+/* Motion */
 @keyframes rise {
   from { opacity: 0; transform: translateY(4px); }
 }
@@ -261,14 +299,27 @@
   background: var(--subtle);
   animation: pulse-soft 1.6s ease-in-out infinite;
 }
+/* Reduced motion, by the device or by the switch in the app: the final state, at once. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+}
+[data-motion="reduce"],
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Print: a clean one-page draft brief */

@@ -1,7 +1,9 @@
 "use client";
 
+import { setReduceMotion, useReducedMotion } from "@/lib/motion";
 import { Kbd } from "./ui/bits";
 import { Dialog } from "./ui/dialog";
+import { Switch } from "./ui/field";
 
 const SHORTCUTS: [string[], string][] = [
   [["Ctrl / ⌘", "Enter"], "Analyse the request"],
@@ -13,6 +15,7 @@ const SHORTCUTS: [string[], string][] = [
 ];
 
 export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { reduced, byDevice } = useReducedMotion();
   return (
     <Dialog open={open} onClose={onClose} title="Keyboard shortcuts">
       <dl className="divide-y divide-line">
@@ -27,6 +30,13 @@ export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () 
           </div>
         ))}
       </dl>
+      <label className="mt-2 flex items-center justify-between gap-4 border-t border-line pt-4">
+        <span>
+          <span className="block font-medium">Reduce motion</span>
+          <span className="block text-13 text-muted">{byDevice ? "On, because your device asks for it." : "Show every change at once, without animation."}</span>
+        </span>
+        <Switch checked={reduced} disabled={byDevice} onCheckedChange={setReduceMotion} aria-label="Reduce motion" />
+      </label>
     </Dialog>
   );
 }

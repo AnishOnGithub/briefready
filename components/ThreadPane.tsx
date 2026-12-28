@@ -54,7 +54,7 @@ export function ThreadPane({ title, messages, ranges = [], items = [], vague = [
                 <span className="font-medium">{m.author === "me" ? "You" : "Client"}</span>
                 {m.timestamp ? ` · ${m.timestamp}` : ""}
               </p>
-              <div className="whitespace-pre-wrap break-words leading-6">
+              <div className="whitespace-pre-wrap break-words font-serif text-16 leading-6">
                 {lines.map((pieces, n) => (
                   <div key={n}>{pieces.length === 0 ? "\u00a0" : pieces.map((p, k) => <PieceView key={k} piece={p} activeId={activeId} setActiveId={setActiveId} onSelectItem={onSelect} />)}</div>
                 ))}

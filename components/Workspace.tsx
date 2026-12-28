@@ -4,6 +4,7 @@ import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2,
 import { useState } from "react";
 import { needsCheck } from "@/lib/confidence";
 import { isProjectRequest } from "@/lib/is-request";
+import { scrollBehavior } from "@/lib/motion";
 import { threadSource } from "@/lib/thread";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
@@ -69,7 +70,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      el.scrollIntoView({ block: "center", behavior: scrollBehavior() });
       el.focus({ preventScroll: true });
     });
   const selectItem = (id: string) => {

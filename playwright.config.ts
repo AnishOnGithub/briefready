@@ -17,6 +17,8 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "off",
     actionTimeout: 10_000,
+    // Final states at once: fast and steady. tests/e2e/motion.spec.ts turns motion on.
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [
     {

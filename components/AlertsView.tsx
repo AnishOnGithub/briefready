@@ -52,7 +52,7 @@ export function AlertsView({ alerts, agreedVersion, checked, settle, onCopyNote 
               {a.hedged && <Badge>Not decided</Badge>}
               <span className="ml-auto text-12 text-muted">message {messageNumber(a.messageId)}</span>
             </div>
-            <p className="mt-2 font-mono text-13">“{a.quote}”</p>
+            <p className="mt-2 max-w-prose font-serif text-16 italic">“{a.quote}”</p>
             {(a.before || a.after) && (
               <p className="mt-1.5 text-13">
                 {a.before && <span className="text-muted">{a.before}</span>}

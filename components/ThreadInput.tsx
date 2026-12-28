@@ -69,7 +69,7 @@ export function ThreadInput({ messages, setMessages }: Props) {
                     )}
                   </span>
                 </div>
-                <p className={`mt-1.5 whitespace-pre-wrap break-words text-13 ${m.author === "me" ? "text-muted" : ""}`}>{m.text}</p>
+                <p className={`mt-1.5 max-w-prose whitespace-pre-wrap break-words font-serif text-16 ${m.author === "me" ? "text-muted" : ""}`}>{m.text}</p>
               </div>
             </li>
           );

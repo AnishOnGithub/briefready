@@ -22,7 +22,7 @@ export function Checkbox({ className = "", ...props }: Omit<ComponentProps<"inpu
 
 export function Switch({ className = "", ...props }: ComponentProps<typeof S.Root>) {
   return (
-    <S.Root className={`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-field bg-subtle px-0.5 transition-colors data-[state=checked]:border-accent data-[state=checked]:bg-accent ${className}`} {...props}>
+    <S.Root className={`inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-field bg-subtle px-0.5 transition-colors disabled:cursor-not-allowed disabled:opacity-60 data-[state=checked]:border-accent data-[state=checked]:bg-accent ${className}`} {...props}>
       <S.Thumb className="size-3.5 rounded-full bg-field transition-transform data-[state=checked]:translate-x-4 data-[state=checked]:bg-accent-fg" />
     </S.Root>
   );

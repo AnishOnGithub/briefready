@@ -14,7 +14,7 @@ export function HowItWorks() {
     <>
       <ol className="grid gap-4 md:grid-cols-3 md:grid-rows-[auto_1fr]">
         <Step n={1} title="Paste the request" text="An email, a chat message, notes from a call, or a whole WhatsApp or email conversation.">
-          <p className="text-13">
+          <p className="font-serif text-16">
             “We need a site with a <span className="mark mark-confirmed">contact form</span>, live <span className="mark mark-unclear">before Diwali</span>. What would it cost?”
           </p>
         </Step>

@@ -3,6 +3,7 @@
 import { ArrowUpRight, Keyboard, Menu as MenuIcon, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { GITHUB_URL } from "@/lib/links";
+import { setReduceMotion, useReducedMotion } from "@/lib/motion";
 import { aiStatus, type HealthState } from "@/lib/use-health";
 import { Button, IconButton } from "./ui/button";
 import { Menu, MenuItem } from "./ui/menu";
@@ -38,6 +39,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
     }
   };
   const status = aiStatus(health);
+  const { reduced, byDevice } = useReducedMotion();
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line bg-canvas">
@@ -87,6 +89,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
                   GitHub <ArrowUpRight size={14} aria-hidden />
                 </a>
               </MenuItem>
+              {!byDevice && <MenuItem onSelect={() => setReduceMotion(!reduced)}>{reduced ? "Turn motion back on" : "Reduce motion"}</MenuItem>}
             </Menu>
           </span>
         </div>

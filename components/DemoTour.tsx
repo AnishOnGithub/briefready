@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { scrollBehavior } from "@/lib/motion";
 import { DEMO_MESSAGE, SAMPLE_THREAD } from "@/lib/samples";
 import type { SessionState } from "@/lib/types";
 import { useBriefReady, type BriefReadyState } from "@/lib/use-briefready";
@@ -75,7 +76,7 @@ export function DemoTour({ health, plan, proof, onToast, onExit }: Props) {
   useEffect(() => {
     if (!done) return;
     const frame = requestAnimationFrame(() => {
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      const behavior = scrollBehavior();
       if (target) document.getElementById(target)?.scrollIntoView({ block: "center", behavior });
       else window.scrollTo({ top: 0, behavior });
     });

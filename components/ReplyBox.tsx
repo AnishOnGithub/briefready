@@ -61,7 +61,7 @@ export function ReplyBox({ reply, setReply, onMerge, onCheck, agreedVersion, dif
         rows={3}
         aria-invalid={over}
         placeholder={agreedVersion ? "e.g. “Could we also add a blog? And we now need it by 1 March.”" : "e.g. “Five pages, live by 14 February. Budget up to £2,500.”"}
-        className="mt-3 min-h-20"
+        className="mt-3 min-h-20 font-serif text-16 placeholder:font-sans placeholder:text-14"
       />
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <Button variant={agreedVersion ? "primary" : "secondary"} size="sm" onClick={agreedVersion ? onCheck : onMerge} disabled={!reply.trim() || over}>
