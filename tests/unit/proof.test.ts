@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readEvalSummary, type EvalSummary } from "@/lib/eval-summary";
 import { proofLine } from "@/lib/proof";
@@ -26,6 +27,6 @@ describe("the summary file", () => {
     expect(readEvalSummary()).toMatchObject({ written: f.filter((x) => x.source === "written").length, real: f.filter((x) => x.source !== "written").length, confirmedWithoutQuote: 0 });
   });
   it("is null when the file is missing, so the line is hidden", () => {
-    expect(readEvalSummary("/nowhere/eval-summary.json")).toBeNull();
+    expect(readEvalSummary(() => readFileSync("/nowhere/eval-summary.json", "utf8"))).toBeNull();
   });
 });

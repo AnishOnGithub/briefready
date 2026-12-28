@@ -19,29 +19,45 @@ import { Dialog } from "./ui/dialog";
 import { Menu, MenuItem } from "./ui/menu";
 import { Tab, TabList, Tabs } from "./ui/tabs";
 
-type Area = "source" | "review" | "outputs";
+export type Area = "source" | "review" | "outputs";
 const AREAS: { id: Area; name: string }[] = [
   { id: "source", name: "Request" },
   { id: "review", name: "Review" },
   { id: "outputs", name: "Outputs" },
 ];
 
-/** Below the header (56px) and the toolbar (53px). */
-const COLUMN = "xl:sticky xl:top-[7.5rem] xl:max-h-[calc(100dvh-8.5rem)]";
-const SOURCE = "md:sticky md:top-[7.5rem] md:max-h-[calc(100dvh-8.5rem)]";
+/** Below the header (56px) and the toolbar (53px), and above the demo's bar when there is one. */
+const COLUMN = "xl:sticky xl:top-[var(--top,7.5rem)] xl:max-h-[calc(100dvh-1rem-var(--top,7.5rem)-var(--bar,0px))]";
+const SOURCE = "md:sticky md:top-[var(--top,7.5rem)] md:max-h-[calc(100dvh-1rem-var(--top,7.5rem)-var(--bar,0px))]";
+
+/** What is on screen first. */
+export interface Start {
+  area: Area;
+  tab: OutputTab;
+}
+interface Props {
+  s: BriefReadyState;
+  aiReady: boolean;
+  onToast: (m: string) => void;
+  proof?: string;
+  /** In the guided demo: its own bar replaces the toolbar, and one thing is outlined (a point's id, or "reply"). */
+  demo?: { start: Start; spotlight?: string; onCheck: () => void };
+}
 
 /**
  * The review: what the client wrote, what it means, and what to do with it. Three columns on a
  * desktop, two and a drawer on a tablet, one tab at a time on a phone.
  */
-export function Workspace({ s, aiReady, onToast, proof }: { s: BriefReadyState; aiReady: boolean; onToast: (m: string) => void; proof?: string }) {
+export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
   const wide = useMedia("(min-width: 1280px)");
   const phone = useMedia("(max-width: 767px)");
-  const [area, setArea] = useState<Area>("review");
+  const [area, setArea] = useState<Area>(demo?.start.area ?? "review");
   const [drawer, setDrawer] = useState(false);
-  const [tab, setTab] = useState<OutputTab>("brief");
+  const [tab, setTab] = useState<OutputTab>(demo?.start.tab ?? "brief");
   const [view, setView] = useState(DEFAULT_VIEW);
   const [checkFirst, setCheckFirst] = useState(false);
+  // On a tablet the outputs are a drawer, which would cover the demo's bar: there they take the review's place.
+  const inline = demo?.start.area === "outputs" && !wide && !phone;
   if (!s.result) return null;
 
   const focus = (id: string) =>
@@ -111,79 +127,81 @@ export function Workspace({ s, aiReady, onToast, proof }: { s: BriefReadyState; 
   return (
     <div>
       <h1 className="sr-only">Review of the client’s request</h1>
-      <div role="toolbar" aria-label="Review actions" className="no-print sticky top-14 z-20 -mx-4 flex items-center gap-2 border-b border-line bg-canvas px-4 py-3 md:-mx-6 md:px-6">
-        <Button size="sm" onClick={s.editRequest}>
-          <PencilLine size={14} aria-hidden /> Edit request
-        </Button>
-        <Button size="sm" variant="ghost" onClick={() => void s.reanalyse()} className="max-md:hidden">
-          <RefreshCw size={14} aria-hidden /> Re-analyse
-        </Button>
-        <div className="ml-auto flex items-center gap-2">
-          {s.agreedNow ? (
-            <span className="flex items-center gap-1.5 whitespace-nowrap px-1 text-13 font-medium text-confirmed">
-              <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
-            </span>
-          ) : (
-            <Button size="sm" variant="primary" onClick={agree}>
-              <FileCheck2 size={14} aria-hidden />
-              {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
+      {!demo && (
+        <div role="toolbar" aria-label="Review actions" className="no-print sticky top-14 z-20 -mx-4 flex items-center gap-2 border-b border-line bg-canvas px-4 py-3 md:-mx-6 md:px-6">
+          <Button size="sm" onClick={s.editRequest}>
+            <PencilLine size={14} aria-hidden /> Edit request
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => void s.reanalyse()} className="max-md:hidden">
+            <RefreshCw size={14} aria-hidden /> Re-analyse
+          </Button>
+          <div className="ml-auto flex items-center gap-2">
+            {s.agreedNow ? (
+              <span className="flex items-center gap-1.5 whitespace-nowrap px-1 text-13 font-medium text-confirmed">
+                <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
+              </span>
+            ) : (
+              <Button size="sm" variant="primary" onClick={agree}>
+                <FileCheck2 size={14} aria-hidden />
+                {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
+              </Button>
+            )}
+            <Button size="sm" onClick={all} className="max-md:hidden">
+              <Copy size={14} aria-hidden /> Copy all
             </Button>
-          )}
-          <Button size="sm" onClick={all} className="max-md:hidden">
-            <Copy size={14} aria-hidden /> Copy all
-          </Button>
-          <span className="hidden md:block">
-            <Menu
-              trigger={
-                <Button size="sm">
-                  Export <ChevronDown size={14} aria-hidden />
-                </Button>
-              }
-            >
-              <MenuItem onSelect={download}>
-                <Download size={14} aria-hidden /> Download .md
-              </MenuItem>
-              <MenuItem onSelect={print}>
-                <Printer size={14} aria-hidden /> Print or save as PDF
-              </MenuItem>
-            </Menu>
-          </span>
-          <Button size="sm" variant="destructive" onClick={clear} className="max-md:hidden" aria-label="Clear everything">
-            <Eraser size={14} aria-hidden /> Clear
-          </Button>
-          <Button size="sm" onClick={() => setDrawer(true)} className="max-md:hidden xl:hidden">
-            <PanelRight size={14} aria-hidden /> Outputs
-          </Button>
-          <span className="md:hidden">
-            <Menu
-              trigger={
-                <Button variant="ghost" size="icon-sm" aria-label="More actions">
-                  <Ellipsis size={16} aria-hidden />
-                </Button>
-              }
-            >
-              <MenuItem onSelect={() => void s.reanalyse()}>
-                <RefreshCw size={14} aria-hidden /> Re-analyse
-              </MenuItem>
-              <MenuItem onSelect={all}>
-                <Copy size={14} aria-hidden /> Copy all
-              </MenuItem>
-              <MenuItem onSelect={download}>
-                <Download size={14} aria-hidden /> Download .md
-              </MenuItem>
-              <MenuItem onSelect={print}>
-                <Printer size={14} aria-hidden /> Print or save as PDF
-              </MenuItem>
-              <MenuItem onSelect={clear}>
-                <Eraser size={14} aria-hidden /> Clear everything
-              </MenuItem>
-            </Menu>
-          </span>
+            <span className="hidden md:block">
+              <Menu
+                trigger={
+                  <Button size="sm">
+                    Export <ChevronDown size={14} aria-hidden />
+                  </Button>
+                }
+              >
+                <MenuItem onSelect={download}>
+                  <Download size={14} aria-hidden /> Download .md
+                </MenuItem>
+                <MenuItem onSelect={print}>
+                  <Printer size={14} aria-hidden /> Print or save as PDF
+                </MenuItem>
+              </Menu>
+            </span>
+            <Button size="sm" variant="destructive" onClick={clear} className="max-md:hidden" aria-label="Clear everything">
+              <Eraser size={14} aria-hidden /> Clear
+            </Button>
+            <Button size="sm" onClick={() => setDrawer(true)} className="max-md:hidden xl:hidden">
+              <PanelRight size={14} aria-hidden /> Outputs
+            </Button>
+            <span className="md:hidden">
+              <Menu
+                trigger={
+                  <Button variant="ghost" size="icon-sm" aria-label="More actions">
+                    <Ellipsis size={16} aria-hidden />
+                  </Button>
+                }
+              >
+                <MenuItem onSelect={() => void s.reanalyse()}>
+                  <RefreshCw size={14} aria-hidden /> Re-analyse
+                </MenuItem>
+                <MenuItem onSelect={all}>
+                  <Copy size={14} aria-hidden /> Copy all
+                </MenuItem>
+                <MenuItem onSelect={download}>
+                  <Download size={14} aria-hidden /> Download .md
+                </MenuItem>
+                <MenuItem onSelect={print}>
+                  <Printer size={14} aria-hidden /> Print or save as PDF
+                </MenuItem>
+                <MenuItem onSelect={clear}>
+                  <Eraser size={14} aria-hidden /> Clear everything
+                </MenuItem>
+              </Menu>
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
       {phone && (
-        <Tabs value={area} onValueChange={(a) => openArea(a as Area)} className="no-print sticky top-[6.8125rem] z-10 -mx-4 bg-canvas">
+        <Tabs value={area} onValueChange={(a) => openArea(a as Area)} className={`no-print sticky z-10 -mx-4 bg-canvas ${demo ? "top-14" : "top-[6.8125rem]"}`}>
           <TabList aria-label="Sections" className="px-0">
             {AREAS.map(({ id, name }) => (
               // The areas stay in the page, so what is typed in one is kept while another shows.
@@ -209,14 +227,15 @@ export function Workspace({ s, aiReady, onToast, proof }: { s: BriefReadyState; 
             reply={s.reply}
             setReply={s.setReply}
             onMerge={() => void s.mergeReply()}
-            onCheck={checkLater}
+            onCheck={demo?.onCheck ?? checkLater}
             agreedVersion={agreed}
             diff={s.replyDiff}
             again={Boolean(s.analysedReply) || Boolean(s.replyDiff)}
+            spotlight={demo?.spotlight === "reply"}
           />
         </div>
 
-        <div id="area-review" className={`${phone && area !== "review" ? "hidden" : ""} min-w-0 space-y-5`}>
+        <div id="area-review" className={`${(phone && area !== "review") || inline ? "hidden" : ""} min-w-0 space-y-5`}>
           <ModeBanner meta={s.result.meta} aiReady={aiReady} onRetry={() => s.retry()} />
           <ReadinessMeter
             readiness={s.readiness}
@@ -242,17 +261,18 @@ export function Workspace({ s, aiReady, onToast, proof }: { s: BriefReadyState; 
             setCheckFirst={setCheckFirst}
             addItem={s.addItem}
             onToast={onToast}
+            spotlight={demo?.spotlight}
           />
         </div>
 
-        {(wide || phone) && (
+        {(wide || phone || inline) && (
           <div id="area-outputs" className={`${phone && area !== "outputs" ? "hidden" : ""} min-w-0 rounded-card border border-line bg-surface ${COLUMN} xl:overflow-y-auto`}>
             {outputs}
           </div>
         )}
       </div>
 
-      {!wide && !phone && (
+      {!wide && !phone && !inline && (
         <Dialog open={drawer} onClose={() => setDrawer(false)} title="Outputs" drawer>
           {outputs}
         </Dialog>

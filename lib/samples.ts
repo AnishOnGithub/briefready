@@ -67,3 +67,6 @@ export const SAMPLE_THREAD = `[12/01/2027, 10:15] Priya (Bakery): Hi! We need a 
 [12/01/2027, 11:05] Priya (Bakery): Budget is £1,800. Let's say live by 1 March 2027.
 [12/01/2027, 11:20] You: How many pages?
 [12/01/2027, 11:48] Priya (Bakery): 5 pages. Actually make it 15 March 2027, we're away the week before.`;
+
+/** The client's next message in the "What's new in Round 3" demo, after the brief is agreed. */
+export const DEMO_MESSAGE = "Could we also add online cake ordering? And our budget is now £2,200. We don't need the contact form anymore.";

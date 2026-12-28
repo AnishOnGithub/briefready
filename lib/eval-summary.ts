@@ -15,9 +15,9 @@ export const EvalSummarySchema = z.object({
 export type EvalSummary = z.infer<typeof EvalSummarySchema>;
 
 /** Read while the page is built. Null when the file is missing or unreadable: then nothing is claimed. */
-export function readEvalSummary(file = path.join(process.cwd(), "lib", "eval-summary.json")): EvalSummary | null {
+export function readEvalSummary(read = () => readFileSync(path.join(process.cwd(), "lib", "eval-summary.json"), "utf8")): EvalSummary | null {
   try {
-    return EvalSummarySchema.parse(JSON.parse(readFileSync(file, "utf8")));
+    return EvalSummarySchema.parse(JSON.parse(read()));
   } catch {
     return null;
   }

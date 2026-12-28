@@ -17,13 +17,15 @@ interface Props {
   agreedVersion?: number;
   diff: ReplyDiff | null;
   again: boolean;
+  /** Outlined by the guided demo. */
+  spotlight?: boolean;
 }
 
 /** One box for whatever the client writes next. What it does depends on whether the brief is agreed. */
-export function ReplyBox({ reply, setReply, onMerge, onCheck, agreedVersion, diff, again }: Props) {
+export function ReplyBox({ reply, setReply, onMerge, onCheck, agreedVersion, diff, again, spotlight }: Props) {
   const over = reply.length > MAX_REQUEST_CHARS;
   return (
-    <section aria-labelledby="reply-title" className="no-print shrink-0 rounded-card border border-line bg-surface p-4">
+    <section aria-labelledby="reply-title" className={`no-print shrink-0 rounded-card border bg-surface p-4 ${spotlight ? "border-accent outline-1 -outline-offset-1 outline-accent" : "border-line"}`}>
       <h2 id="reply-title" className="flex items-center gap-2 text-14 font-semibold">
         {agreedVersion ? "New client message?" : again ? "Client replied again?" : "Client replied?"}
         {agreedVersion !== undefined && <ProChip />}

@@ -14,9 +14,9 @@ export function useToast() {
   return { toast, show };
 }
 
-export function Toast({ toast }: { toast: { id: number; msg: string } | null }) {
+export function Toast({ toast, raised }: { toast: { id: number; msg: string } | null; raised?: boolean }) {
   return (
-    <div aria-live="polite" role="status" className="no-print pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+    <div aria-live="polite" role="status" className={`no-print pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4 ${raised ? "bottom-44 sm:bottom-32" : "bottom-6"}`}>
       {toast && (
         <div key={toast.id} className="rise flex items-center gap-2 rounded-control bg-fg px-3.5 py-2.5 text-13 font-medium text-canvas shadow-float">
           <Check size={14} aria-hidden /> {toast.msg}

@@ -7,6 +7,7 @@ import { useBriefReady } from "@/lib/use-briefready";
 import { aiReady, useHealth } from "@/lib/use-health";
 import { usePlan } from "@/lib/use-plan";
 import { AnalysisProgress } from "./AnalysisProgress";
+import { DemoTour } from "./DemoTour";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HowItWorks } from "./HowItWorks";
@@ -33,10 +34,12 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
   const s = useBriefReady({ plan: review, limitReached: plan.reached, onAiReview: plan.countReview });
   const { toast, show } = useToast();
   const [open, setOpen] = useState<Open>(null);
+  const [demo, setDemo] = useState<"off" | "on" | "left">("off");
+  const inDemo = demo === "on";
 
   // Review shows when there is a result and we are not loading or back in edit mode.
-  const showReview = s.result !== null && (s.status.kind === "done" || s.status.kind === "error");
-  const editing = s.status.kind === "idle" || (s.status.kind === "error" && s.result === null);
+  const showReview = !inDemo && s.result !== null && (s.status.kind === "done" || s.status.kind === "error");
+  const editing = !inDemo && (s.status.kind === "idle" || (s.status.kind === "error" && s.result === null));
   const agreed = s.versions.length > 0;
 
   // On the start screen the steps are further down the page; elsewhere they open in a dialog.
@@ -57,12 +60,13 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.key === "Enter") {
         e.preventDefault();
+        if (inDemo) return;
         if (editing) void s.analyse();
         else if (document.activeElement?.id === "reply" && !agreed) void s.mergeReply();
         return;
       }
       if (mod && e.shiftKey && (e.key === "C" || e.key === "c")) {
-        if (!s.result) return;
+        if (!s.result || inDemo) return;
         e.preventDefault();
         void copyBrief();
         return;
@@ -74,23 +78,25 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [editing, agreed, s, copyBrief]);
+  }, [editing, inDemo, agreed, s, copyBrief]);
 
   return (
     <>
       <Header health={health} onShowShortcuts={() => setOpen("shortcuts")} onShowHowItWorks={showHowItWorks} onShowPlans={() => setOpen("plans")} />
-      <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview ? "pb-10" : "py-6 md:py-10"}`}>
+      <main id="main" className={`mx-auto w-full max-w-[1440px] flex-1 px-4 md:px-6 ${showReview || inDemo ? "pb-10" : "py-6 md:py-10"}`}>
         <p className="sr-only" aria-live="polite" role="status">
           {s.announcement}
         </p>
 
-        {s.status.kind === "error" && (
+        {inDemo && <DemoTour health={health} plan={plan} proof={proof} onToast={show} onExit={() => setDemo("left")} />}
+
+        {!inDemo && s.status.kind === "error" && (
           <div className={`mx-auto mb-6 max-w-4xl ${showReview ? "pt-6" : ""}`}>
             <ErrorPanel error={s.status.error} onRetry={() => s.retry()} onQuick={() => s.retry(true)} onDismiss={s.dismissError} />
           </div>
         )}
 
-        {s.status.kind === "loading" && <AnalysisProgress step={s.status.step} onCancel={s.cancel} purpose={s.status.purpose} />}
+        {!inDemo && s.status.kind === "loading" && <AnalysisProgress step={s.status.step} onCancel={s.cancel} purpose={s.status.purpose} />}
 
         {editing && (
           <StartScreen
@@ -109,6 +115,8 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
             health={health}
             quick={review === "quick"}
             vague={s.liveVague}
+            onDemo={() => setDemo("on")}
+            focusDemo={demo === "left"}
             onBack={s.result ? s.dismissError : undefined}
           />
         )}
@@ -116,7 +124,7 @@ export function BriefReadyApp({ proof }: { proof?: string }) {
         {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} proof={proof} />}
       </main>
       <Footer health={health} />
-      <Toast toast={toast} />
+      <Toast toast={toast} raised={inDemo} />
       <Dialog open={open === "how"} onClose={() => setOpen(null)} title="How it works" wide>
         <HowItWorks />
       </Dialog>

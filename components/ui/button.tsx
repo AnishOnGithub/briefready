@@ -23,7 +23,7 @@ type Props = ComponentProps<"button"> & {
 };
 
 const BASE =
-  "inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap [&_svg]:shrink-0 rounded-control font-medium transition-colors active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap [&_svg]:shrink-0 rounded-control font-medium transition-colors active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50";
 
 export function Button({ variant = "secondary", size = "md", asChild, className = "", ...props }: Props) {
   const Tag = asChild ? Slot.Root : "button";

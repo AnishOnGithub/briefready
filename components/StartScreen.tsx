@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import type { ComponentProps } from "react";
 import type { HealthState } from "@/lib/use-health";
 import { SAMPLE_THREAD } from "@/lib/samples";
@@ -15,9 +15,12 @@ interface Props extends ComponentProps<typeof RequestInput> {
   chooser: Omit<ComponentProps<typeof PlanChooser>, "health">;
   /** Set when there is an earlier review to go back to. */
   onBack?: () => void;
+  onDemo: () => void;
+  /** Back from the demo: the keyboard returns to its button. */
+  focusDemo?: boolean;
 }
 
-export function StartScreen({ onBack, chooser, health, quick, ...input }: Props) {
+export function StartScreen({ onBack, onDemo, focusDemo, chooser, health, quick, ...input }: Props) {
   return (
     <div className="mx-auto max-w-4xl">
       {onBack && (
@@ -44,6 +47,9 @@ export function StartScreen({ onBack, chooser, health, quick, ...input }: Props)
             input.setThreadRaw(SAMPLE_THREAD);
           }}
         />
+        <Button size="sm" onClick={onDemo} autoFocus={focusDemo} className="mt-3">
+          <Play size={14} aria-hidden /> See what’s new in Round 3 (30 s)
+        </Button>
       </div>
       {/* After the samples: its length depends on the kind of review, and nothing on screen should move for that. */}
       <div className="mt-4">

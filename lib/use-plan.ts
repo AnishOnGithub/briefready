@@ -14,6 +14,8 @@ interface Stored {
   preview: boolean;
   /** Remembered, so someone who chose to send nothing to an AI does not have to choose again. */
   choice?: ReviewPlan;
+  /** The day the guided demo last used an AI review: it counts once a day, however often it is opened. */
+  demo?: string;
 }
 
 const today = () => {
@@ -35,7 +37,7 @@ function read(): Stored {
   let value = EMPTY;
   try {
     const p = JSON.parse(raw ?? "{}") as Partial<Stored>;
-    value = { day: String(p.day ?? ""), used: Number(p.used) || 0, preview: p.preview === true, choice: p.choice === "quick" || p.choice === "full" ? p.choice : undefined };
+    value = { day: String(p.day ?? ""), used: Number(p.used) || 0, preview: p.preview === true, choice: p.choice === "quick" || p.choice === "full" ? p.choice : undefined, demo: typeof p.demo === "string" ? p.demo : undefined };
   } catch {
     /* tampered: start fresh */
   }
@@ -69,8 +71,13 @@ export function usePlan() {
     const now = read();
     write({ ...now, day: today(), used: (now.day === today() ? now.used : 0) + 1 });
   }, []);
+  const countDemo = useCallback(() => {
+    if (read().demo === today()) return;
+    countReview();
+    write({ ...read(), demo: today() });
+  }, [countReview]);
   const setPreview = useCallback((preview: boolean) => write({ ...read(), preview }), []);
   const choose = useCallback((choice: ReviewPlan) => write({ ...read(), choice }), []);
-  return { choice: s.choice, choose, used, limit: FREE_AI_REVIEWS_PER_DAY, preview: s.preview, reached: !s.preview && used >= FREE_AI_REVIEWS_PER_DAY, countReview, setPreview };
+  return { choice: s.choice, choose, used, limit: FREE_AI_REVIEWS_PER_DAY, preview: s.preview, reached: !s.preview && used >= FREE_AI_REVIEWS_PER_DAY, countReview, countDemo, setPreview };
 }
 export type PlanState = ReturnType<typeof usePlan>;

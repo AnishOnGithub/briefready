@@ -62,12 +62,14 @@ interface Options {
   limitReached: boolean;
   /** A new request got its AI review. Re-checking the same request is not counted. */
   onAiReview: () => void;
+  /** Start from this instead of the saved session, and save nothing. */
+  seed?: SessionState;
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let userCounter = 0;
 
-export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
+export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options) {
   const [text, setText] = useState("");
   const [inputMode, setInputMode] = useState<InputMode>("single");
   const [threadRaw, setThreadRawState] = useState("");
@@ -124,25 +126,26 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     // sessionStorage only exists in the browser, so it is read once after hydration
     // (reading it during render would mismatch the prerendered HTML).
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    hydrate(readSession());
-  }, [hydrate]);
+    hydrate(seed ?? readSession());
+  }, [hydrate, seed]);
 
+  const saved = useMemo<SessionState>(
+    () => ({
+      v: 1, redact, analysedText, analysedReply, result, items, projectType, deleted,
+      inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts,
+      // Far beyond what can be analysed anyway; without a cap one huge paste would make the whole session unreadable.
+      text: text.slice(0, MAX_REQUEST_CHARS * 2), reply: reply.slice(0, MAX_REQUEST_CHARS * 2), threadRaw: threadRaw.slice(0, MAX_THREAD_CHARS * 3),
+    }),
+    [text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts],
+  );
   useEffect(() => {
-    if (!restored) return;
+    if (!restored || seed) return;
     try {
-      sessionStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          v: 1, redact, analysedText, analysedReply, result, items, projectType, deleted,
-          inputMode, messages: threadProblem(messages) ? [] : messages, analysedMessages, later, versions, alerts,
-          // Far beyond what can be analysed anyway; without a cap one huge paste would make the whole session unreadable.
-          text: text.slice(0, MAX_REQUEST_CHARS * 2), reply: reply.slice(0, MAX_REQUEST_CHARS * 2), threadRaw: threadRaw.slice(0, MAX_THREAD_CHARS * 3),
-        }),
-      );
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     } catch {
       /* quota or private mode: state just won't survive a reload */
     }
-  }, [restored, text, redact, reply, analysedText, analysedReply, result, items, projectType, deleted, inputMode, threadRaw, messages, analysedMessages, later, versions, alerts]);
+  }, [restored, seed, saved]);
 
   /* ---------- derived, live from the edited items ---------- */
   const questions = useMemo(() => buildQuestions(items, projectType, result?.questions ?? []), [items, projectType, result]);
@@ -484,6 +487,8 @@ export function useBriefReady({ plan, limitReached, onAiReview }: Options) {
     items, projectType, setProjectType, updateItem, deleteItem, addItem, fillIn, activeId, setActiveId,
     // after the agreement
     versions, agree, agreedNow, later, alerts, checkLater, settleAlert,
+    // the whole state, and back to an earlier one
+    saved, load: hydrate,
     // outputs
     questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
   };

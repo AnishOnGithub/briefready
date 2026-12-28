@@ -30,6 +30,8 @@ interface Props {
   setCheckFirst: (v: boolean) => void;
   addItem: (c: Category, l: Label, text: string) => string | null;
   onToast: (msg: string) => void;
+  /** The point whose changes the guided demo outlines. */
+  spotlight?: string;
 }
 
 type GroupBy = "status" | "topic";
@@ -148,6 +150,7 @@ function ItemRow({
   resetItem,
   confirmCheck,
   onToast,
+  spotlight,
 }: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; delay: number }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.text);
@@ -260,7 +263,7 @@ function ItemRow({
         )}
 
         {item.history && (
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-12 text-muted">
+          <p className={`mt-1.5 flex flex-wrap items-center gap-x-1.5 text-12 text-muted ${spotlight === item.id ? "my-3 rounded-control bg-accent-tint px-2 py-1.5 outline-2 outline-accent" : ""}`}>
             <span className="sr-only">Changed over time: </span>
             {[...item.history, { quote: item.quote ?? item.text, messageId: item.messageId }].map((h, n) => (
               <span key={n} className={n === item.history!.length ? "text-fg" : ""}>
