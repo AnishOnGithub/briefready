@@ -148,4 +148,13 @@ Commit `2efe652` went live on 28 December 2026. Every fix above was tried there 
 
 The fix went live the same day with commit `fe6349e`, and the store request was tried there again: the AI review now asks about “diwali se pehle live chahiye” and “50-60k tak”.
 
+### Extra features
+
+Closing gaps with similar tools. Everything runs in the browser: no accounts, no database, no integrations.
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 19:21 | `fdb4b57` | Every checklist asks for the advance and payment schedule (blocks the quote), revision rounds, and who owns the files |
+| 28 Dec, 19:22 | `b6fa926` | The brief has an “Out of scope (confirm with client)” section: rules per project type, up to three tagged AI suggestions, and **Not included**, **Included** or dismiss for each. It is in every export and in agreed versions |
+
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
