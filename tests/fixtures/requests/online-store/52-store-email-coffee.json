@@ -1,0 +1,96 @@
+{
+  "id": "52-store-email-coffee",
+  "source": "written",
+  "description": "Online store: email with a subject line, D2C coffee, US",
+  "projectType": "online_store",
+  "text": "Subject: Online store for our coffee brand\n\nHi Dana,\n\nFollowing up on our call. We are a D2C coffee brand and want to move from Etsy to our own store.\n\nWhat we have so far:\n- 18 coffees, sold in 250 g and 1 kg bags, whole bean or ground\n- Subscriptions: customers choose a coffee and get it every 2 or 4 weeks\n- Checkout with credit cards and PayPal\n- Shipping across the US, free over $50. We use USPS.\n- Sales tax has to be calculated automatically\n- Unopened bags can be returned within 30 days\n\nWe have not decided between Shopify and WooCommerce, so please advise. Guests should be able to check out without an account. All product photos are ready, and we will write the descriptions.\n\nOur budget is $6,000 to $8,000. We would love to launch in early April.\n\nBest,\nMarcus",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "confirmed",
+      "quote": "18 coffees, sold in 250 g and 1 kg bags, whole bean or ground"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "unclear",
+      "quote": "have not decided between Shopify and WooCommerce"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "credit cards and PayPal"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "Shipping across the US, free over $50. We use USPS"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "confirmed",
+      "quote": "Unopened bags can be returned within 30 days"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "confirmed",
+      "quote": "Sales tax has to be calculated automatically"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "confirmed",
+      "quote": "Guests should be able to check out without an account"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "confirmed",
+      "quote": "All product photos are ready, and we will write the descriptions"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "early April"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "$6,000 to $8,000",
+      "budget": {
+        "currency": "USD",
+        "min": 6000,
+        "max": 8000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "Subscriptions",
+      "label": "confirmed"
+    },
+    {
+      "quote": "Checkout",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": []
+}

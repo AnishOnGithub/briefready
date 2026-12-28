@@ -1,0 +1,94 @@
+{
+  "id": "49-store-streetwear",
+  "source": "written",
+  "description": "Online store: short, plain English, UK",
+  "projectType": "online_store",
+  "text": "Hi! I run a small streetwear label and I want to sell online instead of through DMs. We have 45 designs, each in 5 sizes and 3 colours. I'd like it on Shopify. People should be able to pay by card and Apple Pay. Shipping is UK only for now, £3.95 flat rate. It needs a size guide and maybe a wishlist. Budget £2,500, and we drop the new collection on 20 March 2027 so it has to be up by then.",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "confirmed",
+      "quote": "45 designs, each in 5 sizes and 3 colours"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "confirmed",
+      "quote": "on Shopify"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "pay by card and Apple Pay"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "Shipping is UK only for now, £3.95 flat rate"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "20 March 2027",
+      "date": "2027-03-20"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "Budget £2,500",
+      "budget": {
+        "currency": "GBP",
+        "max": 2500,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "pay by card and Apple Pay",
+      "label": "confirmed"
+    },
+    {
+      "quote": "size guide",
+      "label": "confirmed"
+    },
+    {
+      "quote": "wishlist",
+      "label": "unclear"
+    }
+  ],
+  "notScored": [
+    "brand_refs"
+  ]
+}

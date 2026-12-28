@@ -1,0 +1,103 @@
+{
+  "id": "54-store-replacement",
+  "source": "written",
+  "description": "Online store: rebuild of an old WooCommerce shop, GST and returns",
+  "projectType": "online_store",
+  "text": "Our WooCommerce store is slow and we need it rebuilt. We sell kitchenware, about 600 SKUs, and we will keep WooCommerce. It must create GST invoices for every order. Customers need accounts so they can see old orders and reorder. Returns: 7 days, buyer pays the courier. We ship with Shiprocket. Product filters and a search bar are a must. Our designer has the new logo and colours. Not sure about the budget yet, what would you suggest? We will sign off after we place ten test orders without errors, and we want monthly support after that.",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "unclear",
+      "quote": "about 600 SKUs"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "confirmed",
+      "quote": "keep WooCommerce"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "We ship with Shiprocket"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "confirmed",
+      "quote": "Returns: 7 days, buyer pays the courier"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "confirmed",
+      "quote": "GST invoices for every order"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "confirmed",
+      "quote": "Customers need accounts"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "confirmed",
+      "quote": "Our designer has the new logo and colours"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "confirmed",
+      "quote": "sign off after we place ten test orders without errors"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "confirmed",
+      "quote": "monthly support after that"
+    }
+  ],
+  "features": [
+    {
+      "quote": "GST invoices",
+      "label": "confirmed"
+    },
+    {
+      "quote": "Customers need accounts",
+      "label": "confirmed"
+    },
+    {
+      "quote": "see old orders",
+      "label": "confirmed"
+    },
+    {
+      "quote": "reorder",
+      "label": "confirmed"
+    },
+    {
+      "quote": "Product filters",
+      "label": "confirmed"
+    },
+    {
+      "quote": "search bar",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "budget"
+  ]
+}

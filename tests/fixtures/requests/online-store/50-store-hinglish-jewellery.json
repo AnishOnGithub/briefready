@@ -1,0 +1,84 @@
+{
+  "id": "50-store-hinglish-jewellery",
+  "source": "written",
+  "description": "Online store: Hinglish, jewellery, most of it stated",
+  "projectType": "online_store",
+  "text": "Namaste, mujhe apni handmade jewellery ka online store banwana hai. Abhi sirf Instagram pe bechti hu. 120 products hain, colour options ke saath. Shopify pe banana hai. UPI aur COD dono chahiye. Delivery pure India mein, 999 ke upar free shipping. Photos main de dungi, descriptions aap likh dena. 15 March 2027 tak live karna hai. Budget 80k max.",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "confirmed",
+      "quote": "120 products hain, colour options ke saath"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "confirmed",
+      "quote": "Shopify pe banana hai"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "UPI aur COD dono chahiye"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "Delivery pure India mein, 999 ke upar free shipping"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "confirmed",
+      "quote": "Photos main de dungi, descriptions aap likh dena"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "confirmed",
+      "quote": "15 March 2027",
+      "date": "2027-03-15"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "Budget 80k max",
+      "budget": {
+        "currency": null,
+        "max": 80000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [],
+  "notScored": []
+}

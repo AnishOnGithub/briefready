@@ -1,0 +1,79 @@
+{
+  "id": "51-store-hinglish-kirana",
+  "source": "written",
+  "description": "Online store: Hinglish, grocery shop, vague",
+  "projectType": "online_store",
+  "text": "bhaiya apni kirana shop ka saman online bechna hai, blinkit jaisa kuch. customer ghar se order kare aur hum 5 km tak deliver kar denge. kaafi saare items hain. payment online ya cash dono chalega. jaldi chahiye, kitna kharcha aayega?",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "unclear",
+      "quote": "kaafi saare items hain"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "unclear",
+      "quote": "payment online ya cash dono chalega"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "5 km tak deliver kar denge"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "unclear",
+      "quote": "blinkit jaisa kuch"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "jaldi chahiye"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "maintenance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "customer ghar se order kare",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "platform"
+  ]
+}

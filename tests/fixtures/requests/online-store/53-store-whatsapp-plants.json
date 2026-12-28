@@ -1,0 +1,87 @@
+{
+  "id": "53-store-whatsapp-plants",
+  "source": "written",
+  "description": "Online store: WhatsApp thread, plant shop",
+  "me": "Kabir",
+  "projectType": "online_store",
+  "text": "[05/12/2026, 10:02:11] Meera: Hi! We have a plant nursery and want an online shop\n[05/12/2026, 10:02:40] Meera: around 80 plants and some pots\n[05/12/2026, 10:15:03] Kabir: Nice! Do you want Shopify or something custom?\n[05/12/2026, 10:16:20] Meera: Custom please, we don't want monthly fees\n[05/12/2026, 10:17:45] Kabir: How will customers pay?\n[05/12/2026, 10:21:09] Meera: Razorpay. We already have an account\n[05/12/2026, 10:22:30] Meera: plants are fragile so we only deliver inside Pune, our own van\n[05/12/2026, 10:24:02] Kabir: And who updates the stock?\n[05/12/2026, 10:25:51] Meera: my brother will update the stock every morning. He should get an alert for each new order\n[05/12/2026, 10:31:18] Kabir: Any date in mind?\n[05/12/2026, 10:33:00] Meera: before Holi would be great. Budget is 1.5 lakh",
+  "expected": [
+    {
+      "fieldKey": "products",
+      "label": "unclear",
+      "quote": "around 80 plants and some pots"
+    },
+    {
+      "fieldKey": "platform",
+      "label": "confirmed",
+      "quote": "Custom please"
+    },
+    {
+      "fieldKey": "payment_methods",
+      "label": "confirmed",
+      "quote": "Razorpay"
+    },
+    {
+      "fieldKey": "shipping",
+      "label": "confirmed",
+      "quote": "we only deliver inside Pune, our own van"
+    },
+    {
+      "fieldKey": "returns",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "taxes",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "stock_orders",
+      "label": "confirmed",
+      "quote": "my brother will update the stock every morning"
+    },
+    {
+      "fieldKey": "customer_accounts",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "product_content",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "pages",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "brand_refs",
+      "label": "missing"
+    },
+    {
+      "fieldKey": "deadline",
+      "label": "unclear",
+      "quote": "before Holi"
+    },
+    {
+      "fieldKey": "budget",
+      "label": "confirmed",
+      "quote": "Budget is 1.5 lakh",
+      "budget": {
+        "currency": "INR",
+        "max": 150000,
+        "approx": false
+      }
+    },
+    {
+      "fieldKey": "acceptance",
+      "label": "missing"
+    }
+  ],
+  "features": [
+    {
+      "quote": "get an alert for each new order",
+      "label": "confirmed"
+    }
+  ],
+  "notScored": [
+    "maintenance"
+  ]
+}
