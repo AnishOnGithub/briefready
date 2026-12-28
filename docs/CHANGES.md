@@ -161,5 +161,6 @@ Closing gaps with similar tools. Everything runs in the browser: no accounts, no
 | 28 Dec, 19:29 | `cfa6fd1` | **Scope risk** in the readiness box: low, medium or high, with the warning signs in the client’s words. First run: 8 of 10 levels right |
 | 28 Dec, 19:38 | `899aabd` | **Recent reviews**: a switch in the menu, off by default, keeps up to 20 reviews in this browser; open, rename, delete, delete all |
 | 28 Dec, 19:44 | `37f60de` | **Your details** and **Client name** head and foot the printed brief and the .md download. Print is A4 with no empty pages |
+| 28 Dec, 19:49 | `b4558bd` | **My checklist**: your own standard points, added to every matching review with their question. Export and import as a small file |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
