@@ -2,17 +2,17 @@
 
 ## Last full run
 
-Run on **26 December 2026** on commit **`e4f00f2`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **28 December 2026** on commit **`4e0397c`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **576 passed**, 0 failed |
-| Browser tests | `npm run e2e` | **38 passed**, 0 failed |
+| Unit and route tests | `npm test` | **703 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **54 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
-**The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with 47 reviews from the live site: [results](EVAL_RESULTS.md).
+**The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
 ## Lighthouse
 
@@ -31,6 +31,8 @@ Layout shift was 0 on the start screen. The phone score is held back by about 0.
 **Main flows** (`core-flow`, `conversation`, `plans`): paste, review, edit, relabel and copy; import a conversation, correct the split, agree, get an alert and copy the change note; settle a "Check this" point; keep edits through a new analysis and a merged reply; the plan choice, the daily count, the preview switch and the plans window.
 
 **The gym request** (`gym-request`): the request that lost its features on the live site, in both kinds of review; a quote line on every point; filling in the brief by keyboard, in the tablet drawer and at 320 px.
+
+**Round 3** (`questions-card`, `demo`, `not-a-request`, `online-store`): the questions card copies the same message as the Questions tab; the whole tour, with the AI and without it; the notice for text that is not a project request, and Analyse anyway; no agreement on a brief with nothing confirmed; the online store checklist for a Hinglish request.
 
 **Failures** (`reliability`, `ai-fallback`):
 

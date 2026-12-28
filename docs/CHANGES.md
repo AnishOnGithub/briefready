@@ -112,3 +112,13 @@ After an agreement, "Could we also add online cake ordering?" raised no alert, a
 | 28 Dec, 16:14 | `eb56a75` | "Enough for a rough quote" when nothing blocks but more than two details are open |
 | 28 Dec, 16:14 | `c678c4d` | "(year assumed)" next to a year the client did not give |
 | 28 Dec, 16:14 | `6f69a62` | One main goal point instead of two, and "CMS (editing tool)" |
+
+### Docs and tests
+
+| When | Commit | Change |
+|---|---|---|
+| 28 Dec, 16:16 | `63e7642` | A browser test for the online store request |
+| 28 Dec, 16:16 | `96c45d3` | New screenshots |
+| 28 Dec, 16:16 | `4e0397c` | README, features, limitations, roadmap, this section, and a user test script with an empty results table |
+
+A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
