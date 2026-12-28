@@ -129,8 +129,31 @@ export function questionForItem(item: ReviewItem, type: ProjectType): string {
   return field?.question ?? `Could you say a little more about ${quoteShort(item.quote ?? item.text, 6)}?`;
 }
 
+/**
+ * A shared question about topics the client has already said something about: it asks about their
+ * date, amount or number, never for it again. Null when they gave nothing to ask about.
+ */
+function sharedQuestion(a: Group, b: Group, short = false): string | null {
+  const said = (g: Group) => (g.lead?.label === "unclear" ? g.lead.quote : undefined);
+  if (a.field === "deadline" && b.field === "budget") {
+    const date = extractDates(said(a) ?? "")[0];
+    const quote = said(b);
+    const money = quote && (extractMoney(quote)[0] ?? extractMoney(`Budget ${quote}`)[0]);
+    if (!date && !money) return null;
+    const firm = date?.iso && date.day && !date.past && !a.lead?.reason?.startsWith("The deadline is counted");
+    const when = firm ? `Is ${longDate(date.iso!)} a firm deadline` : date ? `What exact date do you mean by ${quoteShort(short ? date.text : said(a)!)}` : "When do you need this finished";
+    return `${when}, and ${money ? `is ${quoteShort(quote!.replace(/^(?:our |my |the )?budget(?: is)?:? /i, ""), 5)} your ceiling` : "what budget range do you have in mind"}?`;
+  }
+  if (a.field === "products" && b.field === "platform" && /\d/.test(said(a) ?? "")) {
+    return `How many exactly is ${quoteShort(said(a)!, 4)}, and should the store run on Shopify, WooCommerce or something custom?`;
+  }
+  return null;
+}
+
 type Draft = Omit<ClientQuestion, "id">;
 interface Group extends Draft {
+  /** The point the question is worded for. */
+  lead?: ReviewItem;
   /** Checklist topic when the whole group is about one. Only these can be paired. */
   field?: string;
 }
@@ -152,6 +175,7 @@ function groupOpen(open: ReviewItem[], type: ProjectType): Group[] {
     const lead = dated ?? unclear[0] ?? items[0];
     return {
       priority: Math.min(...items.map((i) => priorityOf(i, type))) as Priority,
+      lead,
       text: questionForItem(lead, type),
       resolves: items.map((i) => i.id),
       field: findField(type, key)?.key,
@@ -168,7 +192,8 @@ function pairUp(groups: Group[], room: number, settled: ReadonlySet<string>): Gr
     const ga = out.find((g) => g.field === a);
     const gb = out.find((g) => g.field === b);
     if (!ga || !gb || ga.priority !== gb.priority) continue;
-    const joined: Group = { priority: ga.priority, text, resolves: [...ga.resolves, ...gb.resolves] };
+    const shared = [sharedQuestion(ga, gb), sharedQuestion(ga, gb, true)].find((q) => q && questionProblems(q).length === 0);
+    const joined: Group = { priority: ga.priority, text: shared ?? text, resolves: [...ga.resolves, ...gb.resolves] };
     out = [...out.filter((g) => g !== ga && g !== gb), joined];
   }
   return out;

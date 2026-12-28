@@ -1,12 +1,17 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { analyze } from "@/lib/analyze";
 import { findField } from "@/lib/checklists";
+import { extractDates } from "@/lib/dates";
 import { plainTitle } from "@/lib/hinglish";
 import { mergeChecklist } from "@/lib/merge";
+import { extractMoney } from "@/lib/money";
 import { buildQuestions, questionProblems } from "@/lib/questions";
 import { PROJECT_TYPES } from "@/lib/schemas";
 import type { ClientQuestion, ProjectType, ReviewItem } from "@/lib/types";
 import { loadFixtures } from "@/scripts/fixtures";
+import { SERVED_DIR, type Served } from "@/scripts/record-served";
 
 const NOW = () => Date.parse("2026-12-28T12:00:00Z");
 const feature = (text: string, quote = text, more: Partial<ReviewItem> = {}): ReviewItem => ({ id: `f-${text}`, category: "features", label: "confirmed", text, quote, source: "model", ...more });
@@ -109,4 +114,31 @@ describe("plainTitle", () => {
     ["things to do", "things to do"],
     ["chahiye", "chahiye"],
   ])("%s → %s", (from, to) => expect(plainTitle(from)).toBe(to));
+});
+
+describe("two topics in one question", () => {
+  const dir = path.join(SERVED_DIR, "gemini-3.5-flash-lite");
+  const saved = readdirSync(dir).map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Served);
+
+  const questionsFor = (id: string) => {
+    const f = JSON.parse(readFileSync(path.join(dir, `${id}.json`), "utf8")) as Served;
+    return buildQuestions(f.result.items, f.result.projectType).map((q) => q.text);
+  };
+
+  it("asks about the date, amount or number the client gave, not for them", () => {
+    expect(questionsFor("48-hinglish-clothing")).toContain("What exact date do you mean by “diwali se pehle live chahiye”, and is “50-60k tak” your ceiling?");
+    expect(questionsFor("07-shop-mixed")).toContain("What exact date do you mean by “before Christmas”, and what budget range do you have in mind?");
+    expect(questionsFor("31-best-price")).toContain("How many exactly is “around 200 products”, and should the store run on Shopify, WooCommerce or something custom?");
+  });
+
+  it("never asks for a date or amount again in any saved AI review", () => {
+    for (const f of saved) {
+      const { items, projectType } = f.result;
+      for (const q of buildQuestions(items, projectType)) {
+        const unclear = items.filter((i) => q.resolves.includes(i.id) && i.label === "unclear" && i.quote);
+        if (unclear.some((i) => i.checklistField === "deadline" && extractDates(i.quote!).length > 0)) expect(q.text, f.text).not.toMatch(/^When do you need this finished/);
+        if (unclear.some((i) => i.checklistField === "budget" && extractMoney(`Budget ${i.quote}`).length > 0)) expect(q.text, f.text).not.toMatch(/budget range do you have in mind/);
+      }
+    }
+  });
 });
