@@ -35,4 +35,7 @@
 - The limit of 10 requests a minute and the answer cache live in each server instance, so they protect against accidents, not abuse.
 - The free Gemini tier has its own limits. When they are reached, reviews are rule-based until they reset.
 - An AI call that takes the full 35 seconds leaves no time for a second try.
+- Scope risk is a rule of thumb. Its thresholds are the author's judgement, tried on ten written requests, not measured on real projects.
+- A read-only link can't be taken back, and can be changed by whoever holds it: it is for reading, not proof of what was agreed.
+- Uploads: no text recognition for scans, and the columns of a PDF may come out in the wrong order. That is why the text is shown for checking first.
 - Print was checked in Chromium only, and the automated browser tests run in Chromium only.

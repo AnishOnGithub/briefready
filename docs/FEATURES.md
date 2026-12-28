@@ -11,6 +11,7 @@ What BriefReady does and where to find it. Everything is open during the preview
 | **Single message** | Up to 8,000 characters. Vague words are listed as you type |
 | **Conversation** (Pro) | Up to 40 messages and 20,000 characters: a WhatsApp export, an email chain, or lines starting with a name |
 | **Correct the split** | Say which person you are, mark a message as Client or Me, split it, or merge it into the one above |
+| **Upload file** | `.txt`, `.md`, `.docx` or `.pdf`, up to 2 MB. It is read in your browser and its text is put in the box, after anything already there, for you to check. A scanned PDF has no text to read, and the app says so |
 | **Mask emails & phone numbers** | On by default. They are replaced before the text leaves the browser |
 | **Samples** | Three requests and one conversation |
 | **Example** | On wider screens, a short request is marked up beside the headline, from what the rules really return. **Replay** shows it again and **Try this example** puts it in the box |

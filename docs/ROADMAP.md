@@ -9,14 +9,23 @@ In order of what would teach the most. None of this exists yet.
 3. **Watch five freelancers use it**, with the [user testing script](USER_TESTING.md).
 4. **Gemini's paid tier**, for privacy and for visitors in the EEA, the UK and Switzerland.
 
+## Workspace
+
+What needs accounts and a backend, and is therefore left out of the free checker, which works without signing up. To be started once users ask for it.
+
+- **A saved library across devices.** Recent reviews and your own checklist stay in one browser today.
+- **Share links with approvals and e-signature.** Today's read-only link stores nothing, so it can't be taken back, record an approval or say that it was read.
+- **From brief to proposal,** with the freelancer's own prices filled in by them.
+- **Teams and comments:** shared checklists, team briefs, seats.
+- **Email forwarding:** send a client's email to an address and find the review waiting.
+- **Slack import.**
+- **Voice notes,** turned into text first, for the user to check.
+- **More output languages** for the questions and the brief.
+
 ## Later
 
-- **Saved projects** with accounts, so that an agreed brief survives closing the tab.
-- **Team plan:** shared checklists, team briefs, seats.
-- **Your own checklist:** add the topics you always ask about.
 - **AI help for scope alerts,** for wording the rules cannot read, with the same quote check.
-- **More Hindi and Hinglish,** then other languages.
-- **Import** from an email inbox or a shared chat file, without pasting.
+- **Reading more Hindi and Hinglish,** then other languages.
 - **More project types** where the generic checklist misses what sets the price, as online stores did: marketplaces, booking sites, video.
 - **List BriefReady as an agent on Fetch.ai Agentverse,** so other agents can ask it for a brief. An idea only.
 - **Payments,** once the above shows that people want it.

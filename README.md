@@ -4,6 +4,8 @@
 
 BriefReady is for freelancers and small studios. It labels every point in a request as **Confirmed**, **Unclear** or **Missing**, ties each one to the client's exact words, and turns the result into a draft brief, a checklist and a short list of questions to send back. Once the brief is agreed, it checks every new message for changes in scope.
 
+Full workspaces with accounts and proposals exist. BriefReady is a focused checker: no sign-up, every point backed by the client's words, and it shows what's missing instead of filling it in.
+
 **Live app:** https://briefready-jet.vercel.app
 
 ## What's new in Round 3
@@ -11,6 +13,13 @@ BriefReady is for freelancers and small studios. It labels every point in a requ
 Press **See what's new in Round 3 (30 s)** on the home screen. It runs the real review, not a recording.
 
 - **New in the window:** the guided tour itself, the questions to send next to the review, a checklist for online stores, and unclear points in the brief with what to confirm.
+- **Also new in the window:**
+  - an **Out of scope** list in the brief, and questions about payment terms, revision rounds and ownership;
+  - a **scope risk** line with its warning signs in the client's words;
+  - **recent reviews**, off by default, and **your own checklist**, both kept in your browser;
+  - your **business name and logo** on the printed brief;
+  - a **read-only link** where the client answers the open questions, with nothing stored on a server;
+  - **file upload**: text, Markdown, Word and PDF.
 - **Finished just before the window opened, and shown in the tour:** conversations with a deadline timeline, "Check this" flags, and scope alerts after an agreement.
 
 The dated list, with commits: [docs/CHANGES.md](docs/CHANGES.md#round-3-window-26-dec-2359-ist--29-dec-2359-ist).
@@ -177,6 +186,7 @@ All test data was written for this project, so real messages will score lower.
 - The daily count of AI reviews, the Preview access switch and the chosen kind of review are kept in this browser's `localStorage`. They hold no text.
 - Scope alerts, versions and change-request notes are made in the browser. Nothing about them is sent.
 - **Recent reviews are off by default.** If you switch on "Keep my reviews on this device", they are saved in this browser's `localStorage`, readable by anyone who uses the device, until you delete them.
+- **Uploaded files** are read in the browser. Only their text goes into the input box, and only what you then analyse is used.
 - **Read-only links** hold the brief after the `#` in the address, which browsers don't send to any server. Anyone who has the link can read it.
 - **My checklist** stays in this browser too. Its points are added after the analysis and are not sent to the AI.
 - **Your details** (name, business, contact, logo) stay in this browser's `localStorage` and appear only in the briefs you print or download.
@@ -203,7 +213,7 @@ All test data was written for this project, so real messages will score lower.
 
 **Template.** The project was started from `create-next-app` (Next.js 16), first commit. Its default page, styles and README were replaced.
 
-**Hand-written test data.** The 54 requests and 38 conversations in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
+**Hand-written test data.** The 54 requests, 38 conversations, ten scope risk requests and five sample files in `tests/fixtures/`, their labels, and the 17 model answers in `tests/fixtures/recorded/` were written for this project with Claude Code. None of them is a real client message, and none of the answers came from the app’s AI.
 
 **APIs and model**
 
@@ -220,6 +230,8 @@ All test data was written for this project, so real messages will score lower.
 | @anthropic-ai/sdk | Model calls when `AI_PROVIDER=anthropic` |
 | Zod 4 | Validation at every boundary (request body, model output, API response, session storage) |
 | chrono-node | Date extraction |
+| mammoth | Text out of Word files, in the browser |
+| pdfjs-dist | Text out of PDF files, in the browser |
 | lucide-react | Icons |
 | radix-ui | Accessible behaviour for dialogs, menus, tabs, tooltips, switches and choices |
 | Vitest, Playwright, @axe-core/playwright, tsx | Tests, end-to-end tests, accessibility checks, eval script |

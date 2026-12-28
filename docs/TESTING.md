@@ -2,14 +2,14 @@
 
 ## Last full run
 
-Run on **28 December 2026** on commit **`c35dcb9`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **28 December 2026** on commit **`2b392ea`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **709 passed**, 0 failed |
-| Browser tests | `npm run e2e` | **61 passed**, 0 failed |
+| Unit and route tests | `npm test` | **861 passed**, 0 failed |
+| Browser tests | `npm run e2e` | **81 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
@@ -33,6 +33,8 @@ The blocking time is the page starting up, not the animations. With the processo
 
 **On the live site**, the same day, commit `2efe652`: phone performance 94, 96, 96, layout shift 0, largest paint 0.9 s, blocking time 240–280 ms. Desktop performance 100. Accessibility, best practices and SEO 100 on both.
 
+**After the extra features** (local build, same day): phone performance 93, 93, 91, blocking time 300–370 ms, so slightly slower to start than before; layout shift 0, largest paint 0.8 s. Desktop 100. Accessibility, best practices and SEO 100. The Word and PDF readers are not part of the start: they are fetched when such a file is chosen.
+
 The review screen was last scored on 25 December 2026 (`3411fe7`): 100 for accessibility and best practices, in both themes, at 1440 and 390 px. Lighthouse cannot time a screen reached by clicking.
 
 ## What the browser tests cover
@@ -42,6 +44,8 @@ The review screen was last scored on 25 December 2026 (`3411fe7`): 100 for acces
 **The gym request** (`gym-request`): the request that lost its features on the live site, in both kinds of review; a quote line on every point; filling in the brief by keyboard, in the tablet drawer and at 320 px.
 
 **Round 3** (`questions-card`, `demo`, `not-a-request`, `online-store`): the questions card copies the same message as the Questions tab; the whole tour, with the AI and without it; the notice for text that is not a project request, and Analyse anyway; no agreement on a brief with nothing confirmed; the online store checklist for a Hinglish request.
+
+**Extra features** (`exclusions`, `risk`, `recent-reviews`, `branded-export`, `own-checklist`, `share`, `upload`): marking what is not included; the scope risk line; saving, reopening, renaming and deleting reviews, and storage that is blocked or full; the printed brief with your details; a point of your own from the menu to the questions; a read-only link opened, answered and pasted back, a cut link, and a brief too long for one; one file of each kind and a scan. Each checks accessibility in both themes.
 
 **Motion** (`motion`): the only tests that run with animations on. They check where things end up: the example replays, a relabelled card is in its new group with the right counts, a delete can be undone, the agreed stamp is there, alerts show the old value crossed out, and the loading screen ticks only finished steps. All other tests ask for reduced motion.
 

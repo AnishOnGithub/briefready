@@ -165,5 +165,6 @@ Closing gaps with similar tools. Everything runs in the browser: no accounts, no
 | 28 Dec, 19:52 | `39ce2d4` | Found while building the shared link: a reply written underneath our questions had the examples in **our** questions marked Confirmed. They are now taken out before the reply is read |
 | 28 Dec, 19:56 | `5a5876a` | **Share read-only brief**: the brief inside a link, stored nowhere. The client fills in the open questions and copies the answers back |
 | 28 Dec, 20:00 | `a748be0` | **Upload a file** (.txt, .md, .docx, .pdf, up to 2 MB), read in the browser. A scanned PDF is said to be one |
+| 28 Dec, 20:03 | `2b392ea` | The new screens are checked for accessibility in both themes |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
