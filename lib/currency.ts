@@ -51,6 +51,22 @@ export function moneyLabel(m: MoneyHit, currency: Currency | null = m.currency, 
 
 const isBudget = (i: ReviewItem) => i.checklistField === "budget" || (i.category === "budget" && !i.checklistField);
 
+const ASKS_PRICE = /\bhow much\b|\bwhat\b[^.?!]*\b(?:cost|charge|price|rates?)\b|\b(?:cost|charge) (?:me|us)\b|\b(?:best|your) (?:price|rates?|quote|quotation)\b|\b(?:share|send|give)\b[^.?!]*\b(?:quote|quotation|estimate|price)\b|\bkitn[aei]\b|\bkharch[ae]?\b|कितन/i;
+
+const SOME_AMOUNT = /\d|\b(?:hundred|thousand|million|lakhs?|lacs?|crores?|hazaa?r|sau|grand)\b/i;
+
+/**
+ * "How much would this cost?" asks for our price and gives no budget, so an AI point that calls it one is
+ * left out and the budget stays Missing. A budget described without any amount is never Confirmed.
+ */
+export function withRealBudgets(items: ReviewItem[]): ReviewItem[] {
+  return items.flatMap((i) => {
+    if (i.label === "missing" || !isBudget(i) || !i.quote || moneyIn(i.quote) || SOME_AMOUNT.test(i.quote)) return [i];
+    if (ASKS_PRICE.test(i.quote) && !/\bbudget\b/i.test(i.quote)) return [];
+    return [i.label === "confirmed" && i.checklistField === "budget" ? { ...i, label: "unclear" as const, reason: "No amount is given" } : i];
+  });
+}
+
 /** `text`: everything written in the exchange, so that "₹" or "in rupees" anywhere settles it. */
 export function withCurrencyCheck(items: ReviewItem[], text: string): ReviewItem[] {
   if (currencyNamed(text)) return items;

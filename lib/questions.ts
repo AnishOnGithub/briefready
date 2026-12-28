@@ -99,7 +99,9 @@ export const PAIR_TEXTS = new Set(PAIRS.map(([, , text]) => text));
 /** The client's words, short enough to quote inside a question. No ellipsis: cut at a word. */
 const quoteShort = (s: string, words = 8) => {
   const w = s.trim().replace(/[.?!,;:]+$/, "").replace(/[“”"]/g, "").split(/\s+/);
-  return `“${w.slice(0, words).join(" ")}”`;
+  const cut = w.slice(0, words).join(" ");
+  // Never ends on "… for running it but".
+  return `“${w.length > words ? cut.replace(/(?:\s+(?:and|but|or|so|for|the|a|an|to|of|in|with|by|because))+$/i, "") : cut}”`;
 };
 const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 

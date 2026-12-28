@@ -2,7 +2,7 @@ import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { flagItems } from "./confidence";
-import { withCurrencyCheck } from "./currency";
+import { withCurrencyCheck, withRealBudgets } from "./currency";
 import { markAssumedYear } from "./dates";
 import { MAX_SUGGESTIONS } from "./exclusions";
 import { hasLooseHinglish } from "./hinglish";
@@ -118,7 +118,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
   if (modelOutput) {
     const converted = fromModelOutput(modelOutput, type, Boolean(sources.reply));
     modelQuestions = converted.questions;
-    const verified = verifyQuotes(converted.items, sources);
+    const verified = verifyQuotes(withRealBudgets(converted.items), sources);
     const checked = { ...verified, items: withFullerQuotes(sources.request, rules, type, verified.items) };
     for (const i of converted.items) if (i.quote) modelQuotes.set(i.id, i.quote);
     // Safety net: everything the rules found that the model did not cover, so an AI review never

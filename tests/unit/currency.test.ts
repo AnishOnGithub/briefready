@@ -90,3 +90,40 @@ describe("a budget without a currency", () => {
 
   it.each([["₹50 and £20", null], ["Rs 500", "INR"], ["we ship orders", null], ["US$ 40", "USD"], ["A$400", "AUD"]] as const)("the currency of %j is %s", (text, c) => expect(currencyNamed(text)).toBe(c));
 });
+
+describe("a question about our price is not a budget", () => {
+  const withAi = async (text: string, quote: string, label = "confirmed") => {
+    const output = { projectType: "website", summary: "A site", items: [{ ref: "i1", category: "budget", label, text: "Client is asking for the cost", quote, reason: null, checklistField: "budget", from: "request" }], questions: [] } as unknown as ModelOutput;
+    const provider: Provider = { name: "gemini", model: "test", generate: async () => ({ json: output }) };
+    const r = await analyze({ text }, { provider, now: () => NOW, cache: new AnswerCache(), log: () => {} });
+    expect(r.meta.mode).toBe("full");
+    return { budgets: r.items.filter((i) => i.checklistField === "budget"), questions: r.questions.map((q) => q.text).join("\n") };
+  };
+
+  it.each([
+    ["We need a website for our bakery. Can you let me know how much this would cost?", "how much this would cost"],
+    ["We need a website for our bakery. What would you charge?", "What would you charge"],
+    ["Hello, what is your best price for a website for our saree shop?", "best price"],
+    ["Bakery ke liye website chahiye, kitna kharcha aayega?", "kitna kharcha aayega"],
+  ])("%s", async (text, quote) => {
+    for (const label of ["confirmed", "unclear"]) {
+      const r = await withAi(text, quote, label);
+      expect(r.budgets.map((i) => i.label)).toEqual(["missing"]);
+      expect(r.questions).toMatch(/budget/i);
+    }
+  });
+
+  it("a budget without any amount is Unclear, and one in words or figures is left alone", async () => {
+    const vague = await withAi("We need a website for our bakery. Our budget is flexible.", "Our budget is flexible");
+    expect(vague.budgets).toMatchObject([{ label: "unclear" }]);
+    const real = await withAi("We need a website for our bakery. How much would it cost? We have £2,000.", "We have £2,000");
+    expect(real.budgets[0]).toMatchObject({ label: "confirmed", quote: "We have £2,000" });
+    const words = await withAi("We need a website for our bakery. We can pay two thousand pounds.", "We can pay two thousand pounds");
+    expect(words.budgets[0].quote).toBe("We can pay two thousand pounds");
+  });
+});
+
+it("client words quoted in a question never end on “but”", () => {
+  const point = { id: "b", category: "budget", checklistField: "budget", label: "unclear", text: "Running budget", quote: "150 pounds a month for running it but nothing fixed for the build yet", reason: "Build budget has no amount", source: "model" } as ReviewItem;
+  expect(questionForItem(point, "mobile_app")).toBe("Is “150 pounds a month for running it” your ceiling, or is there room to move?");
+});
