@@ -49,8 +49,8 @@ export function flagItems({ items, sources, allText = sources.request, rules, ty
     }
 
     if (item.origin === "reply" && item.label === "confirmed" && isSingleAnswer(field)) {
-      const earlier = items.find((o) => o !== item && o.checklistField === field && o.label === "confirmed" && (o.origin ?? "request") === "request");
-      if (earlier && earlier.quote?.toLowerCase() !== item.quote?.toLowerCase()) return { kind: "contradiction", why: `The reply says “${short(item.quote ?? item.text)}”, the request said “${short(earlier.quote ?? earlier.text)}”.` };
+      const earlier = item.history?.at(-1)?.quote ?? items.find((o) => o !== item && o.checklistField === field && o.label === "confirmed" && (o.origin ?? "request") === "request")?.quote;
+      if (earlier && earlier.toLowerCase() !== item.quote?.toLowerCase()) return { kind: "contradiction", why: `The reply says “${short(item.quote ?? item.text)}”, the client said “${short(earlier)}” before.` };
     }
 
     // The rules found what the AI called Missing: their point took its place (lib/safety-net.ts).

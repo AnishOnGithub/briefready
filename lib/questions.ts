@@ -60,7 +60,7 @@ export const isOpen = (i: ReviewItem) => i.label === "missing" || i.label === "u
  * Only topics a client would think about together. Two that have nothing to do with each other stay
  * two questions, also when that means the least important one is left out.
  */
-const PAIRS: Array<[string, string, string]> = [
+export const PAIRS: Array<[string, string, string]> = [
   // Nice to know
   ["revisions", "maintenance", "How many rounds of changes would you expect before launch, and will you want support after it?"],
   // Needed to start

@@ -71,6 +71,12 @@ export function removePoint(items: ReviewItem[], id: string, { original, deleted
   return mergeChecklist([...rest, ...back], type, dismissedFields(deleted));
 }
 
+const withoutMissing = (items: ReviewItem[], answered: ReviewItem[]) => items.filter((i) => i.label !== "missing" || !answered.some((a) => a.checklistField === i.checklistField));
+
+/** Points made from a short answer under one of our questions (lib/answers.ts). */
+export const ANSWER_ID = "answer-";
+export const isAnswer = (i: Pick<ReviewItem, "id">) => i.id.startsWith(ANSWER_ID);
+
 export interface CarryInput {
   /** The points on screen, with the user's changes. */
   previous: ReviewItem[];
@@ -114,10 +120,13 @@ export function carryOver({ previous, next, deleted, type, request, reply }: Car
   const replaced = new Set(later.map((p) => p.checklistField).filter(isSingleAnswer));
   const current = [...kept, ...orphans.filter((o) => o.origin !== "later")].filter((i) => !replaced.has(i.checklistField));
 
+  // A short answer under one of our questions: the texts alone don't show what it was about.
+  const answers = previous.filter((p) => isAnswer(p) && !p.changedFrom && stillThere(p) && (p.own || findField(type, p.checklistField)) && !items.some((i) => i.label !== "missing" && i.checklistField === p.checklistField) && !deleted.some((d) => samePoint(d, p)));
+
   // The user's own answer stays until the client gives a clear one.
   const clearReply = new Set(items.filter((i) => i.origin === "reply" && i.label === "confirmed" && isSingleAnswer(i.checklistField)).map((i) => i.checklistField));
   const mine = previous.filter((p) => p.source === "user" && !(p.checklistField && clearReply.has(p.checklistField)));
-  return mergeChecklist(settledByUser([...current, ...later, ...mine]), type, dismissedFields(deleted));
+  return mergeChecklist(settledByUser([...withoutMissing(current, answers), ...answers, ...later, ...mine]), type, dismissedFields(deleted));
 }
 
 const shingles = (s: string) => {

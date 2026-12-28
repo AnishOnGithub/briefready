@@ -9,7 +9,7 @@ import { hasLooseHinglish } from "./hinglish";
 import { assignStableIds } from "./ids";
 import { onlyNamesProject } from "./main-goal";
 import { mergeChecklist } from "./merge";
-import { applyTimeline } from "./timeline";
+import { applyReplies, applyTimeline } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
@@ -158,7 +158,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
       if (i.label === "missing" && answered.has(i.checklistField)) return false;
       return !(i.label === "unclear" && settles(i));
     });
-    items = [...items, ...reply.items];
+    items = applyReplies([...items, ...reply.items], sources.reply);
     verifiedQuotes += reply.verifiedQuotes;
     totalQuotes += reply.totalQuotes;
   }

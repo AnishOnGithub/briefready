@@ -8,6 +8,8 @@ import { agreedOut, buildExclusions, includedPoint } from "./exclusions";
 import { isProjectRequest } from "./is-request";
 import { mergeChecklist } from "./merge";
 import { withoutOurQuestions } from "./our-words";
+import { joinReplies } from "./timeline";
+import { matchAnswers, withAnswers } from "./answers";
 import { mergeOwn, ownStore } from "./own-checklist";
 import { buildResult, runRules } from "./pipeline";
 import { buildQuestions, isOpen } from "./questions";
@@ -369,11 +371,19 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
         return;
       }
     }
-    const sentReply = all ? undefined : mask(said);
+    const sentReply = all ? undefined : joinReplies(analysedReply, mask(said));
+    if (sentReply && sentReply.length > MAX_REQUEST_CHARS) {
+      setStatus({ kind: "error", purpose: "merge", error: { kind: "validation", title: "The replies are too long together", message: `All the replies are read together, up to ${MAX_REQUEST_CHARS.toLocaleString("en")} characters. Leave out what the review doesn’t need.`, retryable: false } });
+      return;
+    }
+    // After a reply or a change of yours, the numbers may belong to an older list of questions.
+    const changed = Boolean(analysedReply) || Boolean(added && later.length) || deleted.length > 0 || prev.some((i) => i.source === "user" || i.changedFrom);
+    const answers = matchAnswers(mask(reply), questions, prev, projectType, changed);
     const sentText = all ? threadSource(all).text : analysedText;
     const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, forceQuick || plan === "quick");
     if (!out) return;
-    const carried = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
+    const answered = withAnswers(out.items, answers, out.res.projectType, { request: sentText, reply: sentReply, ranges: all && threadSource(all).ranges });
+    const carried = carryOver({ previous: prev, next: answered, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
     const newIds = new Set(added?.map((m) => m.id));
     // Quoted from this reply, and not the same as before it.
     const merged = carried.map((i) => {
@@ -393,8 +403,8 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
       setAnalysedText(sentText);
       setAnalysedMessages(all);
       setMessages((m) => [...m, ...added]);
-      setReply("");
     } else setAnalysedReply(sentReply);
+    setReply("");
     setResult(out.res);
     setItems(merged);
     setProjectTypeState(out.res.projectType);
@@ -402,7 +412,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
-  }, [reply, questions, analysedText, analysedMessages, readMore, mask, items, run, projectType, deleted, plan]);
+  }, [reply, questions, analysedText, analysedMessages, analysedReply, later, readMore, mask, items, run, projectType, deleted, plan]);
 
   /* ---------- conversation input ---------- */
   const setThreadRaw = useCallback((raw: string, me?: string) => {
