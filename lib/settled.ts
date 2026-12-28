@@ -101,7 +101,8 @@ function featurePhrase(i: ReviewItem): string | null {
   // "Payments: UPI, cards", "fees ka hisaab": not a name that fits in an English sentence.
   if (/[,;:/]/.test(text) || hasHinglish(text)) return null;
   if (!text || w.length > 6 || /^(?:pages?|forms?|buttons?|features?|sections?|lists?)$/i.test(text)) return null;
-  // "drivers find and pay": a sentence, not a name.
+  // "Shipping is UK only", "drivers find and pay": a sentence, not a name.
+  if (/\s(?:is|are|was|were|has|must|should|will|can)\s/i.test(text)) return null;
   if (!VERBS.test(text) && (/\sand\s/i.test(text) || (w.length > 2 && VERBS.test(w.slice(1).join(" ")) && !PART.test(text)))) return null;
   // "Booking classes": already in the form we need.
   if (/^[a-z]+ing\s/i.test(text) && !PART.test(text) && gerunds.has(w[0].toLowerCase())) return lowerFirst(text);

@@ -25,6 +25,11 @@ describe("questions the AI writes", () => {
     expect(texts([b], [asked("What budget did you set aside for the X account?", "a")])).toContain("What budget did you set aside for the X account?");
   });
 
+  it("a sentence is not named as a feature", () => {
+    const f = (id: string, text: string) => point({ id, category: "features", checklistField: "features", label: "confirmed", text, quote: text });
+    expect(texts([f("a", "Shipping is UK only"), f("b", "Size guide"), point({ id: "p", label: "missing", category: "deliverables", checklistField: "pages", text: "Pages" })], [])).toContain("Besides the features you listed, what else should the site do?");
+  });
+
   it("two amounts are one question", () => {
     const items = [point({ quote: "up to £7,500" }), point({ id: "b", quote: "£3,000", source: "rules" }), point({ id: "p", label: "missing", text: "Payment", checklistField: "payment_terms", quote: undefined })].map((i) => ({ ...i, checklistField: i.checklistField ?? "budget" }));
     const out = texts(items, [asked("What is the final approved budget, £7,500 or £3,000?", "a")]);
