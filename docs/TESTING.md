@@ -2,25 +2,25 @@
 
 ## Last full run
 
-Run on **29 December 2026** on commit **`d94c372`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **29 December 2026** on commit **`c8cbef4`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **963 passed**, 0 failed |
+| Unit and route tests | `npm test` | **969 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **86 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
-## Live smoke test, 29 December 2026, 00:22 IST
+## Live smoke test, 29 December 2026, 00:39 IST
 
-`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `7561080`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
+`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `3d7125d`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
 
 | # | Step | Result | Notes |
 |---|---|---|---|
-| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 11 animations, then a Quick check |
+| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 12 animations, then a Quick check |
 | 2 | Each sample analyses without errors: vague website, mobile app, branding, WhatsApp | Pass | vague website 21 points, mobile app 20 points, branding 12 points, whatsapp conversation 18 points |
 | 3 | “See what’s new in Round 3” runs all its steps; Exit restores the page (AI review) | Pass | 4 steps, 3 alerts, read by the AI review |
 | 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI) |
@@ -39,13 +39,14 @@ Run on **29 December 2026** on commit **`d94c372`**, with Node 22 on Linux and C
 | 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
 | 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
 
-It took three runs on the live site:
+All four runs on the live site:
 
 | Run, 29 Dec | Deployed | Result | What failed |
 |---|---|---|---|
 | 00:04 IST | `185291a` | 17 of 18 | Step 4: when the AI worded the missing currency itself, the ₹ question was not asked, and a store was asked for the details of its “main goal”. Two faults in the app, fixed in `2332419` and `50d2553` |
 | 00:21 IST | `7561080` | 17 of 18 | Step 4 again, a fault in the test: it took the client’s own words, quoted in a question (“diwali se pehle live chahiye”), for Hinglish written by the app. The test now leaves out quoted words, after checking that the client wrote them |
 | 00:22 IST | `7561080` | **18 of 18** | Nothing. The app was not changed between these two runs |
+| 00:39 IST | `3d7125d` | **18 of 18** | Nothing. Run again after the last fix (`d94c372`) |
 
 Before the first deploy, the 16 steps that need no AI were run on a local copy. Step 9 failed there: a second reply replaced the first one, and a short answer under a question was not understood. Both were fixed in `daf8337`.
 

@@ -190,5 +190,7 @@ Fixes from testing the live site by hand. No new features.
 | 29 Dec, 00:17 | `ab137e2` | All 54 live AI reviews were read again by hand, and the odd questions fixed: one cut to “Where would you?”, “&#163;7,500” for £7,500, “our estimate is around X”, the budget asked about twice, and a question quoting words the client never wrote |
 | 29 Dec, 00:19 | `8aa5306` | “Besides paying, the shipping is UK only and the size guide…” now reads “Besides the features you listed, what else should the site do?” |
 | 29 Dec, 00:32 | `d94c372` | Found by measuring the live AI review again: when the AI quotes only part of a sentence (“card through Stripe”), the point keeps the client’s fuller words (“pay by card through Stripe”). Before, one stated feature was lost. Two odd questions fixed as well |
+| 29 Dec, 00:52 | `586389f` | Found in the live AI reviews: “how much would this cost?” is never read as a budget. Once it was called Confirmed, and nobody was asked for one |
+| 29 Dec, 00:52 | `c8cbef4` | All 54 live AI reviews asked again: 124 of 125 features, right label for 576 of 604 topics, 0 features lost, 0 Confirmed points without a quote |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
