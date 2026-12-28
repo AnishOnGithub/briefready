@@ -189,3 +189,9 @@ describe("the prompt asks for quotes that are easy to copy exactly", () => {
     for (const { source } of examples) for (const f of loadFixtures()) expect(f.text).not.toContain(source.slice(0, 40));
   });
 });
+
+it("reads what is ordered online between the two words", async () => {
+  const { items } = await run(null, "Hi! We need a website for our bakery with online cake ordering.");
+  expect(items.find((i) => i.category === "features")).toMatchObject({ label: "confirmed", text: "Online cake ordering", quote: "online cake ordering" });
+  expect(items.some((i) => i.label === "missing" && i.checklistField === "features")).toBe(false);
+});
