@@ -129,7 +129,10 @@ const steps: Step[] = [
       await expect(byAi).toBeVisible();
       await expect(p.getByLabel("Project type")).toHaveValue("online_store");
       const questions = await card(p).innerText();
-      expect(questions).not.toMatch(/\b(?:chahiye|banana|bhai|hona)\b/i);
+      // The client's own words may be quoted; our side of the question is plain English.
+      const HINGLISH_WORDS = /\b(?:chahiye|banana|bhai|hona)\b/i;
+      expect(questions.replace(/“[^”]*”/g, "“”")).not.toMatch(HINGLISH_WORDS);
+      for (const [, quoted] of questions.matchAll(/“([^”]*)”/g)) if (HINGLISH_WORDS.test(quoted)) expect(HINGLISH).toContain(quoted);
       await p.getByRole("button", { name: "Copy as message" }).first().click();
       const message = await clipboard(p);
       const asked = message.split("\n").filter((l) => /^\d+\. /.test(l));
