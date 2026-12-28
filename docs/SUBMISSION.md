@@ -115,7 +115,7 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 
 | Check | Result |
 |---|---|
-| Unit and route tests | 948 passed |
+| Unit and route tests | 963 passed |
 | Browser tests | 86 passed, with axe accessibility checks in both themes |
 | Confirmed points without a quote | 0 |
 | Features lost by the AI review | 0 |
@@ -134,7 +134,7 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 - **First run** means before the misses were fixed. It is the fairer number.
 - The AI reviews were saved before the currency check was added. Eight budget labels changed since, which lowers the AI score a little.
 - All test data was written for this project. Real messages will score lower.
-- **Smoke test:** an 18-step script goes through every feature in a real browser. On a local copy of this version, the 16 steps that need no AI passed. The run on the live site is still to be recorded in TESTING.md.
+- **Smoke test:** an 18-step script goes through every feature in a real browser. On the live site, 29 December 2026 at 00:22 IST, all 18 passed. Two runs before it failed one step each: once for faults in the app, since fixed, and once for a fault in the test. [Details](TESTING.md)
 - **User testing:** no sessions have been run yet. The [script](USER_TESTING.md) is ready and its results table is empty on purpose.
 
 Full documents: [TESTING.md](TESTING.md), [EVAL_RESULTS.md](EVAL_RESULTS.md), [LIMITATIONS.md](LIMITATIONS.md)
