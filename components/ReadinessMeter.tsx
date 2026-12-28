@@ -2,6 +2,7 @@
 
 import { ScanSearch, ShieldCheck } from "lucide-react";
 import { PROJECT_TYPE_NAMES } from "@/lib/categories";
+import { EVAL_URL } from "@/lib/links";
 import { PROJECT_TYPES } from "@/lib/schemas";
 import type { Readiness } from "@/lib/readiness";
 import type { AnalysisResult, Label, ProjectType } from "@/lib/types";
@@ -18,6 +19,8 @@ interface Props {
   onProjectTypeChange: (t: ProjectType) => void;
   /** Bring the flagged points to the top. */
   onShowChecks: () => void;
+  /** How the app was tested. Hidden when there is no evaluation to quote. */
+  proof?: string;
 }
 
 /** What each label means, in the reader's terms. Shared with the review sections. */
@@ -27,7 +30,7 @@ export const LABEL_MEANING: Record<Label, { title: string; short: string; long: 
   confirmed: { title: "Confirmed", short: "stated clearly", long: "Stated clearly by the client, or confirmed by you. These go into the draft brief." },
 };
 
-export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks }: Props) {
+export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectType, onProjectTypeChange, onShowChecks, proof }: Props) {
   const pct = (n: number) => (r.total === 0 ? 0 : (n / r.total) * 100);
   const tone = r.level === "not_ready" ? "text-missing" : r.level === "ready_to_quote" ? "text-unclear" : "text-confirmed";
   const counts: Record<Label, number> = { missing: r.missing, unclear: r.unclear, confirmed: r.confirmed };
@@ -87,14 +90,23 @@ export function ReadinessMeter({ readiness: r, meta, hasReply, thread, projectTy
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-13 text-muted">
-        <p className="flex items-center gap-1.5">
-          <ShieldCheck size={13} aria-hidden className={meta.verifiedQuotes === meta.totalQuotes ? "text-confirmed" : "text-unclear"} />
-          <span>
-            {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in {thread ? "the client’s messages" : hasReply ? "the request and reply" : "your request"}
-            {meta.mode === "full" && meta.model ? ` · analysed by ${meta.model}` : ""}
-            {meta.redacted ? " · emails and phone numbers masked" : ""}
-          </span>
-        </p>
+        <div>
+          <p className="flex items-center gap-1.5">
+            <ShieldCheck size={13} aria-hidden className={meta.verifiedQuotes === meta.totalQuotes ? "text-confirmed" : "text-unclear"} />
+            <span>
+              {meta.verifiedQuotes} of {meta.totalQuotes} quotes verified in {thread ? "the client’s messages" : hasReply ? "the request and reply" : "your request"}
+              {meta.mode === "full" && meta.model ? ` · analysed by ${meta.model}` : ""}
+              {meta.redacted ? " · emails and phone numbers masked" : ""}
+            </span>
+          </p>
+          {proof && (
+            <p className="mt-0.5 text-12">
+              <a href={EVAL_URL} target="_blank" rel="noreferrer" className="underline decoration-field underline-offset-2 hover:text-fg">
+                {proof}
+              </a>
+            </p>
+          )}
+        </div>
         <label className="flex items-center gap-2">
           Project type
           <Select

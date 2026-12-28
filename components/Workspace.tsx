@@ -34,7 +34,7 @@ const SOURCE = "md:sticky md:top-[7.5rem] md:max-h-[calc(100dvh-8.5rem)]";
  * The review: what the client wrote, what it means, and what to do with it. Three columns on a
  * desktop, two and a drawer on a tablet, one tab at a time on a phone.
  */
-export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady: boolean; onToast: (m: string) => void }) {
+export function Workspace({ s, aiReady, onToast, proof }: { s: BriefReadyState; aiReady: boolean; onToast: (m: string) => void; proof?: string }) {
   const wide = useMedia("(min-width: 1280px)");
   const phone = useMedia("(max-width: 767px)");
   const [area, setArea] = useState<Area>("review");
@@ -226,6 +226,7 @@ export function Workspace({ s, aiReady, onToast }: { s: BriefReadyState; aiReady
             projectType={s.projectType}
             onProjectTypeChange={s.setProjectType}
             onShowChecks={showChecks}
+            proof={proof}
           />
           {phone && questionsCard}
           <ReviewPane

@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readEvalSummary } from "@/lib/eval-summary";
+import { proofLine } from "@/lib/proof";
 import { SAMPLES } from "@/lib/samples";
 
 const card = (page: Page) => page.getByRole("region", { name: "Questions to send" });
@@ -43,6 +45,13 @@ test("the questions card is on screen after the analysis and copies the same mes
 
   await card(page).getByRole("button", { name: "Open draft brief" }).click();
   await expect(drawer.getByRole("tab", { name: "Brief" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("the line on how the app was tested quotes the evaluation file and links to it", async ({ page }) => {
+  await review(page);
+  const line = page.getByRole("region", { name: "Brief readiness" }).getByRole("link", { name: /^Tested on \d+ written requests/ });
+  await expect(line).toHaveText(proofLine(readEvalSummary()!));
+  await expect(line).toHaveAttribute("href", "https://github.com/AnishOnGithub/briefready/blob/main/docs/EVAL_RESULTS.md");
 });
 
 test("on a phone the card is under the readiness box, and its links open the Outputs tab", async ({ page }) => {

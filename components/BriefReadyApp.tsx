@@ -24,7 +24,8 @@ type Open = "shortcuts" | "how" | "plans" | null;
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
 
-export function BriefReadyApp() {
+/** `proof`: how the app was tested, read from the last evaluation when the page was built. */
+export function BriefReadyApp({ proof }: { proof?: string }) {
   const health = useHealth();
   const plan = usePlan();
   // The AI review is the default wherever it works.
@@ -112,7 +113,7 @@ export function BriefReadyApp() {
           />
         )}
 
-        {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} />}
+        {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} proof={proof} />}
       </main>
       <Footer health={health} />
       <Toast toast={toast} />

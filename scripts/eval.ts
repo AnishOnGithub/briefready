@@ -5,12 +5,13 @@
  *                             tests/fixtures/recorded-live/, slowly enough for a free tier. Run it again
  *                             to resume: answers already saved for the same model and text are skipped.
  *
- * Writes docs/EVAL_RESULTS.md. Fails when a Confirmed point has no matching quote, a question reads badly, or an AI review
+ * Writes docs/EVAL_RESULTS.md, and lib/eval-summary.json for the line under the results in the app. Fails when a Confirmed point has no matching quote, a question reads badly, or an AI review
  * loses a feature the rules find.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getProvider } from "../lib/ai/provider";
+import type { EvalSummary } from "../lib/eval-summary";
 import { ModelOutputSchema } from "../lib/schemas";
 import type { ModelOutput } from "../lib/types";
 import { FIXTURES_DIR, loadFixtures, loadThreads, type Fixture } from "./fixtures";
@@ -22,6 +23,7 @@ import { total } from "./score";
 import { scoreThread, type ThreadScore } from "./score-threads";
 
 const DOC = path.resolve(import.meta.dirname, "../docs/EVAL_RESULTS.md");
+const SUMMARY = path.resolve(import.meta.dirname, "../lib/eval-summary.json");
 const LIVE_DIR = path.join(FIXTURES_DIR, "recorded-live");
 
 function handWritten(id: string): ModelOutput | null {
@@ -154,6 +156,9 @@ async function main() {
     "",
   ];
   writeFileSync(DOC, md.join("\n"));
+  const [found, of] = total(scores(liveRuns)).features;
+  const summary: EvalSummary = { written: fixtures.length - real, real, confirmedWithoutQuote: ungrounded, aiReviewed: new Set(liveRuns.map((r) => r.fixture.id)).size, aiFeatures: { found, of } };
+  writeFileSync(SUMMARY, `${JSON.stringify(summary, null, 2)}\n`);
 
   console.log(md.slice(md.indexOf("## Rule-based review"), md.indexOf("## Guards, tested with hand-written answers")).join("\n"));
   console.log(`Confirmed without a matching quote: ${ungrounded}. Question faults: ${faults.length}. Features lost by the AI review: ${lostFeatures.length}.`);
