@@ -99,19 +99,19 @@ Three older requests that ask for a shop (07, 31 and 48) were labelled “websit
 
 ## Scope alerts
 
-38 written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.
+44 written conversations. Each brief is agreed part-way, and the later messages are checked by the rules alone.
 
-| Measure | Written before the rules (15) | Written after (6) | Additions asked as requests (17) |
-|---|---|---|---|
-| Conversations with every author right | 100% (15/15) | 100% (6/6) | 100% (17/17) |
-| added: alerts that are real changes (precision) | 100% (7/7) | 100% (4/4) | 100% (18/18) |
-| added: real changes that raise an alert (recall) | 100% (7/7) | 100% (4/4) | 95% (18/19) |
-| changed: alerts that are real changes (precision) | 100% (7/7) | 100% (3/3) | 100% (2/2) |
-| changed: real changes that raise an alert (recall) | 100% (7/7) | 100% (3/3) | 100% (2/2) |
-| removed: alerts that are real changes (precision) | 100% (2/2) | 100% (1/1) | 100% (2/2) |
-| removed: real changes that raise an alert (recall) | 100% (2/2) | 100% (1/1) | 100% (2/2) |
-| Alerts with the right quote | 100% (16/16) | 100% (8/8) | 100% (22/22) |
-| Alerts with the right before and after | 100% (16/16) | 100% (8/8) | 100% (22/22) |
+| Measure | Written before the rules (15) | Written after (6) | Additions asked as requests (17) | Removals in Hinglish (6) |
+|---|---|---|---|---|
+| Conversations with every author right | 100% (15/15) | 100% (6/6) | 100% (17/17) | 100% (6/6) |
+| added: alerts that are real changes (precision) | 100% (7/7) | 100% (4/4) | 100% (18/18) | 50% (1/2) |
+| added: real changes that raise an alert (recall) | 100% (7/7) | 100% (4/4) | 95% (18/19) | 50% (1/2) |
+| changed: alerts that are real changes (precision) | 100% (7/7) | 100% (3/3) | 100% (2/2) | 100% (2/2) |
+| changed: real changes that raise an alert (recall) | 100% (7/7) | 100% (3/3) | 100% (2/2) | 100% (2/2) |
+| removed: alerts that are real changes (precision) | 100% (2/2) | 100% (1/1) | 100% (2/2) | n/a |
+| removed: real changes that raise an alert (recall) | 100% (2/2) | 100% (1/1) | 100% (2/2) | 0% (0/6) |
+| Alerts with the right quote | 100% (16/16) | 100% (8/8) | 100% (22/22) | 75% (3/4) |
+| Alerts with the right before and after | 100% (16/16) | 100% (8/8) | 100% (22/22) | 75% (3/4) |
 
 The second group was written after the rules, to test them on conversations they were not made for. **On its first run, 5 of its 8 changes were right and there was one false alarm** (“I’ll sign by 3 March” read as a new deadline). Those misses were then fixed, so the table shows the rules after that. Expect a new conversation to do more like the first run than like the table.
 
@@ -123,6 +123,13 @@ The third group came after a user reported that “Could we also add online cake
 | Set B: 6 conversations | 6 of 9 / 3 | **8 of 9 / 6** | 9 of 9 / 0 |
 
 Still missed: “parents need a way to report absences”, because the agreed brief already has “view reports” and the two look alike to the rules.
+
+The fourth group came after a removal in Hinglish (“admin panel ki zarurat nahi hai”) raised no alert on the live site. It is that message, four more with removals, and one that only mentions agreed features. All six were written and labelled in commit `a4db34d`, and run once before the rule was changed. That first run is the fair number; “now” is not a blind result.
+
+| Removals in Hinglish: 6 conversations | First run, rules unchanged | Now |
+|---|---|---|
+| Changes found / false alarms | **3 of 10 / 1** | 3 of 10 / 1 |
+| Removals found | **0 of 6** | 0 of 6 |
 
 ## Scope risk
 
