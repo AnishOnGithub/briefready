@@ -2,6 +2,7 @@ import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { flagItems } from "./confidence";
+import { markAssumedYear } from "./dates";
 import { assignStableIds } from "./ids";
 import { onlyNamesProject } from "./main-goal";
 import { mergeChecklist } from "./merge";
@@ -148,6 +149,7 @@ export function buildResult(input: BuildInput): AnalysisResult {
     totalQuotes += reply.totalQuotes;
   }
 
+  items = items.map((i) => ({ ...i, text: markAssumedYear(i.text, i.quote) }));
   const stable = assignStableIds(items);
   modelQuestions = modelQuestions.map((q) => ({ ...q, resolves: q.resolves.flatMap((id) => stable.idMap.get(id) ?? []) }));
   items = capItems(mergeChecklist(stable.items, type));

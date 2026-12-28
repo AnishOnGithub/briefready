@@ -147,12 +147,22 @@ export function dateReason(d: DateHit): string | undefined {
   if (d.specific && !d.relative) return undefined;
   if (d.holiday) return d.iso ? `A festival, not a date: ${d.holiday} is next around ${longDate(d.iso)}. Confirm the exact date` : "A festival, not a date: confirm the exact date";
   // Only when the day is known: "ideally by the end of January" names none.
-  if (d.iso && d.day && d.hedge) return `“${d.hedge}” leaves this open: confirm whether ${longDate(d.iso)} is a firm deadline`;
-  if (d.iso && d.noYear) return `No year is given: confirm whether ${longDate(d.iso)} is a firm deadline`;
+  if (d.iso && d.day && d.hedge) return `“${d.hedge}” leaves this open: confirm whether ${dateText(d)} is a firm deadline`;
+  if (d.iso && d.noYear) return `No year is given: confirm whether ${dateText(d)} is a firm deadline`;
   return "Relative or partial date: confirm the exact calendar date";
 }
 
 export const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export const YEAR_ASSUMED = "(year assumed)";
+/** "15 March 2027 (year assumed)": a year the client did not give is never shown as theirs. */
+export const dateText = (d: { iso?: string; noYear?: boolean }) => `${longDate(d.iso!)}${d.noYear ? ` ${YEAR_ASSUMED}` : ""}`;
+
+/** Marks a year that stands in a point's wording but not in the client's words. */
+export function markAssumedYear(text: string, quote: string | null | undefined): string {
+  if (!quote || /\b20\d\d\b/.test(quote) || !extractDates(quote).some((d) => d.noYear)) return text;
+  return text.replace(/\b(20\d\d)\b(?! \(year assumed\))/, `$1 ${YEAR_ASSUMED}`);
+}
 
 /** Grab the deadline phrasing around a date, e.g. "before 1 March 2027" or "by Friday". */
 export function deadlinePhrase(text: string, hit: DateHit): { quote: string; span: Span } {

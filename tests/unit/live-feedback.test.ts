@@ -46,7 +46,7 @@ describe("the summary counts what it leaves out", () => {
 
 describe("dates get a reason about the date", () => {
   const dates = (items: ReviewItem[]) => items.filter((i) => i.checklistField === "deadline" && /\d/.test(i.quote ?? ""));
-  const FIRM = /confirm whether 15 March( 2027)? is a firm deadline/;
+  const FIRM = /confirm whether 15 March 2027 \(year assumed\) is a firm deadline/;
 
   it("in the rule-based review", async () => {
     expect(dates((await review(GYM)).items)[0].reason).toMatch(FIRM);

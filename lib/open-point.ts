@@ -1,4 +1,4 @@
-import { extractDates, longDate } from "./dates";
+import { dateText, extractDates, longDate } from "./dates";
 import { plainTitle } from "./hinglish";
 import { extractMoney, knowsCurrency, moneyText } from "./money";
 import type { ReviewItem } from "./types";
@@ -15,9 +15,6 @@ export interface OpenPoint {
 }
 
 const shortDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-export const YEAR_ASSUMED = "(year assumed)";
-/** "15 March 2027 (year assumed)": a year the client did not give is never shown as theirs. */
-export const dateText = (d: { iso?: string; noYear?: boolean }) => `${longDate(d.iso!)}${d.noYear ? ` ${YEAR_ASSUMED}` : ""}`;
 
 const quoted = (s: string) => `“${s.replace(/[“”"]/g, "").replace(/[.,;:!?]+$/, "").trim()}”`;
 const leadOf = (s: string) => (/\bse pehle\b/i.test(s) ? "before " : /\btak\b/i.test(s) ? "by " : (s.match(/\b(before|by|until)\b/i)?.[1].toLowerCase().concat(" ") ?? ""));

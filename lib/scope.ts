@@ -1,6 +1,6 @@
 import { extractAdditions } from "./additions";
 import { findField } from "./checklists";
-import { extractDates, longDate, type DateHit } from "./dates";
+import { dateText, extractDates, longDate, type DateHit } from "./dates";
 import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
 import { mergeChecklist } from "./merge";
 import { extractMoney, type MoneyHit } from "./money";
@@ -127,8 +127,8 @@ export function detectChanges(agreed: ReviewItem[], message: { id: string; text:
     const before = oldDates.at(-1);
     const start = deadlineStart(text, deadline.span.start);
     const span = { start, end: deadline.span.end };
-    if (before) add("changed", "deadline", span, deadline.iso! < before.d.iso ? "deadline_earlier" : "deadline_later", { before: longDate(before.d.iso), after: longDate(deadline.iso!), itemId: before.i.id });
-    else add("added", "deadline", span, "deadline_new", { after: longDate(deadline.iso!), itemId: of("deadline")[0]?.id });
+    if (before) add("changed", "deadline", span, deadline.iso! < before.d.iso ? "deadline_earlier" : "deadline_later", { before: longDate(before.d.iso), after: dateText(deadline), itemId: before.i.id });
+    else add("added", "deadline", span, "deadline_new", { after: dateText(deadline), itemId: of("deadline")[0]?.id });
   } else if (!deadline) {
     const m = text.match(SOONER);
     if (m) add("changed", "deadline", { start: m.index!, end: m.index! + m[0].length }, "deadline_sooner", { before: oldDates.at(-1) ? longDate(oldDates.at(-1)!.d.iso) : undefined, hedged: true });
