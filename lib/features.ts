@@ -1,3 +1,4 @@
+import { hinglishRemovals } from "./removals";
 import type { ProjectType, Span } from "./types";
 
 /**
@@ -140,8 +141,11 @@ const NOISE_LINE = /^\s*(?:thanks|thank you|regards|kind regards|best|cheers|hi|
 
 export function extractFeatures(text: string): FeatureHit[] {
   const hits: FeatureHit[] = [];
+  // "admin panel ki zarurat nahi hai": Hinglish says no after the thing, so NEGATED can't see it.
+  const unwanted = hinglishRemovals(text).map((r) => r.span);
   const add = (key: FeatureKey, start: number, end: number) => {
     const span = { start, end };
+    if (unwanted.some((u) => overlaps(u, span))) return;
     if (hits.some((h) => overlaps(h.span, span))) return;
     const s = sentenceAround(text, start);
     if (NOISE_LINE.test(text.slice(s.start, s.end))) return;

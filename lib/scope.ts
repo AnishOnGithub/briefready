@@ -4,6 +4,7 @@ import { dateText, extractDates, longDate, type DateHit } from "./dates";
 import { extractFeatures, extractPages, extractPlatforms, sentenceAround, type FeatureKey } from "./features";
 import { mergeChecklist } from "./merge";
 import { extractMoney, type MoneyHit } from "./money";
+import { hinglishRemovals } from "./removals";
 import { maskAiOrders } from "./rules";
 import type { Category, ProjectType, ReviewItem, ScopeAlert, Span } from "./types";
 
@@ -108,14 +109,15 @@ export function detectChanges(agreed: ReviewItem[], message: { id: string; text:
 
   // Removed features. Their words are not read as anything else.
   const gone: Span[] = [];
-  for (const re of REMOVE)
-    for (const m of text.matchAll(re)) {
-      const span = { start: m.index, end: m.index + m[0].length };
-      const target = m[1].replace(/\b(?:any ?more|any longer|after all|for now)\b/gi, "").trim();
-      const hit = matchFeature(settled, extractFeatures(`users can ${target}. With ${target}`)[0]?.key, target);
-      gone.push(span);
-      if (hit && !out.some((a) => a.itemId === hit.id)) add("removed", "feature", span, "feature_removed", { before: hit.text, itemId: hit.id });
-    }
+  const dropped = [
+    ...REMOVE.flatMap((re) => [...text.matchAll(re)].map((m) => ({ target: m[1].replace(/\b(?:any ?more|any longer|after all|for now)\b/gi, "").trim(), span: { start: m.index, end: m.index + m[0].length } }))),
+    ...hinglishRemovals(text),
+  ];
+  for (const { target, span } of dropped) {
+    const hit = matchFeature(settled, extractFeatures(`users can ${target}. With ${target}`)[0]?.key, target);
+    gone.push(span);
+    if (hit && !out.some((a) => a.itemId === hit.id)) add("removed", "feature", span, "feature_removed", { before: hit.text, itemId: hit.id });
+  }
   const kept = settled.filter((i) => !out.some((a) => a.itemId === i.id));
   const isGone = (s: Span) => gone.some((g) => g.start < s.end && s.start < g.end);
 
@@ -184,6 +186,8 @@ function additions(text: string): Array<{ key: FeatureKey; quote: string; span: 
     const from = sentenceAround(text, k.span.start).start;
     // "Could you send me the login for the staging site?" is about the work.
     if (/\b(?:send|share|give|forward|email)\s+(?:me|us)\s+(?:the|your|our|my|a copy)\b/i.test(text.slice(from, k.span.start + 1))) return false;
+    // "How will the login work?", "login kaise hoga?": a question about it, not a wish for it.
+    if (/^\s*(?:(?:and|also|so|ok|okay|hi)[\s,]+)*how\s+(?:will|would|does|do|is|are|did)\b/i.test(text.slice(from, k.span.start)) || /^\s+(?:page |system |wala |ka |ki )?(?:kaise|kaisa|kaisi|kab)\b/i.test(text.slice(k.span.end))) return false;
     // "A question box where students can post questions": the second half says what the first is for.
     return !(["other", "search"].includes(k.key) && all.some((a) => a.span.start >= from && a.span.end < k.span.start && /^(?:\s\w+)?\s+(?:so|where)\b[^,]*$/i.test(text.slice(a.span.end, k.span.start)) && !/\band\b/i.test(text.slice(a.span.end, k.span.start))));
   });
