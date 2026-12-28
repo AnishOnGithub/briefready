@@ -6,6 +6,9 @@ export type ReviewPlan = "quick" | "full";
 
 export const FREE_AI_REVIEWS_PER_DAY = 3;
 
+/** Until the end of 31 December 2026 in India, Preview access is on for everyone who has not switched it off. */
+export const PREVIEW_UNTIL = Date.parse("2026-12-31T23:59:59+05:30");
+
 export const PLANS: { id: PlanId; name: string; price: string; per: string; line: string }[] = [
   { id: "free", name: "Free", price: "₹0", per: "", line: "For the occasional request" },
   { id: "pro", name: "Pro", price: "₹499", per: "per month", line: "For freelancers who quote every week" },

@@ -65,7 +65,7 @@ The plans are a demo. **Everything is open during the preview, no payment is tak
 | Conversation analysis, scope alerts, change notes | – | ✓ | ✓ |
 | Shared checklists, team briefs, seats | – | – | Roadmap |
 
-The daily count lives in the browser, and the **Preview access** switch lifts it. Prices and reasoning: [docs/BUSINESS_MODEL.md](docs/BUSINESS_MODEL.md).
+**Until 31 December 2026 Preview access is on by default, so a new visitor has no daily limit on AI reviews.** The switch stays visible: turn it off to see the Free plan's limit of 3 a day, which is counted in the browser. Prices and reasoning: [docs/BUSINESS_MODEL.md](docs/BUSINESS_MODEL.md).
 
 ## Run it yourself
 

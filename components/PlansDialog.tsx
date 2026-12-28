@@ -65,6 +65,7 @@ export function PlansDialog({ open, onClose, plan }: { open: boolean; onClose: (
         <p className="mt-3 text-12 text-muted">{PRICE_NOTE}</p>
         <div className="mt-4 border-t border-line pt-4">
           <UsageMeter plan={plan} />
+          {plan.openToAll && <p className="mt-2 text-13 text-muted">Preview access is on for everyone until 31 December 2026. You can switch it off to see how the Free plan works.</p>}
           <Button variant="primary" className="mt-4" onClick={() => setAsked(true)}>
             Upgrade to Pro
           </Button>

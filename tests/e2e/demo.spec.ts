@@ -8,6 +8,9 @@ import { fakeProvider } from "../helpers/ai";
 import { expectAccessibleInBothThemes } from "../helpers/axe";
 import { aiOn } from "../helpers/page";
 
+/** After the open preview (lib/plans.ts), when the daily count shows. */
+const LIMITED = "2027-01-05T06:00:00Z";
+
 const item = (ref: string, category: string, label: string, text: string, quote: string | null, checklistField: string | null = null) => ({ ref, category, label, text, quote, reason: quote ? null : "Not stated", checklistField, from: "request" });
 /** A plain answer for the sample conversation. The rest of the pipeline is the real one. */
 const ANSWER = {
@@ -70,6 +73,7 @@ async function walk(page: Page, each: (step: number) => Promise<void> = async ()
 }
 
 test("the demo runs the real review with the AI, counts it once, and leaves the visitor's work alone", async ({ page }) => {
+  await page.clock.setFixedTime(LIMITED);
   const calls = await ai(page, ANSWER);
   await page.goto("/");
   await page.getByLabel("Client project request").fill("My own unfinished text");
@@ -107,6 +111,7 @@ test("the demo runs the real review with the AI, counts it once, and leaves the 
 });
 
 test("without an AI the demo uses the quick check, says so, and works from the keyboard", async ({ page }) => {
+  await page.clock.setFixedTime(LIMITED);
   await page.goto("/");
   await start(page).focus();
   await page.keyboard.press("Enter");
@@ -136,7 +141,7 @@ for (const [name, answer] of [["times out", new ProviderError("timeout", undefin
 test("with today's AI reviews used up, the demo does not ask for one", async ({ page }) => {
   const calls = await ai(page, ANSWER);
   const d = new Date();
-  await page.addInitScript((day) => localStorage.setItem("briefready:plan", JSON.stringify({ day, used: 3, preview: false })), `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`);
+  await page.addInitScript((day) => localStorage.setItem("briefready:plan", JSON.stringify({ day, used: 3, access: false })), `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`);
   await page.goto("/");
   await start(page).click();
   await expect(bar(page).getByRole("status")).toHaveText(/because today’s AI reviews are used up/);
