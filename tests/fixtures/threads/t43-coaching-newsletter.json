@@ -1,0 +1,32 @@
+{
+  "id": "t43-coaching-newsletter",
+  "source": "written",
+  "description": "A coaching class: no newsletter, and a later date",
+  "batch": "hinglish",
+  "projectType": "website",
+  "text": "Client: Coaching class ke liye website chahiye, newsletter signup aur student login ke saath. 20 April 2027 tak ready honi chahiye.\nMe: Done, brief sent.\nClient: newsletter ki need nahi hai sir. Aur 10 May 2027 tak kar dena, exams chal rahe hain.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "newsletter ki need nahi"
+      },
+      {
+        "type": "changed",
+        "what": "deadline",
+        "message": 2,
+        "quote": "10 May 2027 tak",
+        "before": "2027-04-20",
+        "after": "2027-05-10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "t40-salon-live-chat",
+  "source": "written",
+  "description": "A salon swaps live chat for a WhatsApp button",
+  "batch": "hinglish",
+  "projectType": "website",
+  "text": "Client: Mere salon ke liye website chahiye. Online booking, live chat aur photo gallery honi chahiye. Budget ₹40,000.\nMe: Theek hai, brief ready hai.\nClient: Live chat nahi chahiye ab, uski jagah ek WhatsApp button laga do.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "Live chat nahi chahiye"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "WhatsApp button"
+      }
+    ]
+  }
+}

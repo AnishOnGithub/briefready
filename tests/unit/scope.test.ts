@@ -14,7 +14,7 @@ const changes = async (text: string, asked?: string) => detectChanges(await agre
 
 /** Reported in the eval as misses. "Report absences" shares a word with the agreed "view reports". */
 const KNOWN_MISSES = ["t25-absences"];
-const checked = loadThreads().filter((t) => t.batch !== "fresh" && !KNOWN_MISSES.includes(t.id));
+const checked = loadThreads().filter((t) => t.batch !== "fresh" && t.batch !== "hinglish" && !KNOWN_MISSES.includes(t.id));
 
 describe("scope alerts", () => {
   it.each(checked.map((t) => [t.id, t] as const))("%s: the labelled changes and no others", async (_id, t) => {

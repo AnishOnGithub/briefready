@@ -1,0 +1,17 @@
+{
+  "id": "t44-only-mentions",
+  "source": "written",
+  "description": "Talks about agreed features and says a call is not needed: nothing changes",
+  "batch": "hinglish",
+  "projectType": "website",
+  "text": "Client: Photography studio ki website chahiye with a photo gallery, admin panel and contact form. Budget ₹60,000.\nMe: Brief bhej diya, dekh lijiye.\nClient: Photo gallery ke liye photos kal bhej dunga. Admin panel mein login kaise hoga, wo baad mein samjha dena. Call ki zarurat nahi hai.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": []
+  }
+}

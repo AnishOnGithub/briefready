@@ -43,8 +43,8 @@ export const ThreadFixtureSchema = z.strictObject({
   source: z.enum(["written", "real-anonymised"]),
   description: z.string(),
   /** Written after the scope rules, to test them on conversations they were not made for. */
-  /** When it was written: a miss a user reported, before the rules for "could we also add", or after them and never fixed. */
-  batch: z.enum(["reported", "asked", "fresh"]).optional(),
+  /** When it was written: a miss a user reported, before the rules for "could we also add", or after them and never fixed; "hinglish" before the rules for "X ki zarurat nahi". */
+  batch: z.enum(["reported", "asked", "fresh", "hinglish"]).optional(),
   holdout: z.boolean().optional(),
   projectType: ProjectTypeSchema,
   /** The freelancer's name in the export, as the user would pick it. */

@@ -1,0 +1,31 @@
+{
+  "id": "t41-tiffin-app",
+  "source": "written",
+  "description": "A tiffin app: two features taken out in one message",
+  "batch": "hinglish",
+  "projectType": "mobile_app",
+  "me": "Dev Karan",
+  "text": "14/01/27, 11:02 - Rekha Tiffin: Tiffin service ke liye Android app banana hai. Customers can order meals, pay by UPI and rate the food. Push notifications bhi chahiye.\n14/01/27, 11:20 - Dev Karan: Ok, brief bhej diya.\n20/01/27, 09:15 - Rekha Tiffin: push notifications abhi hata do, baad mein dekhenge. Aur UPI payment mat daalo, cash hi lenge.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "push notifications abhi hata do"
+      },
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "UPI payment mat daalo"
+      }
+    ]
+  }
+}

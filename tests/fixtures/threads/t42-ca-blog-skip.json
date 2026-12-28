@@ -1,0 +1,24 @@
+{
+  "id": "t42-ca-blog-skip",
+  "source": "written",
+  "description": "An accountant: skip the blog, the rest stays",
+  "batch": "hinglish",
+  "projectType": "website",
+  "text": "Client: CA firm ki website banani hai, 6 pages, with a blog, contact form and Google Maps. Launch by 15 April 2027.\nMe: Great, brief attached.\nClient: Blog skip kar do please. Baaki sab same rahega.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "Blog skip kar do"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "t39-clothing-no-admin",
+  "source": "written",
+  "description": "Reported from the live site: higher budget, a blog, and no admin panel",
+  "batch": "hinglish",
+  "projectType": "online_store",
+  "text": "Client: bhai ek ecommerce site banana hai mere clothing brand ke liye, payment gateway chahiye aur admin panel bhi. budget 50-60k tak.\nMe: Ok, brief bhejta hoon.\nClient: bhai budget ab 80k kar dete hain, aur ek blog section bhi add karna hai. admin panel ki zarurat nahi hai.",
+  "expected": {
+    "authors": [
+      "client",
+      "me",
+      "client"
+    ],
+    "agreeAfter": 2,
+    "changes": [
+      {
+        "type": "changed",
+        "what": "budget",
+        "message": 2,
+        "quote": "80k",
+        "before": "60000",
+        "after": "80000"
+      },
+      {
+        "type": "added",
+        "what": "feature",
+        "message": 2,
+        "quote": "blog section"
+      },
+      {
+        "type": "removed",
+        "what": "feature",
+        "message": 2,
+        "quote": "admin panel ki zarurat nahi hai"
+      }
+    ]
+  }
+}
