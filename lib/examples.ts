@@ -56,7 +56,8 @@ const joinOr = (xs: string[]) => {
 };
 
 /** "…, like payments or a booking system?", "…, for example home, about or contact?" */
-const TAIL = /,?\s+(like|such as|for example|for instance|e\.g\.,?)\s+([^?]+)\?$/i;
+/** "Where would you like it hosted?" holds no example. */
+const TAIL = /,?(?<!\b(?:would|do|does|did|you|we|they|to|don['’]t)(?: (?:you|we|they|users|customers|people|clients))?)\s+(like|such as|for example|for instance|e\.g\.,?)\s+([^?]+)\?$/i;
 
 /** The question without examples the client already confirmed. */
 export function withoutKnownExamples(question: string, items: ReviewItem[]): string {

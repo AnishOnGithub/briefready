@@ -1,4 +1,5 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
+import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
 import { currencyQuestion } from "./currency";
 import { extractDates, longDate } from "./dates";
@@ -50,6 +51,9 @@ export function priorityOf(item: ReviewItem, type: ProjectType): Priority {
   if (item.vague) return Math.max(2, CATEGORY_PRIORITY[item.category]) as Priority;
   return CATEGORY_PRIORITY[item.category];
 }
+
+/** The app never names a price, and a placeholder is nobody's question. */
+const offersPrice = (q: string) => /\b(?:our|my) (?:estimate|price|quote|rate|fee)s?\b|\bwe(?:['’]d| would)? (?:charge|estimate)\b|\b(?:around|about|for|of) X\b|\[[^\]]*\]|\bX{2,}\b/i.test(q.replace(/\bx\b/g, ""));
 
 export const isOpen = (i: ReviewItem) => i.label === "missing" || i.label === "unclear";
 
@@ -130,7 +134,7 @@ export function questionForItem(item: ReviewItem, type: ProjectType): string {
   if (item.own) return item.own.question; // the user's own words
   const field = findField(type, item.checklistField);
   const specific =
-    item.label === "unclear" && item.quote
+    item.label === "unclear" && item.quote && item.quoteVerified !== false
       ? unclearQuestion(item, type)
       : (field?.question ?? `Could you share the details on this point: ${lowerFirst(item.text).split(/\s+/).slice(0, 11).join(" ").replace(/[.?!,;:]+$/, "")}?`);
   if (questionProblems(specific).length === 0) return specific;
@@ -226,7 +230,8 @@ const normQ = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").tr
  * point they do not cover gets its own question. Re-run on every edit.
  */
 export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQuestions: ClientQuestion[] = []): ClientQuestion[] {
-  const open = items.filter(isOpen);
+  // Words the client never wrote (an AI quote that was not found) are for the user to check, not for the client to explain.
+  const open = items.filter((i) => isOpen(i) && (i.quoteVerified !== false || findField(type, i.checklistField) !== undefined));
   const byId = new Map(open.map((i) => [i.id, i]));
   const seen = new Set<string>();
   const fromModel: Draft[] = [];
@@ -245,7 +250,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     const text = q.text.trim();
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
     if (resolves.length === 0 || questionProblems(text).length > 0 || hasLooseHinglish(text) || seen.has(normQ(text))) continue;
-    if (asksForSettled(text, items)) continue;
+    if (asksForSettled(text, items) || offersPrice(text)) continue;
     // One of our shared questions, and half of it is settled by now: the other half gets its own.
     if (PAIR_TEXTS.has(text) && resolves.length < q.resolves.length) continue;
     if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features
@@ -256,7 +261,9 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
   const settled = settledTopics(items);
   const build = (own: Draft[]): Draft[] => {
     const model = [...own, ...scope];
-    const covered = new Set(model.flatMap((q) => q.resolves));
+    // Two amounts or two dates are one thing to settle, so one question about them is enough.
+    const asked = new Set(own.flatMap((q) => q.resolves.map((id) => byId.get(id)?.checklistField)).filter(isSingleAnswer));
+    const covered = new Set([...model.flatMap((q) => q.resolves), ...open.filter((i) => asked.has(i.checklistField)).map((i) => i.id)]);
     const texts = new Set(model.map((q) => normQ(q.text)));
     const groups = groupOpen(open.filter((i) => !covered.has(i.id)), type).filter((g) => !texts.has(normQ(g.text)));
     // P3 questions are only used to fill the list, so they never force a pair among P1 and P2.

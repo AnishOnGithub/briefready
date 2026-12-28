@@ -45,6 +45,23 @@ function validate(json: unknown): ModelOutput {
   );
 }
 
+const ENTITY = /&(?:#(\d{2,6})|#x([\da-f]{2,5})|amp|quot|apos|lt|gt|nbsp|pound|euro);/gi;
+const NAMED: Record<string, string> = { "&amp;": "&", "&quot;": '"', "&apos;": "'", "&lt;": "<", "&gt;": ">", "&nbsp;": " ", "&pound;": "£", "&euro;": "€" };
+
+/** Now and then a model writes "&#163;7,500" for "£7,500". Read back, unless the client wrote it that way. */
+export function decodeEntities<T>(value: T, asked: string): T {
+  if (typeof value === "string") {
+    return value.replace(ENTITY, (e: string, dec?: string, hex?: string) => {
+      if (asked.includes(e)) return e;
+      const code = dec ? Number(dec) : hex ? parseInt(hex, 16) : 0;
+      return code >= 32 && code <= 0x10ffff ? String.fromCodePoint(code) : (NAMED[e.toLowerCase()] ?? e);
+    }) as T;
+  }
+  if (Array.isArray(value)) return value.map((v) => decodeEntities(v, asked)) as T;
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, decodeEntities(v, asked)])) as T;
+  return value;
+}
+
 /**
  * Ask the model once, and once more if that can help: an invalid answer goes back with what was
  * wrong, a rate limit waits as long as the provider asks (if that fits the time budget), and a
@@ -67,7 +84,7 @@ export async function callModel(
   for (let attempt = 1; ; attempt++) {
     try {
       const reply = await provider.generate({ system: SYSTEM_PROMPT, user: user + repair, timeoutMs: Math.min(PER_ATTEMPT_TIMEOUT_MS, deadline - now()) });
-      const output = validate(reply.json);
+      const output = validate(decodeEntities(reply.json, user));
       opts.cache?.set(key, output);
       return { output, model: provider.model, attempts: attempt, usage: reply.usage };
     } catch (e) {
