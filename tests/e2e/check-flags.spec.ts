@@ -1,3 +1,4 @@
+import { expectAccessible } from "../helpers/axe";
 import { expect, test } from "@playwright/test";
 import { aiOn } from "../helpers/page";
 import { analyze } from "@/lib/analyze";
@@ -19,7 +20,17 @@ test("points to check: reason, toggle, and settling one", async ({ page }) => {
   await expect(page.getByLabel("Show points to check first")).toBeChecked();
   await expect(review.getByRole("group", { name: /^Confirmed/ }).getByRole("listitem").first()).toContainText("Check this");
 
-  await review.getByRole("button", { name: /^Check this: £6,000/ }).click();
+  // The reason shows before anything is pressed: on focus, and on hover.
+  const chip = review.getByRole("button", { name: /^Check this: £6,000/ });
+  for (const show of [() => chip.focus(), () => chip.hover()]) {
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await show();
+    await expect(page.getByRole("tooltip")).toContainText("The rules read “between £6,000 and £8,000” as a clear answer. These flags catch some wrong labels, not all. Read the quote.");
+  }
+  await expectAccessible(page, "flag explained");
+  await chip.click();
   await expect(page.getByRole("dialog", { name: /Why check/ })).toContainText("The rules read “between £6,000 and £8,000” as a clear answer.");
   await page.getByRole("button", { name: "The label is right" }).click();
   await expect(page.getByRole("button", { name: "1 point to check" })).toBeVisible();

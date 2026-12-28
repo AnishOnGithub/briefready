@@ -1,13 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { SAMPLES } from "@/lib/samples";
-
-/** No serious or critical accessibility problems on what is on screen now. */
-async function expectAccessible(page: Page, where: string) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(bad.map((v) => `${where}: ${v.id} ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
-}
+import { expectAccessible } from "../helpers/axe";
 
 async function review(page: Page) {
   await page.getByLabel("Client project request").fill(SAMPLES[0].text);

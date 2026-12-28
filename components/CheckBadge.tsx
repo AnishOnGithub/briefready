@@ -5,12 +5,20 @@ import type { ReviewItem } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Popover, PopoverClose } from "./ui/popover";
 
-/** "Check this": says why in one line on the point, and in full when pressed. */
+/** Said wherever the flag is explained: it catches 38% of the wrong labels (docs/EVAL_RESULTS.md). */
+export const CHECK_LIMIT = "These flags catch some wrong labels, not all. Read the quote.";
+
+/** "Check this": says why on hover and focus, and in full when pressed. */
 export function CheckBadge({ item, onConfirm }: { item: ReviewItem; onConfirm: () => void }) {
   if (!item.check) return null;
   return (
     <Popover
       label={`Why check: ${item.text}`}
+      hint={
+        <>
+          {item.check.why} <span className="mt-1 block">{CHECK_LIMIT}</span>
+        </>
+      }
       trigger={
         <button
           type="button"
@@ -23,7 +31,7 @@ export function CheckBadge({ item, onConfirm }: { item: ReviewItem; onConfirm: (
     >
       <p className="text-14 font-medium">Worth a second look</p>
       <p className="mt-1">{item.check.why}</p>
-      <p className="mt-2 text-muted">The AI and a set of fixed rules read the text separately. This flag means they don’t fully agree, or the label doesn’t fit the words. The label has not been changed.</p>
+      <p className="mt-2 text-muted">The AI and a set of fixed rules read the text separately. This flag means they don’t fully agree, or the label doesn’t fit the words. The label has not been changed. {CHECK_LIMIT}</p>
       <div className="mt-3">
         <PopoverClose asChild>
           <Button size="sm" onClick={onConfirm}>
