@@ -3,7 +3,7 @@
 import { ArrowUpRight, Keyboard, Menu as MenuIcon, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { GITHUB_URL } from "@/lib/links";
-import { setReduceMotion, useReducedMotion } from "@/lib/motion";
+import { crossfade, setReduceMotion, useReducedMotion } from "@/lib/motion";
 import { aiStatus, type HealthState } from "@/lib/use-health";
 import { Button, IconButton } from "./ui/button";
 import { Menu, MenuItem } from "./ui/menu";
@@ -31,7 +31,7 @@ export function Header({ health, onShowShortcuts, onShowHowItWorks, onShowPlans 
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    crossfade(() => void (document.documentElement.dataset.theme = next));
     try {
       localStorage.setItem("br-theme", next);
     } catch {

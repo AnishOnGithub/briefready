@@ -4,5 +4,5 @@ const COLOUR: Record<AiStatus["tone"], string> = { ready: "bg-confirmed", limite
 
 /** Always shown next to the status in words. */
 export function StatusDot({ tone }: { tone: AiStatus["tone"] }) {
-  return <span aria-hidden className={`inline-block size-2 shrink-0 rounded-full ${COLOUR[tone]}`} />;
+  return <span aria-hidden className={`inline-block size-2 shrink-0 rounded-full ${COLOUR[tone]} ${tone === "loading" ? "waiting" : ""}`} />;
 }
