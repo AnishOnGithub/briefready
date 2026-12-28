@@ -1,17 +1,20 @@
 "use client";
 
 import { Check, ChevronDown, CornerDownRight, Pencil, Plus, RotateCcw, Trash2, TriangleAlert, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CATEGORY_NAMES, CATEGORY_ORDER, LABEL_NAMES } from "@/lib/categories";
 import { messageNumber } from "@/lib/thread";
 import { priorityOf } from "@/lib/questions";
 import { CATEGORIES, LABELS } from "@/lib/schemas";
 import type { Category, Label, ProjectType, ReviewItem } from "@/lib/types";
+import { useFirst } from "@/lib/motion";
 import { needsCheck } from "@/lib/confidence";
 import { CheckBadge } from "./CheckBadge";
 import { LABEL_META } from "./LabelBadge";
 import { Badge } from "./ui/bits";
 import { Button, IconButton } from "./ui/button";
+import { Flip } from "./ui/flip";
+import { Num } from "./ui/num";
 import { Checkbox, Input, Select, Textarea } from "./ui/field";
 import { Segmented } from "./ui/segmented";
 import { LABEL_MEANING } from "./ReadinessMeter";
@@ -22,14 +25,19 @@ interface Props {
   activeId: string | null;
   setActiveId: (id: string | null) => void;
   updateItem: (id: string, patch: Partial<Pick<ReviewItem, "text" | "label">>) => void;
-  deleteItem: (id: string) => void;
+  /** Returns what undoes it. */
+  deleteItem: (id: string) => () => void;
   resetItem: (id: string) => void;
   confirmCheck: (id: string) => void;
   /** Flagged points at the top of each group. */
   checkFirst: boolean;
   setCheckFirst: (v: boolean) => void;
   addItem: (c: Category, l: Label, text: string) => string | null;
-  onToast: (msg: string) => void;
+  onToast: (msg: string, undo?: () => void) => void;
+  /** The analysis on screen. Its points arrive one after another, once. */
+  analysis: object;
+  /** Points move from where the previous review had them: a merged reply, or the same text read again. */
+  resume: boolean;
   /** The point whose changes the guided demo outlines. */
   spotlight?: string;
 }
@@ -49,16 +57,22 @@ const SOURCE_TITLE: Record<ReviewItem["source"], string> = {
 const SOURCE_TAG: Record<Exclude<ReviewItem["source"], "user">, string> = { model: "AI", rules: "rule", checklist: "checklist" };
 
 export function ReviewPane(props: Props) {
-  const { items, projectType, checkFirst, setCheckFirst } = props;
+  const { items, projectType, checkFirst, setCheckFirst, analysis, resume } = props;
   const [groupBy, setGroupBy] = useState<GroupBy>("status");
-  // Stagger the entrance only on the first render of a review, not for later edits.
-  const [initial, setInitial] = useState(true);
-  useEffect(() => {
-    const t = setTimeout(() => setInitial(false), 900);
-    return () => clearTimeout(t);
-  }, []);
+  /** The group whose "Add point" form is open. */
+  const [adding, setAdding] = useState<string | null>(null);
+  const first = useFirst(analysis) && !resume;
+  const [grouped, setGrouped] = useState(false);
+  const fields = new Map<string, number>();
+  for (const { checklistField: f } of items) if (f) fields.set(f, (fields.get(f) ?? 0) + 1);
+  // A topic with one answer is the same card before and after the client, or the user, settles it.
+  const cardKey = (i: ReviewItem) => (i.checklistField && fields.get(i.checklistField) === 1 ? `topic-${i.checklistField}` : i.id);
   let index = 0;
-  const nextDelay = () => (initial ? Math.min(index++ * 30, 600) : 0);
+  const row = (item: ReviewItem, view: GroupBy) => {
+    const n = index++;
+    return <ItemRow key={item.id} {...props} item={item} view={view} blocksQuote={blocks(item)} flipKey={cardKey(item)} enter={first && !grouped && n < 10 ? n : undefined} />;
+  };
+  const trigger = useMemo(() => [items, checkFirst, adding], [items, checkFirst, adding]);
 
   const catRank = (c: Category) => CATEGORY_ORDER.indexOf(c);
   const toCheck = items.filter(needsCheck).length;
@@ -72,7 +86,10 @@ export function ReviewPane(props: Props) {
         <Segmented
           label="Group points by"
           value={groupBy}
-          onChange={setGroupBy}
+          onChange={(g) => {
+            setGroupBy(g);
+            setGrouped(true);
+          }}
           options={[
             { value: "status", label: "By status" },
             { value: "topic", label: "By topic" },
@@ -86,55 +103,59 @@ export function ReviewPane(props: Props) {
         )}
       </div>
 
-      {groupBy === "status"
-        ? STATUS_ORDER.map((label) => {
-            const inGroup = items
-              .filter((i) => i.label === label)
-              .sort((a, b) => flaggedFirst(a, b) || Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
-            const { Icon, text } = LABEL_META[label];
-            return (
-              <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-40 md:scroll-mt-28">
-                <div className="mb-3">
-                  <h3 id={`status-h-${label}`} className={`flex items-center gap-2 text-16 font-semibold ${text}`}>
-                    <Icon size={16} aria-hidden strokeWidth={2.2} />
-                    {LABEL_MEANING[label].title}
-                    <span className="font-mono text-13 font-normal text-muted">{inGroup.length}</span>
-                  </h3>
-                  <p className="mt-0.5 text-13 text-muted">{LABEL_MEANING[label].long}</p>
+      <Flip key={groupBy} trigger={trigger} resume={groupBy === "status" ? "review" : undefined} className={`space-y-6 ${grouped ? "fade" : ""}`}>
+        {groupBy === "status"
+          ? STATUS_ORDER.map((label) => {
+              const inGroup = items
+                .filter((i) => i.label === label)
+                .sort((a, b) => flaggedFirst(a, b) || Number(blocks(b)) - Number(blocks(a)) || priorityOf(a, projectType) - priorityOf(b, projectType) || catRank(a.category) - catRank(b.category));
+              const { Icon, text } = LABEL_META[label];
+              return (
+                <div key={label} id={`status-${label}`} role="group" aria-labelledby={`status-h-${label}`} className="scroll-mt-40 md:scroll-mt-28">
+                  <div className="mb-3" data-flip={`head-${label}`}>
+                    <h3 id={`status-h-${label}`} className={`flex items-center gap-2 text-16 font-semibold ${text}`}>
+                      <Icon size={16} aria-hidden strokeWidth={2.2} />
+                      {LABEL_MEANING[label].title}
+                      <span className="font-mono text-13 font-normal text-muted">
+                        <Num value={inGroup.length} />
+                      </span>
+                    </h3>
+                    <p className="mt-0.5 text-13 text-muted">{LABEL_MEANING[label].long}</p>
+                  </div>
+                  {inGroup.length === 0 ? <p className="py-3 text-13 text-muted">None.</p> : <Cards name={label}>{inGroup.map((item) => row(item, "status"))}</Cards>}
+                  <AddItem label={label} addItem={props.addItem} open={adding === label} setOpen={(o) => setAdding(o ? label : null)} />
                 </div>
-                {inGroup.length === 0 ? (
-                  <p className="py-3 text-13 text-muted">None.</p>
-                ) : (
-                  <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
-                    {inGroup.map((item) => (
-                      <ItemRow key={item.id} {...props} item={item} view="status" blocksQuote={blocks(item)} delay={nextDelay()} />
-                    ))}
-                  </ul>
-                )}
-                <AddItem label={label} addItem={props.addItem} />
-              </div>
-            );
-          })
-        : CATEGORY_ORDER.map((cat) => {
-            const inCat = items.filter((i) => i.category === cat).sort(flaggedFirst);
-            return (
-              <div key={cat} role="group" aria-labelledby={`cat-${cat}`}>
-                <div className="mb-3 flex items-baseline gap-2">
-                  <h3 id={`cat-${cat}`} className="text-16 font-semibold">
-                    {CATEGORY_NAMES[cat]}
-                  </h3>
-                  <span className="font-mono text-13 text-muted">{inCat.length}</span>
+              );
+            })
+          : CATEGORY_ORDER.map((cat) => {
+              const inCat = items.filter((i) => i.category === cat).sort(flaggedFirst);
+              return (
+                <div key={cat} role="group" aria-labelledby={`cat-${cat}`}>
+                  <div className="mb-3 flex items-baseline gap-2" data-flip={`head-${cat}`}>
+                    <h3 id={`cat-${cat}`} className="text-16 font-semibold">
+                      {CATEGORY_NAMES[cat]}
+                    </h3>
+                    <span className="font-mono text-13 text-muted">
+                      <Num value={inCat.length} />
+                    </span>
+                  </div>
+                  {inCat.length > 0 && <Cards name={cat}>{inCat.map((item) => row(item, "topic"))}</Cards>}
+                  <AddItem category={cat} addItem={props.addItem} open={adding === cat} setOpen={(o) => setAdding(o ? cat : null)} />
                 </div>
-                <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
-                  {inCat.map((item) => (
-                    <ItemRow key={item.id} {...props} item={item} view="topic" blocksQuote={blocks(item)} delay={nextDelay()} />
-                  ))}
-                </ul>
-                <AddItem category={cat} addItem={props.addItem} />
-              </div>
-            );
-          })}
+              );
+            })}
+      </Flip>
     </section>
+  );
+}
+
+/** The cards of one group. The frame is its own element, so it can grow and shrink without stretching what is in it. */
+function Cards({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div className="relative">
+      <div aria-hidden data-flip={`frame-${name}`} data-flip-stretch className="absolute inset-0 rounded-card border border-line bg-surface" />
+      <ul className="relative divide-y divide-line p-px [&>li:first-child]:rounded-t-[7px] [&>li:last-child]:rounded-b-[7px]">{children}</ul>
+    </div>
   );
 }
 
@@ -143,7 +164,8 @@ function ItemRow({
   view,
   blocksQuote,
   activeId,
-  delay,
+  flipKey,
+  enter,
   setActiveId,
   updateItem,
   deleteItem,
@@ -151,7 +173,8 @@ function ItemRow({
   confirmCheck,
   onToast,
   spotlight,
-}: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; delay: number }) {
+}: Props & { item: ReviewItem; view: GroupBy; blocksQuote: boolean; flipKey: string; /** Its place in the first arrival. */ enter?: number }) {
+  const fresh = useFirst(item.updated ? item : null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.text);
   const meta = LABEL_META[item.label];
@@ -177,13 +200,23 @@ function ItemRow({
       : "Edited by you"
     : null;
 
+  /** The card may be rebuilt in another group: the keyboard goes with it. */
+  const relabel = (label: Label) => {
+    updateItem(item.id, { label });
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`#${CSS.escape(`item-${item.id}`)} select`)?.focus({ preventScroll: true }));
+  };
+
   return (
     <li
       id={`item-${item.id}`}
       tabIndex={-1}
       title={SOURCE_TITLE[item.source]}
-      className={`rise group relative flex gap-3 max-md:flex-col max-md:gap-1.5 px-4 py-3 transition-colors ${active ? meta.tint : ""}`}
-      style={{ animationDelay: `${delay}ms` }}
+      data-flip={flipKey}
+      data-flip-card
+      data-flip-tint={`var(--${item.label}-tint)`}
+      data-pulse-box
+      className={`group relative flex gap-3 px-4 py-3 transition-colors duration-(--dur-base) max-md:flex-col max-md:gap-1.5 ${active ? meta.tint : "bg-surface"} ${enter === undefined ? "" : "rise"} ${fresh ? "just-updated" : ""}`}
+      style={enter === undefined ? undefined : { animationDelay: `${enter * 30}ms` }}
       onMouseEnter={() => setActiveId(item.id)}
       onMouseLeave={() => setActiveId(null)}
       onFocus={() => setActiveId(item.id)}
@@ -194,7 +227,7 @@ function ItemRow({
       <div className="min-w-0 flex-1">
         {view === "topic" && (
           <div className="mb-1">
-            <LabelSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />
+            <LabelSelect label={item.label} onChange={relabel} itemText={item.text} />
           </div>
         )}
 
@@ -302,13 +335,14 @@ function ItemRow({
 
         <p className="mt-1 flex min-h-5 flex-wrap items-center gap-x-2 gap-y-1 text-12 text-muted">
           {needsCheck(item) && <CheckBadge item={item} onConfirm={() => confirmCheck(item.id)} />}
+          {item.updated && <Badge tone="accent">Updated from reply</Badge>}
           {item.source === "user" && <Badge>Added by you</Badge>}
           {details.join(" · ")}
         </p>
       </div>
 
       <div className="row-actions flex shrink-0 items-start gap-0.5 max-md:-ml-1">
-        {view === "status" && !editing && <LabelSelect label={item.label} onChange={(l) => updateItem(item.id, { label: l })} itemText={item.text} />}
+        {view === "status" && !editing && <LabelSelect label={item.label} onChange={relabel} itemText={item.text} />}
         <IconButton
           small
           label={`Edit: ${item.text}`}
@@ -326,8 +360,7 @@ function ItemRow({
           label={`Delete: ${item.text}`}
           hint="Delete"
           onClick={() => {
-            deleteItem(item.id);
-            onToast("Point deleted");
+            onToast("Point deleted", deleteItem(item.id));
           }}
         >
           <Trash2 size={15} aria-hidden />
@@ -360,8 +393,7 @@ function LabelSelect({ label, onChange, itemText }: { label: Label; onChange: (l
 }
 
 /** Add a point. In the status view the label is fixed and the topic is chosen; in the topic view, the reverse. */
-function AddItem({ category, label: fixedLabel, addItem }: { category?: Category; label?: Label; addItem: Props["addItem"] }) {
-  const [open, setOpen] = useState(false);
+function AddItem({ category, label: fixedLabel, addItem, open, setOpen }: { category?: Category; label?: Label; addItem: Props["addItem"]; open: boolean; setOpen: (o: boolean) => void }) {
   const [text, setText] = useState("");
   const [label, setLabel] = useState<Label>(fixedLabel ?? "confirmed");
   const [cat, setCat] = useState<Category>(category ?? "deliverables");
@@ -375,14 +407,18 @@ function AddItem({ category, label: fixedLabel, addItem }: { category?: Category
 
   if (!open) {
     return (
-      <Button variant="ghost" size="sm" onClick={() => setOpen(true)} className="-ml-2.5 mt-1" aria-label={`Add point to ${where}`}>
-        <Plus size={13} aria-hidden /> Add point
-      </Button>
+      <div data-flip={`add-${key}`} className="mt-1">
+        <Button variant="ghost" size="sm" onClick={() => setOpen(true)} className="-ml-2.5" aria-label={`Add point to ${where}`}>
+          <Plus size={13} aria-hidden /> Add point
+        </Button>
+      </div>
     );
   }
   return (
     <form
-      className="rise mt-2 flex flex-wrap items-center gap-2"
+      data-flip={`add-form-${key}`}
+      data-flip-card
+      className="mt-2 flex flex-wrap items-center gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         if (addItem(cat, label, text)) {

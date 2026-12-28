@@ -34,7 +34,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
   // The AI review is the default wherever it works.
   const review = whyNoAi(health) ? "quick" : (plan.choice ?? "full");
   const s = useBriefReady({ plan: review, limitReached: plan.reached, onAiReview: plan.countReview });
-  const { toast, show } = useToast();
+  const { toast, show, close } = useToast();
   const [open, setOpen] = useState<Open>(null);
   const [demo, setDemo] = useState<"off" | "on" | "left">("off");
   const inDemo = demo === "on";
@@ -129,7 +129,7 @@ export function BriefReadyApp({ proof, example }: { proof?: string; example: Exa
         {showReview && <Workspace s={s} aiReady={aiReady(health)} onToast={show} proof={proof} />}
       </main>
       <Footer health={health} />
-      <Toast toast={toast} raised={inDemo} />
+      <Toast toast={toast} onClose={close} raised={inDemo} />
       <Dialog open={open === "how"} onClose={() => setOpen(null)} title="How it works" wide>
         <HowItWorks />
       </Dialog>

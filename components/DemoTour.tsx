@@ -27,7 +27,7 @@ interface Props {
   health: HealthState;
   plan: PlanState;
   proof?: string;
-  onToast: (m: string) => void;
+  onToast: (m: string, undo?: () => void) => void;
   onExit: () => void;
 }
 

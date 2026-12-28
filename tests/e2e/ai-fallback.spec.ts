@@ -45,7 +45,8 @@ test("Retry after a client reply merges the reply again instead of dropping it",
   await expect(page.getByText(BUSY)).toBeVisible();
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.getByText(BUSY)).toHaveCount(0);
-  expect(bodies.map((b) => b.reply)).toEqual([undefined, "Budget is £2,500.", "Budget is £2,500."]);
+  // The request leaves a moment after the banner does.
+  await expect.poll(() => bodies.map((b) => b.reply)).toEqual([undefined, "Budget is £2,500.", "Budget is £2,500."]);
   await expect(page.getByLabel("Label for: Budget: £2,500")).toHaveValue("confirmed");
 });
 

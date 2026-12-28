@@ -81,6 +81,8 @@ export const ReviewItemSchema = z.object({
   check: CheckSchema.optional(),
   /** Set in the browser when the user says a flagged point is right. */
   checkDone: z.boolean().optional(),
+  /** Set in the browser when the client's last merged reply changed this point. */
+  updated: z.boolean().optional(),
 });
 
 /** What is remembered about a point the user deleted, so a new analysis does not bring it back. */

@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, CircleCheck, Copy, Mail, Pencil, X } from "lucide-react";
-import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { Check, CircleCheck, Mail, Pencil, X } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   allToText,
   BRIEF_NOTE,
@@ -19,14 +19,17 @@ import {
 import { openText, type OpenPoint } from "@/lib/open-point";
 import { PRIORITY_NAMES } from "@/lib/categories";
 import { copyText, downloadText } from "@/lib/clipboard";
-import type { Category, ClientQuestion, ReviewItem } from "@/lib/types";
+import { useFirst } from "@/lib/motion";
+import type { BriefVersion, Category, ClientQuestion, ReviewItem } from "@/lib/types";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { AlertsView } from "./AlertsView";
 import { PRIORITY_TONE } from "./QuestionsCard";
 import { VersionsView } from "./VersionsView";
 import { Badge, EmptyState } from "./ui/bits";
-import { Button, IconButton } from "./ui/button";
+import { IconButton } from "./ui/button";
+import { CopyButton } from "./ui/copy-button";
 import { Checkbox, Input } from "./ui/field";
+import { Morph } from "./ui/flip";
 import { Segmented } from "./ui/segmented";
 import { Tab, TabList, TabPanel, Tabs } from "./ui/tabs";
 
@@ -57,7 +60,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
   const { brief, checklist, questions, items, versions, alerts } = s;
   const { format, tone, done } = view;
   const open = alerts.filter((a) => a.status === "open").length;
-  const copy = async (what: string, text: string, kind = format === "markdown" ? " as Markdown" : " as plain text") => onToast((await copyText(text)) ? `${what} copied${kind}` : FAILED);
+  const copy = (what: string, text: string, kind = format === "markdown" ? " as Markdown" : " as plain text") => put(text, `${what} copied${kind}`, onToast);
   const formats = (
     <Segmented
       label="Copy format"
@@ -90,10 +93,12 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
         <TabPanel value="brief" className="p-4">
           <Actions>
             {formats}
-            <CopyButton onClick={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
+            <CopyButton onCopy={() => copy("Brief", briefToText(brief, format))} label="Copy brief" title="Copy brief (Ctrl+Shift+C)" aria-keyshortcuts="Control+Shift+C Meta+Shift+C" />
           </Actions>
           <BriefView
             brief={brief}
+            agreed={s.agreedNow ? versions.at(-1) : undefined}
+            press={s.justAgreed}
             onSelectItem={onSelectItem}
             onFill={(category, field, text) => {
               const id = s.fillIn(category, field, text);
@@ -110,7 +115,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
         <TabPanel value="checklist" className="p-4">
           <Actions>
             {formats}
-            <CopyButton onClick={() => copy("Checklist", checklistToText(checklist, format))} label="Copy checklist" />
+            <CopyButton onCopy={() => copy("Checklist", checklistToText(checklist, format))} label="Copy checklist" />
           </Actions>
           <ChecklistView checklist={checklist} done={done} setDone={(d) => setView({ ...view, done: d })} />
         </TabPanel>
@@ -125,10 +130,8 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
                 { value: "formal", label: "Formal" },
               ]}
             />
-            <CopyButton onClick={() => copy("Questions", questionsToText(questions, format))} label="Copy list" disabled={questions.length === 0} />
-            <Button size="sm" variant="primary" onClick={() => void copyMessage(s, tone, onToast)} disabled={questions.length === 0}>
-              <Mail size={14} aria-hidden /> Copy as message
-            </Button>
+            <CopyButton onCopy={() => copy("Questions", questionsToText(questions, format))} label="Copy list" disabled={questions.length === 0} />
+            <CopyButton variant="primary" icon={<Mail size={14} aria-hidden />} label="Copy as message" onCopy={() => copyMessage(s, tone, onToast)} disabled={questions.length === 0} />
           </Actions>
           <QuestionsView questions={questions} items={items} onSelectItem={onSelectItem} />
         </TabPanel>
@@ -136,7 +139,7 @@ export function OutputPanel({ s, tab, setTab, view, setView, onAgree, onToast, o
           <VersionsView versions={versions} items={items} agreedNow={s.agreedNow} canAgree={s.canAgree} onAgree={onAgree} />
         </TabPanel>
         <TabPanel value="alerts" className="p-4">
-          <AlertsView alerts={alerts} agreedVersion={versions.at(-1)?.v} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => void copy("Note", t, "")} />
+          <AlertsView alerts={alerts} agreedVersion={versions.at(-1)?.v} checked={s.later.length > 0} settle={s.settleAlert} onCopyNote={(t) => copy("Note", t, "")} />
         </TabPanel>
       </Tabs>
     </section>
@@ -150,35 +153,37 @@ function Count({ n, strong }: { n: number; strong?: boolean }) {
 
 const Actions = ({ children }: { children: ReactNode }) => <div className="no-print mb-4 flex flex-wrap items-center gap-2 border-b border-line pb-4">{children}</div>;
 
-/** The questions as one message, for the client. */
-export async function copyMessage(s: BriefReadyState, tone: Tone, onToast: (m: string) => void) {
-  onToast((await copyText(questionsToMessage(s.questions, tone))) ? "Message copied" : FAILED);
+/** Copies, says how it went, and passes that on to the button. */
+async function put(text: string, done: string, onToast: (m: string) => void): Promise<boolean> {
+  const ok = await copyText(text);
+  onToast(ok ? done : FAILED);
+  return ok;
 }
 
+/** The questions as one message, for the client. */
+export const copyMessage = (s: BriefReadyState, tone: Tone, onToast: (m: string) => void) => put(questionsToMessage(s.questions, tone), "Message copied", onToast);
+
 /** Everything at once, for the toolbar. */
-export async function copyAll(s: BriefReadyState, format: TextFormat, onToast: (m: string) => void) {
-  onToast((await copyText(allToText(s.brief, s.items, s.questions, format))) ? "Everything copied" : FAILED);
-}
+export const copyAll = (s: BriefReadyState, format: TextFormat, onToast: (m: string) => void) => put(allToText(s.brief, s.items, s.questions, format), "Everything copied", onToast);
 export function downloadAll(s: BriefReadyState, onToast: (m: string) => void) {
   downloadText("briefready-brief.md", allToText(s.brief, s.items, s.questions, "markdown"));
   onToast("Downloaded briefready-brief.md");
 }
 
-function CopyButton({ label, ...props }: ComponentProps<typeof Button> & { label: string }) {
-  return (
-    <Button size="sm" {...props}>
-      <Copy size={14} aria-hidden /> {label}
-    </Button>
-  );
-}
-
 type Fill = (category: Category, field: string | undefined, text: string) => string | null;
 
 /** With `onFill`, every "To be confirmed" and every Unclear value can be filled in where it stands. Print shows plain text. */
-export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: DraftBrief; onSelectItem?: (id: string) => void; onFill?: Fill; onFillOpen?: (itemId: string, text: string) => string | null }) {
+export function BriefView({ brief, agreed, press, onSelectItem, onFill, onFillOpen }: { brief: DraftBrief; /** The version that is exactly this. */ agreed?: BriefVersion; /** The version agreed just now: its stamp is pressed on, once. */ press?: number | null; onSelectItem?: (id: string) => void; onFill?: Fill; onFillOpen?: (itemId: string, text: string) => string | null }) {
+  /** The point filled in last: its value fades in with a tick. */
+  const [filled, setFilled] = useState<string | null>(null);
+  const keep = (id: string | null) => {
+    if (id) setFilled(id);
+    return id;
+  };
   return (
     <article>
       <Badge className="mb-3">Draft for review</Badge>
+      {agreed && <Stamp key={agreed.at} version={agreed} press={press === agreed.v} />}
       <h2 className="text-16 font-semibold">{brief.title}</h2>
       <p className="mt-2 text-14 text-muted">{brief.summary}</p>
       <p className="mt-1 text-12 text-muted">{BRIEF_NOTE}</p>
@@ -193,7 +198,7 @@ export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: 
                   <dd className="min-w-0">
                     {r.values.length === 0 && r.open.length === 0 ? (
                       onFill ? (
-                        <FillIn label={r.label} onSave={(text) => onFill(s.category, r.field, text)} />
+                        <FillIn label={r.label} onSave={(text) => keep(onFill(s.category, r.field, text))} />
                       ) : (
                         <span className="tbc">{TBC}</span>
                       )
@@ -202,8 +207,9 @@ export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: 
                         {r.values.map((v, k) =>
                           onSelectItem ? (
                             <li key={k}>
-                              <button type="button" id={`brief-${r.itemIds[k]}`} className="min-h-6 text-left hover:underline" onClick={() => onSelectItem(r.itemIds[k])}>
+                              <button type="button" id={`brief-${r.itemIds[k]}`} className={`min-h-6 text-left hover:underline ${filled === r.itemIds[k] ? "rise" : ""}`} onClick={() => onSelectItem(r.itemIds[k])}>
                                 {v}
+                                {filled === r.itemIds[k] && <Check size={14} aria-hidden className="draw ml-1 inline text-confirmed" />}
                               </button>
                             </li>
                           ) : (
@@ -211,7 +217,7 @@ export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: 
                           ),
                         )}
                         {r.open.map((o) => (
-                          <li key={o.itemId}>{onFillOpen ? <FillIn label={r.label} open={o} onSave={(text) => onFillOpen(o.itemId, text)} /> : <>{o.value}<span className="text-unclear italic"> · to confirm: {o.confirm}</span></>}</li>
+                          <li key={o.itemId}>{onFillOpen ? <FillIn label={r.label} open={o} onSave={(text) => keep(onFillOpen(o.itemId, text))} /> : <>{o.value}<span className="text-unclear italic"> · to confirm: {o.confirm}</span></>}</li>
                         ))}
                       </ul>
                     )}
@@ -226,10 +232,23 @@ export function BriefView({ brief, onSelectItem, onFill, onFillOpen }: { brief: 
   );
 }
 
+function Stamp({ version, press }: { version: BriefVersion; press: boolean }) {
+  const first = useFirst(version);
+  return <span className={`stamp float-right ml-4 text-confirmed ${press && first ? "stamp-press" : ""}`}>Agreed v{version.v}</span>;
+}
+
 /** "To be confirmed", or an Unclear value, that turns into a field. Enter saves, Escape leaves it as it was. */
-function FillIn({ label, open: point, onSave }: { label: string; open?: OpenPoint; onSave: (text: string) => string | null }) {
-  const start = point?.edit ?? "";
+function FillIn(props: { label: string; open?: OpenPoint; onSave: (text: string) => string | null }) {
   const [open, setOpen] = useState(false);
+  return (
+    <Morph id={open ? "field" : "button"}>
+      <FillInParts key="parts" {...props} isOpen={open} setOpen={setOpen} />
+    </Morph>
+  );
+}
+
+function FillInParts({ label, open: point, onSave, isOpen: open, setOpen }: { label: string; open?: OpenPoint; onSave: (text: string) => string | null; isOpen: boolean; setOpen: (o: boolean) => void }) {
+  const start = point?.edit ?? "";
   const [text, setText] = useState(start);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => {

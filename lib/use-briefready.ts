@@ -92,6 +92,10 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const [deleted, setDeleted] = useState<DeletedPoint[]>([]);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [activeId, setActiveId] = useState<string | null>(null);
+  /** How the review on screen came about. The page uses it to show what is new, once. */
+  const [arrived, setArrived] = useState<Purpose | null>(null);
+  /** The version agreed just now, in this visit. */
+  const [justAgreed, setJustAgreed] = useState<number | null>(null);
   const [replyDiff, setReplyDiff] = useState<ReplyDiff | null>(null);
   const [announcement, setAnnouncement] = useState("");
   /** The text that did not look like a project request: the notice stays until it is changed or analysed anyway. */
@@ -271,6 +275,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setResult(out.res);
     setItems(next);
     setProjectTypeState(out.res.projectType);
+    setArrived("analyse");
     setStatus({ kind: "done" });
     announce(next);
   }, [text, inputMode, threadRaw, messages, mask, run, analysedText, items, deleted, plan, limitReached, onAiReview]);
@@ -284,6 +289,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setResult(out.res);
     setItems(next);
     setProjectTypeState(out.res.projectType);
+    setArrived("again");
     setStatus({ kind: "done" });
     announce(next);
   }, [analysedText, analysedMessages, analysedReply, projectType, run, items, deleted, plan]);
@@ -314,8 +320,13 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     const sentText = all ? threadSource(all).text : analysedText;
     const out = await run("merge", { text: sentText, messages: all, reply: sentReply, projectType }, forceQuick || plan === "quick");
     if (!out) return;
-    const merged = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
+    const carried = carryOver({ previous: prev, next: out.items, deleted, type: out.res.projectType, request: sentText, reply: sentReply });
     const newIds = new Set(added?.map((m) => m.id));
+    // Quoted from this reply, and not the same as before it.
+    const merged = carried.map((i) => {
+      const quoted = i.origin === "reply" || (i.messageId !== undefined && newIds.has(i.messageId));
+      return quoted && i.label !== "missing" && !prev.some((p) => p.id === i.id && p.label === i.label && p.quote === i.quote) ? { ...i, updated: true } : i;
+    });
     const fromReply = merged.filter((i) => i.label === "confirmed" && (i.origin === "reply" || (i.messageId && newIds.has(i.messageId))));
     const resolved = prev
       .filter((p) => isOpen(p) && p.source !== "user")
@@ -334,6 +345,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     setResult(out.res);
     setItems(merged);
     setProjectTypeState(out.res.projectType);
+    setArrived("merge");
     setReplyDiff({ resolved, stillOpen: merged.filter(isOpen).length });
     setStatus({ kind: "done" });
     announce(merged);
@@ -351,6 +363,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     if (!canAgree || sameAsLast(items, versions)) return null;
     const v = newVersion(items, versions, Date.now());
     setVersions([...versions, v]);
+    setJustAgreed(v.v);
     return v.v;
   }, [items, versions, canAgree]);
 
@@ -427,13 +440,25 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
   const confirmCheck = useCallback((id: string) => setItems((its) => its.map((i) => (i.id === id ? { ...i, checkDone: true } : i))), []);
 
   const deleteItem = useCallback((id: string) => {
-    setItems((its) => {
-      const it = its.find((i) => i.id === id);
-      if (it && it.source !== "user") setDeleted((d) => (d.some((x) => x.id === it.id) ? d : [...d, toDeleted(it)].slice(-200)));
-      return removePoint(its, id, { original: result?.items ?? [], deleted, type: projectType });
-    });
+    const at = items.findIndex((i) => i.id === id);
+    const gone = items[at];
+    if (!gone) return () => {};
+    const rest = removePoint(items, id, { original: result?.items ?? [], deleted, type: projectType });
+    if (gone.source !== "user") setDeleted((d) => (d.some((x) => x.id === id) ? d : [...d, toDeleted(gone)].slice(-200)));
+    setItems(rest);
     setActiveId((a) => (a === id ? null : a));
-  }, [result, deleted, projectType]);
+    // What the analysis had said about the topic, back in place of the user's own answer.
+    const returned = new Set(rest.filter((r) => !items.some((i) => i.id === r.id)).map((r) => r.id));
+    /** Puts the point back where it was. Whatever else changed since then stays. */
+    return () => {
+      setDeleted((d) => d.filter((x) => x.id !== id));
+      setItems((its) => {
+        if (its.some((i) => i.id === id)) return its;
+        const now = its.filter((i) => !returned.has(i.id));
+        return [...now.slice(0, at), gone, ...now.slice(at)];
+      });
+    };
+  }, [items, result, deleted, projectType]);
 
   const addItem = useCallback((category: Category, label: Label, itemText: string) => {
     const t = itemText.trim();
@@ -516,7 +541,7 @@ export function useBriefReady({ plan, limitReached, onAiReview, seed }: Options)
     // the whole state, and back to an earlier one
     saved, load: hydrate,
     // outputs
-    questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
+    arrived, justAgreed, questions, brief, checklist, readiness, replyDiff, announcement, resetItem, confirmCheck,
   };
 }
 

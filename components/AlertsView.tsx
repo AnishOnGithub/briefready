@@ -6,6 +6,7 @@ import { messageNumber } from "@/lib/thread";
 import type { ScopeAlert } from "@/lib/types";
 import { Badge, EmptyState, ProChip } from "./ui/bits";
 import { Button } from "./ui/button";
+import { CopyButton } from "./ui/copy-button";
 
 interface Props {
   alerts: ScopeAlert[];
@@ -14,7 +15,7 @@ interface Props {
   /** Has any message been checked since? */
   checked: boolean;
   settle: (id: string, s: ScopeAlert["status"]) => void;
-  onCopyNote: (text: string) => void;
+  onCopyNote: (text: string) => Promise<boolean>;
 }
 
 const TYPE = { added: { name: "Added", tone: "confirmed" }, changed: { name: "Changed", tone: "unclear" }, removed: { name: "Removed", tone: "missing" } } as const;
@@ -94,9 +95,7 @@ export function AlertsView({ alerts, agreedVersion, checked, settle, onCopyNote 
           </h3>
           <p className="mt-0.5 text-13 text-muted">A short message to the client that lists these changes.</p>
           <pre className="mt-3 whitespace-pre-wrap break-words rounded-control border border-line bg-canvas p-3 font-sans text-13">{note}</pre>
-          <Button variant="primary" size="sm" className="mt-3" onClick={() => onCopyNote(note)}>
-            <Mail size={14} aria-hidden /> Copy change-request note
-          </Button>
+          <CopyButton variant="primary" className="mt-3" icon={<Mail size={14} aria-hidden />} label="Copy change-request note" onCopy={() => onCopyNote(note)} />
         </div>
       )}
     </div>

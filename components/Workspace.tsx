@@ -4,7 +4,7 @@ import { ChevronDown, CircleCheck, Copy, Download, Ellipsis, Eraser, FileCheck2,
 import { useState } from "react";
 import { needsCheck } from "@/lib/confidence";
 import { isProjectRequest } from "@/lib/is-request";
-import { scrollBehavior } from "@/lib/motion";
+import { pulse, reducedMotion, scrollBehavior } from "@/lib/motion";
 import { threadSource } from "@/lib/thread";
 import type { BriefReadyState } from "@/lib/use-briefready";
 import { useMedia } from "@/lib/use-media";
@@ -18,7 +18,9 @@ import { ReviewPane } from "./ReviewPane";
 import { SourcePane } from "./SourcePane";
 import { ThreadPane } from "./ThreadPane";
 import { Button } from "./ui/button";
+import { CopyButton } from "./ui/copy-button";
 import { Dialog } from "./ui/dialog";
+import { Morph } from "./ui/flip";
 import { Menu, MenuItem } from "./ui/menu";
 import { Tab, TabList, Tabs } from "./ui/tabs";
 
@@ -41,7 +43,7 @@ export interface Start {
 interface Props {
   s: BriefReadyState;
   aiReady: boolean;
-  onToast: (m: string) => void;
+  onToast: (m: string, undo?: () => void) => void;
   proof?: string;
   /** In the guided demo: its own bar replaces the toolbar, and one thing is outlined (a point's id, or "reply"). */
   demo?: { start: Start; spotlight?: string; onCheck: () => void };
@@ -72,6 +74,8 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
       if (!el) return;
       el.scrollIntoView({ block: "center", behavior: scrollBehavior() });
       el.focus({ preventScroll: true });
+      // Once the page has stopped moving.
+      setTimeout(() => pulse(el), reducedMotion() ? 0 : 250);
     });
   const selectItem = (id: string) => {
     setArea("review");
@@ -123,13 +127,13 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
     s.clearAll();
     onToast("Everything cleared from this tab");
   };
-  const all = () => void copyAll(s, view.format, onToast);
+  const all = () => copyAll(s, view.format, onToast);
   const download = () => downloadAll(s, onToast);
   // After the menu has closed, or the browser prints it too.
   const print = () => setTimeout(() => window.print(), 200);
 
   const outputs = <OutputPanel s={s} tab={tab} setTab={setTab} view={view} setView={setView} onAgree={agree} onToast={onToast} onSelectItem={selectItem} />;
-  const questionsCard = <QuestionsCard questions={s.questions} onCopy={() => void copyMessage(s, view.tone, onToast)} onSeeAll={() => goToOutput("questions")} onOpenBrief={() => goToOutput("brief")} />;
+  const questionsCard = <QuestionsCard questions={s.questions} onCopy={() => copyMessage(s, view.tone, onToast)} onSeeAll={() => goToOutput("questions")} onOpenBrief={() => goToOutput("brief")} />;
   const pane = { activeId: s.activeId, setActiveId: s.setActiveId };
 
   return (
@@ -144,19 +148,19 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
             <RefreshCw size={14} aria-hidden /> Re-analyse
           </Button>
           <div className="ml-auto flex items-center gap-2">
-            {s.agreedNow ? (
-              <span className="flex items-center gap-1.5 whitespace-nowrap px-1 text-13 font-medium text-confirmed">
-                <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
-              </span>
-            ) : (
-              <AgreeButton variant="primary" ready={s.canAgree} onClick={agree}>
-                <FileCheck2 size={14} aria-hidden />
-                {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
-              </AgreeButton>
-            )}
-            <Button size="sm" onClick={all} className="max-md:hidden">
-              <Copy size={14} aria-hidden /> Copy all
-            </Button>
+            <Morph id={s.agreedNow ? "chip" : "button"}>
+              {s.agreedNow ? (
+                <span className="flex items-center gap-1.5 whitespace-nowrap px-1 text-13 font-medium text-confirmed">
+                  <CircleCheck size={14} aria-hidden /> Agreed as version {agreed}
+                </span>
+              ) : (
+                <AgreeButton variant="primary" ready={s.canAgree} onClick={agree}>
+                  <FileCheck2 size={14} aria-hidden />
+                  {agreed ? `Agree version ${agreed + 1}` : phone ? "Mark as agreed" : "Mark brief as agreed"}
+                </AgreeButton>
+              )}
+            </Morph>
+            <CopyButton label="Copy all" onCopy={all} className="max-md:hidden" />
             <span className="hidden md:block">
               <Menu
                 trigger={
@@ -190,7 +194,7 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
                 <MenuItem onSelect={() => void s.reanalyse()}>
                   <RefreshCw size={14} aria-hidden /> Re-analyse
                 </MenuItem>
-                <MenuItem onSelect={all}>
+                <MenuItem onSelect={() => void all()}>
                   <Copy size={14} aria-hidden /> Copy all
                 </MenuItem>
                 <MenuItem onSelect={download}>
@@ -269,6 +273,8 @@ export function Workspace({ s, aiReady, onToast, proof, demo }: Props) {
             checkFirst={checkFirst}
             setCheckFirst={setCheckFirst}
             addItem={s.addItem}
+            analysis={s.result}
+            resume={s.arrived === "merge" || s.arrived === "again"}
             onToast={onToast}
             spotlight={demo?.spotlight}
           />

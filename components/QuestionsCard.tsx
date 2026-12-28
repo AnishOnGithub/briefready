@@ -2,6 +2,7 @@ import { CircleCheck, Mail } from "lucide-react";
 import { PRIORITY_NAMES } from "@/lib/categories";
 import type { ClientQuestion } from "@/lib/types";
 import { Button } from "./ui/button";
+import { CopyButton } from "./ui/copy-button";
 
 /** How many questions show before "See all". */
 const TOP = 3;
@@ -11,7 +12,7 @@ export const PRIORITY_TONE = { 1: "text-missing", 2: "text-unclear", 3: "text-mu
 interface Props {
   questions: ClientQuestion[];
   /** Copies the same message as the Questions tab, in the tone chosen there. */
-  onCopy: () => void;
+  onCopy: () => Promise<boolean>;
   onSeeAll: () => void;
   onOpenBrief: () => void;
 }
@@ -43,9 +44,7 @@ export function QuestionsCard({ questions, onCopy, onSeeAll, onOpenBrief }: Prop
       <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-2">
         {n > 0 && (
           <>
-            <Button variant="primary" size="sm" onClick={onCopy} className="mr-1">
-              <Mail size={14} aria-hidden /> Copy as message
-            </Button>
+            <CopyButton variant="primary" icon={<Mail size={14} aria-hidden />} label="Copy as message" onCopy={onCopy} className="mr-1" />
             <Button variant="ghost" size="sm" onClick={onSeeAll}>
               {n === 1 ? "See the question" : `See all ${n} questions`}
             </Button>
