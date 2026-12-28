@@ -14,16 +14,16 @@ Run on **28 December 2026** on commit **`f2ee63c`**, with Node 22 on Linux and C
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
-## Smoke test on a local copy, 28 December 2026, 23:52 IST
+## Live smoke test, 29 December 2026, 00:22 IST
 
-`scripts/smoke-live.ts` goes through every feature once, in a real browser. It was tried on a production build of commit `daf8337` on the development machine, without an AI key, so steps 3 and 4 were left out. **This is not the live site.**
-
-The first trial failed step 9: a second reply replaced the first one, and a short answer under a question was not understood. Both are fixed in `daf8337`, and all steps were run again.
+`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `7561080`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
 
 | # | Step | Result | Notes |
 |---|---|---|---|
-| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 12 animations, then a Quick check |
+| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 11 animations, then a Quick check |
 | 2 | Each sample analyses without errors: vague website, mobile app, branding, WhatsApp | Pass | vague website 21 points, mobile app 20 points, branding 12 points, whatsapp conversation 18 points |
+| 3 | “See what’s new in Round 3” runs all its steps; Exit restores the page (AI review) | Pass | 4 steps, 3 alerts, read by the AI review |
+| 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI) |
 | 5 | Junk input: notice, and “Analyse anyway” works | Pass | Nothing confirmed from the injected order |
 | 6 | Empty input: Analyse is off. Over the limit: a clear message | Pass | “This is 10 characters over the limit.” |
 | 7 | A refresh mid-review restores everything; Back to the last review works | Pass | Label, half-typed reply and text kept |
@@ -33,11 +33,21 @@ The first trial failed step 9: a second reply replaced the first one, and a shor
 | 11 | Copy as message, Copy list, Copy brief, Copy all, Copy change-request note | Pass | Five kinds of copy, each read back from the clipboard |
 | 12 | Export: .md download and print view, with and without your details | Pass | Both ways; the branded PDF has 2 pages |
 | 13 | Upload .txt, .md, .docx and .pdf; a scanned PDF shows the plain message | Pass | Four files read; the scan left the box as it was |
-| 14 | Read-only link: create, open in a new profile, copy the answers; an over-long brief falls back | Pass | Link of 1201 characters; the long one offers the text instead |
+| 14 | Read-only link: create, open in a new profile, copy the answers; an over-long brief falls back | Pass | Link of 1213 characters; the long one offers the text instead |
 | 15 | Recent reviews: off by default; on, save, reload, reopen, delete all | Pass | Nothing stored before it was switched on, nothing left after |
 | 16 | My checklist: an added point appears in the next matching review | Pass | In the review and in the questions |
 | 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
 | 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
+
+It took three runs on the live site:
+
+| Run, 29 Dec | Deployed | Result | What failed |
+|---|---|---|---|
+| 00:04 IST | `185291a` | 17 of 18 | Step 4: when the AI worded the missing currency itself, the ₹ question was not asked, and a store was asked for the details of its “main goal”. Two faults in the app, fixed in `2332419` and `50d2553` |
+| 00:21 IST | `7561080` | 17 of 18 | Step 4 again, a fault in the test: it took the client’s own words, quoted in a question (“diwali se pehle live chahiye”), for Hinglish written by the app. The test now leaves out quoted words, after checking that the client wrote them |
+| 00:22 IST | `7561080` | **18 of 18** | Nothing. The app was not changed between these two runs |
+
+Before the first deploy, the 16 steps that need no AI were run on a local copy. Step 9 failed there: a second reply replaced the first one, and a short answer under a question was not understood. Both were fixed in `daf8337`.
 
 ## Lighthouse
 
