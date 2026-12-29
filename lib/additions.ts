@@ -58,7 +58,9 @@ const NEW_CLAUSE = /^(?:but|not|so|or|if|when|though|unless|which|that|because|t
 /** "customers to upload a photo", "parents need": someone who does something, which the feature rules read. */
 const SOMEONE_DOES = /^(?:(?:the|our|all|some)\s+)?\w+\s+(?:to|can|could|should|must|needs?|wants?)\s/i;
 /** "fees online pay karne ka option bhi chahiye", "blog bhi add kar do". */
-const HINGLISH = /(?:^|[.,;:!?\n])\s*((?:(?:sir|madam|ji|aur|ek|please|haan|cheez|hume|humko|hamein|mujhe|(?:app|website|site) (?:me|mein|pe|par))\s+)*)([^.,;:!?\n]{3,60}?)\s+bhi\s+(?:chahiye|add|daal|dal|laga|lagao|rakh|hona|kar)\b/gi;
+const HINGLISH = /(?:^|[.,;:!?\n])\s*((?:(?:sir|madam|ji|aur|ek|please|haan|cheez|hume|humko|hamein|mujhe|(?:app|website|site) (?:me|mein|pe|par))\s+)*)([^.,;:!?\n]{3,60}?)\s+bhi\s+(?:chahiye|add|daal|dal|laga|lagao|rakh|hona|kar|banao|(bana|banwa|de)(?=\s+(?:do|dena|dijiye)\b))\b/gi;
+/** "logo bhi bana do": a logo, a version in another language or an app to make is new work. */
+const TO_MAKE = /^(?:logos?|(?:hindi|english|marathi|tamil|telugu|bengali|gujarati|punjabi|kannada|urdu)\s+version|(?:mobile |android |ios )?app|website)$/i;
 
 /** The name of the thing asked for at the start of `rest`, without "a" or "for the footer". */
 function nameAt(rest: string): { from: number; to: number } | null {
@@ -100,7 +102,11 @@ export function extractAdditions(text: string): AdditionHit[] {
     }
   for (const m of text.matchAll(HINGLISH)) {
     const start = m.index + m[0].indexOf(m[2], m[0].indexOf(m[1]) + m[1].length);
-    if (!NOT_PRODUCT.test(m[2])) hits.push({ quote: m[2], span: { start, end: start + m[2].length }, hedged: isHedged(text, { start, end: start + m[2].length }) });
+    const quote = m[2].replace(/\s+(?:ka|ki)\s+(?:option|feature|facility)$/i, "");
+    const span = { start, end: start + quote.length };
+    const makes = TO_MAKE.test(quote) && (Boolean(m[3]) || /version$/i.test(quote));
+    // "invoice bhi de do", "photos bhi bana do" are about the work.
+    if (makes || !NOT_PRODUCT.test(quote)) hits.push({ quote, span, hedged: isHedged(text, span) });
   }
   return hits.sort((a, b) => a.span.start - b.span.start);
 }

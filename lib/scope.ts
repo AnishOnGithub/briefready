@@ -38,7 +38,8 @@ const said = (i: ReviewItem) => (i.changedFrom ? i.text : (i.quote ?? i.text));
 function matchFeature(agreed: ReviewItem[], key: FeatureKey | undefined, quote: string): ReviewItem | undefined {
   const features = agreed.filter(isFeature);
   return (
-    features.find((i) => alike(`${said(i)} ${i.text}`, quote)) ??
+    // "Track their order" shares a word with "online order", but following an order is new work.
+    features.find((i) => alike(`${said(i)} ${i.text}`, quote) && !(key === "tracking" && (i.feature ?? extractFeatures(said(i))[0]?.key) === "ordering")) ??
     features.find((i) => {
       if (!key || GENERIC.has(key)) return false;
       return (i.feature ?? extractFeatures(said(i))[0]?.key) === key;
@@ -63,7 +64,7 @@ const sameMoney = (a: MoneyHit, b: MoneyHit) => amount(a) === amount(b) && (a.mi
 
 /* ---------- which amounts and dates are about this project ---------- */
 
-const ABOUT_BUDGET = /\b(?:budget\w*|spend\w*|afford|go (?:up |down )?to|stretch|can (?:do|pay|manage)|pay you|cap|price|cost)\b/i;
+const ABOUT_BUDGET = /\b(?:budget\w*|spend\w*|afford|go (?:up |down )?to|stretch|can (?:do|pay|manage)|pay you|cap|price|cost|mein (?:ho|kar|bana)\w*|me ho\b)\b/i;
 const SOMEONE_ELSE = /\b(?:cousin|friend|brother|sister|neighbou?r|competitor|someone|other (?:quote|agency|studio)|another (?:quote|agency|studio)|last (?:year|time)|paid|charged)\b/i;
 const ABOUT_DEADLINE = /\b(?:live|launch\w*|ready|deadline|need(?:ed|s)?|done|finish\w*|deliver\w*|by|before|no later than|mov(?:e|ed|ing)|instead|tak|chahiye|go-?live|date|online|up)\b/i;
 const NOT_A_DEADLINE = /\b(?:away|holiday|vacation|travel\w*|out of (?:the )?office|meeting|call|invoice|deposit|opened|founded|born)\b|\b(?:i|we)(?:['’]ll| will| can) (?:sign|pay|send|get back|reply|confirm|call|let you know)\b/i;
@@ -96,7 +97,7 @@ const REMOVE = [
   /(?:\b(?:we|i)\s+)?\b(?:(?:don['’]?t|do not|won['’]?t|will not)\s+(?:actually\s+)?(?:need|want|require)|no longer (?:need|want|require))\s+([^.,;!?\n]{3,70}?)(?=\s*(?:[.,;!?\n]|$)|\s+(?:because|as|since|but)\b)/gi,
   /\b(?:(?:let['’]?s|please|we can|you can)\s+)?(?:drop|remove|skip|leave out|scrap|take out|forget about)\s+([^.,;!?\n]{3,70}?)(?=\s*(?:[.,;!?\n]|$)|\s+(?:because|as|since|but|and)\b)/gi,
 ];
-const SOONER = /\b(?:(?:need|want|have) (?:it|this) (?:sooner|earlier|faster)|bring (?:it|the (?:launch|deadline|date)) forward|(?:sooner|earlier) than (?:planned|agreed|we said))\b/i;
+const SOONER = /\b(?:(?:need|want|have) (?:it|this) (?:sooner|earlier|faster)|bring (?:it|the (?:launch|deadline|date)) forward|(?:sooner|earlier) than (?:planned|agreed|we said)|jaldi (?:chahiye|karna|kar do|kardo|de do|dena|banao|bana do))\b/i;
 
 /** Alerts for one client message, in reading order. `asked` is what the user wrote just before it. */
 export function detectChanges(agreed: ReviewItem[], message: { id: string; text: string }, today: Date, asked = ""): ScopeAlert[] {

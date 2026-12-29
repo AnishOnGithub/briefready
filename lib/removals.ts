@@ -19,7 +19,7 @@ const TRIGGER = new RegExp(
     [
       String.raw`(?:ki\s+|ka\s+|ke\s+)?(?:(?:ab|abhi|koi|bilkul|filhaal|filhal)\s+)*(?:[zj]ar(?:u|oo)rat|need|requirement)\s+(?:(?:ab|abhi|bilkul)\s+)?${NO}(?:\s+(?:hai|hain|h|hogi|thi|padegi)\b)?`,
       String.raw`(?:(?:ab|abhi|bilkul|filhaal|filhal)\s+)*${NO}\s+(?:chahiy?e|chaiy?e|chahie|chahte|rakhna|rakhni|rakhenge|daalna|dalna)(?:\s+(?:hai|hain|ab|abhi)\b)?`,
-      String.raw`(?:(?:ko|ab|abhi|please|pls)\s+)*(?:hata(?:\s+(?:hi\s+)?${DO}|o)|nikaa?l\s+${DO}|nikaalo|chh?od\s+(?:do|dena|dijiye)|(?:skip|drop|remove|cancel|delete)\s+(?:kar\s*)?${DO})`,
+      String.raw`(?:(?:ko|ab|abhi|please|pls)\s+)*(?:hata(?:\s+(?:hi\s+)?${DO}|o)|nikaa?l\s+${DO}|nikaalo|chh?od\s+(?:do|dena|dijiye)|rehne\s+(?:do|dena|dijiye)|(?:skip|drop|remove|cancel|delete)\s+(?:kar\s*)?${DO})`,
       String.raw`(?:(?:ab|abhi|please|pls)\s+)*(?:mat\s+(?:daa?lo|daa?lna|rakho|rakhna|lagao|lagana|banao|banana|add\s+kar(?:o|na))|add\s+mat\s+kar(?:o|na))`,
     ].join("|") +
     String.raw`)(?![\p{L}\p{N}])`,
