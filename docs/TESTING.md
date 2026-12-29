@@ -14,16 +14,16 @@ Run on **29 December 2026** on commit **`7d6ba4a`**, with Node 22 on Linux and C
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
-## Live smoke test, 29 December 2026, 17:40 IST
+## Live smoke test, 29 December 2026, 18:19 IST
 
-`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `6773369`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
+`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `14b73e1`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
 
 | # | Step | Result | Notes |
 |---|---|---|---|
-| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 11 animations, then a Quick check |
+| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 12 animations, then a Quick check |
 | 2 | Each sample analyses without errors: vague website, mobile app, branding, WhatsApp | Pass | vague website 21 points, mobile app 20 points, branding 12 points, whatsapp conversation 18 points |
 | 3 | “See what’s new in Round 3” runs all its steps; Exit restores the page (AI review) | Pass | 4 steps, 3 alerts, read by the AI review |
-| 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI), AI answered on try 2 |
+| 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI), AI answered on try 3 |
 | 5 | Junk input: notice, and “Analyse anyway” works | Pass | Nothing confirmed from the injected order |
 | 6 | Empty input: Analyse is off. Over the limit: a clear message | Pass | “This is 10 characters over the limit.” |
 | 7 | A refresh mid-review restores everything; Back to the last review works | Pass | Label, half-typed reply and text kept |
@@ -39,7 +39,7 @@ Run on **29 December 2026** on commit **`7d6ba4a`**, with Node 22 on Linux and C
 | 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
 | 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
 
-All eight runs on the live site:
+All ten runs on the live site:
 
 | Run, 29 Dec | Deployed | Result | What failed |
 |---|---|---|---|
@@ -48,11 +48,21 @@ All eight runs on the live site:
 | 00:22 IST | `7561080` | **18 of 18** | Nothing. The app was not changed between these two runs |
 | 00:39 IST | `3d7125d` | **18 of 18** | Nothing. Run again after the last fix (`d94c372`) |
 | 17:05 IST | `3d7125d` | **18 of 18** | Nothing. The same version, 16 hours later |
-| 17:39 IST | `6773369` | 17 of 18 | Step 11, a fault in how the test was run: a second test script used the same clipboard at the same moment. Run alone, the step passes |
-| 17:39 IST | `6773369` | **18 of 18** | Nothing. Run alone |
-| 17:40 IST | `6773369` | **18 of 18** | Nothing. The table above |
+| 17:39 IST | `6773369` | 17 of 18 | Step 11, a fault in the test: it read back text that another step had just copied (explained below) |
+| 17:39 IST | `6773369` | **18 of 18** | Nothing |
+| 17:40 IST | `6773369` | **18 of 18** | Nothing |
+| 18:15 IST | `14b73e1` | 17 of 18 | Step 11 again, the same fault in the test |
+| 18:19 IST | `14b73e1` | **18 of 18** | Nothing. With the test repaired. The table above |
+
+Step 11 reads each copied text back from the clipboard. The script runs four steps at a time, and they shared one browser, whose pages share one clipboard. In both failures the text was the question message copied by another step. After the first one this page blamed a second script running at the same moment, which was wrong. Each of the four now has a browser of its own. By itself, step 11 passed six times out of six on the live site before that change.
 
 Before the first deploy, the 16 steps that need no AI were run on a local copy. Step 9 failed there: a second reply replaced the first one, and a short answer under a question was not understood. Both were fixed in `daf8337`.
+
+## What the client handles, with the live AI
+
+After the deploy at 18:15 IST, the 16 requests of [this part of the eval](EVAL_RESULTS.md#what-the-client-handles) went through the live AI review once. All 17 topics that the client handles or does not need came out Confirmed as such, were listed as Not included, and were not asked about. So were both topics of a client reply.
+
+Of the 10 topics that are only named, asked about or hedged, none was taken for the client's own. The AI marked 5 of them Confirmed all the same, for example “Also SEO, hosting and maintenance”, where the Quick check says Unclear.
 
 ## Hinglish, read by hand
 

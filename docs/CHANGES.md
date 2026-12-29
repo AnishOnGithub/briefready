@@ -199,5 +199,6 @@ Fixes from testing the live site by hand. No new features.
 | 29 Dec, 17:36 | `e7066d2` | “bhai logo bhi bana dena” raises an alert. The longest browser tests get more time, for slower computers |
 | 29 Dec, 18:01 | `865e6d3` | Sixteen requests labelled where the client handles SEO, maintenance, hosting or content, or only names it, before the rule was written. First run: 0 of 17 settled topics right, 7 still asked about |
 | 29 Dec, 18:14 | `7d6ba4a` | “We will handle SEO ourselves”, “maintenance not needed” and “hosting hum khud dekh lenge” were Unclear and asked about. They are now Confirmed as “Handled by the client” or “Not needed”, listed as Not included, and not asked about: 17 of 17. A topic that is only named stays Unclear: 10 of 10 |
+| 29 Dec, 18:22 | `2dff847` | The live smoke test failed twice at “Copy brief” because its parallel steps shared one clipboard. Each now has a browser of its own; the app was right |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.

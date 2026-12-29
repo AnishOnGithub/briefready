@@ -134,7 +134,7 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 - **First run** means before the misses were fixed. It is the fairer number.
 - The AI answers differently each time. The set before this one found 125 of 125 features and got 571 of 604 labels right.
 - All test data was written for this project. Real messages will score lower.
-- **Smoke test:** an 18-step script goes through every feature in a real browser. On the live site, 29 December 2026 at 17:40 IST, all 18 passed. Of the eight runs that day, three failed one step each: once for faults in the app, since fixed, and twice for a fault in the test. [Details](TESTING.md)
+- **Smoke test:** an 18-step script goes through every feature in a real browser. On the live site, 29 December 2026 at 18:19 IST, all 18 passed. Of the ten runs that day, four failed one step each: once for faults in the app, since fixed, and three times for a fault in the test. [Details](TESTING.md)
 - **User testing:** no sessions have been run yet. The [script](USER_TESTING.md) is ready and its results table is empty on purpose.
 
 Full documents: [TESTING.md](TESTING.md), [EVAL_RESULTS.md](EVAL_RESULTS.md), [LIMITATIONS.md](LIMITATIONS.md)
