@@ -2,13 +2,13 @@
 
 ## Last full run
 
-Run on **29 December 2026** on commit **`7d6ba4a`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **29 December 2026** on commit **`774bdee`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **1109 passed**, 0 failed |
+| Unit and route tests | `npm test` | **1120 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **87 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
@@ -62,7 +62,7 @@ Before the first deploy, the 16 steps that need no AI were run on a local copy. 
 
 After the deploy at 18:15 IST, the 16 requests of [this part of the eval](EVAL_RESULTS.md#what-the-client-handles) went through the live AI review once. All 17 topics that the client handles or does not need came out Confirmed as such, were listed as Not included, and were not asked about. So were both topics of a client reply.
 
-Of the 10 topics that are only named, asked about or hedged, none was taken for the client's own. The AI marked 5 of them Confirmed all the same, for example “Also SEO, hosting and maintenance”, where the Quick check says Unclear.
+Of the 10 topics that are only named, asked about or hedged, none was taken for the client's own. The AI marked 6 of them Confirmed all the same, for example “Also SEO, hosting and maintenance”, where the Quick check says Unclear. Fixed afterwards in `774bdee`: on these same saved answers all 6 are now Unclear, and none of the 54 saved reviews of the eval changes.
 
 ## Hinglish, read by hand
 
