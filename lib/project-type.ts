@@ -6,6 +6,7 @@ const SIGNALS: Record<Exclude<ProjectType, "other">, Array<[RegExp, number]>> = 
     [/\bwebsites?\b/gi, 3],
     [/\bweb ?site\b/gi, 3],
     [/\blanding pages?\b/gi, 3],
+    [/वेबसाइट/g, 3],
     [/\bhome ?page\b/gi, 1],
     [/\b(wordpress|squarespace|wix|webflow|shopify)\b/gi, 2],
     [/\bonline (shop|store)\b/gi, 1],
@@ -31,6 +32,7 @@ const SIGNALS: Record<Exclude<ProjectType, "other">, Array<[RegExp, number]>> = 
     [/\b(app store|play store|google play)\b/gi, 2],
     [/\bpush notifications?\b/gi, 2],
     [/\bapps?\b/gi, 1],
+    [/ऐप|एप/g, 3],
   ],
   web_app: [
     [/\bweb ?apps?\b/gi, 3],
@@ -38,7 +40,7 @@ const SIGNALS: Record<Exclude<ProjectType, "other">, Array<[RegExp, number]>> = 
     [/\b(log ?in|user accounts?|admin panel)\b/gi, 1],
   ],
   design_branding: [
-    [/\blogos?\b/gi, 3],
+    [/\blogos?\b|लोगो/gi, 3],
     [/\b(branding|brand identity|visual identity|rebrand)\b/gi, 3],
     [/\b(packaging|colou?r palette|style guide|brand guidelines|business cards?)\b/gi, 2],
     [/\b(typography|illustrations?)\b/gi, 1],
@@ -47,6 +49,7 @@ const SIGNALS: Record<Exclude<ProjectType, "other">, Array<[RegExp, number]>> = 
     [/\b(blog posts?|articles?|copywriting|copywriter)\b/gi, 3],
     [/\b(newsletters?|social media posts?|captions?|video scripts?|case stud(y|ies))\b/gi, 2],
     [/\bwords\b/gi, 1],
+    [/\b\d+ (?:instagram |insta )?reels?\b|\blikhwan\w*/gi, 2],
   ],
 };
 

@@ -2,7 +2,7 @@ import { findField, getChecklist } from "./checklists";
 import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
 import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
-import { plainTitle } from "./hinglish";
+import { featureTitle } from "./hinglish";
 import { extractMoney, isFirmAmount, moneyText, type MoneyHit } from "./money";
 import { detectProjectType, type ProjectTypeGuess } from "./project-type";
 import { detectVagueTerms, type VagueHit } from "./vague-terms";
@@ -131,7 +131,7 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
       ...fromOrigin(origin),
       category: "budget",
       label: firm ? "confirmed" : "unclear",
-      text: firm ? `Budget: ${/\b(?:tak|ke)\b/i.test(b.raw) ? moneyText(b) : b.raw}` : `Budget given only as “${b.raw}”`,
+      text: firm ? `Budget: ${/\b(?:tak|ke|se|ya|ha[zj]aa?r|rup(?:aye|aiy?e|aya|ay))\b/i.test(b.raw) ? moneyText(b) : b.raw}` : `Budget given only as “${b.raw}”`,
       quote: b.raw,
       span: b.span,
       reason: firm ? undefined : old ? "From an older, quoted message: confirm which amount holds" : b.approx ? "Approximate figure: confirm the ceiling" : "Only a minimum is given: confirm the ceiling",
@@ -148,10 +148,12 @@ export function factItems(text: string, rules: RuleOutput, existing: ReviewItem[
  */
 export function withDateReasons(items: ReviewItem[], dates: DateHit[], origin: Origin = "request"): ReviewItem[] {
   return items.map((i) => {
-    if (i.label !== "unclear" || !i.span || (i.origin ?? "request") !== origin || (i.checklistField !== "deadline" && i.category !== "timeline")) return i;
+    // "15 March tak", with no year, is never Confirmed, whoever read it.
+    const loose = i.label === "confirmed" && i.source === "model" && i.checklistField === "deadline";
+    if ((i.label !== "unclear" && !loose) || !i.span || (i.origin ?? "request") !== origin || (i.checklistField !== "deadline" && i.category !== "timeline")) return i;
     const d = dates.find((x) => overlaps(x.span, i.span!));
     const reason = d && dateReason(d);
-    return reason ? { ...i, reason } : i;
+    return reason ? { ...i, label: "unclear" as const, reason } : i;
   });
 }
 
@@ -179,22 +181,22 @@ export function scopeItems(rules: RuleOutput, type: ProjectType, origin: Origin 
       feature: o.feature,
     });
 
-  if (rules.platforms && findField(type, "platforms")) push({ id: "platforms", category: "deliverables", text: `Platforms: ${rules.platforms.quote}`, hit: rules.platforms, field: "platforms" });
-  if (rules.pages && findField(type, "pages")) push({ id: "pages", category: "deliverables", text: cap(rules.pages.quote), hit: rules.pages, field: "pages" });
+  if (rules.platforms && findField(type, "platforms")) push({ id: "platforms", category: "deliverables", text: `Platforms: ${rules.platforms.quote.replace(/\saur\s/gi, " and ").replace(/\sya\s/gi, " or ")}`, hit: rules.platforms, field: "platforms" });
+  if (rules.pages && findField(type, "pages")) push({ id: "pages", category: "deliverables", text: cap(rules.pages.quote.replace(/^((?!1\b|one\b)\w+[ -])page$/i, "$1pages")), hit: rules.pages, field: "pages" });
   if (hasFeatures(type)) {
     for (const f of rules.features) {
       // The store is the project itself, not one of its features.
       if (type === "online_store" && /^online (?:shop|store)$/i.test(f.quote)) continue;
-      push({ id: "feature", category: "features", text: cap(plainTitle(f.quote)), hit: f, field: featureField(f.key, type), feature: f.key });
+      push({ id: "feature", category: "features", text: cap(featureTitle(f.quote)), hit: f, field: featureField(f.key, type), feature: f.key });
     }
   }
   return items;
 }
 
 const DELIVERABLE_WORDS: Record<ProjectType, RegExp | null> = {
-  website: /\b(landing page|web ?sites?)\b/i,
+  website: /\b(landing page|web ?sites?|(?:portfolio|company|business|school|wedding) site)\b|वेबसाइट/i,
   online_store: /\b(online (?:stores?|shops?)|e-?commerce(?: (?:web ?site|site|store|shop))?|web ?(?:shop|store)|(?:shopify|woo ?commerce) (?:store|shop)|web ?sites?)\b/i,
-  mobile_app: /\b(mobile apps?|apps?)\b/i,
+  mobile_app: /\b(mobile apps?|apps?)\b|(?:मोबाइल )?(?:ऐप|एप)/i,
   web_app: /\b(web ?apps?|portal|dashboard|platform|system)\b/i,
   design_branding: /\b(logo|branding|brand identity|packaging( design)?)\b/i,
   content: /\b(blog posts?|articles?|copywriting|newsletters?)\b/i,
@@ -209,14 +211,16 @@ const FOR_WHOM = new RegExp(String.raw`^ for (my|our|a|an|the) (${NAME})`, "iu")
 /** "We run a small bakery and need a modern website": who it is for comes first, in the same sentence. */
 const WHO_FIRST = new RegExp(String.raw`\b(?:we|i)(?:['’](?:re|m)| are| am| run| own| have| manage) (an?) (${NAME})(?=[^.!?;\n]{0,40}$)`, "iu");
 
-const PROJECT_NAMES: Array<[RegExp, string]> = [[/landing page/i, "Landing page"], [/sites?$/i, "Website"], [/web ?apps?$/i, "Web app"], [/apps?$/i, "Mobile app"]];
+const PROJECT_NAMES: Array<[RegExp, string]> = [[/landing page/i, "Landing page"], [/sites?$|वेबसाइट/i, "Website"], [/web ?apps?$/i, "Web app"], [/apps?$|(?:ऐप|एप)$/i, "Mobile app"]];
 
 /**
  * The point that says what is being made, named as a person would: "Mobile app for a gym".
  * Its quote covers every word of the name. `taken` are spans other points already use.
  */
 function deliverableItem(text: string, type: ProjectType, taken: Span[]): ReviewItem | null {
-  const m = DELIVERABLE_WORDS[type]?.exec(text);
+  const words = DELIVERABLE_WORDS[type];
+  // "Website nahi chahiye, sirf ek landing page": what the client turns down is not what is made.
+  const m = words && [...text.matchAll(new RegExp(words.source, "gi"))].find((x) => !/^\s+(?:nahi+n?|nhi|nai|mat)\b/i.test(text.slice(x.index + x[0].length)) && !/\b(?:don['’]?t|do not) (?:need|want) (?:an?|the|any) $/i.test(text.slice(0, x.index)));
   if (!m) return null;
   let span: Span = { start: m.index, end: m.index + m[0].length };
   const name = type === "online_store" ? "Online store" : PROJECT_NAMES.find(([re]) => re.test(m[0]))?.[1] ?? cap(m[0].toLowerCase());
@@ -291,6 +295,8 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
 
   // "Logo" says nothing next to "List of design items: a logo and packaging".
   const deliverable = origin === "request" ? deliverableItem(text, type, items.flatMap((i) => i.span ?? [])) : null;
+  // A dashboard that is the project is not also one of its features.
+  if (deliverable) items.splice(0, items.length, ...items.filter((i) => !(i.feature === "admin" && i.span && i.span.start >= deliverable.span!.start && i.span.end <= deliverable.span!.end)));
   if (deliverable && !items.some((i) => i.category === "deliverables" && i.span && overlaps(i.span, deliverable.span!))) items.unshift(deliverable);
 
   items.push(...vagueItems(text, rules.vague, type, items, origin));

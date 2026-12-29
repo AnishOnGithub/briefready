@@ -71,6 +71,9 @@ const NOT_THE_WORK_AFTER = /^\s*(?:returns?|exchanges?|refunds?|warranty|guarant
 /** Seasons and terms: a stretch of months, never a day. */
 const SEASON = /\b(?:(?:in|by|before|for|sometime|early|late|end of|this|next|the|coming)\s+)+(?:spring|summer|autumn|winter|monsoon|semester|(?:school |winter |summer )?term|(?:financial |fiscal |academic )year|quarter)\b/gi;
 
+/** "3 mahine mein", "do hafte ke andar", "agle mahine", "kal tak". */
+const HINGLISH_TIME = /(?<![\w-])(?:(?:\d+|ek|do|teen|ch[ah]?ar|paanch|panch|chhe)(?:\s?(?:-|–|se)\s?(?:\d+|do|teen|char|chaar))?\s+(?:din|haft[ea]|mahin[ea])\s+(?:mein|me|main|ke andar|tak)|(?:agle|is|iss)\s+(?:haft[ea]|mahin[ea]|saal)(?:\s+(?:tak|mein|me))?|(?:kal|parso)\s+tak)(?![\w-])/gi;
+
 const FUZZY = /\b(end|start|beginning|middle|mid|early|late|sometime|around|about|roughly|approximately|ideally|hopefully|maybe|probably)\b/i;
 
 const WISH = "ideally|hopefully|preferably|maybe|perhaps|possibly|probably";
@@ -94,6 +97,12 @@ export function extractDates(text: string, reference: Date = new Date()): DateHi
   for (const m of text.matchAll(SEASON)) {
     const span = { start: m.index, end: m.index + m[0].length };
     if (free(span)) hits.push({ text: m[0], span, specific: false, relative: true });
+  }
+
+  for (const m of text.matchAll(HINGLISH_TIME)) {
+    const span = { start: m.index, end: m.index + m[0].length };
+    const near = text.slice(Math.max(0, span.start - 24), span.end + 24);
+    if (free(span) && !/\b(?:returns?|exchange|refund|wapas|warranty|deliver\w*)\b/i.test(near)) hits.push({ text: m[0], span, specific: false, relative: true });
   }
 
   for (const r of chrono.en.GB.parse(text, reference, { forwardDate: true })) {

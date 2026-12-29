@@ -6,7 +6,7 @@ import { extractDates, longDate } from "./dates";
 import { withoutKnownExamples, withPageExamples } from "./examples";
 import { hasLooseHinglish } from "./hinglish";
 import { extractMoney } from "./money";
-import { asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion, logoSettled, withoutLogo } from "./settled";
+import { asksAbout, asksForFeatures, asksForSettled, settledTopics, SHORT_FEATURE_LIST, whatElseQuestion, logoSettled, withoutLogo } from "./settled";
 import { detectVagueTerms } from "./vague-terms";
 import type { ClientQuestion, Priority, ProjectType, ReviewItem } from "./types";
 
@@ -267,6 +267,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     const model = [...own, ...scope];
     // Two amounts or two dates are one thing to settle, so one question about them is enough.
     const asked = new Set(own.flatMap((q) => q.resolves.map((id) => byId.get(id)?.checklistField)).filter(isSingleAnswer));
+    for (const t of own.flatMap((q) => asksAbout(q.text))) asked.add(t);
     const covered = new Set([...model.flatMap((q) => q.resolves), ...open.filter((i) => asked.has(i.checklistField)).map((i) => i.id)]);
     const texts = new Set(model.map((q) => normQ(q.text)));
     const groups = groupOpen(open.filter((i) => !covered.has(i.id)), type).filter((g) => !texts.has(normQ(g.text)));

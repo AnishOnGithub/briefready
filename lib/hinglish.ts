@@ -13,6 +13,17 @@ const EDGE = new RegExp(String.raw`^(?:${SURE}|${MAYBE.replace("|online", "")})$
 
 export const hasHinglish = (s: string) => SURE_RE.test(s);
 
+/** "fees online pay ho" → "pay fees online": the verb comes last in Hinglish and first in English. */
+const DOES = /^(.+?)\s(book|order|pay|upload|download|track|share)$/i;
+const DOES_END = /\s(?:ho|kar(?:e|ein|en|na ho|ne ka option|ne ki facility| sak\w+)|(?:lene|dene|dekhne|bhejne) ka option)$/i;
+export function featureTitle(quote: string): string {
+  const said = quote.trim();
+  if (!DOES_END.test(said)) return plainTitle(said);
+  const name = plainTitle(said.replace(DOES_END, ""));
+  const m = name.match(DOES);
+  return m ? `${m[2].toLowerCase()} ${m[1].replace(/^Online\b/, "online")}` : name;
+}
+
 /** "payment gateway chahiye" → "payment gateway"; "online order ho jaye" → "online order". English text is left alone. */
 export function plainTitle(s: string): string {
   if (!hasHinglish(s)) return s;

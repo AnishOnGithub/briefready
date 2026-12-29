@@ -25,7 +25,7 @@ const NOT_GOODS = "days?|weeks?|months?|years?|hours?|minutes?|km|kms|miles?|pag
 const TOOLS =
   "stripe|paypal|razorpay|paytm|calendly|opentable|mailchimp|hubspot|salesforce|zoho|xero|quickbooks|tally|zapier|slack|trello|asana|airtable|notion|klaviyo|brevo|shiprocket|eventbrite|acuity|zoom|whatsapp business|google (?:calendar|sheets|workspace|analytics|drive|classroom)|outlook(?: calendars?)?|gmail|microsoft teams|woocommerce|existing shopify";
 const DESIGN_ITEM =
-  String.raw`(?:(?:a|an|the|new|full|illustrated|interior|social media|instagram|facebook|room|front|back|email|product|${NUMBER}) )*(?:logos?|colou?r palettes?|palettes?|packaging(?: design)?(?: for [\w ]{1,20}?(?:sizes|products|items))?|labels?|hang ?tags?|business cards?|letterheads?|stationery|signage|menus?|flyers?|brochures?|posters?|banners?|templates?|key cards?|icons?|illustrations?|(?:book |front )?covers?|brand (?:guide|book|guidelines)|style guide|typography|uniforms?|stickers?|t-?shirts?)`;
+  String.raw`(?:(?:a|an|the|new|full|illustrated|interior|social media|instagram|facebook|room|front|back|email|product|${NUMBER}) )*(?:logos?|colou?r palettes?|palettes?|packaging(?: design)?(?: for [\w ]{1,20}?(?:sizes|products|items))?|labels?|hang ?tags?|(?:business|visiting) cards?|letterheads?|stationery|signage|menus?|flyers?|brochures?|posters?|banners?|templates?|key cards?|icons?|illustrations?|(?:book |front )?covers?|brand (?:guide|book|guidelines)|style guide|typography|uniforms?|stickers?|t-?shirts?)`;
 const CONTENT_PIECE = String.raw`(?:blog posts?|posts?|articles?|reels?|newsletters?|captions?|(?:video )?scripts?|case stud(?:y|ies)|product descriptions?|web pages?|emails?|e-?books?|white ?papers?|press releases?)`;
 
 const PAY = "(?:upi|cod|cash on delivery|cash|(?:credit |debit )?cards?|net ?banking|emi|razorpay|stripe|paypal|paytm|phonepe|payu|cashfree|klarna|apple pay|google pay|gpay|bank transfer)";
@@ -102,11 +102,11 @@ const ANSWERS: Record<string, RegExp[]> = {
     re(String.raw`\b\d[\d,.]*\+? ?(?:[a-z]+ ){1,4}(?:has|have|must|need|needs|will|should|to)\b${rest(20)}?\b(?:import|migrat|moved?|transfer)\w*\b(?: (?:from|in)\b${rest(30)})?`),
     re(String.raw`\b(?:import|migrate|transfer)\b${rest(40)}?\bfrom\b (?:our |the )?(?:old |existing |current )?${rest(30)}`),
   ],
-  assets: [re(String.raw`\b${DESIGN_ITEM}(?:(?:,? (?:and|plus|&) |, )${DESIGN_ITEM})*\b`)],
+  assets: [re(String.raw`\b${DESIGN_ITEM}(?:(?: design)?(?: (?:karna|karwana|banana|banwana) hai| chahiye)?(?:,? (?:and|aur|plus|&) |, )${DESIGN_ITEM})*\b`)],
   concepts_revisions: [re(String.raw`\b${NUMBER} (?:initial |first |design |different )?(?:options?|concepts?|directions?|ideas|drafts?|(?:revision |feedback )?rounds?(?: of (?:changes|revisions?|feedback|edits))?|revisions?)\b(?:${rest(24)}?\b${NUMBER} (?:rounds?|revisions?)(?: of (?:changes|revisions?|feedback|edits))?)?`)],
   audience: [re(String.raw`\b(?:our |the |my )?(?:ideal |target |typical |main )?(?:buyers?|customers?|guests?|clients?|audience|readers?|shoppers?|market) (?:is|are)\s${rest(80)}`), re(String.raw`\b(?:aimed at|targeting|appeals? to)\s${rest(60)}`)],
   style_refs: [re(String.raw`\b(?:love|like|similar to|inspired by|in the style of)(?: the)?(?: (?:look|style|feel|branding|design)s?)?(?: of)? (?<name>[a-z][\w&]+)(?: and [\w&]+(?: [\w&]+)?)?`)],
-  formats_usage: [re(String.raw`\b(?:print-ready |vector |editable |layered |high-res )?(?:pdfs?|svgs?|eps|pngs?|ai files?|psds?|indesign files?)\b(?:(?:,| and| or) (?:pdfs?|svgs?|eps|pngs?|ai files?))*(?: at \d+ ?dpi)?`)],
+  formats_usage: [re(String.raw`\b(?:print-ready |vector |editable |layered |high-res )?(?:pdfs?|svgs?|eps|pngs?|ai files?|psds?|indesign files?)\b(?:(?:,| and| or| aur) (?:pdfs?|svgs?|eps|pngs?|ai files?))*(?: at \d+ ?dpi)?`)],
   // "Unlimited changes" is an answer nobody can price: it stays Unclear.
   revisions: [
     re(String.raw`\b(?:${NUMBER}|unlimited|multiple) (?:free )?(?:rounds? of (?:changes|revisions?|feedback|edits|corrections)|(?:revision|review|feedback) rounds?|revisions?)\b`),

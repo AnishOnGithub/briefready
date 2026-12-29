@@ -48,6 +48,9 @@ export const withoutLogo = (question: string) =>
     .replace(/\bdo you already have a logo and brand colours\?/i, "could you share designs you like the look of?")
     .replace(/^Do you have a logo, brand colours, or examples of designs you like\?/i, "Could you share two or three designs whose look you like?");
 
+/** Topics an AI-written question already asks about in its own words, whichever point it was written for. */
+export const asksAbout = (question: string): string[] => ["revisions", "payment_terms"].filter((t) => ASKS[t].test(question));
+
 export const asksForFeatures = (question: string) => ASKS.features.test(question);
 
 /** Does this question ask for something the client already gave? */
@@ -66,7 +69,7 @@ export function asksForSettled(question: string, items: ReviewItem[]): boolean {
 }
 
 const VERBS =
-  /^(?:book|rebook|reserve|schedule|pay|check ?out|donate|subscribe|order|buy|purchase|sell|shop|log ?in|sign ?in|sign ?up|register|create|track|monitor|record|log|chat|message|talk|receive|send|notify|remind|upload|attach|submit|search|filter|find|browse|sort|rate|review|leave|manage|update|edit|approve|assign|add|delete|publish|export|download|print|show|display|calculate|pick|vote|reply|swap|invite|see|view|compare|share|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|generate|scan|redeem|apply|contact|collect|play|post)\b/i;
+  /^(?:book|rebook|reserve|schedule|pay|check ?out|donate|subscribe|order|buy|purchase|sell|shop|log ?in|sign ?in|sign ?up|register|create|track|monitor|record|log|chat|message|talk|receive|send|notify|remind|upload|attach|submit|search|filter|find|browse|sort|rate|review|leave|manage|update|edit|approve|assign|add|delete|publish|export|download|print|show|display|calculate|pick|vote|reply|swap|invite|see|view|compare|share|join|cancel|renew|request|choose|select|customi[sz]e|save|follow|watch|listen|read|learn|list|generate|scan|redeem|apply|contact|collect|play|post|take|give|attempt|solve|check|edit|get|make|reach|call|talk)\b/i;
 /** "contact form", "search bar": the first word is also a verb, but here it names a part of the product. */
 const PART = /^\w+(?: \w+)? (?:forms?|page|bar|button|box|section|support|feature|function|history|filters?|tracking|panel|list|updates?|alerts?)$/i;
 const ALSO_NOUN = /^(?:contact|order|search|review|chat|download|share|print|post|sort|view|register|pay|message|record)\b/i;
@@ -97,6 +100,8 @@ function featurePhrase(i: ReviewItem): string | null {
   // "push notifications before a class starts": the name of the feature is enough.
   const text = titleOf(i).split(/\s+(?:before|after|when|while|so|that|which|where|because|if|for|from|by|via|through|without|using)\s/i)[0].trim();
   if (/^(?:online )?payments?$/i.test(text)) return "taking payments";
+  if (/^(?:razorpay|stripe|paypal|paytm|upi)$/i.test(text)) return `taking payments through ${text.length < 4 ? text.toUpperCase() : text.charAt(0).toUpperCase() + text.slice(1)}`;
+  if (/^(?:log|sign) ?in$/i.test(text)) return `${text.slice(0, -2).trim().toLowerCase()}${/^log/i.test(text) ? "g" : ""}ing in`;
   const w = text.split(/\s+/);
   // "See before and after pics" cut at "before": a verb alone names nothing.
   if (w.length === 1 && /^(?:see|view|show|share|add|get|leave|send|find|make|manage|update|choose|select)$/i.test(text)) return null;

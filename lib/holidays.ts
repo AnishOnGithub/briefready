@@ -30,12 +30,18 @@ const easter = (y: number) => {
 };
 
 const HOLIDAYS: Holiday[] = [
-  { name: "Diwali", re: /\b(diwali|deepavali)\b/gi, dates: ["2027-10-29", "2028-10-17"] },
+  { name: "Diwali", re: /\b(?:diwali|deepavali|deepawali)\b|दिवाली|दीपावली/gi, dates: ["2027-10-29", "2028-10-17"] },
   { name: "Christmas", re: /\b(christmas|xmas)\b/gi, dates: (y) => `${y}-12-25` },
   { name: "New Year", re: /\bnew year('?s( day| eve)?)?\b/gi, dates: (y) => `${y}-01-01` },
   { name: "Eid", re: /\beid(?:[ -]?(?:al|ul)[ -]?\w+)?\b/gi, dates: ["2027-03-10", "2028-02-26"] },
-  { name: "Holi", re: /\bholi\b/gi, dates: ["2027-03-22"] },
+  { name: "Holi", re: /\bholi\b|होली/gi, dates: ["2027-03-22"] },
   { name: "Easter", re: /\beaster(?: (?:weekend|sunday|monday))?\b/gi, dates: easter },
+  { name: "Republic Day", re: /\brepublic day\b/gi, dates: (y) => `${y}-01-26` },
+  { name: "Independence Day", re: /\bindependence day\b/gi, dates: (y) => `${y}-08-15` },
+  { name: "Valentine's Day", re: /\bvalentine['’]?s?(?: day)?\b/gi, dates: (y) => `${y}-02-14` },
+  { name: "Dussehra", re: /\b(?:dussehra|dasara|dasehra)\b/gi, dates: [] },
+  { name: "Navratri", re: /\bnavratri\b/gi, dates: [] },
+  { name: "Raksha Bandhan", re: /\b(?:raksha ?bandhan|rakhi)(?= se\b| tak\b|\W*$)/gi, dates: [] },
   { name: "Black Friday", re: /\bblack friday\b/gi, dates: blackFriday },
 ];
 

@@ -30,7 +30,8 @@ const LEXICON: Array<[FeatureKey, RegExp]> = [
   ["contact_form", /\b(?:online )?(?:contact|enquiry|inquiry|quote|lead|feedback|sign-?up|registration|admission|application|order|booking) forms?\b/gi],
   ["booking", /\b(?:(?:online|table|class|appointment|room|event|ticket) (?:booking|reservation|scheduling)s?|booking (?:system|form|page|calendar|engine|feature)|appointment scheduling|online appointments?)\b/gi],
   ["payments", /\b(?:(?:online|card|upi|in-app|secure) payments?|payment gateway|pay(?:ment)? by card|checkout|razorpay|stripe|paypal|paytm|upi|(?<!\b(?:advance|final|first|second|next|full) )payments?(?! (?:terms|schedule|stages|milestones|in advance)\b))\b/gi],
-  ["ordering", /\b(?:online (?:orders?|(?:[a-z]+ ){0,2}ordering|shop|store)|shopping cart|gift voucher shop|cart)\b/gi],
+  ["booking", /\bbooking(?=\s+(?:bhi\s+|system\s+)?(?:chahiye|add|honi|hona|daal|laga))/gi],
+  ["ordering", /\b(?:online (?:(?:(?!(?:and|or|to|in|for|the|my|our|a|we|i|they|aur|ya|se|store|shop)\b)[a-z]+ )?orders?\b|(?:[a-z]+ ){0,2}ordering|shop|store)|shopping cart|gift voucher shop|cart)\b/gi],
   ["newsletter", /\b(?:newsletter(?: sign-?up)?|mailing list|email sign-?up)\b/gi],
   ["accounts", /\b(?:user accounts?|member accounts?|customer accounts?|(?:user |member |staff |customer |google |social )?log-?ins?|sign-?ups?|(?:user |online )?registration|otp)\b/gi],
   ["notifications", /\b(?:push notifications?|(?:sms|email|whatsapp|text) (?:notifications?|reminders?|alerts?|updates?)|notifications?|reminders?)\b/gi],
@@ -48,7 +49,7 @@ const LEXICON: Array<[FeatureKey, RegExp]> = [
   ["gallery", /\b(?:(?:photo|image|video|project) gallery|gallery|instagram feed)\b/gi],
   ["calendar", /\b(?:(?:class|weekly|events?) (?:timetable|calendar|schedule))\b/gi],
   // Any two or three word name that ends in a product part: "countdown timer", "online donations page".
-  ["other", new RegExp(String.raw`\b(?!${NOT_A_PART}\b)(?:${PART_WORD} ){1,2}(?:button|timer|calculator|widget|section|chart|wish ?list|directory|forum|quiz|library|generator|results page|donations? page|profiles?|feed|leaderboard|scores|alerts|price list|size guide|faq|cash on delivery)\b|\b(?:cash on delivery|size guide|gift cards?|loyalty (?:scheme|program(?:me)?|points)|results page|donations? page|price list|wishlist|subscriptions(?! (?:fees?|costs?|plans?)))\b`, "gi")],
+  ["other", new RegExp(String.raw`\b(?!${NOT_A_PART}\b)(?:${PART_WORD} ){1,2}(?:button|timer|calculator|widget|section|chart|wish ?list|directory|forum|quiz|library|generator|results page|donations? page|profiles?|feed|leaderboard|scores|alerts|price list|size guide|faq|cash on delivery)\b|\b(?:cash on delivery|size guide|notice ?board|gift cards?|loyalty (?:scheme|program(?:me)?|points)|results page|donations? page|price list|wishlist|subscriptions(?! (?:fees?|costs?|plans?)))\b`, "gi")],
 ];
 
 /** What a verb is about, so "track their workouts" and "progress tracking" share a key. */
@@ -93,10 +94,17 @@ const ABILITY = new RegExp(
 const BULLET = /^[ \t]*(?:[-*•–]|\d+[.)])[ \t]+(?:(?:users?|customers?|members?) (?:can |should )?)?/gim;
 /** One to three words before "dekh sake", "kar paye", "ho jaye", "karna hai" and the like. */
 const HINGLISH =
-  /(?:^|[\s,.])(?!(?:apni|apna|apne|aur|bhi|ke|ki|ka|ko|se|to|jo|ye|yeh|sab|website|app|live|launch|ready|kaam|start|complete|finish|contact|call)\b)((?:(?!(?:apni|apna|apne|aur|bhi|ko|sab)\b)[a-z]+\s){1,4}(?:dekh|kar|le|bhej|daal|bana|chun|ho)\s(?:sak(?:e|ein|en|te|ta|ti)|pa(?:ye|aye|yen)|ja(?:ye|aye|yega)|jaye))\b/gi;
-const HINGLISH_KEYS: Array<[RegExp, FeatureKey]> = [[/\border/i, "ordering"], [/\bbook/i, "booking"], [/\b(?:pay|payment|fees|upi)/i, "payments"], [/\bchat/i, "chat"], [/\btrack/i, "tracking"], [/\blog ?in/i, "accounts"], [/\bupload/i, "upload"]];
+  /(?:^|[\s,.])(?!(?:apni|apna|apne|aur|bhi|ke|ki|ka|ko|se|to|jo|ye|yeh|sab|website|app|live|launch|ready|kaam|start|complete|finish|contact|call)\b)((?:(?!(?:apni|apna|apne|aur|bhi|ko|sab)\b)[a-z]+\s){1,4}(?:dekh|kar|le|de|bhej|daal|bana|chun|ho)\s(?:sak(?:e|ein|en|te|ta|ti)|pa(?:ye|aye|yen)|ja(?:ye|aye|yega)|jaye))\b(?!\s+(?:to+h?\s+(?:add|laga|daal|dal|kar|bana)|kya\b))/gi;
+/** "June tak ho jaye", "Republic Day se pehle live ho jaye": when it is due, not what it does. */
+const HINGLISH_DUE = /\b(?:tak|pehle|live|launch|ready|complete|finish|taiyaa?r|jaldi|shuru|khatam|kaam|decide|final|hazaa?r|lakh|budget|paise)\b/i;
+/** "fees online pay ho", "customer apna slot book kare", "donation lene ka option". */
+const HINGLISH_DOES =
+  /\b((?:(?!(?:customers?|users?|clients?|students?|members?|parents|patients?|log|apni|apna|apne|aur|bhi|ko|ka|ki|ke|se|jo|jisme|jismein|wo|woh|sab|sake|sakein|kare|karein|ho|app|website|site|admin)\b)[a-z]+\s){0,2}(?:book|order|pay|upload|download|track|register|donate|subscribe)\s(?:kar(?:e|ein|en|na ho|ne ka option|ne ki facility)|ho(?= |[.,;!?]|$)))(?!\s(?:chuk|gay|raha|rahi))\b|\b((?:(?!(?:apni|apna|apne|aur|bhi|ek|ka|ki|ke)\b)[a-z]+\s){1,2}(?:lene|dene|dekhne|bhejne)\ska\soption)\b/gi;
+const HINGLISH_KEYS: Array<[RegExp, FeatureKey]> = [[/\btrack/i, "tracking"], [/\border/i, "ordering"], [/\bbook/i, "booking"], [/\b(?:pay|payment|fees|upi)/i, "payments"], [/\bchat/i, "chat"], [/\blog ?in/i, "accounts"], [/\bupload/i, "upload"]];
 
-const HEDGE = /\b(maybe|perhaps|possibly|probably|might|ideally|if possible|if you can|nice to have|would be nice|could also|somehow|eventually|later on|optional(?:ly)?|not sure|or something|down the line|phase (?:2|two)|if (?:the )?budget allows|is fine if|would also be nice)\b/i;
+const MONTH_NAME = String.raw`\b(?:january|february|march|april|may|june|july|august|september|october|november|december)\b`;
+
+const HEDGE = /\b(maybe|perhaps|possibly|probably|might|ideally|if possible|if you can|nice to have|would be nice|could also|somehow|eventually|later on|optional(?:ly)?|not sure|or something|down the line|phase (?:2|two)|if (?:the )?budget allows|shayad|baad (?:mein|me)|ho sake to+h?|agar ho sake|is fine if|would also be nice)\b/i;
 const NEGATED = /\b(?:no|not|don'?t|doesn'?t|do not|does not|without|never|instead of|rather than|already have|currently|can no longer|unable to)\b[^,.;!?\n]*$/i;
 
 const DETERMINER = String.raw`(?:the|a|an|their|our|your|his|her|my|all|any|some|new|which|for|with|back)`;
@@ -185,7 +193,11 @@ export function extractFeatures(text: string): FeatureHit[] {
     if (verb?.m && object) add(verb.key, at, at + verb.m[0].length + object.length);
   }
   // Hinglish: "attendance dekh sake", "online order ho jaye", "UPI payment bhi add kar do".
-  for (const m of text.matchAll(HINGLISH)) add(HINGLISH_KEYS.find(([re]) => re.test(m[0]))?.[1] ?? "other", m.index + m[0].length - m[1].length, m.index + m[0].length);
+  for (const m of text.matchAll(HINGLISH_DOES)) {
+    const said = m[1] ?? m[2];
+    if (!HINGLISH_DUE.test(said)) add(HINGLISH_KEYS.find(([re]) => re.test(said))?.[1] ?? "other", m.index + m[0].length - said.length, m.index + m[0].length);
+  }
+  for (const m of text.matchAll(HINGLISH)) if (!HINGLISH_DUE.test(m[1]) && !new RegExp(MONTH_NAME, "i").test(m[1])) add(HINGLISH_KEYS.find(([re]) => re.test(m[0]))?.[1] ?? "other", m.index + m[0].length - m[1].length, m.index + m[0].length);
 
   // 2. Named parts of the product, wherever they stand.
   for (const [key, re] of LEXICON) for (const m of text.matchAll(re)) add(key, m.index, m.index + m[0].length);
@@ -235,7 +247,7 @@ export interface PhraseHit {
 }
 
 const PLATFORM = String.raw`(?:ios|iphones?|ipads?|android|apple)`;
-const PLATFORMS = new RegExp(String.raw`\bboth platforms\b|\b${PLATFORM}\b(?:\s*(?:,|/|&|\+|and|or|as well as)\s*(?:an?\s+)?${PLATFORM}\b)*`, "gi");
+const PLATFORMS = new RegExp(String.raw`\bboth platforms\b|\b${PLATFORM}\b(?:\s*(?:,|/|&|\+|and|or|aur|ya|as well as)\s*(?:an?\s+)?${PLATFORM}\b)*`, "gi");
 
 export function extractPlatforms(text: string): PhraseHit | null {
   let best: PhraseHit | null = null;
@@ -246,7 +258,7 @@ export function extractPlatforms(text: string): PhraseHit | null {
     if (/^\s*(?:account|developer|pay\b|music)/i.test(text.slice(span.end))) continue;
     // "Half the club has iPhones, so it has to work on iPhone and Android": the fullest mention.
     const names = (q: string) => q.match(new RegExp(PLATFORM, "gi"))?.length ?? 2;
-    if (!best || names(m[0]) > names(best.quote)) best = { quote: m[0], span, hedged: /\bor\b/i.test(m[0]) || isHedged(text, span) };
+    if (!best || names(m[0]) > names(best.quote)) best = { quote: m[0], span, hedged: /\b(?:or|ya)\b/i.test(m[0]) || isHedged(text, span) };
   }
   return best;
 }

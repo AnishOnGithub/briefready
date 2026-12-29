@@ -19,7 +19,8 @@
 
 ## Language
 
-- English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". Common Hinglish phrases are understood: deadlines ("diwali se pehle"), budgets ("50-60k tak"), features ("chahiye", "add karna hai") and removals ("ki zarurat nahi", "nahi chahiye", "hata do", "mat daalo", "skip kar do"). Other wording is missed, for example a removal with the verb first ("nahi chahiye blog"). Hindi and other scripts are accepted without errors, but most topics come out as Missing in the quick check.
+- English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". Common Hinglish phrases are understood: deadlines ("diwali se pehle", "3 mahine mein"), budgets ("50-60k tak", "2 se 3 lakh", "pachas hazaar"), features ("chahiye", "add karna hai", "fees online pay ho") and removals ("ki zarurat nahi", "nahi chahiye", "hata do", "mat daalo", "skip kar do"). Other wording is missed, for example a removal with the verb first ("nahi chahiye blog"), a swap ("photo gallery ki jagah video gallery"), and a date moved without naming the new one ("deadline 10 din aage badha do").
+- Hindi in its own script is accepted without errors. The quick check reads the project type, an amount in रुपये and Diwali or Holi from it, and most other topics come out as Missing. The full AI review reads it.
 
 ## Conversations
 

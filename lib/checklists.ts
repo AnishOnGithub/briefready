@@ -450,7 +450,7 @@ const DESIGN_BRANDING: ChecklistField[] = [
     reason: "Which design pieces are included is not fully listed",
     question: "Which design items do you need, for example logo, colours, business cards, packaging?",
     priority: 1,
-    match: /\b(logo|palette|colou?rs?|packaging|labels?|business cards?|brand guide|style guide|typography|fonts?|icons?|stationery|signage|social media)\b/i,
+    match: /\b(logo|palette|colou?rs?|packaging|labels?|(?:business|visiting) cards?|banners?|brand guide|style guide|typography|fonts?|icons?|stationery|signage|social media)\b/i,
   }),
   F({
     key: "concepts_revisions",

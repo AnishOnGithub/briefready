@@ -30,7 +30,7 @@ export function currencyNamed(text: string): Currency | null {
 }
 
 /** Lakh, crore or "k" among Hindi words. In plain English "3 lakh" could also be taka or Pakistani rupees. */
-const looksLikeRupees = (m: MoneyHit, text: string) => /\b(?:lakhs?|lacs?|crores?|cr)\b|\d\s?(?:lakhs?|lacs?|crores?|cr|L|k)\b/i.test(m.raw) && (hasHinglish(text) || /\p{Script=Devanagari}/u.test(text));
+const looksLikeRupees = (m: MoneyHit, text: string) => /\b(?:lakhs?|laa?kh|lacs?|crores?|karod|cr|ha[zj]aa?r)\b|\d\s?(?:lakhs?|lacs?|crores?|cr|L|k)\b/i.test(m.raw) && (hasHinglish(text) || /\p{Script=Devanagari}/u.test(text));
 
 const grouped = (n: number, c: Currency) => n.toLocaleString(c === "INR" ? "en-IN" : "en-GB");
 const PERIOD = /\s?(?:(?:per|a|\/|each|every)\s?(?:month|week|year|post|article|page|hour|day)|monthly)\s*$/i;
@@ -43,8 +43,8 @@ export function moneyLabel(m: MoneyHit, currency: Currency | null = m.currency, 
   const own = moneyText(m);
   const word = own.match(/^(?:around|up to|at least) /)?.[0] ?? "";
   if (!currency) return lead ? own : own.slice(word.length);
-  const lakh = m.raw.match(/lakhs?|lacs?|crores?|\bcr\b|\dL\b/i)?.[0];
-  const [size, name] = !lakh ? [1, ""] : /^c/i.test(lakh) ? [1e7, " crore"] : [1e5, " lakh"];
+  const lakh = m.raw.match(/lakhs?|laa?kh|lacs?|crores?|karod|\bcr\b|\dL\b/i)?.[0];
+  const [size, name] = !lakh ? [1, ""] : /^[ck]/i.test(lakh) ? [1e7, " crore"] : [1e5, " lakh"];
   const figures = [m.min, m.max].filter((n, i, all): n is number => n !== undefined && all.indexOf(n) === i).map((n) => grouped(n / size, currency));
   return `${lead ? word : ""}${SYMBOL[currency]}${figures.join("–")}${name}${m.raw.match(PERIOD)?.[0].replace(/^(?=\S)/, " ").toLowerCase() ?? ""}`;
 }

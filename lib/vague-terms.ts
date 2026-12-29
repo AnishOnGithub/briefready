@@ -102,6 +102,7 @@ export const VAGUE_GROUPS: VagueGroup[] = [
       "possibly",
       "probably",
       "might",
+      "shayad",
       "ideally",
       "somehow",
       "if possible",
@@ -190,6 +191,7 @@ export function detectVagueTerms(text: string): VagueHit[] {
       const group = listed.id === "hedge" && DATE_AHEAD.test(text.slice(end, end + 80)) ? DATE_HEDGE : listed;
       if (NEEDS_NUMBER_AFTER.has(term) && !/^\s*[£$€]?\s?\d/.test(text.slice(end, end + 6))) continue;
       if (NEEDS_NUMBER_BEFORE.has(term) && !/\d\s*-?\s*$/.test(text.slice(Math.max(0, start - 6), start))) continue;
+      if (term === "friendly" && /\b(?:mobile|phone|seo|user|eco|budget|pet|kid|kids|child|family) $/i.test(text.slice(Math.max(0, start - 8), start))) continue; // "mobile friendly" is no taste
       if (overlaps(start, end)) continue;
       if (group.id === "speed" && /\b(no|not|isn'?t|without)\s+(an?\s+|in a\s+)?$/i.test(text.slice(Math.max(0, start - 14), start))) continue; // "No rush"
       if (SIGN_OFF_LINE.test(lineAround(text, start, end))) continue;

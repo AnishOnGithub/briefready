@@ -48,7 +48,7 @@ export function fromModelOutput(
     let id = `m-${safeId(m.ref)}`;
     if (items.some((i) => i.id === id)) id = `${id}-${idx}`;
     refToId.set(m.ref, id);
-    const text = m.text.trim().slice(0, 400) || (m.quote ?? "").slice(0, 400);
+    const text = m.text.trim().replace(/^an? ek (?=(.))/i, (_, c) => (/[aeiou]/i.test(c) ? "An " : "A ")).slice(0, 400) || (m.quote ?? "").slice(0, 400);
     if (!text) return;
     const field = findField(type, m.checklistField ?? undefined)?.key;
     items.push({
