@@ -115,7 +115,7 @@ Every change with its commit: [CHANGES.md](CHANGES.md#round-3-window-26-dec-2359
 
 | Check | Result |
 |---|---|
-| Unit and route tests | 969 passed |
+| Unit and route tests | 1032 passed |
 | Browser tests | 86 passed, with axe accessibility checks in both themes |
 | Confirmed points without a quote | 0 |
 | Features lost by the AI review | 0 |

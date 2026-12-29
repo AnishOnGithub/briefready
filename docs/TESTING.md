@@ -2,13 +2,13 @@
 
 ## Last full run
 
-Run on **29 December 2026** on commit **`c8cbef4`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
+Run on **29 December 2026** on commit **`e7066d2`**, with Node 22 on Linux and Chromium. Later commits that change only documents are not listed.
 
 | Check | Command | Result |
 |---|---|---|
 | Types | `npm run typecheck` | Passed |
 | Lint | `npm run lint` | Passed |
-| Unit and route tests | `npm test` | **969 passed**, 0 failed |
+| Unit and route tests | `npm test` | **1032 passed**, 0 failed |
 | Browser tests | `npm run e2e` | **86 passed**, 0 failed |
 | Eval | `npm run eval` | Passed: 0 Confirmed points without a matching quote, 0 features lost by the AI-mode review. [Scores](EVAL_RESULTS.md) |
 
@@ -39,7 +39,7 @@ Run on **29 December 2026** on commit **`c8cbef4`**, with Node 22 on Linux and C
 | 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
 | 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
 
-All four runs on the live site:
+All five runs on the live site:
 
 | Run, 29 Dec | Deployed | Result | What failed |
 |---|---|---|---|
@@ -47,8 +47,26 @@ All four runs on the live site:
 | 00:21 IST | `7561080` | 17 of 18 | Step 4 again, a fault in the test: it took the client’s own words, quoted in a question (“diwali se pehle live chahiye”), for Hinglish written by the app. The test now leaves out quoted words, after checking that the client wrote them |
 | 00:22 IST | `7561080` | **18 of 18** | Nothing. The app was not changed between these two runs |
 | 00:39 IST | `3d7125d` | **18 of 18** | Nothing. Run again after the last fix (`d94c372`) |
+| 17:05 IST | `3d7125d` | **18 of 18** | Nothing. The same version, 16 hours later |
 
 Before the first deploy, the 16 steps that need no AI were run on a local copy. Step 9 failed there: a second reply replaced the first one, and a short answer under a question was not understood. Both were fixed in `daf8337`.
+
+## Hinglish, read by hand
+
+On 29 December 2026 the quick check read 20 new requests, 7 replies and 40 messages sent after an agreement, all in Hinglish (one in Hindi script). The 20 requests also went through the AI review on the live site. Every result was read line by line. All of them were written for this check: none is a real client message, and there is no score, because there were no labels to compare with. For the AI review, “Fixed” means that the answers it gave on the live site come out right when the fixed code reads them.
+
+| What went wrong | Quick check | AI review | Now |
+|---|---|---|---|
+| A time (“June tak ho jaye”) Confirmed as a feature | Yes | No | Fixed |
+| A website the client turned down (“website nahi chahiye”) Confirmed | Yes | Yes, added by the rules | Fixed |
+| “chahiye, par baad mein” Confirmed | Yes | Yes | Quick check: Unclear. AI review: marked “Check this” |
+| “shayad” Confirmed | Yes | No | Fixed |
+| Amounts missed or read by half: “40 hazaar”, “2 se 3 lakh”, “pachas hazaar” | Yes | Read, but the missing currency was not noticed | Fixed |
+| A day without a year Confirmed as the deadline | No | Yes | Fixed |
+| A feature taken back in a reply still Confirmed (in English too) | Yes | Not tried: it uses the same code | Fixed |
+| “logo bhi bana do”, “blog rehne do”, “30 hazaar mein ho jayega” raised no alert or a wrong one | Yes | n/a: alerts use rules only | Fixed |
+
+The examples are now unit tests: `hinglish-reading`, `hinglish-scope` and `reply-takes-back`. What is still missed is in [LIMITATIONS.md](LIMITATIONS.md#language).
 
 ## Lighthouse
 

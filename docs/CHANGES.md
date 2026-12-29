@@ -192,5 +192,10 @@ Fixes from testing the live site by hand. No new features.
 | 29 Dec, 00:32 | `d94c372` | Found by measuring the live AI review again: when the AI quotes only part of a sentence (“card through Stripe”), the point keeps the client’s fuller words (“pay by card through Stripe”). Before, one stated feature was lost. Two odd questions fixed as well |
 | 29 Dec, 00:52 | `586389f` | Found in the live AI reviews: “how much would this cost?” is never read as a budget. Once it was called Confirmed, and nobody was asked for one |
 | 29 Dec, 00:52 | `c8cbef4` | All 54 live AI reviews asked again: 124 of 125 features, right label for 576 of 604 topics, 0 features lost, 0 Confirmed points without a quote |
+| 29 Dec, 17:22 | `203a1a7` | Hard check in Hinglish, 20 new messages read by hand. “June tak ho jaye” and “Republic Day se pehle live ho jaye” were Confirmed as features, a website the client turned down was Confirmed, and “shayad” and “baad mein” did not leave a feature open. All fixed. Now also read: “40 hazaar”, “2 se 3 lakh”, “pachas hazaar”, “5000 rupaye”, “3 mahine mein”, “iOS aur Android”. “Mobile friendly” is no longer a matter of taste, and a day without a year is never a Confirmed deadline in an AI review |
+| 29 Dec, 17:28 | `f8701b1` | Scope changes: “blog rehne do”, “30 hazaar mein ho jayega”, “logo bhi bana do”, “hindi version bhi chahiye”. In English, “track their order” next to an agreed online order raised no alert |
+| 29 Dec, 17:28 | `f322a33` | “We don’t need the blog any more” in a reply left the blog Confirmed, in English and in Hinglish. It is now Unclear and asked about |
+| 29 Dec, 17:30 | `af9b88a` | “photos hum denge, content aap likhna” says who supplies what |
+| 29 Dec, 17:36 | `e7066d2` | “bhai logo bhi bana dena” raises an alert. The longest browser tests get more time, for slower computers |
 
 A commit cannot contain its own hash, so later commits that only touch documents or saved results are in `git log`.
