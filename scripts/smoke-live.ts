@@ -462,11 +462,12 @@ const steps: Step[] = [
 async function main() {
   const local = /localhost|127\.0\.0\.1/.test(site);
   const proxy = process.env.HTTPS_PROXY && !local ? { server: process.env.HTTPS_PROXY } : undefined;
-  const browser = await chromium.launch({ proxy });
   const wanted = steps.map((s, i) => ({ ...s, n: i + 1 })).filter((s) => only.length === 0 || only.includes(String(s.n)));
   const rows = new Map<number, { ok: boolean; note: string }>();
   const queue = [...wanted];
   const worker = async () => {
+    // Pages of one browser share its clipboard: a step could read what another step had just copied.
+    const browser = await chromium.launch({ proxy });
     for (let s = queue.shift(); s; s = queue.shift()) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: s.motion ? "no-preference" : "reduce", permissions: ["clipboard-read", "clipboard-write"] });
       const page = await context.newPage();
@@ -486,9 +487,9 @@ async function main() {
       }
       await context.close();
     }
+    await browser.close();
   };
   await Promise.all(Array.from({ length: 4 }, worker));
-  await browser.close();
 
   const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const passed = [...rows.values()].filter((r) => r.ok).length;
