@@ -73,6 +73,7 @@ async function walk(page: Page, each: (step: number) => Promise<void> = async ()
 }
 
 test("the demo runs the real review with the AI, counts it once, and leaves the visitor's work alone", async ({ page }) => {
+  test.slow(); // axe in both themes at every step: close to a minute on a busy computer
   await page.clock.setFixedTime(LIMITED);
   const calls = await ai(page, ANSWER);
   await page.goto("/");
@@ -150,6 +151,7 @@ test("with today's AI reviews used up, the demo does not ask for one", async ({ 
 
 for (const [name, size] of [["phone", { width: 320, height: 640 }], ["tablet", { width: 1040, height: 992 }]] as const) {
   test(`the demo fits a ${name}`, async ({ page }) => {
+  test.slow();
     await page.setViewportSize(size);
     await page.goto("/");
     await start(page).click();

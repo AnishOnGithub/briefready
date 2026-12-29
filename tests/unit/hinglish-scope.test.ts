@@ -15,6 +15,7 @@ describe("scope changes in Hinglish", () => {
     ["30 hazaar mein ho jayega kya?", [["changed", "budget", "30 hazaar"]]],
     ["jaldi chahiye thoda", [["changed", "deadline", "jaldi chahiye"]]],
     ["logo bhi bana dena", [["added", "feature", "logo"]]],
+    ["bhai logo bhi bana dena, aur delivery tracking bhi add kar do", [["added", "feature", "logo"], ["added", "feature", "delivery tracking"]]],
     ["hindi version bhi chahiye", [["added", "feature", "hindi version"]]],
     ["coupon code ka option bhi de do", [["added", "feature", "coupon code"]]],
     ["live chat ho sake to add kar dena", [["added", "feature", "live chat"]]],

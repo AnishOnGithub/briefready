@@ -58,7 +58,7 @@ const NEW_CLAUSE = /^(?:but|not|so|or|if|when|though|unless|which|that|because|t
 /** "customers to upload a photo", "parents need": someone who does something, which the feature rules read. */
 const SOMEONE_DOES = /^(?:(?:the|our|all|some)\s+)?\w+\s+(?:to|can|could|should|must|needs?|wants?)\s/i;
 /** "fees online pay karne ka option bhi chahiye", "blog bhi add kar do". */
-const HINGLISH = /(?:^|[.,;:!?\n])\s*((?:(?:sir|madam|ji|aur|ek|please|haan|cheez|hume|humko|hamein|mujhe|(?:app|website|site) (?:me|mein|pe|par))\s+)*)([^.,;:!?\n]{3,60}?)\s+bhi\s+(?:chahiye|add|daal|dal|laga|lagao|rakh|hona|kar|banao|(bana|banwa|de)(?=\s+(?:do|dena|dijiye)\b))\b/gi;
+const HINGLISH = /(?:^|[.,;:!?\n])\s*((?:(?:bhai|bhaiya|yaar|haan|ok|okay|achha|accha|sir|madam|ji|aur|ab|ek|please|haan|cheez|hume|humko|hamein|mujhe|(?:app|website|site) (?:me|mein|pe|par))\s+)*)([^.,;:!?\n]{3,60}?)\s+bhi\s+(?:chahiye|add|daal|dal|laga|lagao|rakh|hona|kar|banao|(bana|banwa|de)(?=\s+(?:do|dena|dijiye)\b))\b/gi;
 /** "logo bhi bana do": a logo, a version in another language or an app to make is new work. */
 const TO_MAKE = /^(?:logos?|(?:hindi|english|marathi|tamil|telugu|bengali|gujarati|punjabi|kannada|urdu)\s+version|(?:mobile |android |ios )?app|website)$/i;
 
