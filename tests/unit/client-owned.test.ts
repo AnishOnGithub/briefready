@@ -187,3 +187,47 @@ describe("the AI review", () => {
     expect(r.meta.verifiedQuotes).toBe(r.meta.totalQuotes);
   });
 });
+
+describe("the AI review: a topic that is only named", () => {
+  type Item = ModelOutput["items"][number];
+  const said = (quote: string, checklistField: string | null, more: Partial<Item> = {}): Item => ({ ref: `i${quote.length}${checklistField}`, category: "technical", label: "confirmed", text: quote, quote, reason: null, checklistField, from: "request", ...more });
+  const review = (text: string, items: Item[], reply?: string) =>
+    analyze({ text, reply }, { provider: { name: "gemini", model: "test", generate: async () => ({ json: { projectType: "website", summary: "", items, questions: [] } satisfies ModelOutput }) }, now: NOW, cache: new AnswerCache(), log: () => {} });
+
+  // Word for word what the live AI answered on 29 December 2026: all five were Confirmed.
+  it.each([
+    ["Website for a bakery with a menu and a contact form. Also SEO, hosting and maintenance.", [["Also SEO", "seo"], ["hosting", "hosting_domain"], ["maintenance", "maintenance"]]],
+    ["We need a website for a florist with basic SEO setup. Content to be discussed.", [["basic SEO setup", "seo"]]],
+    ["Bakery ki website chahiye, basic SEO setup aur hosting bhi chahiye. Maintenance ka bhi batana.", [["basic SEO setup", "seo"], ["hosting bhi", "hosting_domain"]]],
+  ])("%s", async (text, quotes) => {
+    const r = await review(text, quotes.map(([q, f]) => said(q, f)));
+    for (const [quote, field] of quotes) {
+      expect(topic(r, field)).toEqual([["unclear", quote, quote]]);
+      expect(r.items.find((i) => i.checklistField === field)?.reason).toBe("Mentioned, but not spelled out clearly enough to price");
+    }
+  });
+
+  it("also without a topic from the AI, in a list, or in a reply", async () => {
+    const r = await review(`${SITE}We need SEO, hosting and a blog.`, [said("SEO", null), said("We need SEO, hosting and a blog", "hosting_domain")]);
+    expect(topic(r, "seo").map(([l]) => l)).toEqual(["unclear"]);
+    expect(topic(r, "hosting_domain").map(([l]) => l)).toEqual(["unclear"]);
+    expect(topic(await review(SITE, [said("SEO bhi chahiye", "seo", { from: "reply" })], "SEO bhi chahiye."), "seo").map(([l]) => l)).toEqual(["unclear"]);
+  });
+
+  it.each([
+    ["Hosting must be in the EU.", "Hosting must be in the EU", "hosting_domain"],
+    ["We own the domain brightsmiles.co.uk.", "own the domain brightsmiles.co.uk", "hosting_domain"],
+    ["Basic SEO setup for 10 pages.", "Basic SEO setup for 10 pages", "seo"],
+    ["Monthly maintenance please.", "Monthly maintenance", "maintenance"],
+    ["You will get all texts and images from us.", "You will get all texts and images from us", "content_owner"],
+    ["We need a logo design too.", "logo design", null],
+  ])("“%s” says more than the name, so it stays Confirmed", async (text, quote, field) => {
+    const r = await review(`${SITE}${text}`, [said(quote, field, field ? {} : { category: "deliverables" })]);
+    expect(r.items.find((i) => i.quote?.includes(quote))?.label).toBe("confirmed");
+  });
+
+  it("the question about it is asked again", async () => {
+    const text = "Website for a clinic with online booking, 5 pages: Home, Team, Prices, Blog and Contact. Budget £2,000, half in advance. Launch 12 March 2027. Also hosting.";
+    expect((await review(text, [said("Also hosting", "hosting_domain")])).questions.some((q) => /hosting/i.test(q.text))).toBe(true);
+  });
+});

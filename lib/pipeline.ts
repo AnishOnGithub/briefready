@@ -1,7 +1,7 @@
 import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
-import { withClientOwned, type Said } from "./client-owned";
+import { withClientOwned, withNamedOnly, type Said } from "./client-owned";
 import { flagItems } from "./confidence";
 import { withCurrencyCheck, withRealBudgets } from "./currency";
 import { markAssumedYear } from "./dates";
@@ -14,7 +14,7 @@ import { applyReplies, applyTimeline, NEXT_REPLY } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
-import { maskAiOrders, rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
+import { maskAiOrders, rulesOnlyItems, runRules, topicEvidence, withDateReasons, type RuleOutput } from "./rules";
 import { missedByModel, withFullerQuotes } from "./safety-net";
 import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS, ScopeSuggestionSchema } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, ScopeSuggestion, Sources } from "./types";
@@ -184,6 +184,8 @@ export function buildResult(input: BuildInput): AnalysisResult {
     verifiedQuotes += reply.verifiedQuotes;
     totalQuotes += reply.totalQuotes;
   }
+
+  if (modelOutput) items = withNamedOnly(items, type, (field, i) => Boolean(topicEvidence(maskAiOrders((i.origin === "reply" ? sources.reply : sources.request) ?? ""), field)));
 
   // "We will handle SEO ourselves" settles SEO, also when the AI read it as open.
   const settled = verifyOwned(withClientOwned(items, saidBy(sources), type), sources);

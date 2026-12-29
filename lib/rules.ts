@@ -1,5 +1,5 @@
 import { findField, getChecklist } from "./checklists";
-import { findOwned, ownedField } from "./client-owned";
+import { findOwned, ONLY_NAMED, ownedField } from "./client-owned";
 import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
 import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
@@ -324,7 +324,7 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
       text: field.missing,
       quote: m[0],
       span,
-      reason: "Mentioned, but not spelled out clearly enough to price",
+      reason: ONLY_NAMED,
       source: "rules",
       checklistField: field.key,
     });

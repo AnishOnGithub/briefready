@@ -325,3 +325,39 @@ export const ownedPoints = (items: ReviewItem[]) => items.filter((i) => i.owned 
 export const ownedReplaces = (key: string) => TOPICS.find((t) => t.key === key)?.replaces ?? [];
 /** "Will you need hosting?" when the hosting is theirs. */
 export const asksForOwned = (question: string, items: ReviewItem[]) => ownedPoints(items).some((i) => mentions(i.owned!.topic, question));
+
+/* ------------------------------------------- a topic that is only named ------------------------------------------- */
+
+/** What may stand around the name without saying more about it: "we also need basic SEO setup", "hosting bhi chahiye". */
+const AROUND = new RegExp(
+  String.raw`(?<![\p{L}\p{N}])(?:${LEAD}|${TAIL}|we|i|it|and|or|plus|with|in|please|pls|need|needs|want|wants|would like|include|includes|including|add|should have|must have|services?|packages?|basics?|friendly|optimi[sz](?:ed|ation)|aur|ek|chahiy?e|chaiy?e|hai|hoga|hogi|hona|kar do|kar dena|dena|do)(?![\p{L}\p{N}])`,
+  "giu",
+);
+/** "SEO", "Also SEO", "hosting bhi": the name of the topic, and nothing a price could be based on. */
+function onlyNamed(quote: string, topic: Topic): boolean {
+  const name = new RegExp(String.raw`(?<![\p{L}\p{N}-])(?:${topic.noun})(?![\p{L}\p{N}-])`, "giu");
+  const parts = partsOf(quote, 0).filter((p) => p.text.search(name) !== -1);
+  return parts.length > 0 && parts.every((p) => !/[\p{L}\p{N}]/u.test(p.text.replace(name, " ").replace(AROUND, " ")));
+}
+
+/** The label the Quick check gives to a word that only touches a topic. */
+export const ONLY_NAMED = "Mentioned, but not spelled out clearly enough to price";
+
+/**
+ * An AI tends to call "Also SEO and hosting" Confirmed. It says that the client thought of it, not how much
+ * they want or who does it, so it is Unclear, like in the Quick check. `answered` says whether the rules
+ * find an answer to the topic in the same text; then the AI's label stands.
+ */
+export function withNamedOnly(items: ReviewItem[], type: ProjectType, answered: (field: string, i: ReviewItem) => boolean): ReviewItem[] {
+  const topics = topicsFor(type);
+  return items.map((i) => {
+    if (i.source !== "model" || i.label !== "confirmed" || i.feature || !i.quote) return i;
+    // Without a topic of the checklist, only what is never a thing to deliver: "logo design" may well be one.
+    const topic = topics.find((t) => {
+      const field = topicField(t, type);
+      return field !== undefined && (i.checklistField ? i.checklistField === field : Boolean(t.always) && i.category === t.category) && onlyNamed(i.quote!, t);
+    });
+    const field = topic && topicField(topic, type)!;
+    return field && !answered(field, i) ? { ...i, label: "unclear", reason: ONLY_NAMED, checklistField: field } : i;
+  });
+}
