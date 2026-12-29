@@ -18,6 +18,7 @@ const rest = (n: number) => String.raw`(?:[^.;!?\n]|\.(?=\d)){0,${n}}`;
 const WE = String.raw`(?:we|i|he|she|they|(?:our|my|the|a) (?:[\w'’]+ ){1,3})`;
 const NUMBER = String.raw`(?:\d+|one|two|three|four|five|six|ten|twelve)`;
 const MATERIAL = String.raw`(?:texts?|copy|content|photos?|photographs?|photography|images?|pictures?|menus?|artwork|wording)`;
+const HINGLISH_WHO = String.raw`(?:sab |saare )?(?:hum|main|mai|aap|aapko)(?: log)? (?:khud )?(?:bhej |de |bana |likh )?(?:denge|dunga|dungi|doonga|bhejenge|bhejunga|likhenge|likhunga|likhoge|likhna|dena|banaoge)`;
 const re = (s: string, flags = "gi") => new RegExp(s, flags);
 /** Counted, but not for sale. */
 const NOT_GOODS = "days?|weeks?|months?|years?|hours?|minutes?|km|kms|miles?|pages?|people|customers?|users?|members?|orders?|stores?|shops?|branches|locations?|staff|employees|followers?|percent|times?|sizes?|colou?rs?|lakhs?|crores?|pounds|dollars|rupees";
@@ -36,6 +37,8 @@ const ANSWERS: Record<string, RegExp[]> = {
     re(String.raw`\b${WE}\s?(?:['’]ll|will|can|would)?\s?(?:also )?(?:provide|supply|send|write|give|share|bring)s?\b${rest(40)}?\b${MATERIAL}\b(?:\s(?:and|&)\s(?:the |our |all )?(?:[\w-]+ )?${MATERIAL}\b)?`),
     re(String.raw`\b(?:all |the )?${MATERIAL}(?:,? (?:and|&) (?:the |our )?${MATERIAL})? (?:will come from us|(?:is|are) (?:all )?ready|will be (?:provided|supplied) by us)`),
     re(String.raw`\b(?:you|your team) (?:will |should |must )?(?:write|provide|supply|create|source) (?:all |the |our )*${MATERIAL}\b(?: (?:and|&) (?:the )?${MATERIAL})?`),
+    // "photos hum denge, content aap likhna"
+    re(String.raw`\b${MATERIAL}(?: (?:aur|and|&) ${MATERIAL})? ${HINGLISH_WHO}\b(?:,? (?:aur )?${MATERIAL} ${HINGLISH_WHO}\b)?`),
   ],
   cms: [
     re(String.raw`\b(?:wordpress|webflow|squarespace|wix|shopify|drupal|joomla|ghost|contentful|sanity)\b`),
@@ -56,6 +59,7 @@ const ANSWERS: Record<string, RegExp[]> = {
   brand_refs: [
     re(String.raw`\b(?:already )?(?:have|has|got) (?:our |a |the |an? existing )?(?:own |new )?(?:logo|brand(?:ing)?(?: guide\w*)?|figma files?|style guide|brand book|designs?)\b(?:(?:,| and) (?:the |our )?(?:brand )?(?:colou?rs?|fonts?|logo|guidelines?))*(?: ready)?`),
     re(String.raw`\b(?:logo|figma files?|designs?|brand(?:ing)?|colou?rs?)(?: and (?:the |our )?(?:brand )?(?:logo|colou?rs?|fonts?))? (?:is|are) (?:all |already )?(?:ready|done)\b`),
+    re(String.raw`\b(?:logo|brand(?:ing)?)(?: (?:aur|and) (?:logo|brand(?:ing)?|colou?rs?|fonts?))? (?:already |pehle se )?(?:hai (?:mere|humare|hamare) (?:paas|pass)|(?:mere|humare|hamare) (?:paas|pass) hai|bhej (?:denge|dunga|dungi))\b`),
   ],
   acceptance: [re(String.raw`\b(?:${WE}\s?(?:['’]ll |will )?(?:check|test|approve|review)s?\b${rest(70)}?\b)?(?:signs?|will sign|to sign|sign) ?-?off\b${rest(40)}`), re(String.raw`\b(?:done|finished|complete|accepted) (?:when|once|if)\b${rest(80)}`)],
   maintenance: [re(String.raw`\b(?:look after|maintain|support) (?:it|the (?:site|app|website|system))\b${rest(20)}?\b(?:after|until|every|for)\b${rest(40)}`), re(String.raw`\b(?:monthly|yearly|ongoing) (?:support|maintenance)(?: (?:plan|contract|retainer))?\b`)],

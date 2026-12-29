@@ -81,6 +81,19 @@ describe("what people do, in Hinglish", () => {
   });
 });
 
+describe("who supplies what, in Hinglish", () => {
+  it.each([
+    ["photos hum denge, content aap likhna", "content_owner", "photos hum denge, content aap likhna"],
+    ["Photos hum bhej denge", "content_owner", "Photos hum bhej denge"],
+    ["logo hai mere paas", "brand_refs", "logo hai mere paas"],
+  ])("%s", async (text, field, quote) => {
+    expect((await read(`Website chahiye. ${text}.`)).items.find((i) => i.checklistField === field)).toMatchObject({ label: "confirmed", quote });
+  });
+  it("“logo nahi hai” confirms no logo", async () => {
+    expect((await read("Website chahiye. logo nahi hai mere paas")).items.find((i) => i.checklistField === "brand_refs")?.label).not.toBe("confirmed");
+  });
+});
+
 describe("the same care in an AI review", () => {
   type Item = ModelOutput["items"][number];
   const item = (over: Partial<Item>): Item => ({ ref: "i1", category: "timeline", label: "confirmed", text: "", quote: null, reason: null, checklistField: null, from: "request", ...over });
