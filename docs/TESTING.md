@@ -14,16 +14,16 @@ Run on **29 December 2026** on commit **`e7066d2`**, with Node 22 on Linux and C
 
 **The AI is mocked in all of these.** They show that the app handles good, bad, slow and missing answers. They do not show how accurate Gemini is. That was measured separately, with reviews from the live site: [results](EVAL_RESULTS.md).
 
-## Live smoke test, 29 December 2026, 00:39 IST
+## Live smoke test, 29 December 2026, 17:40 IST
 
-`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `3d7125d`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
+`scripts/smoke-live.ts` goes through every feature once, in a real browser, on https://briefready-jet.vercel.app. Code deployed: `6773369`. Result: **18 of 18 passed.** Steps 3 and 4 used the live AI review, the others the Quick check.
 
 | # | Step | Result | Notes |
 |---|---|---|---|
-| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 12 animations, then a Quick check |
+| 1 | Home: the example plays, “Try this example” loads it, Analyse works | Pass | 11 animations, then a Quick check |
 | 2 | Each sample analyses without errors: vague website, mobile app, branding, WhatsApp | Pass | vague website 21 points, mobile app 20 points, branding 12 points, whatsapp conversation 18 points |
 | 3 | “See what’s new in Round 3” runs all its steps; Exit restores the page (AI review) | Pass | 4 steps, 3 alerts, read by the AI review |
-| 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI) |
+| 4 | Hinglish online store: type, questions, Out of scope, unclear points in the brief (AI review) | Pass | 8 questions, 6 Out of scope lines (0 from the AI), AI answered on try 2 |
 | 5 | Junk input: notice, and “Analyse anyway” works | Pass | Nothing confirmed from the injected order |
 | 6 | Empty input: Analyse is off. Over the limit: a clear message | Pass | “This is 10 characters over the limit.” |
 | 7 | A refresh mid-review restores everything; Back to the last review works | Pass | Label, half-typed reply and text kept |
@@ -39,7 +39,7 @@ Run on **29 December 2026** on commit **`e7066d2`**, with Node 22 on Linux and C
 | 17 | Plans, keyboard shortcuts, dark mode, phone width (390 px) | Pass | Preview access is on for a new visitor; nothing cut off |
 | 18 | AI unavailable: falls back to the Quick check with a clear message, no hang | Pass | A server error and a lost connection, both said, one click to the Quick check |
 
-All five runs on the live site:
+All eight runs on the live site:
 
 | Run, 29 Dec | Deployed | Result | What failed |
 |---|---|---|---|
@@ -48,12 +48,15 @@ All five runs on the live site:
 | 00:22 IST | `7561080` | **18 of 18** | Nothing. The app was not changed between these two runs |
 | 00:39 IST | `3d7125d` | **18 of 18** | Nothing. Run again after the last fix (`d94c372`) |
 | 17:05 IST | `3d7125d` | **18 of 18** | Nothing. The same version, 16 hours later |
+| 17:39 IST | `6773369` | 17 of 18 | Step 11, a fault in how the test was run: a second test script used the same clipboard at the same moment. Run alone, the step passes |
+| 17:39 IST | `6773369` | **18 of 18** | Nothing. Run alone |
+| 17:40 IST | `6773369` | **18 of 18** | Nothing. The table above |
 
 Before the first deploy, the 16 steps that need no AI were run on a local copy. Step 9 failed there: a second reply replaced the first one, and a short answer under a question was not understood. Both were fixed in `daf8337`.
 
 ## Hinglish, read by hand
 
-On 29 December 2026 the quick check read 20 new requests, 7 replies and 40 messages sent after an agreement, all in Hinglish (one in Hindi script). The 20 requests also went through the AI review on the live site. Every result was read line by line. All of them were written for this check: none is a real client message, and there is no score, because there were no labels to compare with. For the AI review, “Fixed” means that the answers it gave on the live site come out right when the fixed code reads them.
+On 29 December 2026 the quick check read 20 new requests, 7 replies and 40 messages sent after an agreement, all in Hinglish (one in Hindi script). The 20 requests also went through the AI review on the live site. Every result was read line by line. All of them were written for this check: none is a real client message, and there is no score, because there were no labels to compare with. For the AI review, “Fixed” means that the answers it gave on the live site come out right when the fixed code reads them. After the deploy at 17:38 IST, seven of the 20 requests, two of the replies and the first sample went through the live AI review again, and all came out as in the table.
 
 | What went wrong | Quick check | AI review | Now |
 |---|---|---|---|
@@ -63,7 +66,7 @@ On 29 December 2026 the quick check read 20 new requests, 7 replies and 40 messa
 | “shayad” Confirmed | Yes | No | Fixed |
 | Amounts missed or read by half: “40 hazaar”, “2 se 3 lakh”, “pachas hazaar” | Yes | Read, but the missing currency was not noticed | Fixed |
 | A day without a year Confirmed as the deadline | No | Yes | Fixed |
-| A feature taken back in a reply still Confirmed (in English too) | Yes | Not tried: it uses the same code | Fixed |
+| A feature taken back in a reply still Confirmed (in English too) | Yes | Not tried before the fix | Fixed, checked live |
 | “logo bhi bana do”, “blog rehne do”, “30 hazaar mein ho jayega” raised no alert or a wrong one | Yes | n/a: alerts use rules only | Fixed |
 
 The examples are now unit tests: `hinglish-reading`, `hinglish-scope` and `reply-takes-back`. What is still missed is in [LIMITATIONS.md](LIMITATIONS.md#language).
