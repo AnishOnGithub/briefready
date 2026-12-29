@@ -7,6 +7,7 @@
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
 | `risk/` | Ten written requests with the scope risk level and warning signs a careful reader would give them, labelled before the rule existed |
+| `client-owned/` | Sixteen written requests, half of them in Hinglish: in twelve the client handles SEO, maintenance, hosting or content, or does not need it; in four these are only named. Labelled before the rule existed |
 | `files/` | One written request as `.txt`, `.md`, `.docx` and `.pdf`, and a PDF that holds only a picture |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |
@@ -41,6 +42,10 @@ The labels were written by the same author as the code, by reading each text bef
 ## How scope risk is labelled
 
 `signs` lists the warning signs in the request: `small_job` ("quick", "small job", "should be easy"), `simple_many` ("simple" with four or more features), `exposure`, `unlimited`, `clone` ("like Amazon"), `anyone_can` ("my nephew can do it"), `urgent`, `rush_no_budget` (a festival or ASAP deadline and no budget), `low_budget` (five or more features for very little money), `no_budget_no_deadline` and `many_unclear` (more Unclear points than Confirmed ones). `level` follows from their number: low (0 or 1), medium (2), high (3 or more).
+
+## How the client's own tasks are labelled
+
+A topic is **confirmed** when the client says who handles it (`value` is `client`) or that it is not needed (`not_needed`), and `quote` is the whole statement. It must then stand under Out of scope as “Not included”, and no question may ask about it. A topic that is only named (“SEO”, “basic SEO setup”), asked about (“should we handle SEO ourselves?”) or hedged (“maybe we will…”) is **unclear**. They are scored apart from the other requests, because they were written to test one rule.
 
 ## Adding a real message
 

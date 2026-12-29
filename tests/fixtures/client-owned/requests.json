@@ -1,0 +1,293 @@
+[
+  {
+    "id": "C01-seo-ourselves",
+    "lang": "en",
+    "text": "We need a website for our dental clinic with a booking form. We will handle SEO ourselves. Budget £2,000.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "We will handle SEO ourselves"
+      }
+    ]
+  },
+  {
+    "id": "C02-seo-hinglish",
+    "lang": "hinglish",
+    "text": "Clinic ke liye website chahiye, booking form ke saath. SEO hum khud karenge. Budget ₹60,000.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "SEO hum khud karenge"
+      }
+    ]
+  },
+  {
+    "id": "C03-maintenance-ourselves",
+    "lang": "en",
+    "text": "Five page website for a law firm, live by 12 March 2027. We will handle maintenance ourselves after launch.",
+    "topics": [
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "We will handle maintenance ourselves after launch"
+      }
+    ]
+  },
+  {
+    "id": "C04-maintenance-hinglish",
+    "lang": "hinglish",
+    "text": "Law firm ki website banani hai, 5 pages. Launch ke baad maintenance ki zarurat nahi hai.",
+    "topics": [
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "confirmed",
+        "value": "not_needed",
+        "quote": "maintenance ki zarurat nahi hai"
+      }
+    ]
+  },
+  {
+    "id": "C05-hosting-our-side",
+    "lang": "en",
+    "text": "Please build a portfolio website for my architecture studio with a gallery. Hosting is on our side.",
+    "topics": [
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "Hosting is on our side"
+      }
+    ]
+  },
+  {
+    "id": "C06-hosting-hinglish",
+    "lang": "hinglish",
+    "text": "Architecture studio ka portfolio website chahiye. Hosting hum khud dekh lenge, aap bas site bana do.",
+    "topics": [
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "Hosting hum khud dekh lenge"
+      }
+    ]
+  },
+  {
+    "id": "C07-content-care",
+    "lang": "en",
+    "text": "We want a website for our yoga school with class booking. We'll take care of the content.",
+    "topics": [
+      {
+        "field": "content_owner",
+        "word": "content",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "We'll take care of the content"
+      }
+    ]
+  },
+  {
+    "id": "C08-content-hinglish",
+    "lang": "hinglish",
+    "text": "Yoga school ke liye website, class booking chahiye. Content hum khud likhenge.",
+    "topics": [
+      {
+        "field": "content_owner",
+        "word": "content",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "Content hum khud likhenge"
+      }
+    ]
+  },
+  {
+    "id": "C09-not-needed",
+    "lang": "en",
+    "text": "Landing page for a one-day event. No SEO required, and maintenance is not needed because the page goes offline after the event.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "confirmed",
+        "value": "not_needed",
+        "quote": "No SEO required"
+      },
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "confirmed",
+        "value": "not_needed",
+        "quote": "maintenance is not needed"
+      }
+    ]
+  },
+  {
+    "id": "C10-not-needed-hinglish",
+    "lang": "hinglish",
+    "text": "Ek din ke event ke liye landing page chahiye. SEO nahi chahiye aur hosting ki bhi zarurat nahi.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "confirmed",
+        "value": "not_needed",
+        "quote": "SEO nahi chahiye"
+      },
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "confirmed",
+        "value": "not_needed",
+        "quote": "hosting ki bhi zarurat nahi"
+      }
+    ]
+  },
+  {
+    "id": "C11-list",
+    "lang": "en",
+    "text": "We need a web app for our sales team where managers approve orders. Our IT team will manage hosting and maintenance.",
+    "topics": [
+      {
+        "field": "hosting",
+        "word": "hosting",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "Our IT team will manage hosting and maintenance"
+      },
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "Our IT team will manage hosting and maintenance"
+      }
+    ]
+  },
+  {
+    "id": "C12-list-hinglish",
+    "lang": "hinglish",
+    "text": "Bakery ke liye website chahiye. SEO, hosting aur content hum khud sambhal lenge.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "SEO, hosting aur content hum khud sambhal lenge"
+      },
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "SEO, hosting aur content hum khud sambhal lenge"
+      },
+      {
+        "field": "content_owner",
+        "word": "content",
+        "label": "confirmed",
+        "value": "client",
+        "quote": "SEO, hosting aur content hum khud sambhal lenge"
+      }
+    ]
+  },
+  {
+    "id": "C13-only-named",
+    "lang": "en",
+    "text": "Website for a bakery with a menu and a contact form. Also SEO, hosting and maintenance.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "unclear",
+        "quote": "SEO"
+      },
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "unclear",
+        "quote": "hosting"
+      },
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "unclear",
+        "quote": "maintenance"
+      }
+    ]
+  },
+  {
+    "id": "C14-basic-setup",
+    "lang": "en",
+    "text": "We need a website for a florist with basic SEO setup. Content to be discussed.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "unclear",
+        "quote": "SEO"
+      },
+      {
+        "field": "content_owner",
+        "word": "content",
+        "label": "unclear",
+        "quote": "Content"
+      }
+    ]
+  },
+  {
+    "id": "C15-only-named-hinglish",
+    "lang": "hinglish",
+    "text": "Bakery ki website chahiye, basic SEO setup aur hosting bhi chahiye. Maintenance ka bhi batana.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "unclear",
+        "quote": "SEO"
+      },
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "unclear",
+        "quote": "hosting"
+      },
+      {
+        "field": "maintenance",
+        "word": "maintenance",
+        "label": "unclear",
+        "quote": "Maintenance"
+      }
+    ]
+  },
+  {
+    "id": "C16-asks-who",
+    "lang": "en",
+    "text": "We need a website for our gym. Should we handle SEO ourselves or can you do it? Maybe we will manage the hosting ourselves.",
+    "topics": [
+      {
+        "field": "seo",
+        "word": "SEO",
+        "label": "unclear",
+        "quote": "SEO"
+      },
+      {
+        "field": "hosting_domain",
+        "word": "hosting",
+        "label": "unclear",
+        "quote": "hosting"
+      }
+    ]
+  }
+]
