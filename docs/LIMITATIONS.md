@@ -20,6 +20,7 @@
 ## Language
 
 - English, with day-first dates (`03/04/27` is 3 April). A date without a year gets the next one that comes, marked "(year assumed)". Common Hinglish phrases are understood: deadlines ("diwali se pehle", "3 mahine mein"), budgets ("50-60k tak", "2 se 3 lakh", "pachas hazaar"), features ("chahiye", "add karna hai", "fees online pay ho") and removals ("ki zarurat nahi", "nahi chahiye", "hata do", "mat daalo", "skip kar do"). Other wording is missed, for example a removal with the verb first ("nahi chahiye blog"), a swap ("photo gallery ki jagah video gallery"), and a date moved without naming the new one ("deadline 10 din aage badha do").
+- **What the client does themselves is read only when said plainly**: “We will handle SEO ourselves”, “hosting is on our side”, “maintenance not needed”, “content hum khud likhenge”. With a “maybe”, an “if”, a question, or a request for the same thing elsewhere in the text, the topic stays Unclear. It works for topics someone can take over or leave out, such as SEO, hosting, maintenance, content, photos, shipping or data entry, not for the budget, the deadline or the main goal. “We will handle hosting” also settles the question about the domain, which shares a checklist topic with it.
 - Hindi in its own script is accepted without errors. The quick check reads the project type, an amount in रुपये and Diwali or Holi from it, and most other topics come out as Missing. The full AI review reads it.
 
 ## Conversations
