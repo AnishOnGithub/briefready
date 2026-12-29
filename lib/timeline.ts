@@ -59,7 +59,18 @@ export function applyReplies(items: ReviewItem[], reply: string): ReviewItem[] {
     const other = earlier.filter((i) => (i.quote ?? i.text).toLowerCase() !== (winner.quote ?? winner.text).toLowerCase());
     if (other.length > 0) history.set(winner.id, other.slice(-20).map((i) => ({ quote: i.quote ?? i.text })));
   }
-  return items.filter((i) => !drop.has(i.id)).map((i) => (history.has(i.id) ? { ...i, history: history.get(i.id) } : i));
+
+  // "We don't need the blog any more", said in a reply to the request that asked for it.
+  const back = new Map<string, string>();
+  reply.split(NEXT_REPLY).forEach((part, n) => {
+    for (const t of takenBack(items.filter((i) => at(i) <= n), part)) back.set(t.id, `The reply takes this back: “${t.quote}”`);
+  });
+  return items
+    .filter((i) => !drop.has(i.id))
+    .map((i) => {
+      const reason = i.label === "confirmed" ? back.get(i.id) : undefined;
+      return { ...i, ...(history.has(i.id) ? { history: history.get(i.id) } : {}), ...(reason ? { label: "unclear" as const, reason } : {}) };
+    });
 }
 
 /** What the review reads after a new reply: every reply so far, or the corrected one in place of the old. */
