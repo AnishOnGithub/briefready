@@ -60,7 +60,7 @@ export const briefText = (i: ReviewItem) => (confirmedByUser(i) ? `${i.text.repl
 export function buildSummary(items: ReviewItem[], type: ProjectType): string {
   const c = confirmedOnly(items);
   if (c.length === 0) return `${PROJECT_TYPE_NAMES[type]} request with no confirmed details yet.`;
-  const pick = (cat: Category, n: number) => c.filter((i) => i.category === cat).slice(0, n);
+  const pick = (cat: Category, n: number) => c.filter((i) => i.category === cat && !i.owned).slice(0, n);
   const main = [...pick("deliverables", 2), ...pick("features", 2), ...pick("timeline", 1), ...pick("budget", 1)];
   const shown = main.length > 0 ? main : c.slice(0, 2);
   const rest = c.length - shown.length;
@@ -157,9 +157,9 @@ export function briefToText(brief: DraftBrief, format: TextFormat): string {
   return lines.join("\n");
 }
 
-/** Deliverables checklist: confirmed deliverables and features, as checkboxes. */
+/** Deliverables checklist: confirmed deliverables and features, as checkboxes. What the client does is not one. */
 export function buildChecklist(items: ReviewItem[]): { category: Category; title: string; entries: ReviewItem[] }[] {
-  const c = confirmedOnly(items);
+  const c = confirmedOnly(items).filter((i) => !i.owned);
   return (["deliverables", "features"] as Category[]).map((category) => ({
     category,
     title: CATEGORY_NAMES[category],

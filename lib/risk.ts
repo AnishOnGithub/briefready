@@ -64,7 +64,7 @@ function phrase(text: string, p: (typeof PHRASES)[number]): string | undefined {
   }
 }
 
-const isFeature = (i: ReviewItem) => i.label !== "missing" && i.category === "features" && !i.vague && i.checklistField !== "shipping";
+const isFeature = (i: ReviewItem) => i.label !== "missing" && i.category === "features" && !i.vague && !i.owned && i.checklistField !== "shipping";
 const plural = (n: number, s: string) => `${n} ${s}${n === 1 ? "" : "s"}`;
 
 /** The budget in one of the currencies of the table, or nothing to compare. */

@@ -12,11 +12,11 @@ const norm = (s: string) =>
 const FEATURE_LIST = new Set(["features", "core_features"]);
 
 /** A stated feature, whatever topic it was filed under. A bare "maybe" is not one. */
-const isFeaturePoint = (i: ReviewItem) => i.label !== "missing" && !i.vague && (i.category === "features" || i.feature !== undefined);
+const isFeaturePoint = (i: ReviewItem) => i.label !== "missing" && !i.vague && !i.owned && (i.category === "features" || i.feature !== undefined);
 
 /** Does this Confirmed/Unclear item settle (or at least mention) the checklist field? */
 export function itemCoversField(item: ReviewItem, field: ChecklistField): boolean {
-  if (item.checklistField) return item.checklistField === field.key;
+  if (item.checklistField || item.owned) return item.checklistField === field.key;
   // Keyword fallback only within the same category, so "managed by staff" can't cover the deadline.
   if (item.category !== field.category) return false;
   return field.match.test(`${item.text} ${item.quote ?? ""}`);
@@ -35,7 +35,7 @@ export function dedupeItems(items: ReviewItem[]): ReviewItem[] {
   const out: ReviewItem[] = [];
   for (const it of items) {
     const keys = [`${it.label}|${it.category}|${norm(it.text)}`];
-    if (it.span && it.label !== "missing") keys.push(`${it.label}|${it.origin ?? "request"}|${it.span.start}:${it.span.end}|${it.category}`);
+    if (it.span && it.label !== "missing") keys.push(`${it.label}|${it.origin ?? "request"}|${it.span.start}:${it.span.end}|${it.category}|${it.owned?.topic ?? ""}`); // "SEO and hosting hum khud karenge": two points, one quote
     if (it.label === "missing" && it.checklistField) keys.push(`missing-field|${it.checklistField}`);
     if (keys.some((k) => seen.has(k))) continue;
     keys.forEach((k) => seen.add(k));

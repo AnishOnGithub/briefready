@@ -1,6 +1,7 @@
 import { findField } from "./checklists";
+import { OWNED_TEXT, ownedPoints, ownedReplaces } from "./client-owned";
 import { hash } from "./ids";
-import { sentenceCase } from "./settled";
+import { lowerFirst, sentenceCase } from "./settled";
 import type { ExclusionDecision, ProjectType, ReviewItem, ScopeSuggestion, VersionItem } from "./types";
 
 /**
@@ -9,6 +10,8 @@ import type { ExclusionDecision, ProjectType, ReviewItem, ScopeSuggestion, Versi
  * The rules list the common ones for each project type and leave out whatever the client did mention.
  * The AI may suggest a few more. None of it is a fact about the project, so nothing here is ever
  * Confirmed: the user decides, one by one, and what is undecided prints as a question.
+ *
+ * What the client called their own or not needed comes first, already decided, with their words.
  */
 export interface Assumption {
   key: string;
@@ -117,7 +120,7 @@ export interface Exclusion {
   id: string;
   text: string;
   reason: string;
-  by: "rules" | "ai";
+  by: "rules" | "ai" | "client";
   /** "open": the user has not decided. "out": marked as not included. */
   status: "open" | "out";
 }
@@ -146,10 +149,12 @@ export interface ExclusionInput {
 export function buildExclusions({ type, text, items, suggestions = [], decisions = [] }: ExclusionInput): Exclusion[] {
   const stated = items.filter((i) => i.label !== "missing" && !i.id.startsWith("u-in-"));
   const all = `${text}\n${stated.map((i) => i.text).join("\n")}`;
-  const settled = new Set(stated.filter((i) => i.label === "confirmed").map((i) => i.checklistField));
+  const owned = ownedPoints(items);
+  const replaced = new Set(owned.flatMap((i) => ownedReplaces(i.owned!.topic)));
+  const settled = new Set(stated.filter((i) => i.label === "confirmed" && !owned.includes(i)).map((i) => i.checklistField));
   const status = new Map(decisions.map((d) => [d.id, d.status]));
   // Something the user decided stays, also when a later message mentions it.
-  const rules = ASSUMPTIONS[type].filter((a) => status.has(a.key) || !(a.said.test(all) || (a.field && settled.has(a.field))));
+  const rules = ASSUMPTIONS[type].filter((a) => !replaced.has(a.key)).filter((a) => status.has(a.key) || !(a.said.test(all) || (a.field && settled.has(a.field))));
   const known = ASSUMPTIONS[type];
   const taken = new Set<string>();
   const kept: string[] = [];
@@ -166,13 +171,21 @@ export function buildExclusions({ type, text, items, suggestions = [], decisions
     })
     .slice(0, MAX_SUGGESTIONS);
 
-  return [
+  const byClient = owned.map((i): Exclusion => ({
+    id: `own-${i.owned!.topic}`,
+    text: `${i.text.replace(/:[^:]*$/, "")} (${lowerFirst(OWNED_TEXT[i.owned!.by])})`,
+    reason: i.quote ?? "",
+    by: "client",
+    status: "out",
+  }));
+  const suggested = [
     ...rules.map((a) => ({ id: a.key, text: a.text, reason: a.reason, by: "rules" as const })),
     ...extra.map((s) => ({ id: suggestionKey(s), text: sentenceCase(s.text), reason: s.reason, by: "ai" as const })),
   ].flatMap((e) => {
     if (status.get(e.id) === "dismissed" || items.some((i) => i.id === includedId(e.id))) return [];
     return [{ ...e, status: status.get(e.id) === "out" ? ("out" as const) : ("open" as const) }];
   });
+  return [...byClient, ...suggested];
 }
 
 /** What marking it as included adds to the review: the user's own word, under Deliverables. */

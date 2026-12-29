@@ -1,6 +1,7 @@
 import { CATEGORY_ORDER, CATEGORY_PRIORITY } from "./categories";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
+import { asksForOwned } from "./client-owned";
 import { currencyQuestion } from "./currency";
 import { extractDates, longDate } from "./dates";
 import { withoutKnownExamples, withPageExamples } from "./examples";
@@ -240,7 +241,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
   const seen = new Set<string>();
   const fromModel: Draft[] = [];
 
-  const features = items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague).length;
+  const features = items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague && !i.owned).length;
   const whatElse = open.length > 0 ? whatElseQuestion(items, type) : null;
   // Open points about features in general ("features" mentioned, none named), covered by that question.
   const generalFeature = (i: ReviewItem) => ["features", "core_features"].includes(i.checklistField ?? "") && (i.label === "missing" || (i.source === "rules" && !i.feature));
@@ -254,7 +255,7 @@ export function buildQuestions(items: ReviewItem[], type: ProjectType, modelQues
     const text = q.text.trim();
     // Everything it asked about is settled, or it does not read well enough to send: skip it.
     if (resolves.length === 0 || questionProblems(text).length > 0 || hasLooseHinglish(text) || seen.has(normQ(text))) continue;
-    if (asksForSettled(text, items) || offersPrice(text) || asksClientToCharge(text)) continue;
+    if (asksForSettled(text, items) || asksForOwned(text, items) || offersPrice(text) || asksClientToCharge(text)) continue;
     // One of our shared questions, and half of it is settled by now: the other half gets its own.
     if (PAIR_TEXTS.has(text) && resolves.length < q.resolves.length) continue;
     if (scope.length > 0 && /\b(?:what|anything) else\b/i.test(text)) continue; // ours names the features

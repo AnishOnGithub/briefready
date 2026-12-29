@@ -102,7 +102,8 @@ const SOONER = /\b(?:(?:need|want|have) (?:it|this) (?:sooner|earlier|faster)|br
 /** Alerts for one client message, in reading order. `asked` is what the user wrote just before it. */
 export function detectChanges(agreed: ReviewItem[], message: { id: string; text: string }, today: Date, asked = ""): ScopeAlert[] {
   const text = maskAiOrders(message.text);
-  const settled = agreed.filter((i) => i.label === "confirmed");
+  // "Shipping: Handled by the client" is no feature: asking for it later is a change.
+  const settled = agreed.filter((i) => i.label === "confirmed" && !i.owned);
   const out: ScopeAlert[] = [];
   const add = (type: ScopeAlert["type"], what: ScopeAlert["what"], span: Span, effect: string, more: Partial<ScopeAlert> = {}) =>
     out.push({ id: `${message.id}-${what}-${span.start}`, type, what, messageId: message.id, quote: message.text.slice(span.start, span.end), span, effect: EFFECT[effect], status: "open", ...more });

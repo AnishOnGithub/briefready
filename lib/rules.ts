@@ -1,4 +1,5 @@
 import { findField, getChecklist } from "./checklists";
+import { findOwned, ownedField } from "./client-owned";
 import { dateReason, deadlinePhrase, extractDates, type DateHit } from "./dates";
 import { bestEvidence, rolesEvidence, type Evidence } from "./evidence";
 import { extractFeatures, extractPages, extractPlatforms, hasFeatures, sentenceAround, type FeatureHit, type FeatureKey, type PhraseHit } from "./features";
@@ -301,15 +302,17 @@ export function rulesOnlyItems(original: string, rules: RuleOutput, type: Projec
 
   items.push(...vagueItems(text, rules.vague, type, items, origin));
 
+  const owned = findOwned(text, type).map((o) => ({ field: ownedField(o.topic, type), span: o.span }));
   for (const field of getChecklist(type)) {
     if (PARSED_FIELDS.has(field.key)) continue;
     if (items.some((i) => i.checklistField === field.key)) continue;
     const re = new RegExp(field.match.source, field.match.flags.includes("g") ? field.match.flags : `${field.match.flags}g`);
     // The first mention that is not already part of another point.
-    // ".co.uk" in an email address is not a domain request.
+    // ".co.uk" in an email address is not a domain request, and "after launch" in "we'll handle SEO
+    // ourselves after launch" is not about support.
     const m = [...text.matchAll(re)].find((x) => {
       const at = { start: x.index, end: x.index + x[0].length };
-      return !items.some((i) => i.span && overlaps(i.span, at)) && !contactSpans.some((c) => overlaps(c, at));
+      return !items.some((i) => i.span && overlaps(i.span, at)) && !contactSpans.some((c) => overlaps(c, at)) && !owned.some((o) => o.field !== field.key && overlaps(o.span, at));
     });
     if (!m) continue;
     const span = { start: m.index, end: m.index + m[0].length };

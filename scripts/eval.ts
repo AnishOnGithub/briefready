@@ -20,6 +20,7 @@ import { recordAll } from "./record";
 import { SERVED_DIR } from "./record-served";
 import { metricsTable, pct, recallProblems, runFixture, type Run } from "./run";
 import { total } from "./score";
+import { loadOwned, scoreOwned, type OwnedRun } from "./score-owned";
 import { loadRisk, scoreRisk, type RiskScore } from "./score-risk";
 import { scoreThread, type ThreadScore } from "./score-threads";
 
@@ -89,6 +90,23 @@ function riskTable(scores: RiskScore[]): string[] {
   ];
 }
 
+/** Topics the client handles or does not need. The first run was before the rule existed (commit 865e6d3). */
+function ownedTable(runs: OwnedRun[]): string[] {
+  const all = runs.flatMap((r) => r.scores);
+  const n = (keep: (s: (typeof all)[number]) => boolean) => all.filter(keep).length;
+  const settled = (lang: "en" | "hinglish") => (s: (typeof all)[number]) => s.settled && s.lang === lang;
+  const of = (keep: (s: (typeof all)[number]) => boolean, ok: (s: (typeof all)[number]) => boolean) => `${n((s) => keep(s) && ok(s))} of ${n(keep)}`;
+  return [
+    "| Measure | First run, rules unchanged | Now |",
+    "|---|---|---|",
+    `| English: Confirmed as “Handled by the client” or “Not needed”, with the whole statement as the quote | **0 of 8** | ${of(settled("en"), (s) => s.labelOk)} |`,
+    `| Hinglish: the same | **0 of 9** | ${of(settled("hinglish"), (s) => s.labelOk)} |`,
+    `| Listed under Out of scope as “Not included” | **0 of 17** | ${of((s) => s.settled, (s) => s.outOk)} |`,
+    `| Still asked about | **7 of 17** | ${of((s) => s.settled, (s) => s.asked)} |`,
+    `| Only named, asked about or hedged (“SEO”, “basic SEO setup”, “maybe we will…”): stays Unclear and off that list | **10 of 10** | ${of((s) => !s.settled, (s) => s.labelOk && s.outOk)} |`,
+  ];
+}
+
 async function main() {
   const fixtures = loadFixtures();
   if (process.argv.includes("--record")) {
@@ -124,8 +142,10 @@ async function main() {
     return `${n((t) => t.matched.length)} of ${n((t) => t.expected.length)} / ${n((t) => t.alerts.length - t.matched.length)}`;
   };
 
+  const owned = await Promise.all(loadOwned().map(scoreOwned));
+
   const all = [...rules, ...hand, ...liveRuns];
-  const ungrounded = all.reduce((n, r) => n + r.ungrounded, 0);
+  const ungrounded = [...all, ...owned].reduce((n, r) => n + r.ungrounded, 0);
   const faults = all.flatMap((r) => r.questionFaults.map((f) => `${r.fixture.id}: ${f}`));
   const real = fixtures.filter((f) => f.source === "real-anonymised").length;
   const scores = (rs: Run[], keep: (f: Fixture) => boolean = () => true) => rs.filter((r) => keep(r.fixture)).map((r) => r.score);
@@ -144,7 +164,7 @@ async function main() {
     "",
     "| Check | Result | Target |",
     "|---|---|---|",
-    `| Confirmed points whose quote is not in the text, over ${all.length} reviews | **${ungrounded}** | 0 |`,
+    `| Confirmed points whose quote is not in the text, over ${all.length + owned.length} reviews | **${ungrounded}** | 0 |`,
     `| Questions that read badly, repeat, run past 20 words or come in the wrong order | **${faults.length}** | 0 |`,
     `| Features the rules find that the AI review of the same request loses, over ${aiRuns.length} AI-mode reviews | **${lostFeatures.length}** | 0 |`,
     "",
@@ -203,6 +223,14 @@ async function main() {
     "|---|---|---|",
     `| Changes found / false alarms | **3 of 10 / 1** | ${nowOf("hinglish")} |`,
     `| Removals found | **0 of 6** | ${inBatch("hinglish").reduce((n, t) => n + t.matched.filter((m) => m.alert.type === "removed").length, 0)} of ${inBatch("hinglish").reduce((n, t) => n + t.expected.filter((c) => c.type === "removed").length, 0)} |`,
+    "",
+    "## What the client handles",
+    "",
+    `${owned.length} requests about SEO, maintenance, hosting and content. In twelve the client says that they do it themselves (“We will handle SEO ourselves”, “hosting hum khud dekh lenge”) or that it is not needed; in four these topics are only named. They were labelled in commit \`865e6d3\`, before the rule was written, by the person who then wrote it. They are not part of the ${fixtures.length} requests above, so they do not lift those scores.`,
+    "",
+    ...ownedTable(owned),
+    "",
+    "All of them passing says that the rule does what it was made for, not how often it will meet wording it does not know. Then the topic stays Unclear, as before.",
     "",
     "## Scope risk",
     "",

@@ -1,6 +1,7 @@
 import { buildSummary } from "./brief";
 import { isSingleAnswer } from "./carry-over";
 import { findField } from "./checklists";
+import { withClientOwned, type Said } from "./client-owned";
 import { flagItems } from "./confidence";
 import { withCurrencyCheck, withRealBudgets } from "./currency";
 import { markAssumedYear } from "./dates";
@@ -9,11 +10,11 @@ import { hasLooseHinglish } from "./hinglish";
 import { assignStableIds } from "./ids";
 import { onlyNamesProject } from "./main-goal";
 import { mergeChecklist } from "./merge";
-import { applyReplies, applyTimeline } from "./timeline";
+import { applyReplies, applyTimeline, NEXT_REPLY } from "./timeline";
 import { resolveProjectType } from "./project-type";
 import { buildQuestions } from "./questions";
 import { verifyQuotes } from "./quote-check";
-import { rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
+import { maskAiOrders, rulesOnlyItems, runRules, withDateReasons, type RuleOutput } from "./rules";
 import { missedByModel, withFullerQuotes } from "./safety-net";
 import { AnalysisResultSchema, MAX_ITEMS, MAX_VAGUE_TERMS, ScopeSuggestionSchema } from "./schemas";
 import type { AnalysisResult, ClientQuestion, Fallback, Mode, ModelOutput, ProjectType, ReviewItem, ScopeSuggestion, Sources } from "./types";
@@ -89,6 +90,26 @@ function capItems(items: ReviewItem[]): ReviewItem[] {
   return items.reduceRight<ReviewItem[]>((kept, i) => (i.label !== "missing" && extra-- > 0 ? kept : [i, ...kept]), []);
 }
 
+/** The client's texts in the order they were written: the messages or the request, then each reply. */
+function saidBy({ request, ranges, reply }: Sources): Said[] {
+  const first = (ranges ?? [{ start: 0, end: request.length }]).map((r) => ({ text: maskAiOrders(request.slice(r.start, r.end)), at: r.start, origin: "request" as const }));
+  let at = 0;
+  const replies = (reply ?? "").split(NEXT_REPLY).map((text) => {
+    const said = { text: maskAiOrders(text), at, origin: "reply" as const };
+    at += text.length + NEXT_REPLY.length;
+    return said;
+  });
+  return [...first, ...replies];
+}
+/** The quote check for these points alone: the others have had theirs. */
+const verifyOwned = (items: ReviewItem[], sources: Sources) =>
+  items.flatMap((i) => {
+    if (!i.owned) return [i];
+    const text = i.origin === "reply" ? sources.reply : sources.request;
+    const messageId = i.origin === "reply" ? undefined : sources.ranges?.find((r) => i.span!.start >= r.start && i.span!.end <= r.end)?.id;
+    return text?.slice(i.span!.start, i.span!.end) === i.quote ? [{ ...i, quoteVerified: true, ...(messageId ? { messageId } : {}) }] : [];
+  });
+
 export interface BuildInput {
   sources: Sources;
   /** What the freelancer wrote in between. Never evidence, but "what is your budget in rupees?" names the currency. */
@@ -163,6 +184,13 @@ export function buildResult(input: BuildInput): AnalysisResult {
     verifiedQuotes += reply.verifiedQuotes;
     totalQuotes += reply.totalQuotes;
   }
+
+  // "We will handle SEO ourselves" settles SEO, also when the AI read it as open.
+  const settled = verifyOwned(withClientOwned(items, saidBy(sources), type), sources);
+  const counted = (list: ReviewItem[], ok: boolean) => list.filter((i) => i.label !== "missing" && i.quote && (!ok || i.quoteVerified !== false)).length;
+  verifiedQuotes += counted(settled, true) - counted(items, true);
+  totalQuotes += counted(settled, false) - counted(items, false);
+  items = settled;
 
   const allText = [sources.request, sources.reply, input.context].filter(Boolean).join("\n");
   items = withCurrencyCheck(items, allText).map((i) => ({ ...i, text: markAssumedYear(i.text, i.quote) }));

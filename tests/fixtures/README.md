@@ -7,7 +7,7 @@
 | `requests/real/` | Real client messages with names and contact details removed, each `"source": "real-anonymised"`. Empty until some are added |
 | `threads/` | Written conversations with the scope changes a careful reader would expect to be warned about |
 | `risk/` | Ten written requests with the scope risk level and warning signs a careful reader would give them, labelled before the rule existed |
-| `client-owned/` | Sixteen written requests, half of them in Hinglish: in twelve the client handles SEO, maintenance, hosting or content, or does not need it; in four these are only named. Labelled before the rule existed |
+| `client-owned/` | Sixteen written requests, seven of them in Hinglish: in twelve the client handles SEO, maintenance, hosting or content, or does not need it; in four these are only named. Labelled before the rule existed |
 | `files/` | One written request as `.txt`, `.md`, `.docx` and `.pdf`, and a PDF that holds only a picture |
 | `recorded/` | Hand-written answers in the shape a model must return, for the first 16 requests and request 47. **No model produced them** |
 | `recorded-live/` | Real answers from an AI provider, saved by `npm run eval -- --record` with provider, model and date |

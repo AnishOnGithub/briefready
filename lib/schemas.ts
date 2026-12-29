@@ -74,6 +74,8 @@ export const ReviewItemSchema = z.object({
   /** The project-type checklist field this item covers, if any. */
   checklistField: z.string().max(64).optional(),
   own: OwnTopicSchema.optional(),
+  /** Set by code: the client handles this topic, or does not need it (lib/client-owned.ts). */
+  owned: z.object({ topic: z.string().max(40), by: z.enum(["client", "not_needed"]) }).optional(),
   /** Feature found by rule ("booking", "payments"): part of the point's stable id. */
   feature: z.string().max(40).optional(),
   /** Set by code: the point only reports a vague word. Worth asking about, but it does not block pricing alone. */

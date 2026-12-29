@@ -26,7 +26,7 @@ const SMALL = /^(?:a|an|the|their|our|my|your|his|her|its|any|some|all)$/;
 /** "Members can", "Should have a", "users should be able to": the part before what the product does. */
 const LEAD = /^(?:(?:and|also|please)\s+)*(?:(?:the |our |my )?(?:app|site|website|system|platform|portal|it|they|users?|members?|customers?|clients?|people|staff|patients?|students?|parents?|visitors?|guests?|we|i)\s+)?(?:(?:can|could|should|must|will|need(?:s)?(?: to)?|want(?:s)?(?: to)?|has to|have to|to)\s+)?(?:(?:be able to|have|include|get|with)\s+)?(?:(?:a|an|the|their|our|my)\s+)?/i;
 
-const featureItems = (items: ReviewItem[]) => items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague);
+const featureItems = (items: ReviewItem[]) => items.filter((i) => i.label === "confirmed" && i.category === "features" && !i.vague && !i.owned);
 const core = (i: ReviewItem) => (i.quote ?? i.text).trim().replace(/[.,;:!?]+$/, "").replace(LEAD, "");
 
 /** Topics with a Confirmed point and nothing left open. */

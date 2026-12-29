@@ -20,7 +20,7 @@ export function ExclusionsSection({ exclusions, onDecide }: { exclusions: Exclus
       <h3 id={onDecide && "exclusions"} tabIndex={onDecide && -1} className="mb-2 border-b border-line pb-1 text-14 font-semibold">
         {EXCLUSIONS_TITLE}
       </h3>
-      {onDecide && <p className="mb-2 text-12 text-muted">Things clients often assume are included. Suggestions, not the client’s words.</p>}
+      {onDecide && <p className="mb-2 text-12 text-muted">Things clients often assume are included. Suggestions, except where the client’s words are quoted.</p>}
       <ul className={onDecide ? "divide-y divide-line text-13" : "space-y-1.5 text-13"}>
         {exclusions.map((e) =>
           onDecide ? (
@@ -30,6 +30,7 @@ export function ExclusionsSection({ exclusions, onDecide }: { exclusions: Exclus
                   <p>
                     {e.text} {e.by === "ai" && <Badge className="align-middle">AI suggestion</Badge>}
                   </p>
+                  {e.by === "client" && <p className="mt-0.5 font-serif text-13 italic text-muted">“{e.reason}”</p>}
                   {e.status === "open" && <p className="mt-0.5 text-12 text-muted">{e.reason}</p>}
                 </div>
                 {e.status === "out" ? (
@@ -37,9 +38,10 @@ export function ExclusionsSection({ exclusions, onDecide }: { exclusions: Exclus
                     <span className="rise flex items-center gap-1 whitespace-nowrap font-medium">
                       <CircleMinus size={14} aria-hidden /> Not included
                     </span>
-                    <Button size="sm" variant="ghost" aria-label={`Undo: not included: ${e.text}`} onClick={() => decide(e, "open")}>
+                    {/* The client said so. To change it, change the point itself. */}
+                    {e.by !== "client" && <Button size="sm" variant="ghost" aria-label={`Undo: not included: ${e.text}`} onClick={() => decide(e, "open")}>
                       Undo
-                    </Button>
+                    </Button>}
                   </span>
                 ) : (
                   <IconButton small label={`Dismiss: ${e.text}`} hint="Take it off the list" onClick={() => decide(e, "dismissed")}>

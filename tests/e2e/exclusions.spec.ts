@@ -86,3 +86,28 @@ test("AI suggestions are tagged, and never points of the review", async ({ page 
   await expect(page.getByRole("region", { name: "Review", exact: true })).not.toContainText("Google Business Profile");
   await expectAccessibleInBothThemes(page, "AI suggestion");
 });
+
+test("what the client does themselves is Confirmed, Not included, and not asked about", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Quick check" }).click();
+  await page.getByLabel("Client project request").fill("Bakery website with a contact form. We will handle SEO ourselves. Hosting aur maintenance hum khud dekh lenge.");
+  await page.getByRole("button", { name: "Analyse request" }).click();
+
+  const review = page.getByRole("region", { name: "Review", exact: true });
+  for (const name of ["SEO", "Hosting", "Maintenance after launch"]) {
+    await expect(review.getByRole("listitem").filter({ hasText: `${name}: Handled by the client` })).toBeVisible();
+  }
+  const outputs = page.getByRole("region", { name: "Outputs" });
+  const seo = outputs.getByRole("region", { name: TITLE }).getByRole("listitem").filter({ hasText: "SEO (handled by the client)" });
+  await expect(seo).toContainText("“We will handle SEO ourselves”");
+  await expect(seo).toContainText("Not included");
+  // It is the client's statement, not the user's decision: there is nothing to undo here.
+  await expect(seo.getByRole("button")).toHaveCount(0);
+  await expectAccessibleInBothThemes(page, "out of scope, said by the client");
+
+  await outputs.getByRole("button", { name: "Copy brief" }).click();
+  await expect(page.getByText("Brief copied as plain text", { exact: true })).toBeVisible();
+  expect(await clipboard(page)).toContain("- Not included: Hosting (handled by the client)");
+  await outputs.getByRole("tab", { name: /^Questions/ }).click();
+  await expect(outputs.getByRole("tabpanel")).not.toContainText(/hosting|google search|ongoing support/i);
+});
